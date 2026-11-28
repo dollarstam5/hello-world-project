@@ -26,7 +26,8 @@ export const supabaseProfileAccessRepository: ProfileAccessRepository = {
       p_engine: engine,
     });
 
-    return { request: data as ProfileAccessRequest | null, error };
+    const request = Array.isArray(data) ? data[0] : data;
+    return { request: (request ?? null) as ProfileAccessRequest | null, error };
   },
 
   async listIncoming() {
@@ -40,33 +41,15 @@ export const supabaseProfileAccessRepository: ProfileAccessRepository = {
     return { requests: (data ?? []) as ProfileAccessRequest[], error };
   },
 
-  async listOutgoing() {
-    const auth = await currentUserId();
-    if (auth.error || !auth.userId) {
-      return { requests: [], error: sessionError(auth.error) };
-    }
-
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .select("*")
-      .eq("requester_id", auth.userId)
-      .order("created_at", { ascending: false });
-
-    return { requests: (data ?? []) as ProfileAccessRequest[], error };
-  },
 
   async respond(requestId, decision) {
     const auth = await currentUserId();
     if (auth.error || !auth.userId) return { error: sessionError(auth.error) };
 
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .update({ status: decision })
-      .eq("id", requestId)
-      .eq("profile_owner_id", auth.userId)
-      .eq("status", "pending")
-      .select("id")
-      .maybeSingle();
+    const { data, error } = await supabase.rpc("respond_engine_profile_access", {
+      p_request_id: requestId,
+      p_decision: decision,
+    });
 
     return { error: error ?? (data ? null : new Error("profile.access.requestNotPending")) };
   },
@@ -75,14 +58,9 @@ export const supabaseProfileAccessRepository: ProfileAccessRepository = {
     const auth = await currentUserId();
     if (auth.error || !auth.userId) return { error: sessionError(auth.error) };
 
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .update({ status: "revoked" })
-      .eq("id", requestId)
-      .eq("profile_owner_id", auth.userId)
-      .eq("status", "approved")
-      .select("id")
-      .maybeSingle();
+    const { data, error } = await supabase.rpc("revoke_engine_profile_access", {
+      p_request_id: requestId,
+    });
 
     return { error: error ?? (data ? null : new Error("profile.access.notApproved")) };
   },
