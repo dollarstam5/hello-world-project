@@ -94,6 +94,16 @@ describe("Vita profile proposal output", () => {
     ).toBe(true);
   });
 
+  it("rejects contact details and long numeric strings as profile names", () => {
+    const email =
+      'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"display_name","value":"awa@example.com","explanation":"Name"}]]';
+    const phone =
+      'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"display_name","value":"+237 699 123 456","explanation":"Name"}]]';
+
+    expect(parseAssistantProfileOutput(email).proposal).toBeNull();
+    expect(parseAssistantProfileOutput(phone).proposal).toBeNull();
+  });
+
   it("does not accept an unsupported locale", () => {
     const raw =
       'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"locale","value":"de","explanation":"Language"}]]';
