@@ -116,7 +116,10 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
 
       <Sheet
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={(nextOpen) => {
+          setOpen(nextOpen);
+          if (!nextOpen) setFullProfile(null);
+        }}
         title={profile.displayName || t("profile.preview.member")}
         description={
           origin === "demo"
@@ -175,7 +178,7 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
                 {checkingAccess ? t("profile.access.checking") : t("profile.access.check")}
               </Button>
             ) : null}
-            {requested && !fullProfile && !checkingAccess ? (
+            {requested && !fullProfile && !checkingAccess && !accessCheckFailed ? (
               <p className="text-xs text-muted-foreground">{t("profile.access.notGranted")}</p>
             ) : null}
             {accessCheckFailed ? (
