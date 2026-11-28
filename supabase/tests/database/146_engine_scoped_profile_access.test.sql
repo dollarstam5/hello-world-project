@@ -19,12 +19,19 @@ SELECT ok(EXISTS (
     AND cmd = 'SELECT'
 ), 'only request participants can read request rows');
 
-SELECT ok(EXISTS (
-  SELECT 1 FROM pg_policies
-  WHERE schemaname = 'public' AND tablename = 'profile_access_requests'
-    AND policyname = 'members request access to another profile'
-    AND cmd = 'INSERT'
-), 'authenticated members can create pending requests');
+SELECT ok(
+  has_function_privilege(
+    'authenticated',
+    'public.request_engine_profile_access(uuid,text)',
+    'EXECUTE'
+  )
+  AND NOT has_function_privilege(
+    'anon',
+    'public.request_engine_profile_access(uuid,text)',
+    'EXECUTE'
+  ),
+  'only authenticated members can create requests through the opaque profile reference RPC'
+);
 
 SELECT ok(EXISTS (
   SELECT 1 FROM pg_policies
