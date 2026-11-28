@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(11);
+SELECT plan(12);
 
 SELECT has_table(
   'public', 'profile_access_requests',
@@ -81,6 +81,20 @@ SELECT ok(EXISTS (
   WHERE conrelid = 'public.profile_access_requests'::regclass
     AND conname = 'profile_access_requests_engine_check'
 ), 'only supported engines can request access');
+
+SELECT ok(
+  has_function_privilege(
+    'authenticated',
+    'public.list_incoming_profile_access_requests()',
+    'EXECUTE'
+  )
+  AND NOT has_function_privilege(
+    'anon',
+    'public.list_incoming_profile_access_requests()',
+    'EXECUTE'
+  ),
+  'only authenticated owners can list requests with limited requester identity'
+);
 
 SELECT ok(
   has_function_privilege(
