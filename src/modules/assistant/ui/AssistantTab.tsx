@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Surface } from "@/shared/components/Surface";
 import { useAuth } from "@/modules/auth";
 import { useIdentity } from "@/modules/profile/model/identity";
+import { ProfileUpdateProposalCard } from "@/modules/profile";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
 import type { UdiLevel } from "@/modules/profile/model/profile";
@@ -247,51 +248,19 @@ export function AssistantTab() {
               </div>
             )}
             {message.profileProposal ? (
-              <Surface variant="elevated" padding="md" bordered className="ml-8 stack-2">
-                <p className="text-sm font-semibold">{t("assistant.profileProposal.title")}</p>
-                <p className="text-sm">
-                  <span className="font-medium">
-                    {t(
-                      message.profileProposal.field === "display_name"
-                        ? "profile.name"
-                        : message.profileProposal.field === "handle"
-                          ? "profile.handle"
-                          : "profile.locale",
-                    )}
-                    :
-                  </span>{" "}
-                  {message.profileProposal.value}
-                </p>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {message.profileProposal.explanation}
-                </p>
-                {proposalErrors[message.id] ? (
-                  <p role="alert" className="text-xs text-destructive">
-                    {t("assistant.profileProposal.error")}
-                  </p>
-                ) : null}
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    size="sm"
-                    loading={savingProposalId === message.id}
-                    disabled={savingProposalId !== null || pending || streaming}
-                    onClick={() => void confirmProposal(message.id, message.profileProposal!)}
-                  >
-                    {t("assistant.profileProposal.confirm")}
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    disabled={savingProposalId !== null || pending || streaming}
-                    onClick={() => dismissProposal(message.id, message.profileProposal!)}
-                  >
-                    {t("assistant.profileProposal.dismiss")}
-                  </Button>
-                </div>
-              </Surface>
-            ) : message.profileProposalStatus ? (
+              <ProfileUpdateProposalCard
+                field={message.profileProposal.field}
+                value={message.profileProposal.value}
+                explanation={message.profileProposal.explanation}
+                saving={savingProposalId === message.id}
+                error={Boolean(proposalErrors[message.id])}
+                onConfirm={() =>
+                  void confirmProposal(message.id, message.profileProposal!)
+                }
+                onDismiss={() =>
+                  dismissProposal(message.id, message.profileProposal!)
+                }
+              />            ) : message.profileProposalStatus ? (
               <p className="pl-9 text-xs text-muted-foreground" role="status">
                 {t(
                   message.profileProposalStatus === "saved"
