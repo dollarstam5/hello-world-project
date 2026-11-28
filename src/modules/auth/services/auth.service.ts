@@ -6,7 +6,7 @@ export const authService = {
     return supabase.auth.signInWithPassword({ email, password });
   },
 
-  signUp(email: string, password: string, displayName: string) {
+  signUp(email: string, password: string, displayName = "") {
     return supabase.auth.signUp({
       email,
       password,
