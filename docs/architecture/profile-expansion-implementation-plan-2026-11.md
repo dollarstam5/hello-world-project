@@ -19,57 +19,57 @@ Le profil reste facultatif. L'accès à Flash, Scan, En direct, Radar, à la vei
 - Confirmer déclenche l'écriture via le service et le dépôt authentifié ; refuser ne déclenche aucune mutation.
 - Le dépôt vérifie le compte Auth propriétaire au moment de l'écriture.
 
-### Visibilité et autorisations propres à chaque moteur
+### En direct — présence de proximité
 
-Il n'existe pas de fiche publique globale activable depuis les paramètres du profil.
-
-**En direct**
-- La présence dans les recherches de proximité est activée/désactivée par l'utilisateur depuis l'icône œil de la page En direct.
+- L'icône œil de la page En direct active ou désactive la présence dans les recherches de proximité.
 - Ce contrôle concerne exclusivement les rencontres et activations de proximité En direct.
-- L'accès au profil complet depuis En direct constitue une permission distincte, facultative et propre à ce moteur.
+- Il n'est ni une visibilité publique du profil ni une permission de lecture du profil complet.
+- Il ne change rien à Flash, Scan, Radar, la veille ou Vita.
+- Le profil peut rester incomplet sans bloquer l'activation ou l'accès aux moteurs.
 
-**Flash, Scan et Radar**
-- Chacun permet de consulter un aperçu limité du profil de l'auteur associé au contenu.
-- Chacun peut proposer une demande d'autorisation pour consulter le profil complet.
-- Les autorisations sont explicites, révocables et isolées par moteur.
-- Une autorisation accordée dans Flash ne vaut ni dans Scan ni dans Radar.
-- Les demandes en attente, refusées ou révoquées ne donnent aucun accès au profil complet.
+### Flash, Scan et Radar — aperçu et accès complet
 
-**Veille et assistant**
+- L'aperçu limité de l'auteur est attaché au contenu que le visiteur est autorisé à consulter ; il ne dépend pas de l'œil En direct ni d'un opt-in global.
+- L'aperçu utilise une référence opaque stable `profiles.profile_ref`, jamais l'identifiant Auth interne.
+- Le visiteur peut demander l'accès au profil complet dans le moteur concerné.
+- L'auteur accepte ou refuse explicitement depuis sa boîte de réception des demandes du profil.
+- Une autorisation est propre à Flash, Scan ou Radar ; elle ne se propage jamais aux autres moteurs.
+- L'auteur peut retirer une autorisation accordée.
+- Une demande en attente, refusée ou révoquée ne donne aucun accès complet.
+
+### Veille et assistant
+
 - Ils ne dépendent pas du réglage de présence En direct.
 - Vita peut proposer des mises à jour du profil, mais une confirmation explicite est requise avant toute écriture.
 
-### Sécurité et données
-
-- Les aperçus et profils complets utilisent des projections serveur distinctes.
-- L'aperçu ne contient que les champs minimaux définis par le contrat du moteur.
-- Le profil complet n'est retourné qu'après vérification côté serveur d'une autorisation valide pour le moteur concerné.
-- Le refus par défaut s'applique en l'absence de consentement.
-- La révocation doit invalider les lectures suivantes et les données mises en cache.
-- La présence En direct n'est jamais utilisée comme autorisation de lecture du profil complet dans un autre moteur.
-
 ### Compétences et expériences — reportées en V2
 
-Elles ne font pas partie du périmètre V1 :
-- aucune interface de compétences ou d'expériences en V1 ;
-- aucune donnée inventée ou préremplie ;
-- elles seront traitées dans une version ultérieure.
+Aucune interface ni donnée de compétences/expériences en V1. Elles seront traitées dans une version ultérieure.
 
-## État du code à réaligner
+## État de l'implémentation dans la branche
 
-Une première implémentation de fiche publique globale (public_profile_enabled, public_profile_id, pages d'aperçu publiques et route /profil/$publicProfileId) a été préparée dans cette branche. Elle ne correspond pas à la règle produit désormais précisée et doit être retirée/remplacée avant toute validation.
+L'ancienne fiche publique globale a été retirée du code applicatif : les champs `public_profile_enabled` et `public_profile_id`, les pages de visibilité/aperçu public, la route publique et le client Supabase anonyme ne font plus partie du contrat applicatif. La migration de profil ajoute seulement la biographie facultative et une référence opaque de profil.
 
-La migration supabase/migrations/20261128000000_profile_public_visibility.sql n'a pas été exécutée. Elle doit être révisée pour conserver uniquement les changements nécessaires à la biographie et aux futurs contrôles d'accès propres aux moteurs. Aucune base Supabase distante ne doit être modifiée sans autorisation explicite.
+Le socle de consentement propre à Flash, Scan et Radar est présent :
+- table `profile_access_requests` avec statuts `pending`, `approved`, `denied`, `revoked` ;
+- lecture limitée aux participants par RLS ;
+- création via RPC authentifiée utilisant `profile_ref`, sans exposer l'identifiant Auth ;
+- décision et révocation réservées au propriétaire ;
+- transitions de statut contrôlées par trigger ;
+- RPC `get_engine_profile_full` qui vérifie côté serveur l'accord actif et le moteur demandé avant de retourner les champs du profil ;
+- service applicatif, dépôt Supabase et provider React raccordés à la composition racine ;
+- aperçu auteur limité attaché aux résultats Flash/Scan visibles ;
+- bouton de demande dans l'aperçu Flash/Scan et boîte de réception propriétaire dans la page Profil.
 
-## Vérifications attendues
+**Reste à réaliser avant validation :**
+- raccorder l'aperçu et le bouton de demande dans un véritable parcours de découverte Radar (la gestion actuelle des radars reste une gestion d'intentions personnelles) ;
+- vérifier la projection minimale de l'aperçu pour chaque moteur ;
+- décider si En direct a besoin d'une permission de profil complet distincte de la présence ;
+- exécuter typecheck, lint, tests, build et tests RLS/API sur une base locale de test ;
+- réconcilier la branche avec les derniers commits de main et obtenir la CI complète.
 
-- Profil vide ou partiel : tous les moteurs restent accessibles.
-- Contrôle œil : agit uniquement sur la présence En direct.
-- Flash, Scan et Radar : aperçu accessible selon leur contrat, profil complet fermé par défaut.
-- Autorisations isolées par moteur et révocables.
-- Vita : proposition de biographie seulement si elle est explicitement fournie ; refus = zéro mutation.
-- Tests unitaires, RLS/API, typecheck, lint, build et parcours FR/EN avant activation.
+## Sécurité et déploiement
 
-## Garde-fous de déploiement
+Les lectures du profil complet passent par le RPC contrôlé par consentement ; le contrôle d'accès ne repose pas sur l'état du bouton ou sur un filtre UI. Le profil complet n'est pas conservé dans l'aperçu ; le composant efface son état local à la fermeture de la fiche. Une révocation bloque les lectures serveur suivantes.
 
-La migration reste à appliquer ultérieurement par un processus de déploiement explicitement autorisé. Aucune migration n'a été exécutée, aucune base distante n'a été modifiée, aucun changement Lovable n'a été effectué et cette branche n'est pas fusionnée dans main.
+Les migrations `20261128000000_profile_bio.sql` et `20261128010000_engine_scoped_profile_access.sql` sont des fichiers versionnés dans cette branche uniquement. Elles n'ont pas été exécutées. Aucune base Supabase distante n'a été modifiée, aucun changement Lovable n'a été effectué et la branche n'est pas fusionnée dans `main`.
