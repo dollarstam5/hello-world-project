@@ -30,9 +30,9 @@ describe("profile application service", () => {
     };
     const service = createProfileService(repository);
 
-    await expect(service.updateProfileField("user-1", "handle", null)).resolves.toEqual({
+    await expect(service.updateProfileField("handle", null)).resolves.toEqual({
       error: null,
     });
-    expect(repository.updateProfileField).toHaveBeenCalledWith("user-1", "handle", null);
+    expect(repository.updateProfileField).toHaveBeenCalledWith("handle", null);
   });
 });
