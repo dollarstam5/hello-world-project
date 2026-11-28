@@ -43,7 +43,7 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
 ## État technique V1
 
-Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name` et `handle`. L'identifiant public peut être ajouté, modifié ou supprimé avec confirmation ; le nom affiché peut être renseigné dans le profil, mais son absence ne conditionne jamais l'accès à Vitalis. Les services d'assistance peuvent proposer de transmettre une information au profil, uniquement après confirmation explicite de la personne.
+Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name`, `handle` et `locale`. Le nom affiché et le handle sont facultatifs ; le nom peut être laissé vide, ajouté, modifié ou effacé. Vita peut proposer un nom, un handle ou une langue explicitement communiqués par la personne. La conversation affiche la valeur et son champ, puis demande de confirmer ou de refuser. Seule la confirmation appelle le service Profile et enregistre la valeur ; le refus ne modifie rien.
 
 La langue reste disponible dans les paramètres généraux et dans les préférences du profil connecté : le choix est appliqué à l'interface et enregistré dans `profiles.locale` pour le membre. Le thème utilise le magasin de préférences existant et persiste sur l'appareil.
 
