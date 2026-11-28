@@ -39,7 +39,6 @@ export function ProfileManagementPage() {
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
   const [identification, setIdentification] = useState<IdentificationGuidance | null>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
-  const [identityUnavailable, setIdentityUnavailable] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -58,6 +57,7 @@ export function ProfileManagementPage() {
       setLoading(true);
       setLoadFailed(false);
       setError("");
+      setAvatarUrl(null);
       try {
         const result = await loadCurrentProfile();
         if (!active) return;
@@ -69,13 +69,15 @@ export function ProfileManagementPage() {
           });
         }
         setIdentification(result.identification);
-        setIdentityUnavailable(Boolean(result.identityError) || !result.identification);
         if (result.error || (result.userId && !result.profile)) {
           setLoadFailed(true);
           setError("profile.error");
         } else if (result.profile && result.userId) {
           setProfile(result.profile);
           setIdentityName(result.profile.display_name || undefined, result.userId);
+          if (result.profile.locale === "fr" || result.profile.locale === "en") {
+            setLocale(result.profile.locale);
+          }
         }
       } catch {
         if (active) {
@@ -91,7 +93,7 @@ export function ProfileManagementPage() {
     return () => {
       active = false;
     };
-  }, [loadAttempt, loadCurrentProfile, setIdentityName]);
+  }, [loadAttempt, loadCurrentProfile, setIdentityName, setLocale]);
 
   function beginEdit(field: EditableField) {
     if (!profile) return;
@@ -190,7 +192,11 @@ export function ProfileManagementPage() {
         <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {t(error || "profile.error")}
         </p>
-        <Button type="button" variant="outline" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+        >
           {t("common.retry")}
         </Button>
       </div>
@@ -335,7 +341,11 @@ export function ProfileManagementPage() {
                         className={`mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border ${reached ? "border-primary bg-primary-soft text-primary" : "border-border text-muted-foreground"}`}
                         aria-current={level === identification.currentLevel ? "step" : undefined}
                       >
-                        {reached ? <Check className="h-4 w-4" aria-hidden /> : <span className="text-xs">{identityLevels.indexOf(level) + 1}</span>}
+                        {reached ? (
+                          <Check className="h-4 w-4" aria-hidden />
+                        ) : (
+                          <span className="text-xs">{identityLevels.indexOf(level) + 1}</span>
+                        )}
                       </span>
                       <span className="block break-words text-[11px] leading-tight text-muted-foreground">
                         {t(identityLabels[level])}
@@ -358,7 +368,7 @@ export function ProfileManagementPage() {
               )}
             </>
           ) : (
-            <p role={identityUnavailable ? "status" : undefined} className="text-sm text-muted-foreground">
+            <p role="status" className="text-sm text-muted-foreground">
               {t("profile.identity.unavailable")}
             </p>
           )}
@@ -379,10 +389,20 @@ export function ProfileManagementPage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button type="button" variant={(profile.locale || locale) === "fr" ? "default" : "outline"} disabled={saving} onClick={() => void changeLocale("fr")}>
+            <Button
+              type="button"
+              variant={(profile.locale || locale) === "fr" ? "default" : "outline"}
+              disabled={saving}
+              onClick={() => void changeLocale("fr")}
+            >
               Français
             </Button>
-            <Button type="button" variant={(profile.locale || locale) === "en" ? "default" : "outline"} disabled={saving} onClick={() => void changeLocale("en")}>
+            <Button
+              type="button"
+              variant={(profile.locale || locale) === "en" ? "default" : "outline"}
+              disabled={saving}
+              onClick={() => void changeLocale("en")}
+            >
               English
             </Button>
           </div>
