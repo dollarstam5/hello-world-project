@@ -171,6 +171,21 @@ describe("profile application service", () => {
     expect(repository.updateProfileField).toHaveBeenCalledWith("display_name", "Awa");
   });
 
+  it("supports proposals from trusted services as well as Vita", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    expect(service.proposeProfileUpdate("handle", "awa", "Explicitly provided", "service")).toEqual({
+      field: "handle",
+      value: "awa",
+      source: "service",
+      explanation: "Explicitly provided",
+    });
+  });
+
   it("forwards field updates without depending on a persistence implementation", async () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
