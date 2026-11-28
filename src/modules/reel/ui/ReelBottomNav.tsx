@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutGrid, RadioTower, Radar, ScanLine, Zap } from "lucide-react";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import "./reel-bottom-nav.css";
 
 interface ReelBottomNavProps {
