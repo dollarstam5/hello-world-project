@@ -2,11 +2,11 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { useRouterState } from "@tanstack/react-router";
 import { BottomNav } from "@/app/navigation";
 import { useExperienceBoot } from "@/app/bootstrap";
-import { OfflineBanner } from "@/platform/offline/ui/OfflineBanner";
+import { OfflineBanner } from "@/platform/offline/ui";
 import { AppHeader } from "@/components/experience/AppHeader";
-import { InstallBanner } from "@/platform/pwa/ui/InstallBanner";
-import { UpdateBanner } from "@/platform/pwa/ui/UpdateBanner";
-import { useResponsive } from "@/platform/device/useResponsive";
+import { InstallBanner } from "@/platform/pwa";
+import { UpdateBanner } from "@/platform/pwa";
+import { useResponsive } from "@/platform/device";
 import { useAssistantPreferences } from "@/lib/app/assistant-preferences";
 import { AssistantNoticeLayer } from "@/components/experience/AssistantNoticeLayer";
 import { useOnboarding } from "@/lib/experience/onboarding";
@@ -14,8 +14,8 @@ import { SyncEngineLoader } from "@/components/app/SyncEngineLoader";
 import { CommunicationRuntimeProvider } from "@/lib/communication/CommunicationRuntimeProvider";
 import { useAuth } from "@/modules/auth";
 import { useI18n } from "@/platform/internationalization/useI18n";
-import { resetReelActivityProjection } from "@/modules/reel/model/reel-activity-projection";
-import { ReelCommunicationBridge } from "@/modules/reel/model/ReelCommunicationBridge";
+import { resetReelActivityProjection } from "@/modules/reel";
+import { ReelCommunicationBridge } from "@/modules/reel";
 import { useAccessMode } from "@/modules/access-mode";
 
 const ReelBottomNav = lazy(() =>
