@@ -106,11 +106,6 @@ const ApiCronMaintenanceRoute = ApiCronMaintenanceRouteImport.update({
   path: '/api/cron/maintenance',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EspaceApercuRoute = EspaceApercuRouteImport.update({
-  id: '/apercu',
-  path: '/apercu',
-  getParentRoute: () => EspaceRoute,
-} as any)
 const EspaceInformationsRoute = EspaceInformationsRouteImport.update({
   id: '/informations',
   path: '/informations',
@@ -157,16 +152,6 @@ const EspaceParametresApplicationRoute =
     path: '/parametres/application',
     getParentRoute: () => EspaceRoute,
   } as any)
-const EspaceParametresProfilRoute = EspaceParametresProfilRouteImport.update({
-  id: '/parametres/profil',
-  path: '/parametres/profil',
-  getParentRoute: () => EspaceRoute,
-} as any)
-const PublicProfileRoute = PublicProfileRouteImport.update({
-  id: '/profil/$publicProfileId',
-  path: '/profil/$publicProfileId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -448,13 +433,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronMaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/espace/apercu': {
-      id: '/espace/apercu'
-      path: '/apercu'
-      fullPath: '/espace/apercu'
-      preLoaderRoute: typeof EspaceApercuRouteImport
-      parentRoute: typeof EspaceRoute
-    }
     '/espace/informations': {
       id: '/espace/informations'
       path: '/informations'
@@ -510,20 +488,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/espace/parametres/application'
       preLoaderRoute: typeof EspaceParametresApplicationRouteImport
       parentRoute: typeof EspaceRoute
-    }
-    '/espace/parametres/profil': {
-      id: '/espace/parametres/profil'
-      path: '/parametres/profil'
-      fullPath: '/espace/parametres/profil'
-      preLoaderRoute: typeof EspaceParametresProfilRouteImport
-      parentRoute: typeof EspaceRoute
-    }
-    '/profil/$publicProfileId': {
-      id: '/profil/$publicProfileId'
-      path: '/profil/$publicProfileId'
-      fullPath: '/profil/$publicProfileId'
-      preLoaderRoute: typeof PublicProfileRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }
