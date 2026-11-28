@@ -31,11 +31,23 @@ SELECT set_config(
 );
 
 SELECT lives_ok(
-  $$ SELECT public.request_engine_profile_access(
+  $ SELECT * FROM public.request_engine_profile_access(
     'd9000000-0000-4000-8000-000000000149',
     'flash'
-  ) $$,
+  ) $,
   'a member can request a profile using its opaque reference'
+);
+
+SELECT set_config(
+  'test.profile_access_request_id',
+  (
+    SELECT id::text
+    FROM public.request_engine_profile_access(
+      'd9000000-0000-4000-8000-000000000149',
+      'flash'
+    )
+  ),
+  true
 );
 
 RESET ROLE;
@@ -100,11 +112,7 @@ SELECT set_config(
 
 SELECT is(
   public.revoke_engine_profile_access(
-    (SELECT id FROM public.profile_access_requests
-     WHERE requester_id = 'd9000000-0000-4000-8000-000000000147'
-       AND profile_owner_id = auth.uid()
-       AND engine = 'flash'
-     LIMIT 1)
+    current_setting('test.profile_access_request_id')::uuid
   ),
   true,
   'the profile owner can revoke previously approved consent through the RPC'
