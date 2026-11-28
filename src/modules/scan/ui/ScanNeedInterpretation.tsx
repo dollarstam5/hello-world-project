@@ -1,5 +1,6 @@
 import { interpretScanRequest } from "@eco/core-logic";
 import { useI18n } from "@/lib/i18n/useI18n";
+import type { MessageKey } from "@/platform/internationalization/messages";
 
 const INTENT_KEYS = [
   "repair",
@@ -23,6 +24,7 @@ export function ScanNeedInterpretation({ text }: { text: string }) {
   const intentKey = INTENT_KEYS.includes(parsed.intent as (typeof INTENT_KEYS)[number])
     ? `scan.interpretation.intent.${parsed.intent}`
     : "scan.interpretation.intent.unknown";
+  const translatedIntentKey = intentKey as MessageKey;
   const details = [
     parsed.timeContext,
     parsed.locationContext,
@@ -43,7 +45,7 @@ export function ScanNeedInterpretation({ text }: { text: string }) {
         {t("scan.interpretation.originalLabel")}: {parsed.originalText}
       </p>
       <p className="text-sm text-muted-foreground">
-        {t("scan.interpretation.intentLabel")} {t(intentKey)}
+        {t("scan.interpretation.intentLabel")} {t(translatedIntentKey)}
       </p>
       <div className="stack-1">
         <p className="text-xs font-medium text-muted-foreground">
