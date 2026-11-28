@@ -1,3 +1,2 @@
-export const TRUST_DOMAIN = "trust" as const;
-export { TrustCard } from "@/components/app/TrustCard";
-export * from "./model/trust";
+/** @deprecated Import trust policies from "@/modules/trust". */
+export * from "@/modules/trust";
