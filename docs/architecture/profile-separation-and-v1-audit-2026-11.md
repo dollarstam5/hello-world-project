@@ -23,7 +23,11 @@ Les composants Profile ne doivent pas importer le client Supabase. Les services 
 
 Les mutations sont liées à la session authentifiée : le contrat applicatif ne prend plus d'identifiant de compte fourni par l'interface. L'adaptateur relit l'utilisateur authentifié avant chaque écriture, cible uniquement son profil et vérifie qu'une ligne a effectivement été mise à jour. Le service applicatif normalise les espaces et refuse un nom affiché vide, même si un appelant contourne les contrôles de l'interface.
 
+Le chargement distingue désormais explicitement l'absence normale de session (`AuthSessionMissingError`) d'une erreur d'authentification inattendue : le premier cas mène à l'écran de connexion, le second reste une erreur réessayable. Les tests de l'adaptateur couvrent ces deux états.
+
 Le header hydrate aussi les initiales depuis `useProfileService().loadCurrentProfile()` dès que la session est disponible ; l'aperçu rapide utilise le même service pour le handle et le détail du profil. Aucun des deux composants ne contacte Supabase directement. L'ancien composant de gestion sous `components/experience` est désormais une façade de compatibilité, et non une seconde implémentation. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
+
+Les routes du profil et le tableau de bord personnel utilisent maintenant les points d'entrée publics des modules Profile, Auth et Internationalisation au lieu des anciens chemins de compatibilité.
 
 ## Couverture fonctionnelle V1
 
@@ -52,7 +56,7 @@ Le header hydrate aussi les initiales depuis `useProfileService().loadCurrentPro
 
 ## Validation restante
 
-- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot. Les tests unitaires couvrent désormais le chargement par port, la normalisation des champs, le refus d'un nom vide et la délégation des mutations.
+- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot. Les tests unitaires couvrent le chargement par port, la normalisation des champs, le refus d'un nom vide, la délégation des mutations et les états de session de l'adaptateur Supabase.
 - Vérifier le parcours du header vers l'aperçu rapide puis vers le profil complet.
 - Vérifier l'édition du nom, l'ajout/modification/suppression du handle et les erreurs réseau.
 - Vérifier les cas membre déconnecté, profil absent et avatar absent.
