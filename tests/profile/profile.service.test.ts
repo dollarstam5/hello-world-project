@@ -175,11 +175,13 @@ describe("profile application service", () => {
 
   it("does not apply a proposal after the authenticated account changes", async () => {
     const repository: ProfileRepository = {
-      loadCurrentProfile: vi.fn().mockResolvedValue({
-        ...emptyLoadResult,
-        userId: "user-2",
-      }),
-      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
+      updateProfileField: vi.fn().mockImplementation(
+        (_field, _value, expectedUserId) =>
+          Promise.resolve({
+            error: expectedUserId === "user-2" ? null : new Error("profile.sessionChanged"),
+          }),
+      ),
     };
     const service = createProfileService(repository);
     const proposal = service.proposeProfileUpdate(
@@ -193,7 +195,11 @@ describe("profile application service", () => {
       applied: false,
       error: expect.any(Error),
     });
-    expect(repository.updateProfileField).not.toHaveBeenCalled();
+    expect(repository.updateProfileField).toHaveBeenCalledWith(
+      "display_name",
+      "Awa",
+      "user-1",
+    );
   });
 
   it("supports proposals from trusted services as well as Vita", async () => {
@@ -203,7 +209,9 @@ describe("profile application service", () => {
     };
     const service = createProfileService(repository);
 
-    expect(service.proposeProfileUpdate("handle", "awa", "Explicitly provided", "user-1", "service")).toEqual({
+    expect(
+      service.proposeProfileUpdate("handle", "awa", "Explicitly provided", "user-1", "service"),
+    ).toEqual({
       field: "handle",
       value: "awa",
       source: "service",
