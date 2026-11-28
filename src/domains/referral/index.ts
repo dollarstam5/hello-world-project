@@ -1,2 +1,2 @@
-export const REFERRAL_DOMAIN = "referral" as const;
-export * from "./model/referral";
+/** @deprecated Import referral contracts from "@/modules/referral". */
+export * from "@/modules/referral";
