@@ -94,7 +94,9 @@ export function createProfileService(repository: ProfileRepository) {
 
     updateProfileField,
 
-    async loadPublicProfilePreview(publicProfileId: string): Promise<PublicProfilePreviewResult> {
+    async loadPublicProfilePreview(
+      publicProfileId: string,
+    ): Promise<PublicProfilePreviewResult> {
       if (!publicProfileId.trim()) return { profile: null, error: null };
       return repository.loadPublicProfilePreview(publicProfileId);
     },
