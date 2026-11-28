@@ -34,6 +34,25 @@ describe("profile application service", () => {
     expect(repository.loadCurrentProfile).toHaveBeenCalledOnce();
   });
 
+  it("keeps profile access available when the read-only UDI projection is unavailable", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue({
+        ...emptyLoadResult,
+        profile: { display_name: "", handle: null, locale: "fr" },
+        identityError: new Error("UDI temporarily unavailable"),
+      }),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(service.loadCurrentProfile()).resolves.toMatchObject({
+      profile: { display_name: "", handle: null, locale: "fr" },
+      identification: null,
+      identityError: expect.any(Error),
+      error: null,
+    });
+  });
+
   it("normalizes editable values before calling the repository", async () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
