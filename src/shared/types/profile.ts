@@ -22,7 +22,6 @@ export type ProfileMutationResult = {
 export interface ProfileRepository {
   loadCurrentProfile(): Promise<ProfileLoadResult>;
   updateProfileField(
-    userId: string,
     field: EditableProfileField,
     value: string | null,
   ): Promise<ProfileMutationResult>;
