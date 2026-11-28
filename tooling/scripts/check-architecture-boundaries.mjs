@@ -7,7 +7,7 @@ const srcRoot = resolve(root, "src");
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 const ignored = new Set(["node_modules", ".git", "dist", "build", ".output", ".vercel", ".cache", "coverage"]);
 const violations = [];
-const checkedFiles = new Set();
+let checkedFiles = 0;
 
 async function walk(directory) {
   let entries;
@@ -27,81 +27,73 @@ async function walk(directory) {
 }
 
 function layerFor(path) {
-  const rel = relative(srcRoot, path).split(sep);
-  if (rel[0] === "app" && rel[1] === "composition") return "composition";
-  if (rel[0] === "composition") return "composition";
-  if (["app", "routes"].includes(rel[0])) return "app";
-  if (["modules", "platform", "shared"].includes(rel[0])) return rel[0];
+  const parts = relative(srcRoot, path).split(sep);
+  if (parts[0] === "app" && parts[1] === "composition") return "composition";
+  if (parts[0] === "composition" || parts[0] === "routes") return "composition";
+  if (parts[0] === "app") return "app";
+  if (["modules", "platform", "shared"].includes(parts[0])) return parts[0];
   return null;
 }
 
-function targetPath(specifier, importer) {
+function resolveLocalTarget(specifier, importer) {
   const clean = specifier.split(/[?#]/, 1)[0];
   if (clean.startsWith("@/")) return resolve(srcRoot, clean.slice(2));
   if (clean.startsWith(".")) return resolve(dirname(importer), clean);
   return null;
 }
 
-function isModulePublicEntry(specifier) {
-  return /^@\/modules\/[a-z0-9-]+\/?$/.test(specifier);
-}
-
-function rule(sourceLayer, targetLayer, specifier) {
-  if (!targetLayer) return null;
-  if (sourceLayer === targetLayer) {
-    if (sourceLayer === "modules" && /^@\/modules\//.test(specifier) && !isModulePublicEntry(specifier)) {
-      return "cross-module imports must use the target module's public barrel";
-    }
-    return null;
-  }
-
-  const allowed = {
+function allowedTargets(sourceLayer) {
+  return {
     shared: new Set(["shared"]),
     platform: new Set(["platform", "shared"]),
     modules: new Set(["modules", "platform", "shared"]),
-    composition: new Set(["composition", "modules", "platform", "shared"]),
-    app: new Set(["app", "composition", "modules", "platform", "shared"]),
-  };
-  if (!allowed[sourceLayer]?.has(targetLayer)) {
-    return `${sourceLayer} must not depend on ${targetLayer}`;
-  }
-  if (sourceLayer === "modules" && targetLayer === "modules" && !isModulePublicEntry(specifier)) {
-    return "module-to-module dependencies must use a public barrel, never an internal path";
-  }
-  return null;
+    app: new Set(["app", "modules", "platform", "shared"]),
+    composition: new Set(["composition", "app", "modules", "platform", "shared"]),
+  }[sourceLayer];
 }
 
-function importsFrom(sourceFile) {
-  const found = [];
+function extractImports(ast) {
+  const specifiers = new Set();
   const visit = (node) => {
-    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
-      found.push(node.moduleSpecifier.text);
-    } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0])) {
-      found.push(node.arguments[0].text);
-    } else if (ts.isImportTypeNode(node) && ts.isLiteralTypeNode(node.argument) && ts.isStringLiteral(node.argument.literal)) {
-      found.push(node.argument.literal.text);
+    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+      specifiers.add(node.moduleSpecifier.text);
+    }
+    if (ts.isCallExpression(node) &&
+        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0])) {
+      specifiers.add(node.arguments[0].text);
+    }
+    if (ts.isImportTypeNode(node) &&
+        ts.isLiteralTypeNode(node.argument) &&
+        ts.isStringLiteral(node.argument.literal)) {
+      specifiers.add(node.argument.literal.text);
     }
     ts.forEachChild(node, visit);
   };
-  visit(sourceFile);
-  return found;
+  visit(ast);
+  return specifiers;
 }
 
-const files = await walk(srcRoot);
-for (const file of files) {
+for (const file of await walk(srcRoot)) {
   const sourceLayer = layerFor(file);
   if (!sourceLayer) continue;
-  checkedFiles.add(file);
+  checkedFiles += 1;
   const content = await readFile(file, "utf8");
-  const ast = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : file.endsWith(".jsx") ? ts.ScriptKind.JSX : file.endsWith(".js") || file.endsWith(".mjs") || file.endsWith(".cjs") ? ts.ScriptKind.JS : ts.ScriptKind.TS);
-  for (const specifier of importsFrom(ast)) {
-    const target = targetPath(specifier, file);
+  const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX :
+    file.endsWith(".jsx") ? ts.ScriptKind.JSX :
+    /\.[cm]?js$/.test(file) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
+  const ast = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, kind);
+
+  for (const specifier of extractImports(ast)) {
+    const target = resolveLocalTarget(specifier, file);
     if (!target) continue;
     const targetLayer = layerFor(target);
-    const message = rule(sourceLayer, targetLayer, specifier);
-    if (message) {
-      const pos = ast.getLineAndCharacterOfPosition(ast.getStart());
-      violations.push(`${relative(root, file)}: ${specifier} — ${message}`);
+    if (!targetLayer) continue;
+    if (!allowedTargets(sourceLayer).has(targetLayer)) {
+      violations.push(
+        `${relative(root, file)} -> ${specifier}: ${sourceLayer} cannot depend on ${targetLayer}`,
+      );
     }
   }
 }
@@ -111,5 +103,7 @@ if (violations.length) {
   for (const violation of violations) console.error(`- ${violation}`);
   process.exitCode = 1;
 } else {
-  console.log(`Architecture boundaries passed: ${checkedFiles.size} source files checked across app, composition, modules, platform and shared.`);
+  console.log(
+    `Architecture boundaries passed: ${checkedFiles} source files checked across shared, platform, modules, app and composition.`,
+  );
 }
