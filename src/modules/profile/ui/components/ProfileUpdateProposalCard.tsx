@@ -16,6 +16,7 @@ interface ProfileUpdateProposalCardProps {
   explanation: string;
   saving?: boolean;
   error?: boolean;
+  source?: "assistant" | "service";
   onConfirm: () => void;
   onDismiss: () => void;
 }
@@ -27,6 +28,7 @@ export function ProfileUpdateProposalCard({
   explanation,
   saving = false,
   error = false,
+  source = "assistant",
   onConfirm,
   onDismiss,
 }: ProfileUpdateProposalCardProps) {
@@ -34,7 +36,13 @@ export function ProfileUpdateProposalCard({
 
   return (
     <Surface variant="elevated" padding="md" bordered className="ml-8 stack-2">
-      <p className="text-sm font-semibold">{t("assistant.profileProposal.title")}</p>
+      <p className="text-sm font-semibold">
+        {t(
+          source === "assistant"
+            ? "profile.proposal.title.assistant"
+            : "profile.proposal.title.service",
+        )}
+      </p>
       <p className="text-sm">
         <span className="font-medium">{t(fieldLabels[field])}:</span> {value}
       </p>
