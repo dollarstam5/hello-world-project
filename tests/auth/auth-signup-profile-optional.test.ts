@@ -20,7 +20,7 @@ describe("auth signup profile optionality", () => {
     vi.stubGlobal("window", { location: { origin: "https://vitalis.test" } });
     mocks.signUp.mockResolvedValue({ data: { user: { id: "member-1" }, session: null }, error: null });
 
-    await authService.signUp("member@example.test", "secure-password", "");
+    await authService.signUp("member@example.test", "secure-password");
 
     expect(mocks.signUp).toHaveBeenCalledWith({
       email: "member@example.test",
