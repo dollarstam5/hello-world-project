@@ -27,11 +27,19 @@ function initials(name: string): string {
 /** Limited author preview with an explicit, engine-scoped full-profile request. */
 export function PublicProfilePreview({ profile, origin, engine }: PublicProfilePreviewProps) {
   const { t } = useI18n();
-  const { requestAccess } = useProfileAccessService();
+  const { requestAccess, loadFullProfile } = useProfileAccessService();
   const [open, setOpen] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const [requested, setRequested] = useState(false);
   const [requestError, setRequestError] = useState(false);
+  const [checkingAccess, setCheckingAccess] = useState(false);
+  const [fullProfile, setFullProfile] = useState<{
+    display_name: string;
+    handle: string | null;
+    bio: string;
+    locale: string;
+  } | null>(null);
+  const [accessCheckFailed, setAccessCheckFailed] = useState(false);
   const areaLabel =
     profile.areaLabel === "Lieu non précisé" ? t("common.location.unspecified") : profile.areaLabel;
 
@@ -45,6 +53,9 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
         setRequestError(true);
       } else {
         setRequested(true);
+        if (result.request.status === "approved") {
+          await checkFullProfileAccess();
+        }
       }
     } catch {
       setRequestError(true);
@@ -135,6 +146,25 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
                   ? t("profile.access.requesting")
                   : t("profile.access.request")}
             </Button>
+            {requested && !fullProfile ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                disabled={checkingAccess}
+                onClick={() => void checkFullProfileAccess()}
+              >
+                {checkingAccess ? t("profile.access.checking") : t("profile.access.check")}
+              </Button>
+            ) : null}
+            {requested && !fullProfile && !checkingAccess ? (
+              <p className="text-xs text-muted-foreground">{t("profile.access.notGranted")}</p>
+            ) : null}
+            {accessCheckFailed ? (
+              <p role="alert" className="text-xs text-destructive">
+                {t("profile.access.checkError")}
+              </p>
+            ) : null}
             {requestError ? (
               <p role="alert" className="text-xs text-destructive">
                 {t("profile.access.requestError")}
