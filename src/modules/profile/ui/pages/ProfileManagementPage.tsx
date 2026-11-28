@@ -14,6 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { ProfileFieldRow } from "./ProfileFieldRow";
 import type { ProfileRecord, UdiLevel } from "@/modules/profile/model/profile";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
@@ -47,6 +48,7 @@ export function ProfileManagementPage() {
   const [confirmRemoveHandle, setConfirmRemoveHandle] = useState(false);
   const [editing, setEditing] = useState<EditableField | null>(null);
   const [draft, setDraft] = useState("");
+  const [bioDraft, setBioDraft] = useState("");
   const [notice, setNotice] = useState<MessageKey | "">("");
   const [error, setError] = useState<MessageKey | "">("");
 
@@ -74,6 +76,7 @@ export function ProfileManagementPage() {
           setError("profile.error");
         } else if (result.profile && result.userId) {
           setProfile(result.profile);
+          setBioDraft(result.profile.bio ?? "");
           setIdentityName(result.profile.display_name || undefined, result.userId);
           if (result.profile.locale === "fr" || result.profile.locale === "en") {
             setLocale(result.profile.locale);
@@ -321,6 +324,48 @@ export function ProfileManagementPage() {
                 </Button>
               ) : null}
             </div>
+          </div>
+        </Surface>
+      </section>
+
+      <section className="stack-3">
+        <h2 className="text-base font-semibold">{t("profile.bio.title")}</h2>
+        <Surface variant="elevated" padding="lg" bordered className="stack-3">
+          <p className="text-sm text-muted-foreground">{t("profile.bio.hint")}</p>
+          <Textarea
+            value={bioDraft}
+            onChange={(event) => setBioDraft(event.target.value.slice(0, 500))}
+            maxLength={500}
+            rows={4}
+            placeholder={t("profile.bio.placeholder")}
+            aria-label={t("profile.bio.title")}
+            disabled={saving}
+          />
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-muted-foreground">{bioDraft.length}/500</span>
+            <Button
+              type="button"
+              disabled={saving || bioDraft.trim() === (profile.bio ?? "")}
+              onClick={() => {
+                if (!userId) return;
+                setSaving(true);
+                setError("");
+                void updateProfileField("bio", bioDraft, userId)
+                  .then(({ error: updateError }) => {
+                    if (updateError) {
+                      setError("profile.error");
+                    } else {
+                      setProfile({ ...profile, bio: bioDraft.trim() });
+                      setBioDraft(bioDraft.trim());
+                      setNotice("profile.saved");
+                    }
+                  })
+                  .catch(() => setError("profile.error"))
+                  .finally(() => setSaving(false));
+              }}
+            >
+              {t("profile.bio.save")}
+            </Button>
           </div>
         </Surface>
       </section>
