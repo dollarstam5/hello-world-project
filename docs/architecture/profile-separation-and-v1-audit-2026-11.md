@@ -59,6 +59,22 @@ Le service Profile expose `proposeProfileUpdate` et `confirmProfileUpdate`. Le m
 | Présentation/biographie publique | Non proposée en V1 tant que stockage, contrat et consentement ne sont pas sécurisés |
 | Visibilité publique par moteur | Non activée sans contrat serveur, consentement et contrôle d'accès correspondant |
 
+## Autres dimensions de l'identité numérique — propriétaires et limites
+
+L'UDI cible regroupe plusieurs vues, mais elle ne devient pas propriétaire des données de chaque domaine. Les dimensions ci-dessous ne sont donc pas ajoutées artificiellement à `profiles` ni écrites dans `udi.attributes` par l'interface :
+
+| Dimension UDI | Propriétaire attendu | Traitement dans ce chantier |
+|---|---|---|
+| Capacités : compétences, expertises, expériences, certifications, intérêts | Modules métier qui gèrent les compétences, talents et expériences | Pas de champs fictifs dans le profil ; intégration via contrats métier à définir |
+| Contexte : localisation, disponibilité, mobilité, fuseau horaire | Services de contexte, présence et moteurs concernés | Données sensibles, collectées uniquement à la demande et avec permissions adaptées |
+| Intentions : recherche, proposition, réseau, recrutement, partenariat | Moteur concerné par l'intention | Informations dynamiques, non assimilées à des champs d'identité statiques |
+| Préférences propres aux moteurs | Chaque moteur (Flash, Scan, Réel, Radar, etc.) | Restent dans les paramètres de leur moteur ; la langue globale est le seul réglage de profil synchronisé ici |
+| Confidentialité et visibilité | Service de confidentialité et règles serveur | Profil privé par défaut ; aucun contrôle client simulé |
+| Activité et confiance | Domaines Activity et Trust | Vues calculées par les domaines propriétaires, jamais éditées par Vita ou par le profil |
+| Recommandations, Radar et Veille | Moteurs correspondants | Projections filtrées par autorisations ; non éditables depuis Mon profil |
+
+Vita peut aider à clarifier ces informations dans une conversation, mais ne doit pas les enregistrer tant qu'un domaine propriétaire, un contrat de persistance, une permission et un parcours de confirmation ne sont pas disponibles. L'extension des propositions assistant à ces dimensions nécessitera des contrats propres à chaque domaine ; le mécanisme actuel n'autorise que le nom affiché, le handle et la langue.
+
 ## Garde-fous
 
 - Ne pas confondre publication publique et découverte de l'auteur.
