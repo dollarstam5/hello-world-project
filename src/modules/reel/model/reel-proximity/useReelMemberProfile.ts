@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAccessMode } from "@/modules/access-mode";
-import { getMyProfileAvatarUrl } from "@/domains/profile/api/profile-avatar.client";
+import { getMyProfileAvatarUrl } from "@/platform/backend/adapters/supabase/profile-avatar.repository";
 
 type AccessMode = ReturnType<typeof useAccessMode>;
 
