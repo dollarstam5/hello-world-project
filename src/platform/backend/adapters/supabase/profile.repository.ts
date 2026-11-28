@@ -1,6 +1,11 @@
 import { supabase } from "@/integrations/supabase/client";
+import type {
+  EditableProfileField,
+  ProfileRecord,
+  ProfileRepository,
+} from "@/shared/types/profile";
 
-/** Supabase-specific implementation of the profile persistence port. */
+/** Supabase-specific implementation of the shared profile persistence contract. */
 export const supabaseProfileRepository = {
   async loadCurrentProfile() {
     const { data: authData, error: authError } = await supabase.auth.getUser();
@@ -16,14 +21,14 @@ export const supabaseProfileRepository = {
 
     return {
       userId: authData.user.id,
-      profile: data as { display_name: string; handle: string | null } | null,
+      profile: data as ProfileRecord | null,
       error,
     };
   },
 
   async updateProfileField(
     userId: string,
-    field: "display_name" | "handle",
+    field: EditableProfileField,
     value: string | null,
   ) {
     const result =
@@ -36,4 +41,4 @@ export const supabaseProfileRepository = {
 
     return { error: result.error };
   },
-};
+} satisfies ProfileRepository;
