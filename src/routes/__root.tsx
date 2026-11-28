@@ -12,7 +12,7 @@ import {
 
 import appCss from "../styles.css?url";
 import { RootAppComposition } from "@/app/composition";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { useRootLifecycle } from "@/app/bootstrap";
 
 function NotFoundComponent() {
