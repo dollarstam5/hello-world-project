@@ -67,22 +67,56 @@ export function isProposalGroundedInUserMessages(
   proposal: AssistantProfileProposal,
   messages: readonly { role: string; content: string }[],
 ): boolean {
-  const userText = messages
+  const userMessages = messages
     .filter((message) => message.role === "user")
-    .map((message) => message.content.toLocaleLowerCase())
-    .join("\\n");
+    .map((message) => message.content.toLocaleLowerCase());
+  const assistantMessages = messages
+    .filter((message) => message.role === "assistant")
+    .map((message) => message.content.toLocaleLowerCase());
+  const value = proposal.value.toLocaleLowerCase();
 
-  if (proposal.field === "locale") {
-    const languageTerms =
-      proposal.value === "fr"
-        ? ["français", "francais", "french", "en français", "in french"]
-        : ["anglais", "english", "en anglais", "in english"];
-    return languageTerms.some((term) => userText.includes(term));
+  if (!userMessages.some((message) => message.includes(value))) return false;
+
+  const assistantAskedForField = assistantMessages.some((message) => {
+    if (proposal.field === "display_name") {
+      return /nom affiché|votre nom|quel nom|what name|display name|call you/.test(message);
+    }
+    if (proposal.field === "handle") {
+      return /identifiant public|pseudo|handle|username|nom d'utilisateur/.test(message);
+    }
+    return /langue|language|parler en|speak in|respond in|répondre en/.test(message);
+  });
+
+  if (proposal.field === "display_name") {
+    return (
+      assistantAskedForField ||
+      /je m'appelle|mon nom (?:est|c'est)|appele-moi|appelle-moi|my name is|call me|i'm called|prefer to be called/.test(
+        userMessages.join("\\n"),
+      )
+    );
   }
 
-  return userText.includes(proposal.value.toLocaleLowerCase());
-}
+  if (proposal.field === "handle") {
+    return (
+      assistantAskedForField ||
+      /mon identifiant|mon pseudo|mon nom d'utilisateur|my handle|my username|username is/.test(
+        userMessages.join("\\n"),
+      )
+    );
+  }
 
+  const languageTerms =
+    proposal.value === "fr"
+      ? ["français", "francais", "french"]
+      : ["anglais", "english"];
+  return (
+    languageTerms.some((term) => userMessages.some((message) => message.includes(term))) &&
+    (assistantAskedForField ||
+      /langue|language|parle|speak|réponds|respond|switch to|change.*language/.test(
+        userMessages.join("\\n"),
+      ))
+  );
+}
 /**
  * Keep a partial internal marker out of the streamed UI while Vita is still
  * generating the rest of the response.
