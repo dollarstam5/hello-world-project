@@ -351,6 +351,7 @@ export type Database = {
         Row: {
           avatar_media_id: string | null
           bio: string
+          profile_ref: string
           created_at: number
           deleted_at: number | null
           display_name: string
@@ -366,6 +367,7 @@ export type Database = {
         Insert: {
           avatar_media_id?: string | null
           bio?: string
+          profile_ref?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
@@ -381,6 +383,7 @@ export type Database = {
         Update: {
           avatar_media_id?: string | null
           bio?: string
+          profile_ref?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
@@ -575,8 +578,12 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      request_engine_profile_access: {
+        Args: { p_engine: string; p_profile_ref: string }
+        Returns: Database["public"]["Tables"]["profile_access_requests"]["Row"]
+      }
       get_engine_profile_full: {
-        Args: { p_engine: string; p_profile_owner_id: string }
+        Args: { p_engine: string; p_profile_ref: string }
         Returns: {
           bio: string
           display_name: string
