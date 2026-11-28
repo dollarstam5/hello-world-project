@@ -7,6 +7,7 @@ describe("personnalité contextuelle de Vita", () => {
     expect(prompt).toContain("compagnon chaleureux et attentionné");
     expect(prompt).toContain("Réponds d'abord à la question immédiate");
     expect(prompt).toContain("N'invente jamais une fonctionnalité Vitalis");
+    expect(prompt).toContain("locale et bio");
     expect(prompt).toContain("Pose au maximum une question de clarification");
     expect(prompt).not.toContain("Écran actuel");
   });
@@ -16,6 +17,7 @@ describe("personnalité contextuelle de Vita", () => {
     expect(prompt).toContain("warm and attentive companion");
     expect(prompt).toContain("Answer the person's immediate question first");
     expect(prompt).toContain("Never invent a Vitalis feature");
+    expect(prompt).toContain("locale, and bio");
     expect(prompt).toContain("Current screen (path only");
     expect(prompt).toContain("/flash");
   });
