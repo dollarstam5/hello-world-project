@@ -22,7 +22,7 @@ La fiche détaillée est [En direct — périmètre du profil et visibilité](./
 Ces moteurs ne lisent pas et ne modifient pas le réglage de présence d'En direct.
 
 Dans chacun de ces moteurs :
-- l'utilisateur peut consulter l'aperçu limité du profil de l'auteur associé à une annonce, un scan ou un élément Radar ;
+- l'utilisateur peut consulter un aperçu limité de l'auteur attaché au contenu qu'il est autorisé à voir ; cet aperçu ne dépend d'aucun réglage de présence ni d'une publication globale du profil ;
 - l'aperçu ne vaut pas accès au profil complet ;
 - une action distincte permet de demander à l'auteur l'autorisation de consulter son profil complet ;
 - l'accès complet reste fermé tant que l'auteur n'a pas donné son accord explicite ;
@@ -30,7 +30,7 @@ Dans chacun de ces moteurs :
 - le refus, l'absence de réponse ou le retrait d'autorisation ne doivent jamais être contournés par l'interface ou une donnée mise en cache ;
 - le serveur/API doit contrôler l'autorisation à chaque lecture du profil complet.
 
-Les champs exacts de l'aperçu minimal et du profil complet restent définis par le contrat de chaque moteur. Aucun moteur ne doit exposer par défaut des champs privés simplement parce qu'il connaît l'auteur du contenu.
+L'aperçu transporte un identifiant opaque de profil (`profile_ref`), jamais l'identifiant Auth interne. Les champs exacts de l'aperçu minimal et du profil complet restent définis par le contrat de chaque moteur. Aucun moteur ne doit exposer par défaut des champs privés simplement parce qu'il connaît l'auteur du contenu.
 
 ## Veille et assistant
 
