@@ -25,7 +25,7 @@ SELECT ok(EXISTS (
     AND roles @> ARRAY['anon']::name[]
     AND cmd = 'SELECT'
 ), 'public profile reads are guarded by a dedicated anon RLS policy');
-SELECT ok(has_trigger('public', 'profiles', 'z_enforce_public_profile_visibility'),
+SELECT has_trigger('public', 'profiles', 'z_enforce_public_profile_visibility',
   'database trigger revokes public visibility for invalid profile states');
 SELECT ok(
   NOT has_table_privilege('anon', 'public.profiles', 'SELECT'),
