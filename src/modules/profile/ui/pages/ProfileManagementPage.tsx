@@ -28,6 +28,7 @@ export function ProfileManagementPage() {
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [confirmRemoveHandle, setConfirmRemoveHandle] = useState(false);
   const [editing, setEditing] = useState<EditableField | null>(null);
@@ -45,14 +46,18 @@ export function ProfileManagementPage() {
         if (!active) return;
 
         setUserId(result.userId);
-        if (result.error || !result.profile) {
-          if (result.userId) setError("profile.error");
-        } else {
+        if (result.error || (result.userId && !result.profile)) {
+          setLoadFailed(true);
+          setError("profile.error");
+        } else if (result.profile && result.userId) {
           setProfile(result.profile);
           setIdentityName(result.profile.display_name || undefined, result.userId);
         }
       } catch {
-        if (active) setError("profile.error");
+        if (active) {
+          setLoadFailed(true);
+          setError("profile.error");
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -134,6 +139,17 @@ export function ProfileManagementPage() {
     return (
       <div className="page-shell py-10 text-center text-sm text-muted-foreground">
         {t("app.loading")}
+      </div>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <div className="page-shell stack-3">
+        <h1 className="text-fluid-display-sm">{t("profile.title")}</h1>
+        <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {t(error || "profile.error")}
+        </p>
       </div>
     );
   }
