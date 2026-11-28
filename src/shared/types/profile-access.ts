@@ -1,6 +1,13 @@
 export type ProfileAccessEngine = "flash" | "scan" | "radar";
 export type ProfileAccessStatus = "pending" | "approved" | "denied" | "revoked";
 
+export type EngineFullProfile = {
+  display_name: string;
+  handle: string | null;
+  bio: string;
+  locale: string;
+};
+
 export type ProfileAccessRequest = {
   id: string;
   requester_id: string;
@@ -28,4 +35,8 @@ export interface ProfileAccessRepository {
     profileOwnerId: string,
     engine: ProfileAccessEngine,
   ): Promise<{ allowed: boolean; error: unknown | null }>;
+  loadFullProfile(
+    profileOwnerId: string,
+    engine: ProfileAccessEngine,
+  ): Promise<{ profile: EngineFullProfile | null; error: unknown | null }>;
 }
