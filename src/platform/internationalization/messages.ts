@@ -310,6 +310,10 @@ export const messages = {
     "profile.systemFields":
       "Le niveau d’identité et la confiance sont vérifiés par Vitalis et ne peuvent pas être modifiés ici.",
     "profile.section.identity": "Votre identité",
+    "profile.bio.title": "À propos de vous",
+    "profile.bio.hint": "Présentez-vous en quelques mots. Cette description reste privée tant que vous ne choisissez pas de rendre votre profil public.",
+    "profile.bio.placeholder": "Ce que vous souhaitez partager…",
+    "profile.bio.save": "Enregistrer la biographie",
     "profile.section.preferences": "Vos préférences",
     "profile.section.protection": "Informations protégées",
     "profile.signInHint":
@@ -567,7 +571,14 @@ export const messages = {
     "space.preview.public.desc":
       "Il sera disponible lorsque les règles de visibilité et de confidentialité seront prêtes. Rien n'est publié automatiquement.",
     "profile.visibility.title": "Paramètres du profil",
-    "profile.visibility.desc": "Les réglages de visibilité ne sont pas encore disponibles.",
+    "profile.visibility.desc": "Choisissez si votre fiche de profil minimale peut être consultée publiquement.",
+    "profile.visibility.public.title": "Votre profil public est activé",
+    "profile.visibility.public.desc": "Votre nom d’affichage et votre biographie sont visibles sur votre fiche publique. Les autres informations restent privées sur cette fiche.",
+    "profile.visibility.makePublic": "Rendre mon profil public",
+    "profile.visibility.makePrivate": "Désactiver le profil public",
+    "profile.visibility.saved": "Votre choix de visibilité a été enregistré.",
+    "profile.visibility.nameRequired": "Ajoutez d’abord un nom d’affichage pour activer votre fiche publique.",
+    "profile.visibility.preview": "Voir mon aperçu public",
     "profile.visibility.private.title": "Votre profil reste privé par défaut",
     "profile.visibility.private.desc":
       "Aucun réglage de visibilité n'est activé pour le moment. Vos informations personnelles ne sont pas publiées par cette page.",
@@ -575,6 +586,7 @@ export const messages = {
       "Les options apparaîtront ici lorsque Vitalis pourra garantir leur application côté serveur et vous montrer précisément ce qui sera visible.",
     "profile.preview.desc":
       "Consultez le rendu de votre profil tel que les autres personnes pourront le voir.",
+    "profile.preview.private.desc": "Votre fiche reste privée. Vous seul pouvez consulter les informations de votre profil.",
     "profile.preview.unavailable.title": "L'aperçu public n'est pas encore disponible",
     "profile.preview.unavailable.desc":
       "Vitalis doit d'abord finaliser les autorisations, les règles de visibilité et la présentation sécurisée des informations. Aucun aperçu fictif ne vous est montré.",
@@ -1488,6 +1500,10 @@ export const messages = {
     "profile.systemFields":
       "Identity and trust levels are verified by Vitalis and cannot be changed here.",
     "profile.section.identity": "Your identity",
+    "profile.bio.title": "About you",
+    "profile.bio.hint": "Introduce yourself in a few words. This description stays private unless you choose to make your profile public.",
+    "profile.bio.placeholder": "What you would like to share…",
+    "profile.bio.save": "Save biography",
     "profile.section.preferences": "Your preferences",
     "profile.section.protection": "Protected information",
     "profile.signInHint": "Sign in to view and update your profile information.",
@@ -1735,13 +1751,21 @@ export const messages = {
     "space.preview.public.desc":
       "It will be available once visibility and privacy rules are ready. Nothing is published automatically.",
     "profile.visibility.title": "Profile settings",
-    "profile.visibility.desc": "Visibility controls are not available yet.",
+    "profile.visibility.desc": "Choose whether your minimal profile card can be viewed publicly.",
+    "profile.visibility.public.title": "Your public profile is on",
+    "profile.visibility.public.desc": "Your display name and biography appear on your public profile card. Other information stays private on this card.",
+    "profile.visibility.makePublic": "Make my profile public",
+    "profile.visibility.makePrivate": "Turn off public profile",
+    "profile.visibility.saved": "Your visibility choice has been saved.",
+    "profile.visibility.nameRequired": "Add a display name before enabling your public profile card.",
+    "profile.visibility.preview": "View my public preview",
     "profile.visibility.private.title": "Your profile stays private by default",
     "profile.visibility.private.desc":
       "No visibility setting is active yet. This page does not publish your personal information.",
     "profile.visibility.guardrail":
       "Options will appear here once Vitalis can enforce them on the server and show you exactly what other people can see.",
     "profile.preview.desc": "See how your profile will look to other people.",
+    "profile.preview.private.desc": "Your profile card is private. Only you can view your profile information.",
     "profile.preview.unavailable.title": "Public preview is not available yet",
     "profile.preview.unavailable.desc":
       "Vitalis must first finish permissions, visibility rules and secure information display. No made-up preview is shown.",
