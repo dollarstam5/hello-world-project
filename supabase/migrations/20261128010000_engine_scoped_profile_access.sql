@@ -250,3 +250,70 @@ GRANT EXECUTE ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
 
 COMMENT ON FUNCTION public.get_engine_profile_full(UUID, TEXT) IS
   'Returns the approved profile fields only when the caller has explicit, active consent for the requested engine and opaque profile reference.';
+
+-- Scan's author preview is attached to a content row the caller can already see.
+-- It is deliberately independent of En direct presence and has no profile-wide
+-- opt-in switch. The RPC returns only a small projection plus an opaque ref.
+CREATE OR REPLACE FUNCTION public.scan_public_flashes_with_author_preview(
+  p_text TEXT DEFAULT NULL,
+  p_category TEXT DEFAULT NULL,
+  p_latitude DOUBLE PRECISION DEFAULT NULL,
+  p_longitude DOUBLE PRECISION DEFAULT NULL,
+  p_radius_km DOUBLE PRECISION DEFAULT 5,
+  p_limit INTEGER DEFAULT 50
+)
+RETURNS TABLE (
+  id UUID,
+  kind TEXT,
+  category TEXT,
+  title TEXT,
+  time_slot TEXT,
+  area_label TEXT,
+  distance_km DOUBLE PRECISION,
+  created_at BIGINT,
+  expires_at BIGINT,
+  author_preview JSONB
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+  SELECT
+    scanned.id,
+    scanned.kind,
+    scanned.category,
+    scanned.title,
+    scanned.time_slot,
+    scanned.area_label,
+    scanned.distance_km,
+    scanned.created_at,
+    scanned.expires_at,
+    CASE
+      WHEN profile.profile_ref IS NULL THEN NULL
+      ELSE jsonb_build_object(
+        'profile_ref', profile.profile_ref,
+        'display_name', coalesce(profile.display_name, ''),
+        'area_label', scanned.area_label,
+        'summary', left(coalesce(profile.bio, ''), 160),
+        'category', scanned.category
+      )
+    END AS author_preview
+  FROM public.scan_public_flashes(
+    p_text, p_category, p_latitude, p_longitude, p_radius_km, p_limit
+  ) AS scanned
+  JOIN public.flashes AS flash ON flash.id = scanned.id
+  LEFT JOIN public.profiles AS profile ON profile.id = flash.author_id
+$$;
+
+REVOKE ALL ON FUNCTION public.scan_public_flashes_with_author_preview(
+  TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER
+) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.scan_public_flashes_with_author_preview(
+  TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER
+) TO anon, authenticated;
+
+COMMENT ON FUNCTION public.scan_public_flashes_with_author_preview(
+  TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER
+) IS
+  'Scan result projection with a minimal author preview attached to visible Flash content; does not consult En direct presence or a global profile visibility flag.';
