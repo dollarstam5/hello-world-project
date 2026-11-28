@@ -35,7 +35,7 @@ Le parcours assistant existant est conservé et étendu :
 - Activation et révocation depuis Paramètres du profil.
 - Activation conditionnée uniquement à un nom d'affichage non vide ; cette règle ne bloque aucun moteur ni aucune autre fonctionnalité.
 - Fiche publique partageable par identifiant opaque distinct de l'identifiant Auth.
-- Projection publique limitée à `public_profile_id`, `display_name` et `bio`.
+- Projection renvoyée par l'application limitée à `public_profile_id`, `display_name` et `bio` ; le booléen `public_profile_enabled` n'est accordé à `anon` que pour le prédicat RLS et vaut nécessairement `true` sur chaque ligne visible.
 - Les accès anonymes passent par un client Supabase sans session, avec privilèges de colonnes et une politique RLS réservée au rôle `anon`.
 - Un trigger SQL désactive automatiquement la visibilité si le compte est suspendu, supprimé logiquement ou si le nom d'affichage est effacé ; la politique RLS ne retourne que les fiches encore activées.
 - Les coordonnées internes, handle, locale, avatar, UDI, confiance, présence et métadonnées de synchronisation ne sont pas exposés par cette projection.
