@@ -591,9 +591,9 @@ export const messages = {
     "profile.preview.publicTitle": "Profil public",
     "profile.preview.notFound.title": "Cette fiche n’est pas disponible",
     "profile.preview.notFound.desc": "Cette personne n’a pas activé sa fiche publique ou le lien n’est plus valide.",
-    "profile.preview.unavailable.title": "L'aperçu public n'est pas encore disponible",
+    "profile.preview.unavailable.title": "Aperçu public indisponible",
     "profile.preview.unavailable.desc":
-      "Vitalis doit d'abord finaliser les autorisations, les règles de visibilité et la présentation sécurisée des informations. Aucun aperçu fictif ne vous est montré.",
+      "La fiche publique n’a pas pu être chargée. Réessayez ou vérifiez vos paramètres de visibilité.",
     "space.engines.title": "Accéder à vos moteurs",
     "space.engines.desc": "Chaque moteur garde ses propres contenus et ses propres règles.",
     "space.engines.open": "Ouvrir l'espace",
@@ -1774,9 +1774,9 @@ export const messages = {
     "profile.preview.publicTitle": "Public profile",
     "profile.preview.notFound.title": "This profile is unavailable",
     "profile.preview.notFound.desc": "This person has not enabled a public profile card, or the link is no longer valid.",
-    "profile.preview.unavailable.title": "Public preview is not available yet",
+    "profile.preview.unavailable.title": "Public preview unavailable",
     "profile.preview.unavailable.desc":
-      "Vitalis must first finish permissions, visibility rules and secure information display. No made-up preview is shown.",
+      "The public profile could not be loaded. Try again or review your visibility settings.",
     "space.engines.title": "Open your engines",
     "space.engines.desc": "Each engine keeps its own content and rules.",
     "space.engines.open": "Open space",
