@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Zap, ScanLine, RadioTower, Radar, LayoutGrid } from "lucide-react";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { cn } from "@/lib/utils";
 import { haptic } from "@/platform/device/haptics";
 import "./reel-bottom-nav.css";
