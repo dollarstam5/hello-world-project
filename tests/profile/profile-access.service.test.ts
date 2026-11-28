@@ -9,7 +9,6 @@ function makeRepository(): ProfileAccessRepository {
   return {
     requestAccess: vi.fn().mockResolvedValue({ request: null, error: null }),
     listIncoming: vi.fn().mockResolvedValue({ requests: [], error: null }),
-    listOutgoing: vi.fn().mockResolvedValue({ requests: [], error: null }),
     respond: vi.fn().mockResolvedValue({ error: null }),
     revoke: vi.fn().mockResolvedValue({ error: null }),
     loadFullProfile: vi.fn().mockResolvedValue({ profile: null, error: null }),
