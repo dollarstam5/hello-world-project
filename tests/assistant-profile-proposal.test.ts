@@ -7,9 +7,12 @@ import {
 
 describe("Vita profile proposal output", () => {
   it("extracts a valid suggestion without exposing the internal marker", () => {
-    const raw =
-      "Je peux proposer ce nom pour votre profil.\n" +
-      '[[VITALIS_PROFILE_PROPOSAL:{"field":"display_name","value":"Awa","explanation":"Vous venez de préciser le nom que vous souhaitez afficher."}]]';
+    const proposal = JSON.stringify({
+      field: "display_name",
+      value: "Awa",
+      explanation: "Vous venez de préciser le nom que vous souhaitez afficher.",
+    });
+    const raw = `Je peux proposer ce nom pour votre profil.\\n[[VITALIS_PROFILE_PROPOSAL:${proposal}]]`;
 
     expect(parseAssistantProfileOutput(raw)).toEqual({
       content: "Je peux proposer ce nom pour votre profil.",
@@ -21,11 +24,14 @@ describe("Vita profile proposal output", () => {
     });
   });
 
-  it("rejects unsupported or invalid values", () => {
-    const raw =
-      'Réponse. [[VITALIS_PROFILE_PROPOSAL:{"field":"trust_score","value":"100","explanation":"Trust"}]]';
+  it("rejects unsupported or invalid fields", () => {
+    const proposal = JSON.stringify({
+      field: "trust_score",
+      value: "100",
+      explanation: "Trust",
+    });
 
-    expect(parseAssistantProfileOutput(raw)).toEqual({
+    expect(parseAssistantProfileOutput(`Réponse. [[VITALIS_PROFILE_PROPOSAL:${proposal}]]`)).toEqual({
       content: "Réponse.",
       proposal: null,
     });
@@ -105,18 +111,23 @@ describe("Vita profile proposal output", () => {
       value: "+237 699 123 456",
       explanation: "Name",
     });
-    const email = `Texte. [[VITALIS_PROFILE_PROPOSAL:${emailProposal}]]`;
-    const phone = `Texte. [[VITALIS_PROFILE_PROPOSAL:${phoneProposal}]]`;
 
-    expect(parseAssistantProfileOutput(email).proposal).toBeNull();
-    expect(parseAssistantProfileOutput(phone).proposal).toBeNull();
+    expect(
+      parseAssistantProfileOutput(`Texte. [[VITALIS_PROFILE_PROPOSAL:${emailProposal}]]`).proposal,
+    ).toBeNull();
+    expect(
+      parseAssistantProfileOutput(`Texte. [[VITALIS_PROFILE_PROPOSAL:${phoneProposal}]]`).proposal,
+    ).toBeNull();
   });
 
   it("does not accept an unsupported locale", () => {
-    const raw =
-      'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"locale","value":"de","explanation":"Language"}]]';
+    const proposal = JSON.stringify({
+      field: "locale",
+      value: "de",
+      explanation: "Language",
+    });
 
-    expect(parseAssistantProfileOutput(raw)).toEqual({
+    expect(parseAssistantProfileOutput(`Texte. [[VITALIS_PROFILE_PROPOSAL:${proposal}]]`)).toEqual({
       content: "Texte.",
       proposal: null,
     });
