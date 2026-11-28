@@ -7,6 +7,8 @@ const srcRoot = resolve(root, "src");
 const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 const ignored = new Set(["node_modules", ".git", "dist", "build", ".output", ".vercel", ".cache", "coverage"]);
 const violations = [];
+const legacyImports = [];
+const legacyPath = /^@\\/(?:domains|features|components|lib|services|integrations)\\//;
 let checkedFiles = 0;
 
 async function walk(directory) {
@@ -86,6 +88,9 @@ for (const file of await walk(srcRoot)) {
   const ast = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, kind);
 
   for (const specifier of extractImports(ast)) {
+    if (legacyPath.test(specifier)) {
+      legacyImports.push(`${relative(root, file)} -> ${specifier}`);
+    }
     const target = resolveLocalTarget(specifier, file);
     if (!target) continue;
     const targetLayer = layerFor(target);
@@ -106,4 +111,9 @@ if (violations.length) {
   console.log(
     `Architecture boundaries passed: ${checkedFiles} source files checked across shared, platform, modules, app and composition.`,
   );
+}
+
+if (legacyImports.length) {
+  console.warn(`Legacy import paths still awaiting migration: ${legacyImports.length}`);
+  for (const item of legacyImports) console.warn(`- ${item}`);
 }
