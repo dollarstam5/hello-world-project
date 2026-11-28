@@ -341,7 +341,10 @@ export function ProfileManagementPage() {
                   return (
                     <li key={level} className="min-w-0 text-center">
                       <span
-                        className={`mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border ${progressClassName}`}
+                        className={[
+                          "mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border",
+                          progressClassName,
+                        ].join(" ")}
                         aria-current={level === identification.currentLevel ? "step" : undefined}
                       >
                         {reached ? (
