@@ -19,6 +19,10 @@ import {
   buildAssistantRequestMessages,
   streamAssistant,
 } from "../services/assistant-stream.service";
+import {
+  parseAssistantProfileOutput,
+  visibleAssistantText,
+} from "../services/profile-proposal-parser";
 
 const LEGACY_STORAGE_KEY = "eco.assistant.conversation.v1";
 const STORAGE_KEY_PREFIX = "eco.assistant.conversation.v2";
@@ -37,6 +41,7 @@ export interface HybridAssistantState {
   failure: AssistantFailure | "offline" | null;
   send: (question: string) => Promise<void>;
   reset: () => void;
+  resolveProfileProposal: (messageId: string, status: "saved" | "dismissed") => void;
 }
 
 function persist(storageKey: string | null, messages: AssistantMessage[]) {
@@ -155,7 +160,7 @@ export function useHybridAssistant(): HybridAssistantState {
       const controller = new AbortController();
       activeRequest.current = controller;
       try {
-        await streamAssistant(
+        const answer = await streamAssistant(
           {
             requestId: crypto.randomUUID(),
             locale: language,
@@ -166,20 +171,32 @@ export function useHybridAssistant(): HybridAssistantState {
             if (controller.signal.aborted || currentStorageKey.current !== storageKey) return;
             setPending(false);
             setStreaming(true);
+            const visibleText = visibleAssistantText(text);
             setMessages((c) => {
               const exists = c.some((m) => m.id === answerId);
               return exists
-                ? c.map((m) => (m.id === answerId ? { ...m, content: text } : m))
-                : [...c, { id: answerId, role: "assistant", content: text, source: "gateway" }];
+                ? c.map((m) => (m.id === answerId ? { ...m, content: visibleText } : m))
+                : [...c, { id: answerId, role: "assistant", content: visibleText, source: "gateway" }];
             });
           },
           token,
           controller.signal,
         );
         if (!controller.signal.aborted && currentStorageKey.current === storageKey) {
-          setMessages((c) => {
-            persist(storageKey, c);
-            return c;
+          const parsed = parseAssistantProfileOutput(answer);
+          setMessages((current) => {
+            const next = current.map((message) =>
+              message.id === answerId
+                ? {
+                    ...message,
+                    content: parsed.content,
+                    profileProposal: parsed.proposal ?? undefined,
+                    profileProposalStatus: undefined,
+                  }
+                : message,
+            );
+            persist(storageKey, next);
+            return next;
           });
         }
       } catch (error) {
@@ -205,6 +222,19 @@ export function useHybridAssistant(): HybridAssistantState {
     [language, messages, online, promoted, route, storageKey, token, update],
   );
 
+  const resolveProfileProposal = useCallback(
+    (messageId: string, status: "saved" | "dismissed") => {
+      update((current) =>
+        current.map((message) =>
+          message.id === messageId
+            ? { ...message, profileProposal: undefined, profileProposalStatus: status }
+            : message,
+        ),
+      );
+    },
+    [update],
+  );
+
   const reset = useCallback(() => {
     activeRequest.current?.abort();
     activeRequest.current = null;
@@ -215,5 +245,15 @@ export function useHybridAssistant(): HybridAssistantState {
     setFailure(null);
   }, [update]);
 
-  return { signedIn: !!token, authLoading, messages, pending, streaming, failure, send, reset };
+  return {
+    signedIn: !!token,
+    authLoading,
+    messages,
+    pending,
+    streaming,
+    failure,
+    send,
+    reset,
+    resolveProfileProposal,
+  };
 }
