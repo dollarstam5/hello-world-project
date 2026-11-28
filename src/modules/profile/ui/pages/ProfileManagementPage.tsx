@@ -135,7 +135,11 @@ export function ProfileManagementPage() {
   }
 
   async function changeLocale(nextLocale: "fr" | "en") {
-    if (!profile || !userId || profile.locale === nextLocale) return;
+    if (!profile || !userId) return;
+    if (profile.locale === nextLocale) {
+      setLocale(nextLocale);
+      return;
+    }
 
     setSaving(true);
     setError("");
