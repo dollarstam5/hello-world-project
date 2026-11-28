@@ -10,7 +10,7 @@ import { useResponsive } from "@/platform/device";
 import { useAssistantPreferences } from "@/app/preferences/assistant-preferences";
 import { AssistantNoticeLayer } from "@/app/shell/AssistantNoticeLayer";
 import { useOnboarding } from "@/modules/onboarding";
-import { SyncEngineLoader } from "@/components/app/SyncEngineLoader";
+import { SyncEngineLoader } from "@/app/bootstrap/SyncEngineLoader";
 import { CommunicationRuntimeProvider } from "@/features/communication/CommunicationRuntimeProvider";
 import { useAuth } from "@/modules/auth";
 import { useI18n } from "@/platform/internationalization/useI18n";
