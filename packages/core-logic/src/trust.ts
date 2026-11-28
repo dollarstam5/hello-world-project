@@ -63,7 +63,7 @@ export function trustTier(score: number): TrustTier {
 }
 
 /** Next identity step that may be requested, not self-attributed. */
-export function nextIdentityStep(udi: UdiRecord | undefined): UdiLevel | null {
+export function nextIdentityStep(udi: Pick<UdiRecord, "level"> | undefined): UdiLevel | null {
   const order: UdiLevel[] = ["guest", "identified", "verified", "trusted"];
 
   const current = udi?.level ?? "guest";
