@@ -74,6 +74,27 @@ describe("Supabase profile repository session and identity handling", () => {
     expect(maybeSingle).toHaveBeenCalledOnce();
   });
 
+  it("persists an intentionally empty display name without changing protected fields", async () => {
+    const update = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const select = vi.fn().mockReturnThis();
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "member-1" }, error: null });
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-1" } },
+      error: null,
+    });
+    mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
+
+    await expect(
+      supabaseProfileRepository.updateProfileField("display_name", ""),
+    ).resolves.toEqual({ error: null });
+
+    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(update).toHaveBeenCalledWith({ display_name: "" });
+    expect(eq).toHaveBeenCalledWith("id", "member-1");
+    expect(select).toHaveBeenCalledWith("id");
+  });
+
   it("reads only the signed-in member profile and read-only UDI projection", async () => {
     const profile = { display_name: "", handle: null, locale: "fr" };
     const identity = { level: "guest", verified_at: null };
