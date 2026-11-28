@@ -22,7 +22,7 @@ GRANT UPDATE (bio, public_profile_enabled)
 
 -- Anonymous callers may read only the public preview allowlist. They cannot
 -- select internal account IDs, handles, locale, trust, status or sync metadata.
-REVOKE ALL ON TABLE public.profiles FROM anon;
+REVOKE ALL ON TABLE public.profiles FROM PUBLIC, anon;
 GRANT SELECT (public_profile_id, display_name, bio)
   ON public.profiles TO anon;
 
