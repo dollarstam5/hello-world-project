@@ -29,11 +29,6 @@ export function SignInView() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (mode === "signUp" && displayName.trim().length < 2) {
-      setMessageType("error");
-      setMessage(t("auth.displayNameRequired"));
-      return;
-    }
     setBusy(true);
     setMessage(null);
 
@@ -119,11 +114,9 @@ export function SignInView() {
         <form onSubmit={submit} className="mt-6 space-y-3">
           {mode === "signUp" ? (
             <label className="block text-sm">
-              <span className="text-muted-foreground">{t("auth.displayName")}</span>
+              <span className="text-muted-foreground">{t("auth.displayNameOptional")}</span>
               <input
                 type="text"
-                required
-                minLength={2}
                 maxLength={40}
                 autoComplete="name"
                 value={displayName}
