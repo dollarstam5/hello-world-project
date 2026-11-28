@@ -136,11 +136,13 @@ export function AssistantTab() {
     const current = identification
       ? t(identityLabels[identification.currentLevel])
       : t("assistant.identity.notAvailable");
-    const next = identification?.nextStep
-      ? t(identityLabels[identification.nextStep])
-      : identification
-        ? t("assistant.identity.noNextStep")
-        : t("assistant.identity.notAvailable");
+    const next = identification?.systemManaged
+      ? t("assistant.identity.systemManaged")
+      : identification?.nextStep
+        ? t(identityLabels[identification.nextStep])
+        : identification
+          ? t("assistant.identity.noNextStep")
+          : t("assistant.identity.notAvailable");
     const prompt = t("assistant.identity.prompt")
       .replace("{current}", current)
       .replace("{next}", next);
@@ -186,7 +188,12 @@ export function AssistantTab() {
             <span className="font-medium text-foreground">
               {t(identityLabels[identification.currentLevel])}
             </span>
-            {identification.nextStep ? (
+            {identification.systemManaged ? (
+              <>
+                {" · "}
+                {t("profile.identity.systemManaged")}
+              </>
+            ) : identification.nextStep ? (
               <>
                 {" · "}
                 {t("profile.identity.next").replace(
