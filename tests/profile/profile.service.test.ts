@@ -28,10 +28,30 @@ describe("profile application service", () => {
       identification: {
         currentLevel: "identified",
         nextStep: "verified",
+        systemManaged: false,
         verifiedAt: null,
       },
     });
     expect(repository.loadCurrentProfile).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the trusted level under Vitalis control after verification", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue({
+        ...emptyLoadResult,
+        identity: { level: "verified" as const, verified_at: 1_800_000_000_000 },
+      }),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(service.loadCurrentProfile()).resolves.toMatchObject({
+      identification: {
+        currentLevel: "verified",
+        nextStep: null,
+        systemManaged: true,
+      },
+    });
   });
 
   it("keeps profile access available when the read-only UDI projection is unavailable", async () => {
