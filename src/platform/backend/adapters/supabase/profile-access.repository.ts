@@ -35,11 +35,7 @@ export const supabaseProfileAccessRepository: ProfileAccessRepository = {
       return { requests: [], error: sessionError(auth.error) };
     }
 
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .select("*")
-      .eq("profile_owner_id", auth.userId)
-      .order("created_at", { ascending: false });
+    const { data, error } = await supabase.rpc("list_incoming_profile_access_requests");
 
     return { requests: (data ?? []) as ProfileAccessRequest[], error };
   },
