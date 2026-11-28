@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/shared/ui/textarea";
 import { ProfileFieldRow } from "./ProfileFieldRow";
+import { ProfileAccessInbox } from "../components/ProfileAccessInbox";
 import type { ProfileRecord, UdiLevel } from "@/modules/profile/model/profile";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
@@ -477,6 +478,8 @@ export function ProfileManagementPage() {
           </p>
         </Surface>
       </section>
+
+      {userId ? <ProfileAccessInbox /> : null}
 
       <AlertDialog open={confirmRemoveHandle} onOpenChange={setConfirmRemoveHandle}>
         <AlertDialogContent>
