@@ -1,0 +1,70 @@
+BEGIN;
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT plan(9);
+
+SELECT has_table(
+  'public', 'profile_access_requests',
+  'engine-scoped profile access requests table exists'
+);
+
+SELECT ok(
+  (SELECT relrowsecurity FROM pg_class WHERE oid = 'public.profile_access_requests'::regclass),
+  'row-level security is enabled'
+);
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_policies
+  WHERE schemaname = 'public' AND tablename = 'profile_access_requests'
+    AND policyname = 'members read their own profile access requests'
+    AND cmd = 'SELECT'
+), 'only request participants can read request rows');
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_policies
+  WHERE schemaname = 'public' AND tablename = 'profile_access_requests'
+    AND policyname = 'members request access to another profile'
+    AND cmd = 'INSERT'
+), 'authenticated members can create pending requests');
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_policies
+  WHERE schemaname = 'public' AND tablename = 'profile_access_requests'
+    AND policyname = 'profile owners respond to access requests'
+    AND cmd = 'UPDATE'
+), 'only profile owners can respond');
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_indexes
+  WHERE schemaname = 'public'
+    AND indexname = 'profile_access_one_active_request_per_engine'
+), 'duplicate pending or approved requests are prevented per engine');
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_trigger
+  WHERE tgrelid = 'public.profile_access_requests'::regclass
+    AND tgname = 'enforce_profile_access_request_transition'
+    AND NOT tgisinternal
+), 'request status transitions are enforced by a database trigger');
+
+SELECT ok(
+  has_function_privilege(
+    'authenticated',
+    'public.get_engine_profile_full(uuid,text)',
+    'EXECUTE'
+  )
+  AND NOT has_function_privilege(
+    'anon',
+    'public.get_engine_profile_full(uuid,text)',
+    'EXECUTE'
+  ),
+  'only authenticated members can call the full-profile consent gate'
+);
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_constraint
+  WHERE conrelid = 'public.profile_access_requests'::regclass
+    AND conname = 'profile_access_requests_engine_check'
+), 'only supported engines can request access');
+
+SELECT * FROM finish();
+ROLLBACK;
