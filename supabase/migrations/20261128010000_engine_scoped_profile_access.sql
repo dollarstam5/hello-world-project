@@ -101,6 +101,7 @@ DECLARE
 BEGIN
   IF auth.uid() IS NULL
      OR p_profile_ref IS NULL
+     OR p_engine IS NULL
      OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
     RAISE EXCEPTION 'invalid_profile_access_request' USING ERRCODE = '22023';
   END IF;
@@ -167,6 +168,7 @@ DECLARE
 BEGIN
   IF auth.uid() IS NULL
      OR p_profile_ref IS NULL
+     OR p_engine IS NULL
      OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
     RETURN;
   END IF;
