@@ -49,6 +49,8 @@ Les états sont `pending`, `approved`, `denied` et `revoked`. Une demande refus�
 
 - La référence opaque `profiles.profile_ref` est ajoutée par une migration versionnée.
 - Le RPC Scan/Flash renvoie un aperçu limité pour l'auteur du contenu visible, sans consulter un drapeau global de visibilité.
+- Le profil complet V1 renvoie uniquement le nom affiché, le handle et la biographie ; la langue de l'application, l'UDI et les identifiants Auth ne sont pas exposés.
+- Les rôles clients n'ont aucun accès direct à la table des demandes ; les RPC dédiées renvoient uniquement les champs nécessaires à chaque participant.
 - Flash et Scan affichent le composant d'aperçu avec une action de demande d'accès.
 - Le propriétaire peut accepter, refuser ou révoquer les demandes depuis la page Profil.
 - La lecture du profil complet passe par le RPC `get_engine_profile_full`, qui vérifie le consentement côté serveur et le moteur demandé.
