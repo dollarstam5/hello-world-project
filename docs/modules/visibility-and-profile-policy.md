@@ -30,7 +30,7 @@ Dans chacun de ces moteurs :
 - le refus, l'absence de réponse ou le retrait d'autorisation ne doivent jamais être contournés par l'interface ou une donnée mise en cache ;
 - le serveur/API doit contrôler l'autorisation à chaque lecture du profil complet.
 
-L'aperçu transporte un identifiant opaque de profil (`profile_ref`), jamais l'identifiant Auth interne. Les champs exacts de l'aperçu minimal et du profil complet restent définis par le contrat de chaque moteur. Aucun moteur ne doit exposer par défaut des champs privés simplement parce qu'il connaît l'auteur du contenu.
+L'aperçu transporte un identifiant opaque de profil (`profile_ref`), jamais l'identifiant Auth interne. La projection du profil complet V1 se limite au nom affiché, au handle et à la biographie ; elle exclut la langue de l'application, l'UDI et les identifiants Auth. Aucun moteur ne doit exposer par défaut des champs privés simplement parce qu'il connaît l'auteur du contenu.
 
 ## Veille et assistant
 
