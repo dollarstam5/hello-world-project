@@ -591,6 +591,18 @@ export type Database = {
           locale: string
         }[]
       }
+      list_incoming_profile_access_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          engine: string
+          id: string
+          requester_display_name: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
