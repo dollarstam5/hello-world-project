@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { ChevronDown, Globe, History, WifiOff, X } from "lucide-react";
 import { useReelProximityController } from "@/modules/reel/model/useReelProximityController";
 import { haptic } from "@/platform/device/haptics";
