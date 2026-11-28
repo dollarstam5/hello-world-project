@@ -14,7 +14,11 @@ INSERT INTO auth.users (
    '', now(), '{}', '{}', now(), now());
 
 UPDATE public.profiles
-SET display_name = CASE WHEN id = 'd9000000-0000-4000-8000-000000000147' THEN 'Profile requester' ELSE 'Profile owner' END,
+SET display_name = 'Profile requester'
+WHERE id = 'd9000000-0000-4000-8000-000000000147';
+
+UPDATE public.profiles
+SET display_name = 'Profile owner',
     bio = 'Owner biography',
     profile_ref = 'd9000000-0000-4000-8000-000000000149'
 WHERE id = 'd9000000-0000-4000-8000-000000000148';
