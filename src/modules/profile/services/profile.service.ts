@@ -9,6 +9,7 @@ import type {
 export type IdentificationGuidance = {
   currentLevel: UdiLevel;
   nextStep: UdiLevel | null;
+  systemManaged: boolean;
   verifiedAt: number | null;
 };
 
@@ -63,10 +64,12 @@ export function createProfileService(repository: ProfileRepository) {
   return {
     async loadCurrentProfile(): Promise<ProfileServiceLoadResult> {
       const result = await repository.loadCurrentProfile();
+      const nextStep = result.identity ? nextIdentityStep(result.identity) : null;
       const identification: IdentificationGuidance | null = result.identity
         ? {
             currentLevel: result.identity.level,
-            nextStep: nextIdentityStep(result.identity),
+            nextStep: nextStep === "trusted" ? null : nextStep,
+            systemManaged: nextStep === "trusted",
             verifiedAt: result.identity.verified_at,
           }
         : null;
