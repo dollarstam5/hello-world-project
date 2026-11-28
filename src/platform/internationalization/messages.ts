@@ -152,6 +152,12 @@ export const messages = {
       "Deux personnes pour aider à faire la vaisselle après la réunion de dimanche, vers 15 h à Dakar",
     "home.demo.fallback": "Découvrez un exemple de publication Flash.",
     "profile.preview.open": "Consulter ce profil",
+    "profile.preview.member": "Membre Vitalis",
+    "profile.preview.limitedDescription": "Un aperçu limité de l’auteur, distinct de sa présence En direct.",
+    "profile.access.request": "Demander l’accès au profil complet",
+    "profile.access.requesting": "Envoi de la demande…",
+    "profile.access.requested": "Demande envoyée à l’auteur",
+    "profile.access.requestError": "La demande n’a pas pu être envoyée. Réessayez plus tard.",
     "profile.preview.demoDescription":
       "Un profil fictif pour vous montrer les informations visibles.",
     "profile.preview.publicDescription":
@@ -1350,6 +1356,12 @@ export const messages = {
       "Two people to help with the washing-up after Sunday's meeting, around 3 pm in Dakar",
     "home.demo.fallback": "Discover an example of a Flash post.",
     "profile.preview.open": "View this profile",
+    "profile.preview.member": "Vitalis member",
+    "profile.preview.limitedDescription": "A limited author preview, separate from En direct presence.",
+    "profile.access.request": "Request access to the full profile",
+    "profile.access.requesting": "Sending request…",
+    "profile.access.requested": "Request sent to the author",
+    "profile.access.requestError": "The request could not be sent. Please try again later.",
     "profile.preview.demoDescription":
       "A fictional profile showing the information people may choose to share.",
     "profile.preview.publicDescription": "Information this person has chosen to make public.",
