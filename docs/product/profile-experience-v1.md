@@ -4,49 +4,46 @@
 
 **Le profil n'est jamais une condition d'accès à Vitalis.** L'utilisateur peut accéder aux moteurs et aux fonctionnalités sans avoir rempli son profil, sans être redirigé vers un formulaire et sans perdre une action en cours pour compléter son identité. La complétion du profil est progressive, facultative et peut se faire à tout moment.
 
-La communication de Vitalis est humaine et contextuelle : Vita, l'assistant et les services peuvent aider à recueillir puis à transmettre des informations utiles au profil. Une information issue d'un échange n'est toutefois enregistrée dans le profil qu'après présentation claire du champ et confirmation de l'utilisateur. L'utilisateur peut aussi consulter son profil et compléter lui-même les informations manquantes, quand il le souhaite. Les données absentes restent absentes tant qu'elles ne sont pas fournies ou confirmées.
-
-Le profil s'ouvre en deux temps afin de donner accès aux informations utiles sans interrompre la navigation.
-
-1. **Aperçu rapide** : un appui sur l'avatar du header ouvre une feuille légère avec les initiales, le nom affiché et, lorsqu'il existe, l'identifiant public. Un accès explicite mène au profil complet.
-2. **Profil complet** : « Voir le profil complet » ouvre la page Mon profil depuis l'espace personnel.
-
-Le profil est une partie de l'espace personnel, mais il ne doit pas absorber « Mes informations » ni les paramètres généraux de l'application. Voir [Espaces personnels et gestion indépendante des moteurs — V1](./personal-and-engine-management-v1.md).
+Vita et les services peuvent aider à recueillir puis à transmettre des informations utiles au profil. Une information issue d'un échange n'est toutefois enregistrée qu'après présentation claire du champ et de la valeur, puis confirmation explicite de l'utilisateur. Celui-ci peut aussi consulter son profil et compléter lui-même les informations manquantes. Les données absentes restent absentes tant qu'elles ne sont pas fournies ou confirmées.
 
 ## Accès et sections
 
 Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
-- **Mon profil** (`/espace/profil`) : nom affiché facultatif, identifiant public facultatif, progression UDI en lecture seule, photo personnelle privée et préférence de langue.
-- **Mes informations** (`/espace/informations`) : informations de compte actuellement disponibles, dont l'adresse de connexion ; elles ne sont pas publiques.
-- **Paramètres du profil** (`/espace/parametres/profil`) : page de statut qui explique que les réglages de visibilité ne sont pas encore disponibles et que le profil reste privé par défaut.
-- **Aperçu du profil** (`/espace/apercu`) : page de statut honnête ; aucun aperçu public fictif n'est généré.
-- **Paramètres de l'application** (`/espace/parametres/application`) : langue et apparence (sombre, clair ou automatique), persistées sur l'appareil.
+- **Mon profil** (`/espace/profil`) : nom affiché facultatif, handle facultatif, biographie facultative, progression UDI en lecture seule, photo personnelle privée et préférence de langue.
+- **Mes informations** (`/espace/informations`) : informations de compte disponibles, dont l'adresse de connexion ; elles ne sont pas publiques.
+- **Paramètres de l'application** (`/espace/parametres/application`) : langue et apparence persistées sur l'appareil.
+
+Il n'existe pas de page de visibilité publique globale du profil ni de route de profil public accessible par un identifiant global.
 
 ## Identité du profil
 
-- Le nom affiché est un champ d'identité proposé dans le profil ; son absence ne bloque ni la navigation ni l'accès aux moteurs. Il peut être renseigné directement par l'utilisateur ou avec l'aide d'un service après confirmation.
-- Identifiant public facultatif, ajoutable, modifiable et supprimable après confirmation.
+- Le nom affiché, le handle et la biographie sont facultatifs ; leur absence ne bloque aucun moteur.
+- La biographie est limitée à 500 caractères.
 - Les niveaux UDI (`guest`, `identified`, `verified`, `trusted`), la confiance et les champs système restent pilotés par Vitalis ; l'interface les consulte mais ne peut pas les modifier.
-- Vita peut expliquer la prochaine étape UDI à partir du niveau courant, une question à la fois. Les procédures officielles de passage entre niveaux restent à connecter à un service serveur sécurisé ; Vita ne peut ni lancer ni valider une vérification.
-- La photo existante peut être consultée en privé via une URL signée ; l'import et le remplacement ne sont pas encore proposés. La biographie et les informations de présentation attendent un contrat de données, un consentement et des règles de visibilité sécurisés.
+- Vita peut proposer une mise à jour uniquement à partir d'informations fournies explicitement par l'utilisateur. La personne confirme ou refuse avant toute écriture.
+- La photo existante peut être consultée en privé via une URL signée ; l'import et le remplacement ne sont pas activés dans cette V1.
 
-## Règles d'interface
+## Visibilité et autorisations par moteur
 
-- Sections aérées, titres simples, cartes sobres et actions visibles sans surcharge.
-- Pas de long formulaire : chaque modification se fait directement dans la section concernée.
-- Enregistrer les changements avec un retour clair ; distinguer l'enregistrement confirmé de l'erreur.
-- Les valeurs absentes restent réellement absentes : ne jamais afficher de faux nom, avatar, statut, score ou activité.
-- L'aperçu rapide ne montre que des informations utiles et non sensibles.
-- Les données publiques ne sont montrées que selon les consentements et règles de visibilité du profil.
-- L'aperçu public ne doit jamais reprendre automatiquement les informations privées du compte.
+- **En direct :** l'icône œil de la page En direct active/désactive uniquement la présence dans les recherches de proximité. Ce n'est pas une visibilité générale du profil.
+- **Flash, Scan et Radar :** aperçu limité de l'auteur attaché au contenu consulté, puis demande d'autorisation pour lire le profil complet. L'accord est explicite, propre au moteur et révocable.
+- **Veille et assistant :** aucun réglage de présence ni visibilité de profil n'est nécessaire.
+- Une autorisation dans Flash ne donne aucun droit dans Scan ou Radar.
+- La boîte de réception des demandes d'accès au profil est disponible dans Mon profil.
 
 ## État technique V1
 
-Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name`, `handle` et `locale`. Le nom affiché et le handle sont facultatifs ; le nom peut être laissé vide, ajouté, modifié ou effacé. Vita peut proposer un nom, un handle ou une langue explicitement communiqués par la personne. La conversation affiche la valeur et son champ, puis demande de confirmer ou de refuser. Seule la confirmation appelle le service Profile et enregistre la valeur ; le refus ne modifie rien.
+La page Mon profil lit et met à jour les champs autorisés de `profiles` : `display_name`, `handle`, `locale` et `bio`. Le nom et le handle peuvent rester vides. Vita peut proposer une modification de ces champs, mais seule la confirmation de la personne déclenche l'écriture.
 
-La langue reste disponible dans les paramètres généraux et dans les préférences du profil connecté : le choix est appliqué à l'interface et enregistré dans `profiles.locale` pour le membre. Le thème utilise le magasin de préférences existant et persiste sur l'appareil.
+Les demandes d'accès sont stockées dans `profile_access_requests`. Les règles RLS limitent la lecture aux participants, le propriétaire du profil est seul à pouvoir accepter/refuser/révoquer, et le RPC de lecture du profil complet vérifie le consentement actif et le moteur demandé.
 
-Les informations du compte sont lues depuis la session authentifiée. La page de visibilité du profil n'offre pas de bascule fictive : tant que les contrats serveur, le consentement et les règles de projection publique ne sont pas prêts, elle explique clairement que le profil reste privé par défaut.
+L'aperçu auteur Flash/Scan utilise une référence opaque `profile_ref` ; il ne dépend pas de la présence En direct. Le raccordement du parcours d'aperçu Radar reste à réaliser.
 
-La photo d'avatar existante peut être affichée dans Mon profil au moyen d'une URL signée réservée au membre connecté. Elle n'est pas publique et aucun parcours d'import ou de remplacement n'est activé dans cette V1.
+## Règles d'interface
+
+- Sections aérées, actions visibles sans surcharge.
+- Pas de long formulaire : chaque modification se fait dans la section concernée.
+- Distinguer l'enregistrement confirmé de l'erreur.
+- Les valeurs absentes restent réellement absentes : ne jamais afficher de faux nom, avatar, statut, score ou activité.
+- Aucun moteur ne doit imposer la complétion du profil.
