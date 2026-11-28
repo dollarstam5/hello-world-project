@@ -95,10 +95,18 @@ describe("Vita profile proposal output", () => {
   });
 
   it("rejects contact details and long numeric strings as profile names", () => {
-    const email =
-      'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"display_name","value":"awa@example.com","explanation":"Name"}]]';
-    const phone =
-      'Texte. [[VITALIS_PROFILE_PROPOSAL:{"field":"display_name","value":"+237 699 123 456","explanation":"Name"}]]';
+    const emailProposal = JSON.stringify({
+      field: "display_name",
+      value: "awa@example.com",
+      explanation: "Name",
+    });
+    const phoneProposal = JSON.stringify({
+      field: "display_name",
+      value: "+237 699 123 456",
+      explanation: "Name",
+    });
+    const email = `Texte. [[VITALIS_PROFILE_PROPOSAL:${emailProposal}]]`;
+    const phone = `Texte. [[VITALIS_PROFILE_PROPOSAL:${phoneProposal}]]`;
 
     expect(parseAssistantProfileOutput(email).proposal).toBeNull();
     expect(parseAssistantProfileOutput(phone).proposal).toBeNull();
