@@ -364,7 +364,11 @@ export function ProfileManagementPage() {
                   );
                 })}
               </ol>
-              {identification.nextStep ? (
+              {identification.systemManaged ? (
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t("profile.identity.systemManaged")}
+                </p>
+              ) : identification.nextStep ? (
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   {t("profile.identity.next").replace(
                     "{level}",
