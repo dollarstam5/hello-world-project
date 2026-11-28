@@ -1,5 +1,5 @@
 import script from "../scripts/test-mobile-e2e.sh?raw";
-import scrollCheck from "../tooling/tooling/scripts/check-mobile-scroll.mjs?raw";
+import scrollCheck from "../tooling/scripts/check-mobile-scroll.mjs?raw";
 import workflow from "../.github/workflows/reel-validation.yml?raw";
 import { describe, expect, it } from "vitest";
 
