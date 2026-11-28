@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bell, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ const ProfileQuickPreview = lazy(() =>
   import("./ProfileQuickPreview").then((module) => ({ default: module.ProfileQuickPreview })),
 );
 import { useIdentity } from "@/modules/profile/model/identity";
+import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { useAuth } from "@/modules/auth";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
@@ -28,8 +29,36 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
     unreadNonBipEvents + (bipsReady ? Math.max(pendingBips, unreadBipEvents) : unreadBipEvents);
   const [profileOpen, setProfileOpen] = useState(false);
   const { user } = useAuth();
+  const { loadCurrentProfile } = useProfileService();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
+  const setDisplayName = useIdentity((state) => state.setDisplayName);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+
+    void loadCurrentProfile()
+      .then((result) => {
+        if (
+          !active ||
+          result.error ||
+          result.userId !== user.id ||
+          !result.profile?.display_name?.trim()
+        ) {
+          return;
+        }
+
+        setDisplayName(result.profile.display_name.trim(), user.id);
+      })
+      .catch(() => {
+        // The header keeps its neutral avatar when profile data is unavailable.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [loadCurrentProfile, setDisplayName, user?.id]);
   const visibleDisplayName = user && displayNameOwnerId === user.id ? displayName : undefined;
   const avatarInitials = visibleDisplayName
     ?.trim()
