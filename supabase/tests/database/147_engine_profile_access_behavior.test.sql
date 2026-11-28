@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(7);
+SELECT plan(8);
 
 INSERT INTO auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -48,6 +48,15 @@ SELECT set_config(
     )
   ),
   true
+);
+
+SELECT is(
+  public.respond_engine_profile_access(
+    current_setting('test.profile_access_request_id')::uuid,
+    'approved'
+  ),
+  false,
+  'the requester cannot approve their own access request'
 );
 
 RESET ROLE;
