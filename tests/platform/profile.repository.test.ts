@@ -111,7 +111,7 @@ describe("Supabase profile repository session and identity handling", () => {
   });
 
   it("reads only the signed-in member profile and read-only UDI projection", async () => {
-    const profile = { display_name: "", handle: null, locale: "fr" };
+    const profile = { display_name: "", handle: null, locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false };
     const identity = { level: "guest", verified_at: null };
     const profileQuery = {
       select: vi.fn().mockReturnThis(),
@@ -144,4 +144,38 @@ describe("Supabase profile repository session and identity handling", () => {
     expect(profileQuery.eq).toHaveBeenCalledWith("id", "member-1");
     expect(identityQuery.eq).toHaveBeenCalledWith("user_id", "member-1");
   });
+  it("updates public visibility only for the authenticated owner", async () => {
+    const update = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const select = vi.fn().mockReturnThis();
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "member-1" }, error: null });
+    mocks.getUser.mockResolvedValue({ data: { user: { id: "member-1" } }, error: null });
+    mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
+
+    await expect(supabaseProfileRepository.updateProfileVisibility(true, "member-1")).resolves.toEqual({
+      error: null,
+    });
+    expect(update).toHaveBeenCalledWith({ public_profile_enabled: true });
+    expect(eq).toHaveBeenCalledWith("id", "member-1");
+    expect(select).toHaveBeenCalledWith("id");
+  });
+
+  it("loads only the public profile preview allowlist by opaque public ID", async () => {
+    const profile = { public_profile_id: "public-1", display_name: "Awa", bio: "Hello" };
+    const query = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: profile, error: null }),
+    };
+    mocks.from.mockReturnValue(query);
+
+    await expect(supabaseProfileRepository.loadPublicProfilePreview("public-1")).resolves.toEqual({
+      profile,
+      error: null,
+    });
+    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(query.select).toHaveBeenCalledWith("public_profile_id,display_name,bio");
+    expect(query.eq).toHaveBeenCalledWith("public_profile_id", "public-1");
+  });
+
 });
