@@ -33,7 +33,7 @@ export function ApplicationSettingsPage() {
     if (!user) return;
 
     try {
-      const result = await updateProfileField("locale", value);
+      const result = await updateProfileField("locale", value, user.id);
       setLocaleSyncFailed(Boolean(result.error));
     } catch {
       setLocaleSyncFailed(true);
