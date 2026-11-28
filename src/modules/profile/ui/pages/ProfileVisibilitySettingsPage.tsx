@@ -3,7 +3,7 @@ import { ArrowLeft, EyeOff, ShieldCheck } from "lucide-react";
 import { Indicator } from "@/shared/components/Indicator";
 import { Surface } from "@/shared/components/Surface";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 
 export function ProfileVisibilitySettingsPage() {
   const { t } = useI18n();
