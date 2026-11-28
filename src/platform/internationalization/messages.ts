@@ -45,6 +45,7 @@ export const messages = {
     "assistant.identity.ask": "Comprendre ma prochaine étape",
     "assistant.identity.manage": "Consulter mon profil",
     "assistant.identity.noNextStep": "Aucune étape supplémentaire n’est proposée pour le moment.",
+    "assistant.identity.systemManaged": "La suite dépend des mécanismes de confiance de Vitalis, pas d’une action manuelle.",
     "assistant.identity.notAvailable": "Niveau non disponible ; ne le déduis pas.",
     "assistant.identity.prompt": "Aide-moi à comprendre mon identification progressive dans Vitalis. Mon niveau actuel est {current} et la prochaine étape possible indiquée est {next}. Guide-moi avec une seule question à la fois. Ne considère aucune information comme vérifiée et ne prétends pas modifier mon profil. Présente-moi toute information à ajouter pour que je puisse la confirmer explicitement.",
     "assistant.profileProposal.title": "Vita propose d’ajouter cette information à votre profil",
@@ -279,6 +280,7 @@ export const messages = {
     "profile.identity.current": "Niveau actuel",
     "profile.identity.next": "Prochaine étape possible : {level}. Vita peut vous expliquer les démarches disponibles, sans vous obliger à les entreprendre.",
     "profile.identity.currentComplete": "Votre niveau actuel est confirmé. Toute évolution ultérieure dépend des vérifications et décisions de Vitalis.",
+    "profile.identity.systemManaged": "La progression vers le niveau de confiance est gérée par les mécanismes de Vitalis, pas par une demande ou une modification manuelle.",
     "profile.identity.unavailable": "Le niveau d’identification n’est pas disponible pour le moment. Vos autres informations de profil restent accessibles.",
     "profile.identity.assistantHint": "Vita peut vous accompagner progressivement, une question à la fois. Aucune information n’est enregistrée depuis une conversation sans votre confirmation."
     "profile.name": "Nom affiché",
@@ -1228,6 +1230,7 @@ export const messages = {
     "assistant.identity.ask": "Understand my next step",
     "assistant.identity.manage": "View my profile",
     "assistant.identity.noNextStep": "No further step is suggested at the moment.",
+    "assistant.identity.systemManaged": "Further progress depends on Vitalis trust systems, not a manual action.",
     "assistant.identity.notAvailable": "Level unavailable; do not infer it.",
     "assistant.identity.prompt": "Help me understand my progressive identification in Vitalis. My current level is {current} and the next possible step shown is {next}. Guide me with one question at a time. Do not treat any information as verified and do not claim to update my profile. Present any information to add so I can explicitly confirm it.",
     "assistant.profileProposal.title": "Vita suggests adding this information to your profile",
@@ -1453,6 +1456,7 @@ export const messages = {
     "profile.identity.current": "Current level",
     "profile.identity.next": "Possible next step: {level}. Vita can explain the available process without requiring you to take it.",
     "profile.identity.currentComplete": "Your current level is confirmed. Any further change depends on Vitalis verification and decisions.",
+    "profile.identity.systemManaged": "Progression to the trusted level is managed by Vitalis systems, not by a manual request or edit.",
     "profile.identity.unavailable": "Your identity level is unavailable right now. Your other profile information remains accessible.",
     "profile.identity.assistantHint": "Vita can guide you progressively, one question at a time. Nothing from a conversation is saved without your confirmation."
     "profile.name": "Display name",
