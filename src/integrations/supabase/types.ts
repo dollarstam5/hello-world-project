@@ -317,12 +317,15 @@ export type Database = {
       profiles: {
         Row: {
           avatar_media_id: string | null
+          bio: string
           created_at: number
           deleted_at: number | null
           display_name: string
           handle: string | null
           id: string
           locale: string
+          public_profile_enabled: boolean
+          public_profile_id: string
           revision: number
           server_updated_at: string
           status: string
@@ -331,12 +334,15 @@ export type Database = {
         }
         Insert: {
           avatar_media_id?: string | null
+          bio?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
           handle?: string | null
           id: string
           locale?: string
+          public_profile_enabled?: boolean
+          public_profile_id?: string
           revision?: number
           server_updated_at?: string
           status?: string
@@ -345,12 +351,15 @@ export type Database = {
         }
         Update: {
           avatar_media_id?: string | null
+          bio?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
           handle?: string | null
           id?: string
           locale?: string
+          public_profile_enabled?: boolean
+          public_profile_id?: string
           revision?: number
           server_updated_at?: string
           status?: string
