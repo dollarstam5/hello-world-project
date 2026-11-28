@@ -579,14 +579,18 @@ export const messages = {
     "profile.visibility.saved": "Votre choix de visibilité a été enregistré.",
     "profile.visibility.nameRequired": "Ajoutez d’abord un nom d’affichage pour activer votre fiche publique.",
     "profile.visibility.preview": "Voir mon aperçu public",
+    "profile.visibility.openPublic": "Ouvrir la fiche publique",
     "profile.visibility.private.title": "Votre profil reste privé par défaut",
     "profile.visibility.private.desc":
       "Aucun réglage de visibilité n'est activé pour le moment. Vos informations personnelles ne sont pas publiées par cette page.",
     "profile.visibility.guardrail":
-      "Les options apparaîtront ici lorsque Vitalis pourra garantir leur application côté serveur et vous montrer précisément ce qui sera visible.",
+      "Cette option contrôle uniquement la fiche publique minimale (nom et biographie). Les autorisations propres à Flash, Scan, En direct et Radar restent séparées et doivent être réglées dans chaque moteur.",
     "profile.preview.desc":
       "Consultez le rendu de votre profil tel que les autres personnes pourront le voir.",
     "profile.preview.private.desc": "Votre fiche reste privée. Vous seul pouvez consulter les informations de votre profil.",
+    "profile.preview.publicTitle": "Profil public",
+    "profile.preview.notFound.title": "Cette fiche n’est pas disponible",
+    "profile.preview.notFound.desc": "Cette personne n’a pas activé sa fiche publique ou le lien n’est plus valide.",
     "profile.preview.unavailable.title": "L'aperçu public n'est pas encore disponible",
     "profile.preview.unavailable.desc":
       "Vitalis doit d'abord finaliser les autorisations, les règles de visibilité et la présentation sécurisée des informations. Aucun aperçu fictif ne vous est montré.",
@@ -1759,13 +1763,17 @@ export const messages = {
     "profile.visibility.saved": "Your visibility choice has been saved.",
     "profile.visibility.nameRequired": "Add a display name before enabling your public profile card.",
     "profile.visibility.preview": "View my public preview",
+    "profile.visibility.openPublic": "Open public profile",
     "profile.visibility.private.title": "Your profile stays private by default",
     "profile.visibility.private.desc":
       "No visibility setting is active yet. This page does not publish your personal information.",
     "profile.visibility.guardrail":
-      "Options will appear here once Vitalis can enforce them on the server and show you exactly what other people can see.",
+      "This setting controls only the minimal public profile card (name and biography). Flash, Scan, Live and Radar keep separate permissions that must be managed within each engine.",
     "profile.preview.desc": "See how your profile will look to other people.",
     "profile.preview.private.desc": "Your profile card is private. Only you can view your profile information.",
+    "profile.preview.publicTitle": "Public profile",
+    "profile.preview.notFound.title": "This profile is unavailable",
+    "profile.preview.notFound.desc": "This person has not enabled a public profile card, or the link is no longer valid.",
     "profile.preview.unavailable.title": "Public preview is not available yet",
     "profile.preview.unavailable.desc":
       "Vitalis must first finish permissions, visibility rules and secure information display. No made-up preview is shown.",
