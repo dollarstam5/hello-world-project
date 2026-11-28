@@ -82,7 +82,9 @@ describe("Supabase profile repository session and identity handling", () => {
     });
     mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
 
-    await expect(supabaseProfileRepository.updateProfileField("locale", "en", "member-1")).resolves.toEqual({
+    await expect(
+      supabaseProfileRepository.updateProfileField("locale", "en", "member-1"),
+    ).resolves.toEqual({
       error: null,
     });
 
@@ -115,7 +117,14 @@ describe("Supabase profile repository session and identity handling", () => {
   });
 
   it("reads only the signed-in member profile and read-only UDI projection", async () => {
-    const profile = { display_name: "", handle: null, locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false };
+    const profile = {
+      display_name: "",
+      handle: null,
+      locale: "fr",
+      bio: "",
+      public_profile_id: "public-1",
+      public_profile_enabled: false,
+    };
     const identity = { level: "guest", verified_at: null };
     const profileQuery = {
       select: vi.fn().mockReturnThis(),
@@ -156,7 +165,9 @@ describe("Supabase profile repository session and identity handling", () => {
     mocks.getUser.mockResolvedValue({ data: { user: { id: "member-1" } }, error: null });
     mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
 
-    await expect(supabaseProfileRepository.updateProfileVisibility(true, "member-1")).resolves.toEqual({
+    await expect(
+      supabaseProfileRepository.updateProfileVisibility(true, "member-1"),
+    ).resolves.toEqual({
       error: null,
     });
     expect(update).toHaveBeenCalledWith({ public_profile_enabled: true });
