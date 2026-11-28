@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Trash2 } from "lucide-react";
-import { Surface } from "@/shared/components/Surface";
+import { Surface } from "@/shared/ui/components/Surface";
 import {
   AlertDialog,
   AlertDialogAction,
