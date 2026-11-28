@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Textarea } from "@/shared/ui/textarea";
 import { ProfileFieldRow } from "./ProfileFieldRow";
 import type { ProfileRecord, UdiLevel } from "@/modules/profile/model/profile";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
