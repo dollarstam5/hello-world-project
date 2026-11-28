@@ -2,7 +2,7 @@ export type AssistantRole = "user" | "assistant";
 export type AssistantSource =
   "local_exact" | "local_fuzzy" | "promoted_cache" | "gateway" | "offline_fallback";
 
-export type AssistantProfileField = "display_name" | "handle" | "locale";
+export type AssistantProfileField = "display_name" | "handle" | "locale" | "bio";
 
 export interface AssistantProfileProposal {
   field: AssistantProfileField;
