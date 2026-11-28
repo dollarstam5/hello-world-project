@@ -33,6 +33,7 @@ import { Route as ApiSyncPullRouteImport } from './routes/api/sync/pull'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as EspaceParametresApplicationRouteImport } from './routes/espace.parametres.application'
 import { Route as EspaceParametresProfilRouteImport } from './routes/espace.parametres.profil'
+import { Route as PublicProfileRouteImport } from './routes/profil.$publicProfileId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -161,6 +162,11 @@ const EspaceParametresProfilRoute = EspaceParametresProfilRouteImport.update({
   path: '/parametres/profil',
   getParentRoute: () => EspaceRoute,
 } as any)
+const PublicProfileRoute = PublicProfileRouteImport.update({
+  id: '/profil/$publicProfileId',
+  path: '/profil/$publicProfileId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -209,6 +215,7 @@ export interface FileRoutesByTo {
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
   '/espace/parametres/profil': typeof EspaceParametresProfilRoute
+  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -236,6 +243,7 @@ export interface FileRoutesById {
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
   '/espace/parametres/profil': typeof EspaceParametresProfilRoute
+  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -263,6 +271,7 @@ export interface FileRouteTypes {
     | '/api/sync/push'
     | '/espace/parametres/application'
     | '/espace/parametres/profil'
+    | '/profil/$publicProfileId'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/api/sync/push'
     | '/espace/parametres/application'
     | '/espace/parametres/profil'
+    | '/profil/$publicProfileId'
     | '/admin'
   id:
     | '__root__'
@@ -313,6 +323,7 @@ export interface FileRouteTypes {
     | '/api/sync/push'
     | '/espace/parametres/application'
     | '/espace/parametres/profil'
+    | '/profil/$publicProfileId'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -506,6 +517,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EspaceParametresProfilRouteImport
       parentRoute: typeof EspaceRoute
     }
+    '/profil/$publicProfileId': {
+      id: '/profil/$publicProfileId'
+      path: '/profil/$publicProfileId'
+      fullPath: '/profil/$publicProfileId'
+      preLoaderRoute: typeof PublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -539,6 +557,7 @@ interface EspaceRouteChildren {
   EspaceProfilRoute: typeof EspaceProfilRoute
   EspaceParametresApplicationRoute: typeof EspaceParametresApplicationRoute
   EspaceParametresProfilRoute: typeof EspaceParametresProfilRoute
+  PublicProfileRoute: typeof PublicProfileRoute
 }
 
 const EspaceRouteChildren: EspaceRouteChildren = {
@@ -547,6 +566,7 @@ const EspaceRouteChildren: EspaceRouteChildren = {
   EspaceProfilRoute: EspaceProfilRoute,
   EspaceParametresApplicationRoute: EspaceParametresApplicationRoute,
   EspaceParametresProfilRoute: EspaceParametresProfilRoute,
+  PublicProfileRoute: PublicProfileRoute,
 }
 
 const EspaceRouteWithChildren =
