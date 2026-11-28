@@ -16,8 +16,8 @@ import { Button } from "@/components/ui/button";
 import { ProfileFieldRow } from "./ProfileFieldRow";
 import { supabase } from "@/integrations/supabase/client";
 import { useIdentity } from "@/modules/profile/model/identity";
-import { useI18n } from "@/lib/i18n/useI18n";
-import type { MessageKey } from "@/lib/i18n/messages";
+import { useI18n } from "@/platform/internationalization/useI18n";
+import type { MessageKey } from "@/platform/internationalization/messages";
 
 type EditableField = "display_name" | "handle";
 type ProfileRecord = {
