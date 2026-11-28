@@ -58,7 +58,6 @@ describe("engine-scoped profile access service", () => {
         display_name: "Awa",
         handle: "awa",
         bio: "A short biography",
-        locale: "fr",
       },
       error: null,
     });
