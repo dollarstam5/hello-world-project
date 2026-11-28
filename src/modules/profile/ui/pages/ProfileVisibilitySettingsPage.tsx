@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Eye, EyeOff, ShieldCheck } from "lucide-react";
-import { Surface } from "@/shared/components/Surface";
 import { Button } from "@/components/ui/button";
+import { Surface } from "@/shared/components/Surface";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { useI18n } from "@/platform/internationalization/useI18n";
 
@@ -27,7 +27,9 @@ export function ProfileVisibilitySettingsPage() {
         setEnabled(result.profile?.public_profile_enabled ?? false);
         setPublicProfileId(result.profile?.public_profile_id ?? null);
         setHasDisplayName(Boolean(result.profile?.display_name.trim()));
-        if (result.error) setError("profile.error");
+        if (result.error || (result.userId && !result.profile)) {
+          setError("profile.error");
+        }
       })
       .catch(() => {
         if (active) setError("profile.error");
@@ -75,33 +77,72 @@ export function ProfileVisibilitySettingsPage() {
       </header>
 
       {loading ? (
-        <p role="status" className="text-sm text-muted-foreground">{t("app.loading")}</p>
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("app.loading")}
+        </p>
       ) : !userId ? (
         <Surface variant="sunken" padding="lg" bordered className="stack-3">
           <p className="text-sm text-muted-foreground">{t("profile.signInHint")}</p>
-          <Button asChild><Link to="/auth">{t("auth.signIn")}</Link></Button>
+          <Button asChild>
+            <Link to="/auth">{t("auth.signIn")}</Link>
+          </Button>
         </Surface>
       ) : (
         <>
-          {notice ? <p role="status" className="text-sm text-primary">{t("profile.visibility.saved")}</p> : null}
+          {notice ? (
+            <p role="status" className="text-sm text-primary">
+              {t("profile.visibility.saved")}
+            </p>
+          ) : null}
           {error ? (
-            <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {t(error === "profile.visibility.nameRequired" ? "profile.visibility.nameRequired" : "profile.error")}
+            <p
+              role="alert"
+              className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
+            >
+              {t(
+                error === "profile.visibility.nameRequired"
+                  ? "profile.visibility.nameRequired"
+                  : "profile.error",
+              )}
             </p>
           ) : null}
           <Surface variant="elevated" padding="lg" bordered className="stack-3">
             <div className="flex items-center gap-2">
-              {enabled ? <Eye className="h-5 w-5 text-primary" aria-hidden /> : <EyeOff className="h-5 w-5 text-muted-foreground" aria-hidden />}
-              <h2 className="font-semibold">{t(enabled ? "profile.visibility.public.title" : "profile.visibility.private.title")}</h2>
+              {enabled ? (
+                <Eye className="h-5 w-5 text-primary" aria-hidden />
+              ) : (
+                <EyeOff className="h-5 w-5 text-muted-foreground" aria-hidden />
+              )}
+              <h2 className="font-semibold">
+                {t(
+                  enabled
+                    ? "profile.visibility.public.title"
+                    : "profile.visibility.private.title",
+                )}
+              </h2>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              {t(enabled ? "profile.visibility.public.desc" : "profile.visibility.private.desc")}
+              {t(
+                enabled
+                  ? "profile.visibility.public.desc"
+                  : "profile.visibility.private.desc",
+              )}
             </p>
             {!hasDisplayName && !enabled ? (
-              <p className="text-sm text-muted-foreground">{t("profile.visibility.nameRequired")}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("profile.visibility.nameRequired")}
+              </p>
             ) : null}
-            <Button type="button" onClick={() => void toggleVisibility()} disabled={saving || (!enabled && !hasDisplayName)}>
-              {t(enabled ? "profile.visibility.makePrivate" : "profile.visibility.makePublic")}
+            <Button
+              type="button"
+              onClick={() => void toggleVisibility()}
+              disabled={saving || (!enabled && !hasDisplayName)}
+            >
+              {t(
+                enabled
+                  ? "profile.visibility.makePrivate"
+                  : "profile.visibility.makePublic",
+              )}
             </Button>
             <Button asChild variant="outline">
               <Link to="/espace/apercu">{t("profile.visibility.preview")}</Link>
