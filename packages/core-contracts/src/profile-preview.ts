@@ -1,13 +1,12 @@
 import type { FlashCategory } from "./flash";
 
 /**
- * A deliberately small public identity projection.
- * It is returned only when the profile owner has enabled public visibility.
- * Private account identifiers, contacts and precise coordinates never belong here.
+ * A deliberately small author projection attached to content the viewer may access.
+ * It is independent of En direct presence and never exposes an internal account ID.
  */
 export interface PublicProfilePreview {
-  /** Opaque public identifier, never an internal account/user ID. */
-  publicProfileId: string;
+  /** Opaque stable reference used only to request engine-scoped profile access. */
+  profileRef: string;
   displayName: string;
   /** Only a first-party, public avatar asset; null falls back to initials. */
   avatarUrl: string | null;
