@@ -113,6 +113,7 @@ export function ProfileManagementPage() {
       const { error: updateError } = await updateProfileField(
         field,
         field === "handle" ? value || null : value,
+        userId,
       );
 
       if (updateError) {
@@ -144,7 +145,7 @@ export function ProfileManagementPage() {
     setSaving(true);
     setError("");
     try {
-      const { error: updateError } = await updateProfileField("locale", nextLocale);
+      const { error: updateError } = await updateProfileField("locale", nextLocale, userId);
       if (updateError) {
         setError("profile.error");
       } else {
@@ -165,7 +166,7 @@ export function ProfileManagementPage() {
     setSaving(true);
     setError("");
     try {
-      const { error: updateError } = await updateProfileField("handle", null);
+      const { error: updateError } = await updateProfileField("handle", null, userId);
 
       if (updateError) {
         setError("profile.error");
