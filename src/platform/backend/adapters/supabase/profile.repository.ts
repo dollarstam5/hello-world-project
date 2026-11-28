@@ -1,12 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
-import type {
-  EditableProfileField,
-  ProfileRecord,
-  ProfileRepository,
-} from "@/modules/profile/model/profile";
 
 /** Supabase-specific implementation of the profile persistence port. */
-export const supabaseProfileRepository: ProfileRepository = {
+export const supabaseProfileRepository = {
   async loadCurrentProfile() {
     const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData.user) {
@@ -21,14 +16,14 @@ export const supabaseProfileRepository: ProfileRepository = {
 
     return {
       userId: authData.user.id,
-      profile: data as ProfileRecord | null,
+      profile: data as { display_name: string; handle: string | null } | null,
       error,
     };
   },
 
   async updateProfileField(
     userId: string,
-    field: EditableProfileField,
+    field: "display_name" | "handle",
     value: string | null,
   ) {
     const result =

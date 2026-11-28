@@ -14,11 +14,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ProfileFieldRow } from "./ProfileFieldRow";
-import {
-  loadCurrentProfile,
-  updateProfileField,
-  type ProfileRecord,
-} from "@/modules/profile/services/profile.service";
+import type { ProfileRecord } from "@/modules/profile/model/profile";
+import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -26,6 +23,7 @@ import type { MessageKey } from "@/platform/internationalization/messages";
 type EditableField = "display_name" | "handle";
 export function ProfileManagementPage() {
   const { t } = useI18n();
+  const { loadCurrentProfile, updateProfileField } = useProfileService();
   const setIdentityName = useIdentity((state) => state.setDisplayName);
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
@@ -64,7 +62,7 @@ export function ProfileManagementPage() {
     return () => {
       active = false;
     };
-  }, [setIdentityName]);
+  }, [loadCurrentProfile, setIdentityName]);
 
   function beginEdit(field: EditableField) {
     if (!profile) return;
@@ -89,7 +87,7 @@ export function ProfileManagementPage() {
       const { error: updateError } = await updateProfileField(
         userId,
         field,
-        field === "handle" ? (value || null) : value,
+        field === "handle" ? value || null : value,
       );
 
       if (updateError) {
