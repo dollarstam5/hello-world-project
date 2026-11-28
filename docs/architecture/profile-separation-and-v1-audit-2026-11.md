@@ -21,6 +21,8 @@
 
 Les composants Profile ne doivent pas importer le client Supabase. Les services Profile ne doivent dépendre ni de React, ni du client Supabase. L'adaptateur Supabase est injecté au niveau de la composition de l'application.
 
+Les mutations sont liées à la session authentifiée : le contrat applicatif ne prend plus d'identifiant de compte fourni par l'interface. L'adaptateur relit l'utilisateur authentifié avant chaque écriture, cible uniquement son profil et vérifie qu'une ligne a effectivement été mise à jour. Le service applicatif normalise les espaces et refuse un nom affiché vide, même si un appelant contourne les contrôles de l'interface.
+
 L'aperçu rapide du header utilise maintenant `useProfileService().loadCurrentProfile()` au lieu d'effectuer sa propre requête Supabase. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
 
 ## Couverture fonctionnelle V1
@@ -50,7 +52,7 @@ L'aperçu rapide du header utilise maintenant `useProfileService().loadCurrentPr
 
 ## Validation restante
 
-- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot.
+- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot. Les tests unitaires couvrent désormais le chargement par port, la normalisation des champs, le refus d'un nom vide et la délégation des mutations.
 - Vérifier le parcours du header vers l'aperçu rapide puis vers le profil complet.
 - Vérifier l'édition du nom, l'ajout/modification/suppression du handle et les erreurs réseau.
 - Vérifier les cas membre déconnecté, profil absent et avatar absent.
