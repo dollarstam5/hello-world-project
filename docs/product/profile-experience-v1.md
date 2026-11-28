@@ -2,6 +2,10 @@
 
 ## Principe
 
+**Le profil n'est jamais une condition d'accès à Vitalis.** L'utilisateur peut accéder aux moteurs et aux fonctionnalités sans avoir rempli son profil, sans être redirigé vers un formulaire et sans perdre une action en cours pour compléter son identité. La complétion du profil est progressive, facultative et peut se faire à tout moment.
+
+La communication de Vitalis est humaine et contextuelle : Vita, l'assistant et les services peuvent aider à recueillir puis à transmettre des informations utiles au profil. Une information issue d'un échange n'est toutefois enregistrée dans le profil qu'après présentation claire du champ et confirmation de l'utilisateur. L'utilisateur peut aussi consulter son profil et compléter lui-même les informations manquantes, quand il le souhaite. Les données absentes restent absentes tant qu'elles ne sont pas fournies ou confirmées.
+
 Le profil s'ouvre en deux temps afin de donner accès aux informations utiles sans interrompre la navigation.
 
 1. **Aperçu rapide** : un appui sur l'avatar du header ouvre une feuille légère avec les initiales, le nom affiché et, lorsqu'il existe, l'identifiant public. Un accès explicite mène au profil complet.
@@ -21,7 +25,7 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
 ## Identité du profil
 
-- Nom affiché obligatoire.
+- Le nom affiché est un champ d'identité proposé dans le profil ; son absence ne bloque ni la navigation ni l'accès aux moteurs. Il peut être renseigné directement par l'utilisateur ou avec l'aide d'un service après confirmation.
 - Identifiant public facultatif, ajoutable, modifiable et supprimable après confirmation.
 - Les niveaux d'identité, de confiance et les champs système restent pilotés par Vitalis.
 - La photo, la biographie et les informations de présentation ne sont pas proposées tant que leur stockage, leur consentement et leur visibilité ne sont pas sécurisés.
@@ -38,7 +42,7 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
 ## État technique V1
 
-Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name` et `handle`. L'identifiant public peut être ajouté, modifié ou supprimé avec confirmation ; le nom affiché est modifiable mais reste obligatoire.
+Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name` et `handle`. L'identifiant public peut être ajouté, modifié ou supprimé avec confirmation ; le nom affiché peut être renseigné dans le profil, mais son absence ne conditionne jamais l'accès à Vitalis. Les services d'assistance peuvent proposer de transmettre une information au profil, uniquement après confirmation explicite de la personne.
 
 La langue a été déplacée dans les Paramètres de l'application. Le choix de langue est persisté dans les préférences locales de Vitalis ; le thème utilise le magasin de préférences existant et persiste également sur l'appareil.
 
