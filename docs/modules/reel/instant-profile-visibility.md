@@ -13,7 +13,7 @@ Règle produit validée. Le contrôle de présence appartient à la page En dire
 - Il ne modifie pas l'accès à la veille, à l'assistant Vita ou aux autres fonctionnalités.
 - Il ne dépend pas de la complétion du profil.
 
-Le contrôle œil porte sur la présence active, pas sur une publication générale du profil.
+Le contrôle œil porte sur la présence active, pas sur une publication générale du profil. Les aperçus d'auteur associés aux contenus Flash, Scan et Radar sont indépendants de ce réglage.
 
 ## Projection minimale de présence
 
