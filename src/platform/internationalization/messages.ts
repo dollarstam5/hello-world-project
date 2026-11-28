@@ -263,6 +263,11 @@ export const messages = {
     "profile.subtitle": "Votre profil est facultatif pour utiliser Vitalis. Vita et les services pourront vous aider à le renseigner ; vous pouvez aussi compléter les informations ici, quand vous le souhaitez.",
     "profile.identity": "Progression d’identité",
     "profile.identity.progress": "Étapes de progression de l’identité",
+    "profile.identity.current": "Niveau actuel",
+    "profile.identity.next": "Prochaine étape possible : {level}. Vita peut vous expliquer les démarches disponibles, sans vous obliger à les entreprendre.",
+    "profile.identity.currentComplete": "Votre niveau actuel est confirmé. Toute évolution ultérieure dépend des vérifications et décisions de Vitalis.",
+    "profile.identity.unavailable": "Le niveau d’identification n’est pas disponible pour le moment. Vos autres informations de profil restent accessibles.",
+    "profile.identity.assistantHint": "Vita peut vous accompagner progressivement, une question à la fois. Aucune information n’est enregistrée depuis une conversation sans votre confirmation."
     "profile.name": "Nom affiché",
     "profile.handle": "Identifiant public",
     "profile.audience": "Vous utilisez Vitalis comme",
@@ -1414,6 +1419,11 @@ export const messages = {
     "profile.subtitle": "Your profile is optional when using Vitalis. Vita and Vitalis services can help fill it in; you can also add missing information here whenever you choose.",
     "profile.identity": "Identity progress",
     "profile.identity.progress": "Identity progress steps",
+    "profile.identity.current": "Current level",
+    "profile.identity.next": "Possible next step: {level}. Vita can explain the available process without requiring you to take it.",
+    "profile.identity.currentComplete": "Your current level is confirmed. Any further change depends on Vitalis verification and decisions.",
+    "profile.identity.unavailable": "Your identity level is unavailable right now. Your other profile information remains accessible.",
+    "profile.identity.assistantHint": "Vita can guide you progressively, one question at a time. Nothing from a conversation is saved without your confirmation."
     "profile.name": "Display name",
     "profile.handle": "Public handle",
     "profile.audience": "You use Vitalis as",
