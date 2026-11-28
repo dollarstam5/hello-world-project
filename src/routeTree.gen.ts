@@ -23,7 +23,6 @@ import { Route as VisionRouteImport } from './routes/vision'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiCronMaintenanceRouteImport } from './routes/api/cron/maintenance'
-import { Route as EspaceApercuRouteImport } from './routes/espace.apercu'
 import { Route as EspaceInformationsRouteImport } from './routes/espace.informations'
 import { Route as EspaceProfilRouteImport } from './routes/espace.profil'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -32,8 +31,6 @@ import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assi
 import { Route as ApiSyncPullRouteImport } from './routes/api/sync/pull'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as EspaceParametresApplicationRouteImport } from './routes/espace.parametres.application'
-import { Route as EspaceParametresProfilRouteImport } from './routes/espace.parametres.profil'
-import { Route as PublicProfileRouteImport } from './routes/profil.$publicProfileId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -167,7 +164,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
-  '/espace/apercu': typeof EspaceApercuRoute
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/admin/$module': typeof AuthenticatedAdminModuleRoute
@@ -175,8 +171,6 @@ export interface FileRoutesByFullPath {
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
-  '/espace/parametres/profil': typeof EspaceParametresProfilRoute
-  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -192,7 +186,6 @@ export interface FileRoutesByTo {
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/api/health': typeof ApiHealthRoute
-  '/espace/apercu': typeof EspaceApercuRoute
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/admin/$module': typeof AuthenticatedAdminModuleRoute
@@ -200,8 +193,6 @@ export interface FileRoutesByTo {
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
-  '/espace/parametres/profil': typeof EspaceParametresProfilRoute
-  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -220,7 +211,6 @@ export interface FileRoutesById {
   '/vision': typeof VisionRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/health': typeof ApiHealthRoute
-  '/espace/apercu': typeof EspaceApercuRoute
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/_authenticated/admin/$module': typeof AuthenticatedAdminModuleRoute
@@ -228,8 +218,6 @@ export interface FileRoutesById {
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
-  '/espace/parametres/profil': typeof EspaceParametresProfilRoute
-  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -248,7 +236,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/api/health'
     | '/api/cron/maintenance'
-    | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/admin/$module'
@@ -256,8 +243,6 @@ export interface FileRouteTypes {
     | '/api/sync/pull'
     | '/api/sync/push'
     | '/espace/parametres/application'
-    | '/espace/parametres/profil'
-    | '/profil/$publicProfileId'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -273,7 +258,6 @@ export interface FileRouteTypes {
     | '/vision'
     | '/api/health'
     | '/api/cron/maintenance'
-    | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/admin/$module'
@@ -281,8 +265,6 @@ export interface FileRouteTypes {
     | '/api/sync/pull'
     | '/api/sync/push'
     | '/espace/parametres/application'
-    | '/espace/parametres/profil'
-    | '/profil/$publicProfileId'
     | '/admin'
   id:
     | '__root__'
@@ -300,7 +282,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/api/health'
     | '/api/cron/maintenance'
-    | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/_authenticated/admin/$module'
@@ -308,8 +289,6 @@ export interface FileRouteTypes {
     | '/api/sync/pull'
     | '/api/sync/push'
     | '/espace/parametres/application'
-    | '/espace/parametres/profil'
-    | '/profil/$publicProfileId'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -330,7 +309,6 @@ export interface RootRouteChildren {
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiSyncPullRoute: typeof ApiSyncPullRoute
   ApiSyncPushRoute: typeof ApiSyncPushRoute
-  PublicProfileRoute: typeof PublicProfileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -517,19 +495,15 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface EspaceRouteChildren {
-  EspaceApercuRoute: typeof EspaceApercuRoute
   EspaceInformationsRoute: typeof EspaceInformationsRoute
   EspaceProfilRoute: typeof EspaceProfilRoute
   EspaceParametresApplicationRoute: typeof EspaceParametresApplicationRoute
-  EspaceParametresProfilRoute: typeof EspaceParametresProfilRoute
 }
 
 const EspaceRouteChildren: EspaceRouteChildren = {
-  EspaceApercuRoute: EspaceApercuRoute,
   EspaceInformationsRoute: EspaceInformationsRoute,
   EspaceProfilRoute: EspaceProfilRoute,
   EspaceParametresApplicationRoute: EspaceParametresApplicationRoute,
-  EspaceParametresProfilRoute: EspaceParametresProfilRoute,
 }
 
 const EspaceRouteWithChildren =
@@ -552,7 +526,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiSyncPullRoute: ApiSyncPullRoute,
   ApiSyncPushRoute: ApiSyncPushRoute,
-  PublicProfileRoute: PublicProfileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
