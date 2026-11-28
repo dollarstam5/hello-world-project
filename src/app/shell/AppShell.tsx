@@ -11,7 +11,7 @@ import { useAssistantPreferences } from "@/app/preferences/assistant-preferences
 import { AssistantNoticeLayer } from "@/app/shell/AssistantNoticeLayer";
 import { useOnboarding } from "@/modules/onboarding";
 import { SyncEngineLoader } from "@/app/bootstrap/SyncEngineLoader";
-import { CommunicationRuntimeProvider } from "@/features/communication/CommunicationRuntimeProvider";
+import { CommunicationRuntimeProvider } from "@/app/providers/CommunicationRuntimeProvider";
 import { useAuth } from "@/modules/auth";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import { resetReelActivityProjection } from "@/modules/reel";
