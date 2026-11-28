@@ -110,7 +110,7 @@ SELECT is((SELECT public_profile_enabled FROM public.profiles
   false, 'suspending an account automatically disables public visibility');
 
 UPDATE public.profiles
-SET public_profile_enabled = true, status = 'active', deleted_at = now()
+SET public_profile_enabled = true, status = 'active', deleted_at = extract(epoch from now())::bigint
 WHERE id = 'd9000000-0000-4000-8000-000000000145';
 SELECT is((SELECT public_profile_enabled FROM public.profiles
   WHERE id = 'd9000000-0000-4000-8000-000000000145'),
