@@ -314,6 +314,39 @@ export type Database = {
         }
         Relationships: []
       }
+      profile_access_requests: {
+        Row: {
+          created_at: string
+          engine: string
+          id: string
+          profile_owner_id: string
+          requester_id: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          engine: string
+          id?: string
+          profile_owner_id: string
+          requester_id: string
+          responded_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          engine?: string
+          id?: string
+          profile_owner_id?: string
+          requester_id?: string
+          responded_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_media_id: string | null
@@ -324,8 +357,6 @@ export type Database = {
           handle: string | null
           id: string
           locale: string
-          public_profile_enabled: boolean
-          public_profile_id: string
           revision: number
           server_updated_at: string
           status: string
@@ -341,8 +372,6 @@ export type Database = {
           handle?: string | null
           id: string
           locale?: string
-          public_profile_enabled?: boolean
-          public_profile_id?: string
           revision?: number
           server_updated_at?: string
           status?: string
@@ -358,8 +387,6 @@ export type Database = {
           handle?: string | null
           id?: string
           locale?: string
-          public_profile_enabled?: boolean
-          public_profile_id?: string
           revision?: number
           server_updated_at?: string
           status?: string
@@ -547,6 +574,15 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      get_engine_profile_full: {
+        Args: { p_engine: string; p_profile_owner_id: string }
+        Returns: {
+          bio: string
+          display_name: string
+          handle: string | null
+          locale: string
+        }[]
       }
       has_role: {
         Args: {
