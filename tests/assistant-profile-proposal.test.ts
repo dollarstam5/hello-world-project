@@ -86,6 +86,23 @@ describe("Vita profile proposal output", () => {
     ).toBe(true);
   });
 
+  it("does not reuse an old assistant question to reinterpret a later message", () => {
+    const proposal = {
+      field: "display_name" as const,
+      value: "Douala",
+      explanation: "Suggested name.",
+    };
+
+    expect(
+      isProposalGroundedInUserMessages(proposal, [
+        { role: "assistant", content: "Quel nom souhaitez-vous afficher ?" },
+        { role: "user", content: "Je vis à Douala." },
+        { role: "assistant", content: "Parlez-moi de votre ville." },
+        { role: "user", content: "Douala." },
+      ]),
+    ).toBe(false);
+  });
+
   it("grounds a language proposal in an explicit language request", () => {
     const proposal = {
       field: "locale" as const,
@@ -118,6 +135,27 @@ describe("Vita profile proposal output", () => {
     expect(
       parseAssistantProfileOutput(`Texte. [[VITALIS_PROFILE_PROPOSAL:${phoneProposal}]]`).proposal,
     ).toBeNull();
+  });
+
+  it("rejects multiple proposal markers in one response", () => {
+    const first = JSON.stringify({
+      field: "display_name",
+      value: "Awa",
+      explanation: "Name",
+    });
+    const second = JSON.stringify({
+      field: "handle",
+      value: "awa",
+      explanation: "Handle",
+    });
+    const raw =
+      `Texte. [[VITALIS_PROFILE_PROPOSAL:${first}]] ` +
+      `[[VITALIS_PROFILE_PROPOSAL:${second}]]`;
+
+    expect(parseAssistantProfileOutput(raw)).toEqual({
+      content: "Texte.",
+      proposal: null,
+    });
   });
 
   it("does not accept an unsupported locale", () => {
