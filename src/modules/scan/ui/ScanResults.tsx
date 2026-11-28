@@ -39,7 +39,7 @@ export function ScanResults({ assessments }: { assessments: ScanCandidateAssessm
                   ) : null}
                   {result.authorPreview ? (
                     <div className="mt-3 border-t border-border-soft pt-2">
-                      <PublicProfilePreview profile={result.authorPreview} origin="real" />
+                      <PublicProfilePreview profile={result.authorPreview} origin="real" engine="scan" />
                     </div>
                   ) : null}
                 </li>
