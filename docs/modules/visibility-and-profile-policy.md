@@ -13,7 +13,7 @@ Le seul contrôle de présence dans les recherches de proximité est celui d'**E
 - L'activation/désactivation est indépendante de la complétion du profil et des autorisations des autres moteurs.
 - Les données minimales de présence sont définies par le contrat En direct : nom, photo/avatar autorisé et description contextuelle de présence.
 - La description de présence ne remplace jamais la biographie générale du compte.
-- La consultation du profil complet depuis En direct est une permission distincte, facultative et désactivée par défaut. Elle ne découle pas du fait d'être visible dans les recherches de proximité.
+- Le contrôle œil n'accorde aucun accès au profil complet. Aucun parcours de consultation du profil complet depuis En direct n'est inclus dans le périmètre V1 actuel.
 
 La fiche détaillée est [En direct — périmètre du profil et visibilité](./reel/instant-profile-visibility.md).
 
@@ -48,7 +48,7 @@ Le profil peut rester incomplet. Aucun moteur ni fonctionnalité Vitalis ne doit
 1. **Présence de proximité** : possibilité d'être découvert dans les recherches En direct.
 2. **Aperçu d'auteur** : projection minimale visible dans le contexte d'une annonce, d'un scan ou d'un élément Radar.
 3. **Demande d'accès** : demande adressée à l'auteur pour consulter son profil complet.
-4. **Autorisation de profil complet** : permission explicite, révocable et limitée au moteur concerné.
+4. **Autorisation de profil complet** : permission explicite, révocable et limitée à Flash, Scan ou Radar.
 5. **Visibilité d'un contenu** : règles propres à l'annonce, au scan ou à l'élément Radar ; elles ne donnent pas automatiquement accès au profil de son auteur.
 
 Le public cible et la zone de découverte déterminent où et par qui un contenu peut être découvert ; ils ne donnent jamais, à eux seuls, accès à des données privées.
