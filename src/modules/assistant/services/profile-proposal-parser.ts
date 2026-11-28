@@ -84,13 +84,13 @@ export function isProposalGroundedInUserMessages(
     if (proposal.field === "handle") {
       return /identifiant public|pseudo|handle|username|nom d'utilisateur/.test(message);
     }
-    return /langue|language|parler en|speak in|respond in|répondre en/.test(message);
+    return /langue|language|parler en|speak in|respond in|répondre en|en anglais|en français|in english|in french/.test(message);
   });
 
   if (proposal.field === "display_name") {
     return (
       assistantAskedForField ||
-      /je m'appelle|mon nom (?:est|c'est)|appele-moi|appelle-moi|my name is|call me|i'm called|prefer to be called/.test(
+      /je m'appelle|mon nom (?:est|c'est)|appele-moi|appelle-moi|my name is|call me|i'm called|go by|prefer to be called/.test(
         userMessages.join("\\n"),
       )
     );
@@ -112,7 +112,7 @@ export function isProposalGroundedInUserMessages(
   return (
     languageTerms.some((term) => userMessages.some((message) => message.includes(term))) &&
     (assistantAskedForField ||
-      /langue|language|parle|speak|réponds|respond|switch to|change.*language/.test(
+      /langue|language|parle|speak|réponds|respond|switch to|change.*language|prefer|préfère|answer in|use english|use french|en anglais|en français|in english|in french/.test(
         userMessages.join("\\n"),
       ))
   );
