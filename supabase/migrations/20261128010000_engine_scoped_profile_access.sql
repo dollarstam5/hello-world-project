@@ -314,6 +314,7 @@ DECLARE
 BEGIN
   IF auth.uid() IS NULL
      OR p_request_id IS NULL
+     OR p_decision IS NULL
      OR p_decision NOT IN ('approved', 'denied') THEN
     RAISE EXCEPTION 'invalid_profile_access_response' USING ERRCODE = '22023';
   END IF;
