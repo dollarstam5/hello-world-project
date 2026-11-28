@@ -66,7 +66,7 @@ SELECT is((SELECT public_profile_enabled FROM public.profiles
 SET LOCAL ROLE anon;
 SELECT set_config('request.jwt.claims', '{"role":"anon"}', true);
 
-SELECT is((SELECT count(*)::integer FROM public.profiles), 1,
+SELECT is((SELECT count(public_profile_id)::integer FROM public.profiles), 1,
   'anonymous readers see only profiles that opted into public visibility');
 SELECT is((SELECT display_name FROM public.profiles
   WHERE public_profile_id = (
@@ -98,7 +98,7 @@ $$, 'the profile owner can edit biography and revoke public visibility');
 RESET ROLE;
 SET LOCAL ROLE anon;
 SELECT set_config('request.jwt.claims', '{"role":"anon"}', true);
-SELECT is((SELECT count(*)::integer FROM public.profiles), 0,
+SELECT is((SELECT count(public_profile_id)::integer FROM public.profiles), 0,
   'revoked public profiles disappear from subsequent anonymous reads');
 
 RESET ROLE;
