@@ -603,7 +603,6 @@ export type Database = {
           bio: string
           display_name: string
           handle: string | null
-          locale: string
         }[]
       }
       list_incoming_profile_access_requests: {
