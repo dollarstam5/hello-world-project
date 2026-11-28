@@ -36,7 +36,7 @@ Il n'existe pas de page de visibilité publique globale du profil ni de route de
 
 La page Mon profil lit et met à jour les champs autorisés de `profiles` : `display_name`, `handle`, `locale` et `bio`. Le nom et le handle peuvent rester vides. Vita peut proposer une modification de ces champs, mais seule la confirmation de la personne déclenche l'écriture.
 
-Les demandes d'accès sont stockées dans `profile_access_requests`. Les règles RLS limitent la lecture aux participants, le propriétaire du profil est seul à pouvoir accepter/refuser/révoquer, et le RPC de lecture du profil complet vérifie le consentement actif et le moteur demandé.
+Les demandes d'accès sont stockées dans `profile_access_requests`. Les rôles clients n'ont aucun droit direct de lecture ou de modification de cette table : les RPC dédiées appliquent l'identité du participant et renvoient uniquement les métadonnées nécessaires. Le propriétaire est seul à pouvoir accepter/refuser/révoquer, et le RPC de lecture du profil complet vérifie le consentement actif et le moteur demandé. La projection V1 du profil complet se limite au nom affiché, au handle et à la biographie.
 
 L'aperçu auteur Flash/Scan utilise une référence opaque `profile_ref` ; il ne dépend pas de la présence En direct. Le raccordement du parcours d'aperçu Radar reste à réaliser.
 
