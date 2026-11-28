@@ -24,8 +24,11 @@ export function ProfileAccessInbox() {
     setFailed(false);
     try {
       const result = await listIncoming();
-      if (result.error) setFailed(true);
-      else setRequests(result.requests);
+      if (result.error) {
+        setFailed(true);
+      } else {
+        setRequests(result.requests);
+      }
     } catch {
       setFailed(true);
     } finally {
@@ -37,14 +40,15 @@ export function ProfileAccessInbox() {
     void refresh();
   }, [refresh]);
 
-  async function decide(request: ProfileAccessRequest, decision: "approved" | "denied" | "revoked") {
+  async function decide(
+    request: ProfileAccessRequest,
+    decision: "approved" | "denied" | "revoked",
+  ) {
     setBusyId(request.id);
     setFailed(false);
     try {
       const result =
-        decision === "revoked"
-          ? await revoke(request.id)
-          : await respond(request.id, decision);
+        decision === "revoked" ? await revoke(request.id) : await respond(request.id, decision);
       if (result.error) {
         setFailed(true);
       } else {
@@ -69,10 +73,14 @@ export function ProfileAccessInbox() {
         {t("profile.access.inbox.title")}
       </h2>
       {loading ? (
-        <p role="status" className="text-sm text-muted-foreground">{t("app.loading")}</p>
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("app.loading")}
+        </p>
       ) : failed ? (
         <Surface variant="sunken" padding="md" bordered className="stack-2">
-          <p role="alert" className="text-sm text-destructive">{t("profile.access.inbox.error")}</p>
+          <p role="alert" className="text-sm text-destructive">
+            {t("profile.access.inbox.error")}
+          </p>
           <Button type="button" variant="outline" onClick={() => void refresh()}>
             {t("common.retry")}
           </Button>
@@ -84,7 +92,13 @@ export function ProfileAccessInbox() {
       ) : (
         <div className="stack-2">
           {requests.map((request) => (
-            <Surface key={request.id} variant="elevated" padding="md" bordered className="stack-2">
+            <Surface
+              key={request.id}
+              variant="elevated"
+              padding="md"
+              bordered
+              className="stack-2"
+            >
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-medium">{t("profile.access.inbox.requester")}</p>
                 <span className="rounded-full bg-surface px-2.5 py-1 text-xs text-muted-foreground">
