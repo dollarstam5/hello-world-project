@@ -137,7 +137,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!routeOwnsHeader && <AppHeader onOpenCommunication={() => setCommunicationOpen(true)} />}
         <main
           id="main"
-          className={`mx-auto w-full max-w-screen-md ${hasBottomNavigation ? "pb-28" : "pb-0"}`}
+          className={`relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto ${hasBottomNavigation ? "pb-28" : "pb-0"}`}
           style={{
             paddingBottom: hasBottomNavigation ? "calc(9rem + var(--safe-bottom))" : 0,
           }}
