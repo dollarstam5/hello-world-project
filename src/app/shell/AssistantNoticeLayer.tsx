@@ -7,7 +7,7 @@ import { useI18n } from "@/platform/internationalization/useI18n";
 import {
   useCommunicationContextVersion,
   useCommunicationRuntime,
-} from "@/features/communication/CommunicationRuntimeProvider";
+} from "@/app/providers/CommunicationRuntimeProvider";
 
 /** Appears only while an explicitly published assistant message is available. */
 export function AssistantNoticeLayer() {
