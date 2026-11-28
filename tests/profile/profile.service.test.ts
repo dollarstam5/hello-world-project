@@ -87,6 +87,22 @@ describe("profile application service", () => {
     expect(repository.updateProfileField).toHaveBeenCalledWith("display_name", "");
   });
 
+  it("rejects profile values longer than the supported field limits", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(
+      service.updateProfileField("display_name", "A".repeat(41)),
+    ).resolves.toMatchObject({ error: expect.any(Error) });
+    await expect(
+      service.updateProfileField("handle", "a".repeat(81)),
+    ).resolves.toMatchObject({ error: expect.any(Error) });
+    expect(repository.updateProfileField).not.toHaveBeenCalled();
+  });
+
   it("allows only supported application locales", async () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
