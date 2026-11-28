@@ -33,10 +33,12 @@ export async function updateProfileField(
   field: EditableProfileField,
   value: string | null,
 ) {
-  const update =
-    field === "handle"
-      ? { handle: value }
-      : { display_name: value ?? "" };
+  if (field === "handle") {
+    return supabase.from("profiles").update({ handle: value }).eq("id", userId);
+  }
 
-  return supabase.from("profiles").update(update).eq("id", userId);
+  return supabase
+    .from("profiles")
+    .update({ display_name: value ?? "" })
+    .eq("id", userId);
 }
