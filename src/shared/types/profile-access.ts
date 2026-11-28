@@ -26,7 +26,6 @@ export interface ProfileAccessRepository {
     engine: ProfileAccessEngine,
   ): Promise<{ request: ProfileAccessRequest | null; error: unknown | null }>;
   listIncoming(): Promise<{ requests: ProfileAccessRequest[]; error: unknown | null }>;
-  listOutgoing(): Promise<{ requests: ProfileAccessRequest[]; error: unknown | null }>;
   respond(
     requestId: string,
     decision: "approved" | "denied",
