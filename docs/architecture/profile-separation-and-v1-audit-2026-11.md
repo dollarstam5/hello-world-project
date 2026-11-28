@@ -21,7 +21,7 @@
 
 Les composants Profile ne doivent pas importer le client Supabase. Les services Profile ne doivent dépendre ni de React, ni du client Supabase. L'adaptateur Supabase est injecté au niveau de la composition de l'application.
 
-Les mutations sont liées à la session authentifiée : le contrat applicatif ne prend plus d'identifiant de compte fourni par l'interface. L'adaptateur relit l'utilisateur authentifié avant chaque écriture, cible uniquement son profil et vérifie qu'une ligne a effectivement été mise à jour. Le service applicatif normalise les espaces et refuse un nom affiché vide, même si un appelant contourne les contrôles de l'interface.
+Les mutations sont liées à la session authentifiée : le contrat applicatif ne prend plus d'identifiant de compte fourni par l'interface. L'adaptateur relit l'utilisateur authentifié avant chaque écriture, cible uniquement son profil et vérifie qu'une ligne a effectivement été mise à jour. Le service applicatif normalise les espaces et accepte un nom affiché vide : il représente un profil incomplet valide, pas une erreur. L'inscription accepte également un nom affiché vide. Le handle reste facultatif.
 
 Le chargement distingue désormais explicitement l'absence normale de session (`AuthSessionMissingError`) d'une erreur d'authentification inattendue : le premier cas mène à l'écran de connexion, le second reste une erreur réessayable. Les tests de l'adaptateur couvrent ces deux états.
 
@@ -35,7 +35,9 @@ Le profil ne constitue jamais un prérequis d'accès aux moteurs ni aux fonction
 
 L'assistant Vita et les services transversaux peuvent aider à recueillir des informations au fil des échanges et proposer de les transmettre aux champs du profil. Cette capacité doit passer par le service Profile injecté, sans accès direct de l'assistant à Supabase. Avant toute écriture issue d'une conversation, l'utilisateur doit voir le champ et la valeur proposés puis confirmer explicitement. Un refus, une absence de réponse ou un report ne doit pas bloquer la demande en cours ni l'accès aux moteurs. L'utilisateur garde toujours l'accès direct à Mon profil pour consulter et compléter les champs manquants.
 
-Le code actuel fournit le service et l'interface d'édition manuelle ; l'intégration d'une proposition de mise à jour depuis Vita/les services reste à raccorder à leurs parcours de communication. Elle n'est pas déclarée comme déjà opérationnelle dans cette V1.
+Le dépôt UDI est lu par l'adaptateur Profile avec la session courante. La politique RLS existante autorise la lecture de sa propre ligne et interdit aux membres les écritures directes sur UDI ; le client ne modifie donc jamais `udi.level`. Le service applicatif utilise la fonction métier `nextIdentityStep` pour produire une guidance non autoritaire à partir du niveau existant. L'interface Mon profil affiche les étapes et Vita peut consulter le même service pour expliquer la prochaine étape à la demande de l'utilisateur.
+
+Le service Profile expose aussi `proposeProfileUpdate` et `confirmProfileUpdate`. Une proposition normalise le champ et la valeur mais ne persiste rien ; la mutation ne se produit qu'après confirmation explicite. Ce contrat est prêt pour les propositions de Vita/services. Le modèle de streaming actuel ne renvoie pas encore de propositions structurées ; leur extraction et leur présentation interactive restent à raccorder au backend assistant. Aucun remplissage silencieux n'est activé.
 
 ## Couverture fonctionnelle V1
 
@@ -43,13 +45,14 @@ Le code actuel fournit le service et l'interface d'édition manuelle ; l'intégr
 |---|---|
 | Aperçu rapide depuis l'avatar | Présent : initiales, nom disponible, identifiant public disponible |
 | Accès explicite à « Mon profil » | Présent : lien vers `/espace/profil` |
-| Nom affiché obligatoire | Présent : édition et refus d'une valeur vide |
+| Nom affiché facultatif | Présent : l'inscription et l'édition acceptent une valeur vide ; l'interface affiche « Pas encore renseigné » |
 | Identifiant public facultatif | Présent : ajout, modification et suppression après confirmation |
 | Champs système protégés | Présents en lecture seule |
 | Informations de compte séparées | Route et page distinctes sous le module Auth, avec état déconnecté explicite |
 | Paramètres du profil | Page de statut privé par défaut, sans faux interrupteur |
 | Aperçu public du profil | Page de statut honnête, sans projection publique fictive |
-| Avatar personnel | Résolution signée côté plateforme ; pas d'édition/upload dans la V1 documentée |
+| Avatar personnel | Aperçu privé via URL signée ; pas d'édition/upload dans la V1 |
+| Préférence de langue | Lecture/écriture de `profiles.locale`, limitée à `fr` et `en`, avec synchronisation du choix d'interface |
 | Présentation/biographie publique | Non proposée en V1 tant que stockage, contrat et consentement ne sont pas sécurisés |
 | Visibilité publique par moteur | Non activée sans contrat serveur, consentement et contrôle d'accès correspondant |
 
@@ -64,7 +67,7 @@ Le code actuel fournit le service et l'interface d'édition manuelle ; l'intégr
 
 ## Validation restante
 
-- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot. Les tests unitaires couvrent le chargement par port, la normalisation des champs, le refus d'un nom vide, la délégation des mutations et les états de session de l'adaptateur Supabase.
+- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot. Les tests unitaires couvrent le chargement par port, la normalisation, l'acceptation d'un nom vide, les propositions assistant sans écriture avant consentement, la guidance UDI et les états de session de l'adaptateur Supabase.
 - Vérifier le parcours du header vers l'aperçu rapide puis vers le profil complet.
 - Vérifier l'édition du nom, l'ajout/modification/suppression du handle et les erreurs réseau.
 - Vérifier les cas membre déconnecté, profil absent et avatar absent.
