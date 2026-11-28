@@ -34,6 +34,7 @@ export function FlashCard({
   onOpen,
   origin = "real",
   authorPreview,
+  profileAccessEngine = "flash",
 }: FlashCardProps) {
   const { t } = useI18n();
   return (
@@ -53,7 +54,11 @@ export function FlashCard({
       footer={
         authorPreview || action ? (
           <div className="grid gap-2">
-            {authorPreview ? <ProfilePreview profile={authorPreview} origin={origin} engine={profileAccessEngine} /> : null}
+            {authorPreview ? <ProfilePreview
+              profile={authorPreview}
+              origin={origin}
+              engine={profileAccessEngine}
+            /> : null}
             {action}
           </div>
         ) : undefined
