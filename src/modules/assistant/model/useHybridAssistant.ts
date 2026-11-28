@@ -196,6 +196,7 @@ export function useHybridAssistant(): HybridAssistantState {
                     ...message,
                     content: parsed.content,
                     profileProposal: groundedProposal ?? undefined,
+                    profileProposalOwnerId: groundedProposal ? userId ?? undefined : undefined,
                     profileProposalStatus: undefined,
                   }
                 : message,
@@ -232,7 +233,12 @@ export function useHybridAssistant(): HybridAssistantState {
       update((current) =>
         current.map((message) =>
           message.id === messageId
-            ? { ...message, profileProposal: undefined, profileProposalStatus: status }
+            ? {
+                ...message,
+                profileProposal: undefined,
+                profileProposalOwnerId: undefined,
+                profileProposalStatus: status,
+              }
             : message,
         ),
       );
