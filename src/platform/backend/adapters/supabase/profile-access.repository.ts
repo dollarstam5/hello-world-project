@@ -12,20 +12,15 @@ async function currentUserId() {
 }
 
 export const supabaseProfileAccessRepository: ProfileAccessRepository = {
-  async requestAccess(profileOwnerId, engine) {
+  async requestAccess(profileRef, engine) {
     const auth = await currentUserId();
     if (auth.error || !auth.userId) {
       return { request: null, error: auth.error ?? new Error("An authenticated session is required.") };
     }
-    if (auth.userId === profileOwnerId) {
-      return { request: null, error: new Error("profile.access.cannotRequestOwnProfile") };
-    }
-
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .insert({ requester_id: auth.userId, profile_owner_id: profileOwnerId, engine })
-      .select("*")
-      .single();
+    const { data, error } = await supabase.rpc("request_engine_profile_access", {
+      p_profile_ref: profileRef,
+      p_engine: engine,
+    });
 
     return { request: data as ProfileAccessRequest | null, error };
   },
@@ -88,32 +83,17 @@ export const supabaseProfileAccessRepository: ProfileAccessRepository = {
     return { error: error ?? (data ? null : new Error("profile.access.notApproved")) };
   },
 
-  async loadFullProfile(profileOwnerId, engine) {
+  async loadFullProfile(profileRef, engine) {
     const auth = await currentUserId();
     if (auth.error || !auth.userId) {
       return { profile: null, error: auth.error ?? new Error("An authenticated session is required.") };
     }
     const { data, error } = await supabase.rpc("get_engine_profile_full", {
-      p_profile_owner_id: profileOwnerId,
+      p_profile_ref: profileRef,
       p_engine: engine,
     });
     const row = Array.isArray(data) ? data[0] : null;
     return { profile: (row ?? null) as EngineFullProfile | null, error };
   },
 
-  async hasApprovedAccess(profileOwnerId, engine) {
-    const auth = await currentUserId();
-    if (auth.error || !auth.userId) {
-      return { allowed: false, error: auth.error ?? new Error("An authenticated session is required.") };
-    }
-    const { data, error } = await supabase
-      .from("profile_access_requests")
-      .select("id")
-      .eq("requester_id", auth.userId)
-      .eq("profile_owner_id", profileOwnerId)
-      .eq("engine", engine)
-      .eq("status", "approved")
-      .maybeSingle();
-    return { allowed: Boolean(data) && !error, error };
-  },
 };
