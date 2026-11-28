@@ -17,11 +17,42 @@ export type ProfileServiceLoadResult = ProfileLoadResult & {
 };
 
 /**
+ * A value Vita or another trusted application service may suggest.
+ * Creating a proposal never writes to storage; confirmation is a separate call.
+ */
+export type ProfileUpdateProposal = {
+  field: EditableProfileField;
+  value: string | null;
+  source: "assistant";
+  explanation: string;
+};
+
+export type ProfileProposalResult = {
+  applied: boolean;
+  error: unknown | null;
+};
+
+/**
  * Application service factory. Persistence is supplied through a repository port.
  * Identity progression is read-only here: only the trusted identity workflow may
  * advance a UDI level.
  */
 export function createProfileService(repository: ProfileRepository) {
+  const updateProfileField = (field: EditableProfileField, value: string | null) => {
+    const normalizedValue = typeof value === "string" ? value.trim() : null;
+
+    // An empty display name is a valid, incomplete profile state.
+    if (field === "display_name") {
+      return repository.updateProfileField(field, normalizedValue ?? "");
+    }
+
+    if (field === "locale" && normalizedValue && !["fr", "en"].includes(normalizedValue)) {
+      return Promise.resolve({ error: new Error("profile.localeInvalid") });
+    }
+
+    return repository.updateProfileField(field, normalizedValue);
+  };
+
   return {
     async loadCurrentProfile(): Promise<ProfileServiceLoadResult> {
       const result = await repository.loadCurrentProfile();
@@ -36,19 +67,28 @@ export function createProfileService(repository: ProfileRepository) {
       return { ...result, identification };
     },
 
-    updateProfileField: (field: EditableProfileField, value: string | null) => {
-      const normalizedValue = typeof value === "string" ? value.trim() : null;
+    updateProfileField,
 
-      // An empty display name is a valid, incomplete profile state.
-      if (field === "display_name") {
-        return repository.updateProfileField(field, normalizedValue ?? "");
-      }
+    proposeProfileUpdate(
+      field: EditableProfileField,
+      value: string | null,
+      explanation: string,
+    ): ProfileUpdateProposal {
+      return {
+        field,
+        value: typeof value === "string" ? value.trim() : null,
+        source: "assistant",
+        explanation: explanation.trim(),
+      };
+    },
 
-      if (field === "locale" && normalizedValue && !["fr", "en"].includes(normalizedValue)) {
-        return Promise.resolve({ error: new Error("profile.localeInvalid") });
-      }
-
-      return repository.updateProfileField(field, normalizedValue);
+    async confirmProfileUpdate(
+      proposal: ProfileUpdateProposal,
+      confirmed: boolean,
+    ): Promise<ProfileProposalResult> {
+      if (!confirmed) return { applied: false, error: null };
+      const result = await updateProfileField(proposal.field, proposal.value);
+      return { applied: !result.error, error: result.error };
     },
   };
 }
