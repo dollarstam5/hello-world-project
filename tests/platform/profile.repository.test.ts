@@ -12,6 +12,10 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+vi.mock("@/platform/backend/adapters/supabase/public-profile.client", () => ({
+  publicProfileSupabase: { from: mocks.from },
+}));
+
 import { supabaseProfileRepository } from "@/platform/backend/adapters/supabase/profile.repository";
 
 describe("Supabase profile repository session and identity handling", () => {
@@ -176,6 +180,7 @@ describe("Supabase profile repository session and identity handling", () => {
     expect(mocks.from).toHaveBeenCalledWith("profiles");
     expect(query.select).toHaveBeenCalledWith("public_profile_id,display_name,bio");
     expect(query.eq).toHaveBeenCalledWith("public_profile_id", "public-1");
+    expect(mocks.getUser).not.toHaveBeenCalled();
   });
 
 });
