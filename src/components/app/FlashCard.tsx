@@ -5,6 +5,7 @@ import { Icon } from "./Icon";
 import { Indicator } from "./Indicator";
 import { useI18n } from "@/lib/i18n/useI18n";
 import type { PublicProfilePreview } from "@eco/core-contracts";
+import type { ProfileAccessEngine } from "@/shared/types/profile-access";
 import { PublicProfilePreview as ProfilePreview } from "./PublicProfilePreview";
 
 interface FlashCardProps {
@@ -18,6 +19,7 @@ interface FlashCardProps {
   /** Keeps demo content distinct from a real live publication. */
   origin?: "real" | "demo";
   authorPreview?: PublicProfilePreview | null;
+  profileAccessEngine?: ProfileAccessEngine;
 }
 
 /**
@@ -51,7 +53,7 @@ export function FlashCard({
       footer={
         authorPreview || action ? (
           <div className="grid gap-2">
-            {authorPreview ? <ProfilePreview profile={authorPreview} origin={origin} /> : null}
+            {authorPreview ? <ProfilePreview profile={authorPreview} origin={origin} engine={profileAccessEngine} /> : null}
             {action}
           </div>
         ) : undefined
