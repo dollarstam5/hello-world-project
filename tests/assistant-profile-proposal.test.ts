@@ -12,7 +12,7 @@ describe("Vita profile proposal output", () => {
       value: "Awa",
       explanation: "Vous venez de préciser le nom que vous souhaitez afficher.",
     });
-    const raw = `Je peux proposer ce nom pour votre profil.\\n[[VITALIS_PROFILE_PROPOSAL:${proposal}]]`;
+    const raw = `Je peux proposer ce nom pour votre profil.\n[[VITALIS_PROFILE_PROPOSAL:${proposal}]]`;
 
     expect(parseAssistantProfileOutput(raw)).toEqual({
       content: "Je peux proposer ce nom pour votre profil.",
