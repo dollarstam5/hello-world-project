@@ -4,6 +4,7 @@ import { ChevronRight, UserRound } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Sheet } from "@/components/app/Sheet";
 import { Button } from "@/components/ui/button";
+import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 
@@ -15,7 +16,7 @@ interface ProfileQuickPreviewProps {
 function getInitials(name: string): string {
   return name
     .trim()
-    .split(/\s+/)
+    .split(/\\s+/)
     .slice(0, 2)
     .map((part) => part[0] ?? "")
     .join("")
@@ -25,6 +26,7 @@ function getInitials(name: string): string {
 /** First level of the profile: useful identity details and a clear route to full management. */
 export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewProps) {
   const { t } = useI18n();
+  const { loadCurrentProfile } = useProfileService();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
   const setDisplayName = useIdentity((state) => state.setDisplayName);
@@ -44,26 +46,18 @@ export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewP
     setLoadedHandle(null);
 
     async function loadProfilePreview() {
+      const result = await loadCurrentProfile();
       if (!active) return;
-      const { supabase } = await import("@/integrations/supabase/client");
-      if (!active) return;
 
-      const { data: authData } = await supabase.auth.getUser();
-      if (!active || !authData.user) return;
-      setLoadedUserId(authData.user.id);
+      setLoadedUserId(result.userId);
+      if (result.error || !result.userId || !result.profile) return;
 
-      const { data } = await supabase
-        .from("profiles")
-        .select("display_name,handle")
-        .eq("id", authData.user.id)
-        .maybeSingle();
-
-      if (!active || !data) return;
-      if (data.display_name) {
-        setLoadedName(data.display_name);
-        setDisplayName(data.display_name, authData.user.id);
+      const nextName = result.profile.display_name?.trim() ?? "";
+      if (nextName) {
+        setLoadedName(nextName);
+        setDisplayName(nextName, result.userId);
       }
-      setLoadedHandle(data.handle);
+      setLoadedHandle(result.profile.handle);
     }
 
     void loadProfilePreview().catch(() => {
@@ -72,12 +66,12 @@ export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewP
     return () => {
       active = false;
     };
-  }, [open, setDisplayName]);
+  }, [loadCurrentProfile, open, setDisplayName]);
 
   const name =
     loadedName.trim() ||
     (loadedUserId && displayNameOwnerId === loadedUserId ? displayName?.trim() : "") ||
-    t("identity.guest");
+    "";
 
   return (
     <Sheet
@@ -90,15 +84,15 @@ export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewP
       <div className="flex items-center gap-3 rounded-2xl border border-border-soft bg-surface p-4">
         <Avatar className="h-14 w-14 border border-border-soft">
           <AvatarFallback className="bg-primary-soft text-primary">
-            {name !== t("identity.guest") ? (
-              getInitials(name)
-            ) : (
-              <UserRound className="h-6 w-6" aria-hidden />
-            )}
+            {name ? getInitials(name) : <UserRound className="h-6 w-6" aria-hidden />}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{name}</p>
+          {name ? (
+            <p className="truncate font-semibold">{name}</p>
+          ) : (
+            <p className="truncate font-semibold">{t("profile.notProvided")}</p>
+          )}
           {loadedHandle ? (
             <p className="mt-1 truncate text-sm text-muted-foreground">@{loadedHandle}</p>
           ) : (
