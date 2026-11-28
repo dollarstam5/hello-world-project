@@ -8,6 +8,7 @@ const fieldLabels: Record<EditableProfileField, MessageKey> = {
   display_name: "profile.name",
   handle: "profile.handle",
   locale: "profile.locale",
+  bio: "profile.bio.title",
 };
 
 interface ProfileUpdateProposalCardProps {
