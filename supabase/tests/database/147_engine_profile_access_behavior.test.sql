@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(6);
+SELECT plan(7);
 
 INSERT INTO auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -14,7 +14,7 @@ INSERT INTO auth.users (
    '', now(), '{}', '{}', now(), now());
 
 UPDATE public.profiles
-SET display_name = 'Profile owner',
+SET display_name = CASE WHEN id = 'd9000000-0000-4000-8000-000000000147' THEN 'Profile requester' ELSE 'Profile owner' END,
     bio = 'Owner biography',
     profile_ref = 'd9000000-0000-4000-8000-000000000149'
 WHERE id = 'd9000000-0000-4000-8000-000000000148';
@@ -42,8 +42,16 @@ SELECT set_config(
   true
 );
 
+SELECT is(
+  (SELECT requester_display_name
+   FROM public.list_incoming_profile_access_requests()
+   LIMIT 1),
+  'Profile requester',
+  'the profile owner sees the requesters display name without internal account IDs'
+);
+
 SELECT lives_ok(
-  $$ UPDATE public.profile_access_requests
+  $ UPDATE public.profile_access_requests
      SET status = 'approved'
      WHERE requester_id = 'd9000000-0000-4000-8000-000000000147'
        AND profile_owner_id = auth.uid()
