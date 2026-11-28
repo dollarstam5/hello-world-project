@@ -89,7 +89,6 @@ describe("Supabase profile access repository", () => {
       display_name: "Awa",
       handle: "awa",
       bio: "A short biography",
-      locale: "fr",
     };
     mocks.rpc.mockResolvedValue({ data: [profile], error: null });
 
