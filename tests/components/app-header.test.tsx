@@ -33,6 +33,8 @@ vi.mock("@/modules/profile/application/ProfileServiceContext", () => ({
     loadCurrentProfile: vi.fn().mockResolvedValue({
       userId: null,
       profile: null,
+      identity: null,
+      identityError: null,
       error: null,
     }),
   }),
