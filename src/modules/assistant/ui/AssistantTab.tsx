@@ -4,7 +4,7 @@ import { Send, Trash2 } from "lucide-react";
 import { AIBubble } from "@/components/app/AIBubble";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { useHybridAssistant } from "../model/useHybridAssistant";
 
 export function AssistantTab() {
