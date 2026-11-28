@@ -14,12 +14,14 @@ describe("profile application service", () => {
   it("loads the current profile and derives the next UDI step through its repository port", async () => {
     const result = {
       ...emptyLoadResult,
-      profile: { display_name: "Ada", handle: "ada", locale: "fr" },
+      profile: { display_name: "Ada", handle: "ada", locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false },
       identity: { level: "identified" as const, verified_at: null },
     };
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(result),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -42,6 +44,8 @@ describe("profile application service", () => {
         identity: { level: "verified" as const, verified_at: 1_800_000_000_000 },
       }),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -58,10 +62,12 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue({
         ...emptyLoadResult,
-        profile: { display_name: "", handle: null, locale: "fr" },
+        profile: { display_name: "", handle: null, locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false },
         identityError: new Error("UDI temporarily unavailable"),
       }),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -77,6 +83,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -98,6 +106,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -111,6 +121,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -127,6 +139,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -142,6 +156,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
     const proposal = service.proposeProfileUpdate(
@@ -182,6 +198,8 @@ describe("profile application service", () => {
             error: expectedUserId === "user-2" ? null : new Error("profile.sessionChanged"),
           }),
       ),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
     const proposal = service.proposeProfileUpdate(
@@ -206,6 +224,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
@@ -224,6 +244,8 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
     };
     const service = createProfileService(repository);
 
