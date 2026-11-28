@@ -254,4 +254,69 @@ describe("profile application service", () => {
     });
     expect(repository.updateProfileField).toHaveBeenCalledWith("handle", null);
   });
+  it("validates biography length before persistence", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(service.updateProfileField("bio", "  Awa  ")).resolves.toEqual({ error: null });
+    await expect(service.updateProfileField("bio", "x".repeat(501))).resolves.toMatchObject({
+      error: expect.any(Error),
+    });
+    expect(repository.updateProfileField).toHaveBeenCalledOnce();
+    expect(repository.updateProfileField).toHaveBeenCalledWith("bio", "Awa", undefined);
+  });
+
+  it("requires an explicit display name only when enabling public visibility", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue({
+        ...emptyLoadResult,
+        profile: {
+          display_name: "",
+          handle: null,
+          locale: "fr",
+          bio: "",
+          public_profile_id: "public-1",
+          public_profile_enabled: false,
+        },
+      }),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(service.updateProfileVisibility(true, "user-1")).resolves.toMatchObject({
+      error: expect.any(Error),
+    });
+    expect(repository.updateProfileVisibility).not.toHaveBeenCalled();
+  });
+
+  it("persists public visibility after validating the current profile owner", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue({
+        ...emptyLoadResult,
+        profile: {
+          display_name: "Awa",
+          handle: null,
+          locale: "fr",
+          bio: "",
+          public_profile_id: "public-1",
+          public_profile_enabled: false,
+        },
+      }),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+      loadPublicProfilePreview: vi.fn().mockResolvedValue({ profile: null, error: null }),
+      updateProfileVisibility: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+
+    await expect(service.updateProfileVisibility(true, "user-1")).resolves.toEqual({ error: null });
+    expect(repository.updateProfileVisibility).toHaveBeenCalledWith(true, "user-1");
+  });
+
 });
