@@ -52,6 +52,21 @@ describe("Supabase profile repository session and identity handling", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
+  it("refuses a mutation when the active session differs from the expected member", async () => {
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-2" } },
+      error: null,
+    });
+
+    await expect(
+      supabaseProfileRepository.updateProfileField("display_name", "Awa", "member-1"),
+    ).resolves.toMatchObject({
+      error: expect.any(Error),
+    });
+
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
   it("writes the locale only to the authenticated member profile", async () => {
     const update = vi.fn().mockReturnThis();
     const eq = vi.fn().mockReturnThis();
@@ -63,7 +78,7 @@ describe("Supabase profile repository session and identity handling", () => {
     });
     mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
 
-    await expect(supabaseProfileRepository.updateProfileField("locale", "en")).resolves.toEqual({
+    await expect(supabaseProfileRepository.updateProfileField("locale", "en", "member-1")).resolves.toEqual({
       error: null,
     });
 
@@ -86,7 +101,7 @@ describe("Supabase profile repository session and identity handling", () => {
     mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
 
     await expect(
-      supabaseProfileRepository.updateProfileField("display_name", ""),
+      supabaseProfileRepository.updateProfileField("display_name", "", "member-1"),
     ).resolves.toEqual({ error: null });
 
     expect(mocks.from).toHaveBeenCalledWith("profiles");
