@@ -1,1 +1,2 @@
-export * from "./model/discovery-registry";
+/** @deprecated Import discovery contracts from "@/modules/discovery". */
+export * from "@/modules/discovery";
