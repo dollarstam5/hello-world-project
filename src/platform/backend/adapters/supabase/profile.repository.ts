@@ -1,11 +1,9 @@
 import { supabase } from "@/integrations/supabase/client";
-import { publicProfileSupabase } from "./public-profile.client";
 import type {
   EditableProfileField,
   IdentityProgressRecord,
   ProfileRecord,
   ProfileRepository,
-  PublicProfilePreviewRecord,
 } from "@/shared/types/profile";
 
 /** Supabase-specific implementation of the shared profile persistence contract. */
@@ -38,7 +36,7 @@ export const supabaseProfileRepository = {
     const [profileResult, identityResult] = await Promise.all([
       supabase
         .from("profiles")
-        .select("display_name,handle,locale,bio,public_profile_id,public_profile_enabled")
+        .select("display_name,handle,locale,bio")
         .eq("id", authData.user.id)
         .maybeSingle(),
       // UDI is server-managed. The authenticated member has read-only access
@@ -56,19 +54,6 @@ export const supabaseProfileRepository = {
       identity: identityResult.data as IdentityProgressRecord | null,
       identityError: identityResult.error,
       error: profileResult.error,
-    };
-  },
-
-  async loadPublicProfilePreview(publicProfileId: string) {
-    const result = await publicProfileSupabase
-      .from("profiles")
-      .select("public_profile_id,display_name,bio")
-      .eq("public_profile_id", publicProfileId)
-      .maybeSingle();
-
-    return {
-      profile: result.data as PublicProfilePreviewRecord | null,
-      error: result.error,
     };
   },
 
@@ -116,29 +101,6 @@ export const supabaseProfileRepository = {
 
     return {
       error: result.error ?? (result.data ? null : new Error("Profile update was not applied.")),
-    };
-  },
-
-  async updateProfileVisibility(enabled: boolean, expectedUserId?: string) {
-    const { data: authData, error: authError } = await supabase.auth.getUser();
-    if (authError || !authData.user) {
-      return { error: authError ?? new Error("An authenticated session is required.") };
-    }
-    if (expectedUserId && authData.user.id !== expectedUserId) {
-      return { error: new Error("profile.sessionChanged") };
-    }
-
-    const result = await supabase
-      .from("profiles")
-      .update({ public_profile_enabled: enabled })
-      .eq("id", authData.user.id)
-      .select("id")
-      .maybeSingle();
-
-    return {
-      error:
-        result.error ??
-        (result.data ? null : new Error("Profile visibility update was not applied.")),
     };
   },
 } satisfies ProfileRepository;
