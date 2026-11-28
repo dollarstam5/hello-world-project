@@ -23,6 +23,14 @@ La consultation du profil complet depuis En direct est un choix distinct, propre
 
 La fiche canonique détaillée de cette règle est [En direct — périmètre du profil et visibilité](./reel/instant-profile-visibility.md).
 
+## Fiche publique globale du profil — V1
+
+La fiche publique globale est un choix distinct et facultatif, privé par défaut. Lorsqu'elle est activée, sa projection V1 expose uniquement l'identifiant public opaque, le nom d'affichage et la biographie rédigée par la personne. Le handle, la langue, l'avatar, l'identifiant Auth, l'UDI, la confiance, les coordonnées, la présence et les métadonnées internes restent exclus de cette projection.
+
+La lecture publique utilise un client anonyme dédié et une politique RLS réservée à `anon`. Les privilèges SQL limitent aussi les colonnes lisibles ; l'interface seule n'est jamais considérée comme une barrière de sécurité. La désactivation retire la fiche des lectures anonymes suivantes.
+
+Cette autorisation ne donne aucun accès supplémentaire à Flash, Scan, En direct ou Radar. Les réglages et consentements de chaque moteur restent autonomes et doivent être vérifiés par leurs propres API/RLS.
+
 ## Périmètres à distinguer
 
 1. **Informations publiques de profil** : éléments que l'utilisateur a explicitement autorisés pour un moteur ou un contexte.
