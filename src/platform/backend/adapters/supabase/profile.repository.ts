@@ -136,7 +136,9 @@ export const supabaseProfileRepository = {
       .maybeSingle();
 
     return {
-      error: result.error ?? (result.data ? null : new Error("Profile visibility update was not applied.")),
+      error:
+        result.error ??
+        (result.data ? null : new Error("Profile visibility update was not applied.")),
     };
   },
 } satisfies ProfileRepository;
