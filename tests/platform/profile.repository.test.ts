@@ -52,6 +52,28 @@ describe("Supabase profile repository session and identity handling", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
+  it("writes the locale only to the authenticated member profile", async () => {
+    const update = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const select = vi.fn().mockReturnThis();
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "member-1" }, error: null });
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-1" } },
+      error: null,
+    });
+    mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
+
+    await expect(supabaseProfileRepository.updateProfileField("locale", "en")).resolves.toEqual({
+      error: null,
+    });
+
+    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(update).toHaveBeenCalledWith({ locale: "en" });
+    expect(eq).toHaveBeenCalledWith("id", "member-1");
+    expect(select).toHaveBeenCalledWith("id");
+    expect(maybeSingle).toHaveBeenCalledOnce();
+  });
+
   it("reads only the signed-in member profile and read-only UDI projection", async () => {
     const profile = { display_name: "", handle: null, locale: "fr" };
     const identity = { level: "guest", verified_at: null };
