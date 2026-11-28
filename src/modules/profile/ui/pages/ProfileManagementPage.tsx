@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, Globe2, Trash2 } from "lucide-react";
+import { Check, Globe2, Trash2, UserRound } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Surface } from "@/shared/components/Surface";
 import {
   AlertDialog,
@@ -17,6 +18,7 @@ import { ProfileFieldRow } from "./ProfileFieldRow";
 import type { ProfileRecord, UdiLevel } from "@/modules/profile/model/profile";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
+import { getMyProfileAvatarUrl } from "@/platform/profile/profile-avatar";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -36,6 +38,7 @@ export function ProfileManagementPage() {
   const setIdentityName = useIdentity((state) => state.setDisplayName);
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
   const [identification, setIdentification] = useState<IdentificationGuidance | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [identityUnavailable, setIdentityUnavailable] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,6 +63,11 @@ export function ProfileManagementPage() {
         if (!active) return;
 
         setUserId(result.userId);
+        if (result.userId) {
+          void getMyProfileAvatarUrl(result.userId).then((url) => {
+            if (active) setAvatarUrl(url);
+          });
+        }
         setIdentification(result.identification);
         setIdentityUnavailable(Boolean(result.identityError) || !result.identification);
         if (result.error || (result.userId && !result.profile)) {
@@ -236,6 +244,24 @@ export function ProfileManagementPage() {
           {t(error)}
         </p>
       ) : null}
+
+      <section className="stack-3">
+        <h2 className="text-base font-semibold">{t("profile.avatar")}</h2>
+        <Surface variant="elevated" padding="lg" bordered className="flex items-center gap-4">
+          <Avatar className="h-16 w-16 border border-border-soft">
+            {avatarUrl ? <AvatarImage src={avatarUrl} alt="" /> : null}
+            <AvatarFallback className="bg-primary-soft text-primary">
+              <UserRound className="h-7 w-7" aria-hidden />
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0">
+            <p className="font-medium">{t(avatarUrl ? "profile.avatarAvailable" : "profile.notProvided")}</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              {t("profile.avatarHint")}
+            </p>
+          </div>
+        </Surface>
+      </section>
 
       <section className="stack-3">
         <h2 className="text-base font-semibold">{t("profile.section.identity")}</h2>
