@@ -29,6 +29,14 @@ Le header hydrate aussi les initiales depuis `useProfileService().loadCurrentPro
 
 Les routes du profil et le tableau de bord personnel utilisent maintenant les points d'entrée publics des modules Profile, Auth et Internationalisation au lieu des anciens chemins de compatibilité. La page « Mes informations » reste séparée du profil public ; elle distingue elle aussi une session absente d'une erreur réseau et propose un accès à la connexion.
 
+## Principe produit — profil facultatif et progressif
+
+Le profil ne constitue jamais un prérequis d'accès aux moteurs ni aux fonctionnalités de Vitalis. Aucun contrôle de complétion, nom affiché, handle ou score de profil ne doit bloquer la navigation. Le parcours de découverte/onboarding peut être ignoré et n'est pas un formulaire de profil.
+
+L'assistant Vita et les services transversaux peuvent aider à recueillir des informations au fil des échanges et proposer de les transmettre aux champs du profil. Cette capacité doit passer par le service Profile injecté, sans accès direct de l'assistant à Supabase. Avant toute écriture issue d'une conversation, l'utilisateur doit voir le champ et la valeur proposés puis confirmer explicitement. Un refus, une absence de réponse ou un report ne doit pas bloquer la demande en cours ni l'accès aux moteurs. L'utilisateur garde toujours l'accès direct à Mon profil pour consulter et compléter les champs manquants.
+
+Le code actuel fournit le service et l'interface d'édition manuelle ; l'intégration d'une proposition de mise à jour depuis Vita/les services reste à raccorder à leurs parcours de communication. Elle n'est pas déclarée comme déjà opérationnelle dans cette V1.
+
 ## Couverture fonctionnelle V1
 
 | Fonction documentée | État du code |
