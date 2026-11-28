@@ -52,9 +52,10 @@ L'ancienne fiche publique globale a été retirée du code applicatif : les cham
 
 Le socle de consentement propre à Flash, Scan et Radar est présent :
 - table `profile_access_requests` avec statuts `pending`, `approved`, `denied`, `revoked` ;
-- lecture limitée aux participants par RLS ;
-- création via RPC authentifiée utilisant `profile_ref`, sans exposer l'identifiant Auth ;
-- décision et révocation réservées au propriétaire ;
+- aucune lecture/écriture directe de la table depuis les rôles clients ; les RLS restent actives en défense en profondeur ;
+- création via RPC authentifiée utilisant `profile_ref`, avec retour limité aux métadonnées de la demande et sans exposer les identifiants Auth ;
+- boîte de réception via RPC propriétaire, qui renvoie uniquement le nom d'affichage du demandeur et les métadonnées nécessaires ;
+- décision et révocation via RPC réservées au propriétaire ;
 - transitions de statut contrôlées par trigger ;
 - RPC `get_engine_profile_full` qui vérifie côté serveur l'accord actif et le moteur demandé avant de retourner les champs du profil ;
 - service applicatif, dépôt Supabase et provider React raccordés à la composition racine ;
