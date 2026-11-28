@@ -12,6 +12,7 @@ export type ProfileAccessRequest = {
   id: string;
   requester_id: string;
   profile_owner_id: string;
+  requester_display_name?: string;
   engine: ProfileAccessEngine;
   status: ProfileAccessStatus;
   created_at: string;
