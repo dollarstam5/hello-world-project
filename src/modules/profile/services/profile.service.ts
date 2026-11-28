@@ -1,7 +1,6 @@
 import { nextIdentityStep } from "@eco/core-logic";
 import type {
   EditableProfileField,
-  IdentityProgressRecord,
   ProfileRepository,
   ProfileLoadResult,
   UdiLevel,
