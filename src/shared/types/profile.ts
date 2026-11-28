@@ -1,13 +1,23 @@
+export type UdiLevel = "guest" | "identified" | "verified" | "trusted";
+
+export type IdentityProgressRecord = {
+  level: UdiLevel;
+  verified_at: number | null;
+};
+
 export type ProfileRecord = {
   display_name: string;
   handle: string | null;
+  locale: string;
 };
 
-export type EditableProfileField = "display_name" | "handle";
+export type EditableProfileField = "display_name" | "handle" | "locale";
 
 export type ProfileLoadResult = {
   userId: string | null;
   profile: ProfileRecord | null;
+  identity: IdentityProgressRecord | null;
+  identityError: unknown | null;
   error: unknown | null;
 };
 
