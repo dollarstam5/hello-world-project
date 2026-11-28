@@ -25,8 +25,6 @@ ALTER TABLE public.profile_access_requests ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.profile_access_requests FROM PUBLIC, anon;
 GRANT SELECT ON public.profile_access_requests TO authenticated;
-GRANT INSERT (requester_id, profile_owner_id, engine)
-  ON public.profile_access_requests TO authenticated;
 GRANT UPDATE (status, updated_at, responded_at)
   ON public.profile_access_requests TO authenticated;
 
@@ -37,17 +35,6 @@ CREATE POLICY "members read their own profile access requests"
   USING (
     requester_id = (SELECT auth.uid())
     OR profile_owner_id = (SELECT auth.uid())
-  );
-
-CREATE POLICY "members request access to another profile"
-  ON public.profile_access_requests
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (
-    requester_id = (SELECT auth.uid())
-    AND profile_owner_id <> (SELECT auth.uid())
-    AND status = 'pending'
-    AND responded_at IS NULL
   );
 
 CREATE POLICY "profile owners respond to access requests"
@@ -152,3 +139,114 @@ GRANT EXECUTE ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
 
 COMMENT ON FUNCTION public.get_engine_profile_full(UUID, TEXT) IS
   'Returns the approved profile fields only when the caller has explicit, active consent for the requested engine.';
+
+-- Requests are created by opaque profile reference, not by exposing auth user IDs.
+CREATE OR REPLACE FUNCTION public.request_engine_profile_access(
+  p_profile_ref UUID,
+  p_engine TEXT
+)
+RETURNS public.profile_access_requests
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_owner_id UUID;
+  v_request public.profile_access_requests;
+BEGIN
+  IF auth.uid() IS NULL
+     OR p_profile_ref IS NULL
+     OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
+    RAISE EXCEPTION 'invalid_profile_access_request' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT profile.id INTO v_owner_id
+  FROM public.profiles AS profile
+  WHERE profile.profile_ref = p_profile_ref
+    AND profile.status = 'active'
+    AND profile.deleted_at IS NULL;
+
+  IF v_owner_id IS NULL THEN
+    RAISE EXCEPTION 'profile_not_found' USING ERRCODE = 'P0002';
+  END IF;
+
+  IF v_owner_id = auth.uid() THEN
+    RAISE EXCEPTION 'cannot_request_own_profile' USING ERRCODE = '22023';
+  END IF;
+
+  INSERT INTO public.profile_access_requests (requester_id, profile_owner_id, engine)
+  VALUES (auth.uid(), v_owner_id, p_engine)
+  RETURNING * INTO v_request;
+
+  RETURN v_request;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.request_engine_profile_access(UUID, TEXT)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.request_engine_profile_access(UUID, TEXT)
+  TO authenticated;
+
+COMMENT ON FUNCTION public.request_engine_profile_access(UUID, TEXT) IS
+  'Creates an engine-scoped access request using an opaque profile reference; does not expose internal auth IDs.';
+
+CREATE OR REPLACE FUNCTION public.get_engine_profile_full(
+  p_profile_ref UUID,
+  p_engine TEXT
+)
+RETURNS TABLE (
+  display_name TEXT,
+  handle TEXT,
+  bio TEXT,
+  locale TEXT
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_owner_id UUID;
+BEGIN
+  IF auth.uid() IS NULL
+     OR p_profile_ref IS NULL
+     OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
+    RETURN;
+  END IF;
+
+  SELECT profile.id INTO v_owner_id
+  FROM public.profiles AS profile
+  WHERE profile.profile_ref = p_profile_ref
+    AND profile.status = 'active'
+    AND profile.deleted_at IS NULL;
+
+  IF v_owner_id IS NULL OR NOT EXISTS (
+    SELECT 1
+    FROM public.profile_access_requests AS access_request
+    WHERE access_request.requester_id = auth.uid()
+      AND access_request.profile_owner_id = v_owner_id
+      AND access_request.engine = p_engine
+      AND access_request.status = 'approved'
+  ) THEN
+    RETURN;
+  END IF;
+
+  RETURN QUERY
+  SELECT
+    profile.display_name,
+    profile.handle,
+    profile.bio,
+    profile.locale
+  FROM public.profiles AS profile
+  WHERE profile.id = v_owner_id
+    AND profile.status = 'active'
+    AND profile.deleted_at IS NULL;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
+  TO authenticated;
+
+COMMENT ON FUNCTION public.get_engine_profile_full(UUID, TEXT) IS
+  'Returns the approved profile fields only when the caller has explicit, active consent for the requested engine and opaque profile reference.';
