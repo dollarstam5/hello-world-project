@@ -38,11 +38,17 @@ export const supabaseProfileRepository = {
             .from("profiles")
             .update({ handle: value })
             .eq("id", authData.user.id)
+            .select("id")
+            .maybeSingle()
         : await supabase
             .from("profiles")
             .update({ display_name: value ?? "" })
-            .eq("id", authData.user.id);
+            .eq("id", authData.user.id)
+            .select("id")
+            .maybeSingle();
 
-    return { error: result.error };
+    return {
+      error: result.error ?? (result.data ? null : new Error("Profile update was not applied.")),
+    };
   },
 } satisfies ProfileRepository;
