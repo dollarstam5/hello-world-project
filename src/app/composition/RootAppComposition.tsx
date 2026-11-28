@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { AccessModeProvider } from "@/modules/access-mode";
 import { AppShell } from "@/app/shell/AppShell";
 import { ProfileServiceProvider } from "@/app/providers/ProfileServiceProvider";
+import { ProfileAccessServiceProvider } from "@/app/providers/ProfileAccessServiceProvider";
 
 /**
  * Root application composition boundary. TanStack root route owns the route outlet;
@@ -20,7 +21,9 @@ export function RootAppComposition({
     <QueryClientProvider client={queryClient}>
       <AccessModeProvider>
         <ProfileServiceProvider>
-          <AppShell>{children}</AppShell>
+          <ProfileAccessServiceProvider>
+            <AppShell>{children}</AppShell>
+          </ProfileAccessServiceProvider>
         </ProfileServiceProvider>
       </AccessModeProvider>
     </QueryClientProvider>
