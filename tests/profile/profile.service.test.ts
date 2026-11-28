@@ -83,6 +83,39 @@ describe("profile application service", () => {
     expect(repository.updateProfileField).toHaveBeenCalledWith("locale", "fr");
   });
 
+  it("creates assistant profile proposals without writing before explicit confirmation", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+    const proposal = service.proposeProfileUpdate(
+      "display_name",
+      "  Awa  ",
+      "The member explicitly offered this preferred name.",
+    );
+
+    expect(proposal).toEqual({
+      field: "display_name",
+      value: "Awa",
+      source: "assistant",
+      explanation: "The member explicitly offered this preferred name.",
+    });
+    expect(repository.updateProfileField).not.toHaveBeenCalled();
+
+    await expect(service.confirmProfileUpdate(proposal, false)).resolves.toEqual({
+      applied: false,
+      error: null,
+    });
+    expect(repository.updateProfileField).not.toHaveBeenCalled();
+
+    await expect(service.confirmProfileUpdate(proposal, true)).resolves.toEqual({
+      applied: true,
+      error: null,
+    });
+    expect(repository.updateProfileField).toHaveBeenCalledWith("display_name", "Awa");
+  });
+
   it("forwards field updates without depending on a persistence implementation", async () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue(emptyLoadResult),
