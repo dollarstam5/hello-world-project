@@ -17,7 +17,7 @@ Le profil est une partie de l'espace personnel, mais il ne doit pas absorber « 
 
 Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
-- **Mon profil** (`/espace/profil`) : nom affiché et identifiant public facultatif.
+- **Mon profil** (`/espace/profil`) : nom affiché facultatif, identifiant public facultatif, progression UDI en lecture seule, photo personnelle privée et préférence de langue.
 - **Mes informations** (`/espace/informations`) : informations de compte actuellement disponibles, dont l'adresse de connexion ; elles ne sont pas publiques.
 - **Paramètres du profil** (`/espace/parametres/profil`) : page de statut qui explique que les réglages de visibilité ne sont pas encore disponibles et que le profil reste privé par défaut.
 - **Aperçu du profil** (`/espace/apercu`) : page de statut honnête ; aucun aperçu public fictif n'est généré.
@@ -27,7 +27,8 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
 - Le nom affiché est un champ d'identité proposé dans le profil ; son absence ne bloque ni la navigation ni l'accès aux moteurs. Il peut être renseigné directement par l'utilisateur ou avec l'aide d'un service après confirmation.
 - Identifiant public facultatif, ajoutable, modifiable et supprimable après confirmation.
-- Les niveaux d'identité, de confiance et les champs système restent pilotés par Vitalis.
+- Les niveaux UDI (`guest`, `identified`, `verified`, `trusted`), la confiance et les champs système restent pilotés par Vitalis ; l'interface les consulte mais ne peut pas les modifier.
+- Vita peut expliquer la prochaine étape UDI à partir du niveau courant, une question à la fois. Les étapes vérifiées restent décidées par le service d'identité de Vitalis.
 - La photo, la biographie et les informations de présentation ne sont pas proposées tant que leur stockage, leur consentement et leur visibilité ne sont pas sécurisés.
 
 ## Règles d'interface
@@ -44,8 +45,8 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 
 Le header ouvre l'aperçu rapide et le lien « Voir le profil complet » mène à `/espace/profil`. La page lit et met à jour les champs autorisés de `profiles` : `display_name` et `handle`. L'identifiant public peut être ajouté, modifié ou supprimé avec confirmation ; le nom affiché peut être renseigné dans le profil, mais son absence ne conditionne jamais l'accès à Vitalis. Les services d'assistance peuvent proposer de transmettre une information au profil, uniquement après confirmation explicite de la personne.
 
-La langue a été déplacée dans les Paramètres de l'application. Le choix de langue est persisté dans les préférences locales de Vitalis ; le thème utilise le magasin de préférences existant et persiste également sur l'appareil.
+La langue reste disponible dans les paramètres généraux et dans les préférences du profil connecté : le choix est appliqué à l'interface et enregistré dans `profiles.locale` pour le membre. Le thème utilise le magasin de préférences existant et persiste sur l'appareil.
 
 Les informations du compte sont lues depuis la session authentifiée. La page de visibilité du profil n'offre pas de bascule fictive : tant que les contrats serveur, le consentement et les règles de projection publique ne sont pas prêts, elle explique clairement que le profil reste privé par défaut.
 
-Les photos d'avatar ne sont pas encore servies publiquement : le stockage actuel exige une authentification. L'aperçu personnel utilise donc les initiales jusqu'à validation d'un accès consenti et sécurisé.
+La photo d'avatar existante peut être affichée dans Mon profil au moyen d'une URL signée réservée au membre connecté. Elle n'est pas publique et aucun parcours d'import ou de remplacement n'est activé dans cette V1.
