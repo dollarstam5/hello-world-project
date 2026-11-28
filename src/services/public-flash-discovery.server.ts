@@ -15,7 +15,7 @@ interface ScanRow {
   created_at: number;
   expires_at: number;
   author_preview?: {
-    public_profile_id: string;
+    profile_ref: string;
     display_name: string;
     area_label: string;
     summary: string;
@@ -52,7 +52,7 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     ...(row.author_preview
       ? {
           authorPreview: {
-            publicProfileId: row.author_preview.public_profile_id,
+            profileRef: row.author_preview.profile_ref,
             displayName: row.author_preview.display_name,
             avatarUrl: null,
             areaLabel: row.author_preview.area_label,
