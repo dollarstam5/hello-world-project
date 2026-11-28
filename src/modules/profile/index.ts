@@ -25,4 +25,10 @@ export { ProfileUpdateProposalCard } from "./ui/components/ProfileUpdateProposal
 export { createProfileAccessService } from "./services/profile-access.service";
 export type { ProfileAccessService } from "./services/profile-access.service";
 export { useProfileAccessService } from "./application/ProfileAccessServiceContext";
-export type { ProfileAccessEngine, ProfileAccessStatus, ProfileAccessRequest, ProfileAccessRepository } from "@/shared/types/profile-access";
+export type {
+  ProfileAccessEngine,
+  ProfileAccessStatus,
+  ProfileAccessRequest,
+  ProfileAccessRepository,
+  EngineFullProfile,
+} from "@/shared/types/profile-access";
