@@ -1,6 +1,9 @@
+import { useState } from "react";
 import { ArrowLeft, Bot, Languages, Monitor, Moon, Sun } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Surface } from "@/shared/components/Surface";
+import { useAuth } from "@/modules/auth";
+import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { Button } from "@/components/ui/button";
 import type { MessageKey } from "@/lib/i18n/messages";
 import { useI18n } from "@/lib/i18n/useI18n";
@@ -18,8 +21,24 @@ export function ApplicationSettingsPage() {
   const { t, locale, setLocale } = useI18n();
   const mode = useThemeStore((state) => state.mode);
   const setMode = useThemeStore((state) => state.setMode);
+  const { user } = useAuth();
+  const { updateProfileField } = useProfileService();
+  const [localeSyncFailed, setLocaleSyncFailed] = useState(false);
   const assistantEnabled = useAssistantPreferences((state) => state.enabled);
   const setAssistantEnabled = useAssistantPreferences((state) => state.setEnabled);
+
+  async function changeLocale(value: "fr" | "en") {
+    setLocale(value);
+    setLocaleSyncFailed(false);
+    if (!user) return;
+
+    try {
+      const result = await updateProfileField("locale", value);
+      setLocaleSyncFailed(Boolean(result.error));
+    } catch {
+      setLocaleSyncFailed(true);
+    }
+  }
 
   return (
     <div className="page-shell stack-6">
@@ -42,6 +61,11 @@ export function ApplicationSettingsPage() {
         </div>
         <Surface variant="elevated" padding="md" bordered>
           <p className="text-sm text-muted-foreground">{t("settings.language.desc")}</p>
+          {localeSyncFailed ? (
+            <p role="status" className="mt-2 text-xs text-muted-foreground">
+              {t("settings.language.syncError")}
+            </p>
+          ) : null}
           <div className="mt-3 grid grid-cols-2 gap-2">
             {(["fr", "en"] as const).map((value) => (
               <Button
@@ -50,7 +74,7 @@ export function ApplicationSettingsPage() {
                 variant={locale === value ? "default" : "outline"}
                 className="h-11"
                 aria-pressed={locale === value}
-                onClick={() => setLocale(value)}
+                onClick={() => void changeLocale(value)}
               >
                 {value === "fr" ? "Français" : "English"}
               </Button>
