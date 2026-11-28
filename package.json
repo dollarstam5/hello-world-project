@@ -32,7 +32,7 @@
     "check:reproducibility": "bun run scripts/check-reproducibility.ts",
     "check:go-no-go": "bun run scripts/check-go-no-go.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check:architecture": "node scripts/check-architecture-boundaries.mjs",
+    "check:architecture": "node scripts/check-architecture-boundaries.mjs && bun run tooling/scripts/check-architecture-boundaries.mjs",
     "check:architecture-imports": "bun run tooling/scripts/check-architecture-imports.mjs"
   },
   "dependencies": {
