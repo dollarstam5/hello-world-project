@@ -4,7 +4,7 @@ import type { PublicProfilePreview as PublicProfilePreviewData } from "@eco/core
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import type { ProfileAccessEngine } from "@/shared/types/profile-access";
-import { useProfileAccessService } from "@/modules/profile/application/ProfileAccessServiceContext";
+import { useProfileAccessService } from "@/modules/profile";
 import { Sheet } from "./Sheet";
 import { useI18n } from "@/lib/i18n/useI18n";
 
