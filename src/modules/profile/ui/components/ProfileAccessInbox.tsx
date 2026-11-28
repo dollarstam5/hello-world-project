@@ -100,13 +100,13 @@ export function ProfileAccessInbox() {
               className="stack-2"
             >
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-medium">{t("profile.access.inbox.requester")}</p>
+                <p className="text-sm font-medium">{request.requester_display_name || t("profile.access.inbox.requester")}</p>
                 <span className="rounded-full bg-surface px-2.5 py-1 text-xs text-muted-foreground">
                   {t(engineLabels[request.engine])}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                {t(`profile.access.status.${request.status}`)}
+                {t("profile.access.inbox.requesterHint")} · {t(`profile.access.status.${request.status}`)}
               </p>
               {request.status === "pending" ? (
                 <div className="flex flex-wrap justify-end gap-2">
