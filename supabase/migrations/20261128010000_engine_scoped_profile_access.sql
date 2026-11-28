@@ -324,7 +324,7 @@ RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = pg_catalog, public
-AS $
+AS $$
 DECLARE
   v_updated INTEGER;
 BEGIN
@@ -350,7 +350,7 @@ BEGIN
   GET DIAGNOSTICS v_updated = ROW_COUNT;
   RETURN v_updated = 1;
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.respond_engine_profile_access(UUID, TEXT)
   FROM PUBLIC, anon;
@@ -364,7 +364,7 @@ RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = pg_catalog, public
-AS $
+AS $$
 DECLARE
   v_updated INTEGER;
 BEGIN
@@ -387,7 +387,7 @@ BEGIN
   GET DIAGNOSTICS v_updated = ROW_COUNT;
   RETURN v_updated = 1;
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.revoke_engine_profile_access(UUID)
   FROM PUBLIC, anon;
