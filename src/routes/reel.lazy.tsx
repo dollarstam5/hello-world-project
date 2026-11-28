@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { ClientOnly, createLazyFileRoute } from "@tanstack/react-router";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 
 const ReelProximityScreen = lazy(() =>
   import("@/modules/reel/ui/ReelProximityScreen").then((module) => ({
