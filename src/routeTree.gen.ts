@@ -345,6 +345,7 @@ export interface RootRouteChildren {
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiSyncPullRoute: typeof ApiSyncPullRoute
   ApiSyncPushRoute: typeof ApiSyncPushRoute
+  PublicProfileRoute: typeof PublicProfileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -557,7 +558,6 @@ interface EspaceRouteChildren {
   EspaceProfilRoute: typeof EspaceProfilRoute
   EspaceParametresApplicationRoute: typeof EspaceParametresApplicationRoute
   EspaceParametresProfilRoute: typeof EspaceParametresProfilRoute
-  PublicProfileRoute: typeof PublicProfileRoute
 }
 
 const EspaceRouteChildren: EspaceRouteChildren = {
@@ -566,7 +566,6 @@ const EspaceRouteChildren: EspaceRouteChildren = {
   EspaceProfilRoute: EspaceProfilRoute,
   EspaceParametresApplicationRoute: EspaceParametresApplicationRoute,
   EspaceParametresProfilRoute: EspaceParametresProfilRoute,
-  PublicProfileRoute: PublicProfileRoute,
 }
 
 const EspaceRouteWithChildren =
@@ -590,6 +589,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiSyncPullRoute: ApiSyncPullRoute,
   ApiSyncPushRoute: ApiSyncPushRoute,
+  PublicProfileRoute: PublicProfileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
