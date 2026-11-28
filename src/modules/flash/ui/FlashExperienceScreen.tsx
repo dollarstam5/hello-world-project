@@ -4,7 +4,7 @@ import { ArrowRight, Check, Plus, Sparkles, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/modules/auth";
 import { formatCommunicationMessage } from "@/lib/communication/format";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { FlashFeed } from "./FlashFeed";
 import { FlashComposerDialog } from "./FlashComposerDialog";
 import { FlashDashboard } from "./dashboard/FlashDashboard";
