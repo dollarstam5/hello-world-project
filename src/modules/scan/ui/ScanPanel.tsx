@@ -9,7 +9,7 @@ import {
   Check,
 } from "lucide-react";
 import { formatCommunicationMessage } from "@/lib/communication/format";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { useScanFlow } from "../hooks/useScanFlow";
 import { ScanResults } from "./ScanResults";
 import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
