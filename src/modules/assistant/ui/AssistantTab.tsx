@@ -44,6 +44,7 @@ export function AssistantTab() {
   } = useProfileService();
   const [identification, setIdentification] = useState<IdentificationGuidance | null>(null);
   const [proposalErrors, setProposalErrors] = useState<Record<string, boolean>>({});
+  const [savingProposalId, setSavingProposalId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -89,6 +90,7 @@ export function AssistantTab() {
       proposal.value,
       proposal.explanation,
     );
+    setSavingProposalId(messageId);
     try {
       const result = await confirmProfileUpdate(candidate, true);
       if (result.error) {
@@ -105,6 +107,8 @@ export function AssistantTab() {
       resolveProfileProposal(messageId, "saved");
     } catch {
       setProposalErrors((current) => ({ ...current, [messageId]: true }));
+    } finally {
+      setSavingProposalId(null);
     }
   }
 
@@ -257,6 +261,7 @@ export function AssistantTab() {
                   <Button
                     type="button"
                     size="sm"
+                    disabled={savingProposalId !== null || pending || streaming}
                     onClick={() => void confirmProposal(message.id, message.profileProposal!)}
                   >
                     {t("assistant.profileProposal.confirm")}
@@ -265,6 +270,7 @@ export function AssistantTab() {
                     type="button"
                     size="sm"
                     variant="outline"
+                    disabled={savingProposalId !== null || pending || streaming}
                     onClick={() => dismissProposal(message.id, message.profileProposal!)}
                   >
                     {t("assistant.profileProposal.dismiss")}
