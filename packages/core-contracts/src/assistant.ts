@@ -18,6 +18,7 @@ export interface AssistantMessage {
   content: string;
   source?: AssistantSource;
   profileProposal?: AssistantProfileProposal;
+  profileProposalOwnerId?: string;
   profileProposalStatus?: AssistantProfileProposalStatus;
 }
 
