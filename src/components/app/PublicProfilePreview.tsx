@@ -44,7 +44,7 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
     profile.areaLabel === "Lieu non précisé" ? t("common.location.unspecified") : profile.areaLabel;
 
   async function askForFullProfile() {
-    if (origin !== "real" || requesting || requested) return;
+    if (origin !== "real" || requesting || fullProfile) return;
     setRequesting(true);
     setRequestError(false);
     try {
@@ -158,11 +158,11 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
             <Button
               type="button"
               className="w-full"
-              disabled={requesting || requested}
+              disabled={requesting || Boolean(fullProfile)}
               onClick={() => void askForFullProfile()}
             >
               {requested
-                ? t("profile.access.requested")
+                ? t("profile.access.requestAgain")
                 : requesting
                   ? t("profile.access.requesting")
                   : t("profile.access.request")}
