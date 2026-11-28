@@ -34,6 +34,13 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
       return repository.revoke(requestId);
     },
 
+    loadFullProfile(profileOwnerId: string, engine: ProfileAccessEngine) {
+      if (!profileOwnerId.trim() || !engines.has(engine)) {
+        return Promise.resolve({ profile: null, error: null });
+      }
+      return repository.loadFullProfile(profileOwnerId, engine);
+    },
+
     hasApprovedAccess(profileOwnerId: string, engine: ProfileAccessEngine) {
       if (!profileOwnerId.trim() || !engines.has(engine)) {
         return Promise.resolve({ allowed: false, error: null });
