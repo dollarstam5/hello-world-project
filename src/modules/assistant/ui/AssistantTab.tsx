@@ -274,6 +274,7 @@ export function AssistantTab() {
                   <Button
                     type="button"
                     size="sm"
+                    loading={savingProposalId === message.id}
                     disabled={savingProposalId !== null || pending || streaming}
                     onClick={() => void confirmProposal(message.id, message.profileProposal!)}
                   >
