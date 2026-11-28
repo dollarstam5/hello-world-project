@@ -62,6 +62,6 @@ export interface PublicFlash {
   areaLabel: string;
   expiresAt: number;
   createdAt: number;
-  /** Present only when the author has explicitly enabled public profile visibility. */
+  /** Limited author preview is attached to visible content, independently of presence visibility. */
   authorPreview?: PublicProfilePreview | null;
 }
