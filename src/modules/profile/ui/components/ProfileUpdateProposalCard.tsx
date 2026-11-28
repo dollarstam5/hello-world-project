@@ -12,7 +12,7 @@ const fieldLabels: Record<EditableProfileField, MessageKey> = {
 
 interface ProfileUpdateProposalCardProps {
   field: EditableProfileField;
-  value: string;
+  value: string | null;
   explanation: string;
   saving?: boolean;
   error?: boolean;
@@ -44,7 +44,8 @@ export function ProfileUpdateProposalCard({
         )}
       </p>
       <p className="text-sm">
-        <span className="font-medium">{t(fieldLabels[field])}:</span> {value}
+        <span className="font-medium">{t(fieldLabels[field])}:</span>{" "}
+        {value ?? t("profile.notProvided")}
       </p>
       <p className="text-xs leading-relaxed text-muted-foreground">{explanation}</p>
       {error ? (
