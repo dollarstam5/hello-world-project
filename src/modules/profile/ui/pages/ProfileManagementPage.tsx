@@ -29,6 +29,7 @@ export function ProfileManagementPage() {
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [saving, setSaving] = useState(false);
   const [confirmRemoveHandle, setConfirmRemoveHandle] = useState(false);
   const [editing, setEditing] = useState<EditableField | null>(null);
@@ -41,6 +42,8 @@ export function ProfileManagementPage() {
 
     async function loadProfile() {
       setLoading(true);
+      setLoadFailed(false);
+      setError("");
       try {
         const result = await loadCurrentProfile();
         if (!active) return;
@@ -67,7 +70,7 @@ export function ProfileManagementPage() {
     return () => {
       active = false;
     };
-  }, [loadCurrentProfile, setIdentityName]);
+  }, [loadAttempt, loadCurrentProfile, setIdentityName]);
 
   function beginEdit(field: EditableField) {
     if (!profile) return;
@@ -150,6 +153,9 @@ export function ProfileManagementPage() {
         <p role="alert" className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {t(error || "profile.error")}
         </p>
+        <Button type="button" variant="outline" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>
+          {t("common.retry")}
+        </Button>
       </div>
     );
   }
