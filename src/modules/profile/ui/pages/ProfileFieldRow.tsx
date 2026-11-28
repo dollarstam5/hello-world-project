@@ -1,7 +1,7 @@
 import { Check, Pencil, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { MessageKey } from "@/lib/i18n/messages";
+import type { MessageKey } from "@/platform/internationalization/messages";
 
 export type EditableProfileField = "display_name" | "handle";
 
