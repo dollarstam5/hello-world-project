@@ -8,7 +8,7 @@ const extensions = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
 const ignored = new Set(["node_modules", ".git", "dist", "build", ".output", ".vercel", ".cache", "coverage"]);
 const violations = [];
 const legacyImports = [];
-const legacyPath = /^@\\/(?:domains|features|components|lib|services|integrations)\\//;
+const legacyPath = /^@\/(?:domains|features|components|lib|services|integrations)\//;
 let checkedFiles = 0;
 
 async function walk(directory) {
