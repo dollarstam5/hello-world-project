@@ -71,3 +71,6 @@ Deux extractions supplémentaires ont été réalisées en conservant les ancien
 - Le barrel Radar expose ses contrats UI, données et événements de communication.
 
 Les validations CI et le typecheck restent à confirmer après l'ensemble du lot ; aucun résultat vert n'est présumé.
+### Ajustement de résolution des modules
+
+Le point d'entrée historique `src/platform/pwa.ts` prend priorité sur `src/platform/pwa/index.ts` lors de la résolution de `@/platform/pwa`. Il a donc été complété pour réexporter aussi `InstallBanner` et `UpdateBanner`, afin que les imports publics d'AppShell soient résolus correctement.
