@@ -611,6 +611,28 @@ export type Database = {
           title: string
         }[]
       }
+      scan_public_flashes_with_author_preview: {
+        Args: {
+          p_category?: string
+          p_latitude?: number
+          p_limit?: number
+          p_longitude?: number
+          p_radius_km?: number
+          p_text?: string
+        }
+        Returns: {
+          area_label: string
+          author_preview: Json | null
+          category: string
+          created_at: number
+          distance_km: number
+          expires_at: number
+          id: string
+          kind: string
+          time_slot: string
+          title: string
+        }[]
+      }
       scan_public_flashes: {
         Args: {
           p_category?: string
