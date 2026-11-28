@@ -40,8 +40,11 @@ function isProfileProposal(value: unknown): value is AssistantProfileProposal {
 
 /** Remove Vita's internal marker from the visible text and validate its proposal. */
 export function parseAssistantProfileOutput(raw: string): ParsedAssistantProfileOutput {
-  const markerIndex = raw.lastIndexOf(PROPOSAL_MARKER);
+  const markerIndex = raw.indexOf(PROPOSAL_MARKER);
   if (markerIndex < 0) return { content: raw.trim(), proposal: null };
+  if (raw.indexOf(PROPOSAL_MARKER, markerIndex + PROPOSAL_MARKER.length) >= 0) {
+    return { content: raw.slice(0, markerIndex).trim(), proposal: null };
+  }
 
   const endIndex = raw.indexOf(PROPOSAL_END, markerIndex + PROPOSAL_MARKER.length);
   const visible = raw.slice(0, markerIndex).trim();
@@ -189,7 +192,7 @@ export function isProposalGroundedInUserMessages(
  * generating the rest of the response.
  */
 export function visibleAssistantText(raw: string): string {
-  const markerIndex = raw.lastIndexOf(PROPOSAL_MARKER);
+  const markerIndex = raw.indexOf(PROPOSAL_MARKER);
   if (markerIndex >= 0) return raw.slice(0, markerIndex).trimEnd();
 
   for (let length = PROPOSAL_MARKER.length - 1; length > 0; length -= 1) {
