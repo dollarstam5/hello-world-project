@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(2);
+SELECT plan(3);
 
 SELECT has_column(
   'public', 'profiles', 'bio',
@@ -15,6 +15,11 @@ SELECT ok(
       AND conname = 'profiles_bio_length_check'
   ),
   'biography length is constrained in the database'
+);
+
+SELECT has_column(
+  'public', 'profiles', 'profile_ref',
+  'profiles has a stable opaque reference for engine-scoped author previews'
 );
 
 SELECT * FROM finish();
