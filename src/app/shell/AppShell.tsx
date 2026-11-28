@@ -27,12 +27,12 @@ const MenuSheet = lazy(() =>
   import("@/app/navigation/MenuSheet").then((module) => ({ default: module.MenuSheet })),
 );
 const CommunicationSheet = lazy(() =>
-  import("@/components/experience/CommunicationSheet").then((module) => ({
+  import("@/app/shell/CommunicationSheet").then((module) => ({
     default: module.CommunicationSheet,
   })),
 );
 const OnboardingSheet = lazy(() =>
-  import("@/components/experience/OnboardingSheet").then((module) => ({
+  import("@/app/shell/OnboardingSheet").then((module) => ({
     default: module.OnboardingSheet,
   })),
 );
