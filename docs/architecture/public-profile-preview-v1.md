@@ -2,6 +2,12 @@
 
 **Objectif :** permettre de comprendre rapidement qui a publié un besoin ou une proposition, sans transformer les résultats en fiches surchargées ni exposer des informations privées.
 
+## État de l'implémentation dans la branche d'intégration
+
+Le périmètre actuellement raccordé est volontairement plus étroit que la cible complète décrite ci-dessous : la fiche publique V1 ne restitue que le nom d'affichage et la biographie, avec un identifiant public opaque. La zone, la catégorie et les autres enrichissements de cette spécification ne sont pas activés par cette évolution. Ils ne doivent pas être affichés comme disponibles.
+
+La lecture publique est effectuée via un client anonyme dédié, les privilèges de colonnes et une politique RLS qui exige une activation explicite, un compte actif et l'absence de suppression. La fiche est privée par défaut et sa révocation est immédiate pour les lectures suivantes.
+
 ## 1. Présentation compacte
 
 Ordre de lecture d'une carte :
