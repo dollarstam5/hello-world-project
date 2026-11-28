@@ -14,7 +14,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 import { supabaseProfileRepository } from "@/platform/backend/adapters/supabase/profile.repository";
 
-describe("Supabase profile repository session handling", () => {
+describe("Supabase profile repository session and identity handling", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -28,6 +28,8 @@ describe("Supabase profile repository session handling", () => {
     await expect(supabaseProfileRepository.loadCurrentProfile()).resolves.toEqual({
       userId: null,
       profile: null,
+      identity: null,
+      identityError: null,
       error: null,
     });
     expect(mocks.from).not.toHaveBeenCalled();
@@ -43,8 +45,45 @@ describe("Supabase profile repository session handling", () => {
     await expect(supabaseProfileRepository.loadCurrentProfile()).resolves.toEqual({
       userId: null,
       profile: null,
+      identity: null,
+      identityError: null,
       error: authError,
     });
     expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("reads only the signed-in member profile and read-only UDI projection", async () => {
+    const profile = { display_name: "", handle: null, locale: "fr" };
+    const identity = { level: "guest", verified_at: null };
+    const profileQuery = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: profile, error: null }),
+    };
+    const identityQuery = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      maybeSingle: vi.fn().mockResolvedValue({ data: identity, error: null }),
+    };
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-1" } },
+      error: null,
+    });
+    mocks.from.mockImplementation((table: string) =>
+      table === "profiles" ? profileQuery : identityQuery,
+    );
+
+    await expect(supabaseProfileRepository.loadCurrentProfile()).resolves.toEqual({
+      userId: "member-1",
+      profile,
+      identity,
+      identityError: null,
+      error: null,
+    });
+
+    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(mocks.from).toHaveBeenCalledWith("udi");
+    expect(profileQuery.eq).toHaveBeenCalledWith("id", "member-1");
+    expect(identityQuery.eq).toHaveBeenCalledWith("user_id", "member-1");
   });
 });
