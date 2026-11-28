@@ -26,18 +26,22 @@ export const supabaseProfileRepository = {
     };
   },
 
-  async updateProfileField(
-    userId: string,
-    field: EditableProfileField,
-    value: string | null,
-  ) {
+  async updateProfileField(field: EditableProfileField, value: string | null) {
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData.user) {
+      return { error: authError ?? new Error("An authenticated session is required.") };
+    }
+
     const result =
       field === "handle"
-        ? await supabase.from("profiles").update({ handle: value }).eq("id", userId)
+        ? await supabase
+            .from("profiles")
+            .update({ handle: value })
+            .eq("id", authData.user.id)
         : await supabase
             .from("profiles")
             .update({ display_name: value ?? "" })
-            .eq("id", userId);
+            .eq("id", authData.user.id);
 
     return { error: result.error };
   },
