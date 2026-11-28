@@ -2,11 +2,23 @@ export type AssistantRole = "user" | "assistant";
 export type AssistantSource =
   "local_exact" | "local_fuzzy" | "promoted_cache" | "gateway" | "offline_fallback";
 
+export type AssistantProfileField = "display_name" | "handle" | "locale";
+
+export interface AssistantProfileProposal {
+  field: AssistantProfileField;
+  value: string;
+  explanation: string;
+}
+
+export type AssistantProfileProposalStatus = "saved" | "dismissed";
+
 export interface AssistantMessage {
   id: string;
   role: AssistantRole;
   content: string;
   source?: AssistantSource;
+  profileProposal?: AssistantProfileProposal;
+  profileProposalStatus?: AssistantProfileProposalStatus;
 }
 
 export interface AssistantKnowledgeEntry {
