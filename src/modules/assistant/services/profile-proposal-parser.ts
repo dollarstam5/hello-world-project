@@ -73,49 +73,57 @@ export function isProposalGroundedInUserMessages(
   proposal: AssistantProfileProposal,
   messages: readonly { role: string; content: string }[],
 ): boolean {
-  const userMessages = messages
-    .filter((message) => message.role === "user")
-    .map((message) => message.content.toLocaleLowerCase());
-  const assistantMessages = messages
-    .filter((message) => message.role === "assistant")
-    .map((message) => message.content.toLocaleLowerCase());
   const value = proposal.value.toLocaleLowerCase();
+  let userMessageIndex = -1;
 
-  if (!userMessages.some((message) => message.includes(value))) return false;
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const message = messages[index];
+    if (message.role === "user" && message.content.toLocaleLowerCase().includes(value)) {
+      userMessageIndex = index;
+      break;
+    }
+  }
 
-  const assistantAskedForField = assistantMessages.some((message) => {
-    if (proposal.field === "display_name") {
-      return [
-        "nom affiché",
-        "votre nom",
-        "quel nom",
-        "what name",
-        "display name",
-        "call you",
-      ].some((term) => message.includes(term));
+  if (userMessageIndex < 0) return false;
+  const userText = messages[userMessageIndex].content.toLocaleLowerCase();
+  let previousAssistantText = "";
+  for (let index = userMessageIndex - 1; index >= 0; index -= 1) {
+    if (messages[index].role === "assistant") {
+      previousAssistantText = messages[index].content.toLocaleLowerCase();
+      break;
     }
-    if (proposal.field === "handle") {
-      return [
-        "identifiant public",
-        "pseudo",
-        "handle",
-        "username",
-        "nom d'utilisateur",
-      ].some((term) => message.includes(term));
-    }
-    return [
-      "langue",
-      "language",
-      "parler en",
-      "speak in",
-      "respond in",
-      "répondre en",
-      "en anglais",
-      "en français",
-      "in english",
-      "in french",
-    ].some((term) => message.includes(term));
-  });
+  }
+
+  const assistantAskedForField =
+    proposal.field === "display_name"
+      ? [
+          "nom affiché",
+          "votre nom",
+          "quel nom",
+          "what name",
+          "display name",
+          "call you",
+        ].some((term) => previousAssistantText.includes(term))
+      : proposal.field === "handle"
+        ? [
+            "identifiant public",
+            "pseudo",
+            "handle",
+            "username",
+            "nom d'utilisateur",
+          ].some((term) => previousAssistantText.includes(term))
+        : [
+            "langue",
+            "language",
+            "parler en",
+            "speak in",
+            "respond in",
+            "répondre en",
+            "en anglais",
+            "en français",
+            "in english",
+            "in french",
+          ].some((term) => previousAssistantText.includes(term));
 
   if (proposal.field === "display_name") {
     return (
@@ -131,7 +139,7 @@ export function isProposalGroundedInUserMessages(
         "i'm called",
         "go by",
         "prefer to be called",
-      ].some((term) => userMessages.join("\\n").includes(term))
+      ].some((term) => userText.includes(term))
     );
   }
 
@@ -145,7 +153,7 @@ export function isProposalGroundedInUserMessages(
         "my handle",
         "my username",
         "username is",
-      ].some((term) => userMessages.join("\\n").includes(term))
+      ].some((term) => userText.includes(term))
     );
   }
 
@@ -154,7 +162,7 @@ export function isProposalGroundedInUserMessages(
       ? ["français", "francais", "french"]
       : ["anglais", "english"];
   return (
-    languageTerms.some((term) => userMessages.some((message) => message.includes(term))) &&
+    languageTerms.some((term) => userText.includes(term)) &&
     (assistantAskedForField ||
       [
         "langue",
@@ -174,10 +182,9 @@ export function isProposalGroundedInUserMessages(
         "en français",
         "in english",
         "in french",
-      ].some((term) => userMessages.join("\\n").includes(term)))
+      ].some((term) => userText.includes(term)))
   );
-}
-/**
+}/**
  * Keep a partial internal marker out of the streamed UI while Vita is still
  * generating the rest of the response.
  */
