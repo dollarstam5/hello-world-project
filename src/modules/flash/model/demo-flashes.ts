@@ -10,7 +10,7 @@ type DemoFlash = PublicFlash & { authorPreview: PublicProfilePreview };
 
 const demoAuthors: Record<string, PublicProfilePreview> = {
   "demo:flash:childcare-weekend": {
-    publicProfileId: "demo:profile:aissatou",
+    profileRef: "demo:profile:aissatou",
     displayName: "Aïssatou Ndiaye",
     avatarUrl: null,
     areaLabel: "Lieu non précisé",
@@ -18,7 +18,7 @@ const demoAuthors: Record<string, PublicProfilePreview> = {
     category: "home",
   },
   "demo:flash:moving-urgent": {
-    publicProfileId: "demo:profile:ibrahima",
+    profileRef: "demo:profile:ibrahima",
     displayName: "Ibrahima Sarr",
     avatarUrl: null,
     areaLabel: "Lieu non précisé",
@@ -26,7 +26,7 @@ const demoAuthors: Record<string, PublicProfilePreview> = {
     category: "home",
   },
   "demo:flash:meeting-dishes": {
-    publicProfileId: "demo:profile:mariama",
+    profileRef: "demo:profile:mariama",
     displayName: "Mariama Fall",
     avatarUrl: null,
     areaLabel: "Dakar (exemple)",
