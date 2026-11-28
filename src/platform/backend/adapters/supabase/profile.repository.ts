@@ -57,10 +57,17 @@ export const supabaseProfileRepository = {
     };
   },
 
-  async updateProfileField(field: EditableProfileField, value: string | null) {
+  async updateProfileField(
+    field: EditableProfileField,
+    value: string | null,
+    expectedUserId?: string,
+  ) {
     const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData.user) {
       return { error: authError ?? new Error("An authenticated session is required.") };
+    }
+    if (expectedUserId && authData.user.id !== expectedUserId) {
+      return { error: new Error("profile.sessionChanged") };
     }
 
     const result =
