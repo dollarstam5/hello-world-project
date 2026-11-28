@@ -31,10 +31,10 @@ SELECT set_config(
 );
 
 SELECT lives_ok(
-  $ SELECT * FROM public.request_engine_profile_access(
+  $$ SELECT * FROM public.request_engine_profile_access(
     'd9000000-0000-4000-8000-000000000149',
     'flash'
-  ) $,
+  ) $$,
   'a member can request a profile using its opaque reference'
 );
 
@@ -72,17 +72,16 @@ SELECT is(
    FROM public.list_incoming_profile_access_requests()
    LIMIT 1),
   'Profile requester',
-  'the profile owner sees the requesters display name without internal account IDs'
+  'the profile owner sees the requester display name without internal account IDs'
 );
 
-SELECT lives_ok(
-  $ UPDATE public.profile_access_requests
-     SET status = 'approved'
-     WHERE requester_id = 'd9000000-0000-4000-8000-000000000147'
-       AND profile_owner_id = auth.uid()
-       AND engine = 'flash'
-       AND status = 'pending' $$,
-  'only the profile owner approves the Flash request'
+SELECT is(
+  public.respond_engine_profile_access(
+    current_setting('test.profile_access_request_id')::uuid,
+    'approved'
+  ),
+  true,
+  'the profile owner can approve the Flash request through the RPC'
 );
 
 RESET ROLE;
