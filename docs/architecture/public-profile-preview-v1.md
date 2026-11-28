@@ -1,73 +1,63 @@
-# Aperçus publics de profil dans les résultats — V1
+# Aperçu de l'auteur et accès au profil complet — V1
 
-**Objectif :** permettre de comprendre rapidement qui a publié un besoin ou une proposition, sans transformer les résultats en fiches surchargées ni exposer des informations privées.
+## Objectif
 
-## État de l'implémentation dans la branche d'intégration
+Permettre de comprendre qui a publié un contenu visible dans un moteur, sans faire de la présence En direct un réglage global du profil et sans exposer les informations privées.
 
-Le périmètre actuellement raccordé est volontairement plus étroit que la cible complète décrite ci-dessous : la fiche publique V1 ne restitue que le nom d'affichage et la biographie, avec un identifiant public opaque. La zone, la catégorie et les autres enrichissements de cette spécification ne sont pas activés par cette évolution. Ils ne doivent pas être affichés comme disponibles.
+## Règle commune
 
-La lecture publique est effectuée via un client anonyme dédié, les privilèges de colonnes et une politique RLS qui exige une activation explicite, un compte actif et l'absence de suppression. La fiche est privée par défaut et sa révocation est immédiate pour les lectures suivantes.
+- Un aperçu limité est attaché à un contenu que le visiteur est autorisé à consulter.
+- Cet aperçu n'est pas une fiche publique globale du compte.
+- Il ne dépend pas de l'état de l'œil En direct.
+- L'aperçu contient une référence opaque `profile_ref`, le nom d'affichage disponible, une zone contextuelle liée au contenu, une présentation courte et la catégorie du contenu.
+- L'identifiant Auth interne, les contacts, l'adresse précise, les coordonnées et les champs privés ne sont jamais exposés dans l'aperçu.
+- L'utilisateur peut demander l'accès au profil complet depuis le moteur concerné.
 
-## 1. Présentation compacte
+## Contrat `PublicProfilePreview`
 
-Ordre de lecture d'une carte :
+- `profileRef` : référence opaque stable, jamais l'identifiant interne Auth ;
+- `displayName` : nom d'affichage, éventuellement vide si la personne n'a pas renseigné son profil ;
+- `avatarUrl` : URL d'avatar approuvée ; `null` utilise les initiales ;
+- `areaLabel` : zone large issue du contenu consulté, jamais une adresse ni des coordonnées ;
+- `summary` : courte présentation facultative issue de la biographie, limitée dans la projection ;
+- `category` : catégorie du contenu concerné.
 
-1. Avatar de 36 à 40 px et nom d'affichage.
-2. Zone large partagée volontairement et catégorie courte.
-3. Besoin ou proposition, qui reste l'information principale.
-4. Une action discrète « Consulter ce profil » ouvre une fiche courte.
+Le contrat ne contient aucun champ de présence En direct, de disponibilité, de contact, de distance précise, d'âge, de confiance ou de statistiques.
 
-Ne pas afficher plusieurs lignes de biographie, d'indicateurs ou de statistiques dans la carte. La description personnelle est réservée à la fiche de consultation.
+## Parcours de consentement
 
-## 2. Contrat public minimal
+1. Le visiteur ouvre l'aperçu limité de l'auteur.
+2. Il demande l'accès au profil complet depuis le moteur courant.
+3. Le propriétaire voit la demande dans son espace Profil et peut l'accepter ou la refuser.
+4. En cas d'acceptation, le profil complet est accessible uniquement dans le moteur ayant reçu l'accord.
+5. Le propriétaire peut retirer l'autorisation ; les lectures serveur suivantes sont alors refusées.
 
-`PublicProfilePreview` ne contient que :
+Les états sont `pending`, `approved`, `denied` et `revoked`. Une demande refusée ou révoquée peut être redemandée ultérieurement. Une autorisation n'est jamais partagée entre moteurs.
 
-- `publicProfileId` : identifiant opaque public, jamais l'identifiant interne du compte ;
-- `displayName` : nom d'affichage choisi par la personne ;
-- `avatarUrl` : photo uniquement si elle provient d'un stockage public approuvé et si la personne l'a autorisée ; sinon `null` et initiales ;
-- `areaLabel` : ville ou zone large choisie, jamais une adresse ni des coordonnées ;
-- `summary` : courte présentation personnelle rédigée par la personne ;
-- `category` : catégorie pertinente déjà reconnue par Vitalis.
+## Adaptation par moteur
 
-L'aperçu n'inclut pas de contact, d'adresse précise, de distance, de présence, de disponibilité, d'âge, de statut de confiance, de note ou de nombre d'interactions.
+| Moteur | Règle |
+| --- | --- |
+| En direct | L'œil active/désactive uniquement la présence dans les recherches de proximité. Pas de visibilité globale du profil. |
+| Flash | Aperçu limité de l'auteur de l'annonce ; demande d'accès au profil complet dans Flash. |
+| Scan | Aperçu limité de l'auteur associé au résultat ; demande d'accès au profil complet dans Scan. |
+| Radar | Même règle de consentement, à raccorder au parcours de découverte Radar lorsqu'il sera disponible. |
+| Veille | Aucun réglage de présence ni accès au profil complet requis. |
+| Assistant Vita | Aucun réglage de présence requis ; toute mise à jour du profil reste soumise à confirmation explicite. |
 
-## 3. Consentement et confidentialité
+## État du code dans la branche
 
-- Le serveur ne renvoie `authorPreview` que si la personne a activé la visibilité publique de son profil et autorisé ces champs.
-- Une publication peut rester publique sans rendre son auteur consultable.
-- Si l'aperçu est absent, l'interface affiche la publication sans nom ni avatar. Aucun nom de remplacement ne doit être inventé.
-- Le nom et la présentation sont du contenu utilisateur : afficher sobrement, limiter la longueur dans la carte et prévoir le repli sur plusieurs lignes dans la fiche.
-- L'avatar doit être une ressource première partie, modifiable et révocable. Tant que le stockage et les règles de consentement ne sont pas définis, utiliser les initiales.
-- Les données de profil ne doivent jamais être extraites de coordonnées, d'identifiants SQL ou d'informations privées.
+- La référence opaque `profiles.profile_ref` est ajoutée par une migration versionnée.
+- Le RPC Scan/Flash renvoie un aperçu limité pour l'auteur du contenu visible, sans consulter un drapeau global de visibilité.
+- Flash et Scan affichent le composant d'aperçu avec une action de demande d'accès.
+- Le propriétaire peut accepter, refuser ou révoquer les demandes depuis la page Profil.
+- La lecture du profil complet passe par le RPC `get_engine_profile_full`, qui vérifie le consentement côté serveur et le moteur demandé.
+- Radar dispose du service de consentement mais son parcours de découverte/auteur n'est pas encore raccordé.
 
-## 4. Fiche de consultation
+## Limites et sécurité
 
-L'appui sur l'avatar ou le nom ouvre une feuille de consultation mobile :
-
-- avatar ou initiales ;
-- nom d'affichage ;
-- zone large ;
-- catégorie ;
-- présentation courte ;
-- marqueur « Exemple » pour les profils fictifs.
-
-Aucun moyen de contact n'est proposé depuis cette fiche de base. Une mise en relation ou un échange devra suivre le parcours dédié au moteur et ses règles d'autorisation. La fiche ne doit pas suggérer qu'une identité a été vérifiée.
-
-## 5. Adaptation par moteur
-
-| Moteur                   | Affichage autorisé                                                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Accueil                  | Trois aperçus pédagogiques Flash ; avatar à initiales, nom fictif, zone, catégorie et besoin.                                                          |
-| Flash                    | Aperçu public de l'auteur si consentement ; fiche courte au toucher. Sinon, carte sans identité.                                                       |
-| Scan                     | Même aperçu facultatif pour les résultats publics Flash ; la distance reste distincte du lieu du profil et ne remplace jamais `areaLabel`.             |
-| Réel                     | Aucun profil fictif dans les personnes présentes. Une carte réelle ne montre un profil que si sa présence et sa visibilité sont actives et autorisées. |
-| Radar                    | Profil facultatif lié à une opportunité publique ; aucun faux match, statut ou dernière activité.                                                      |
-| 2×2 / Talents            | Catégorie et présentation publique uniquement si la personne les a rendues visibles dans ce contexte.                                                  |
-| Notifications / Messages | Ne jamais injecter des profils fictifs dans les communications réelles.                                                                                |
-
-## 6. État de l'intégration
-
-La structure partagée, les profils d'exemple Flash, le composant compact et la fiche de consultation sont ajoutés à la branche de travail. Flash et Accueil peuvent présenter les identités fictives explicitement marquées ; Scan affiche l'aperçu seulement si le RPC lui fournit un auteur public autorisé.
-
-**Limite technique à traiter avant d'afficher les profils réels :** les RPC `list_public_flashes` et `scan_public_flashes` ne renvoient actuellement pas de projection d'auteur dans le contrat observé. Le code accepte désormais un champ facultatif `author_preview`, mais aucune identité réelle n'est inventée ni récupérée depuis une table privée. Une migration SQL et une revue RLS/consentement dédiées seront nécessaires pour alimenter ce champ en production.
+- L'aperçu ne donne jamais accès au profil complet.
+- L'autorisation est vérifiée par le serveur à chaque lecture complète ; une simple vérification UI ne suffit pas.
+- Les comptes suspendus ou supprimés ne peuvent pas être lus via le RPC de profil complet.
+- La fermeture de l'aperçu efface les données complètes de son état local ; une révocation ne peut toutefois pas effacer des informations déjà vues ou mémorisées par un visiteur.
+- Les migrations restent non exécutées jusqu'à autorisation explicite.
