@@ -20,6 +20,7 @@ import {
   streamAssistant,
 } from "../services/assistant-stream.service";
 import {
+  isProposalGroundedInUserMessages,
   parseAssistantProfileOutput,
   visibleAssistantText,
 } from "../services/profile-proposal-parser";
@@ -184,13 +185,17 @@ export function useHybridAssistant(): HybridAssistantState {
         );
         if (!controller.signal.aborted && currentStorageKey.current === storageKey) {
           const parsed = parseAssistantProfileOutput(answer);
+          const groundedProposal =
+            parsed.proposal && isProposalGroundedInUserMessages(parsed.proposal, history)
+              ? parsed.proposal
+              : null;
           setMessages((current) => {
             const next = current.map((message) =>
               message.id === answerId
                 ? {
                     ...message,
                     content: parsed.content,
-                    profileProposal: parsed.proposal ?? undefined,
+                    profileProposal: groundedProposal ?? undefined,
                     profileProposalStatus: undefined,
                   }
                 : message,
