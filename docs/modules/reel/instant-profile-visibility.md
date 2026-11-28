@@ -24,14 +24,11 @@ En direct utilise uniquement les éléments prévus par son contrat de présence
 
 Les cartes de proximité, disques regroupés, fiches rapides et vues de présence respectent cette projection.
 
-## Accès au profil complet depuis En direct
+## Profil complet depuis En direct
 
-La consultation du profil complet est une permission distincte de la présence dans les recherches :
-- elle est facultative et désactivée par défaut ;
-- être visible dans les recherches de proximité ne donne pas automatiquement accès au profil complet ;
-- l'utilisateur peut autoriser ou retirer explicitement cette consultation dans le périmètre En direct ;
-- le retrait doit être respecté par les lectures serveur/API suivantes et par les données mises en cache ;
-- cette permission n'accorde aucun droit dans Flash, Scan ou Radar.
+Le contrôle œil ne donne aucun droit de lecture du profil complet : il active ou désactive uniquement la présence de proximité. Aucun mécanisme d'accès au profil complet propre à En direct n'est inclus dans le périmètre V1 actuel. Toute permission supplémentaire dans ce moteur devra faire l'objet d'une décision produit et d'un contrat serveur séparés.
+
+Les demandes de profil complet actuellement prévues concernent Flash, Scan et Radar, avec des autorisations isolées par moteur.
 
 ## Séparation des données
 
@@ -45,9 +42,6 @@ La consultation du profil complet est une permission distincte de la présence d
 - [ ] L'icône œil active et désactive la présence dans les recherches de proximité En direct.
 - [ ] Désactiver la présence retire l'utilisateur des recherches En direct suivantes.
 - [ ] Le contrôle œil n'a aucun effet sur Flash, Scan, Radar, la veille ou Vita.
-- [ ] Sans permission distincte, la fiche En direct reste limitée à la projection minimale.
-- [ ] Le serveur refuse la lecture du profil complet sans autorisation En direct.
-- [ ] Le retrait d'autorisation est respecté pour les requêtes suivantes et les données mises en cache.
 - [ ] Les parcours invité et membre restent séparés.
 
 ## Points à préciser pendant la conception détaillée
