@@ -97,3 +97,56 @@ CREATE TRIGGER enforce_profile_access_request_transition
 
 COMMENT ON TABLE public.profile_access_requests IS
   'Explicit per-engine consent requests to read a member profile in Flash, Scan or Radar. It does not control presence discovery.';
+
+-- Full profile data is exposed only through this narrowly-scoped RPC.
+-- SECURITY DEFINER is required because ordinary profile RLS is owner-only;
+-- the function independently checks auth.uid(), engine and approved consent.
+CREATE OR REPLACE FUNCTION public.get_engine_profile_full(
+  p_profile_owner_id UUID,
+  p_engine TEXT
+)
+RETURNS TABLE (
+  display_name TEXT,
+  handle TEXT,
+  bio TEXT,
+  locale TEXT
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  IF auth.uid() IS NULL
+     OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
+    RETURN;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.profile_access_requests AS access_request
+    WHERE access_request.requester_id = auth.uid()
+      AND access_request.profile_owner_id = p_profile_owner_id
+      AND access_request.engine = p_engine
+      AND access_request.status = 'approved'
+  ) THEN
+    RETURN;
+  END IF;
+
+  RETURN QUERY
+  SELECT
+    profile.display_name,
+    profile.handle,
+    profile.bio,
+    profile.locale
+  FROM public.profiles AS profile
+  WHERE profile.id = p_profile_owner_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_engine_profile_full(UUID, TEXT)
+  TO authenticated;
+
+COMMENT ON FUNCTION public.get_engine_profile_full(UUID, TEXT) IS
+  'Returns the approved profile fields only when the caller has explicit, active consent for the requested engine.';
