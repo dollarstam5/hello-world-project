@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { publicProfileSupabase } from "./public-profile.client";
 import type {
   EditableProfileField,
   IdentityProgressRecord,
@@ -59,7 +60,7 @@ export const supabaseProfileRepository = {
   },
 
   async loadPublicProfilePreview(publicProfileId: string) {
-    const result = await supabase
+    const result = await publicProfileSupabase
       .from("profiles")
       .select("public_profile_id,display_name,bio")
       .eq("public_profile_id", publicProfileId)
