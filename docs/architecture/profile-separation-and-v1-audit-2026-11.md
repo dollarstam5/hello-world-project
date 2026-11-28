@@ -27,7 +27,7 @@ Le chargement distingue désormais explicitement l'absence normale de session (`
 
 Le header hydrate aussi les initiales depuis `useProfileService().loadCurrentProfile()` dès que la session est disponible ; l'aperçu rapide utilise le même service pour le handle et le détail du profil. Aucun des deux composants ne contacte Supabase directement. L'ancien composant de gestion sous `components/experience` est désormais une façade de compatibilité, et non une seconde implémentation. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
 
-Les routes du profil et le tableau de bord personnel utilisent maintenant les points d'entrée publics des modules Profile, Auth et Internationalisation au lieu des anciens chemins de compatibilité.
+Les routes du profil et le tableau de bord personnel utilisent maintenant les points d'entrée publics des modules Profile, Auth et Internationalisation au lieu des anciens chemins de compatibilité. La page « Mes informations » reste séparée du profil public ; elle distingue elle aussi une session absente d'une erreur réseau et propose un accès à la connexion.
 
 ## Couverture fonctionnelle V1
 
@@ -38,7 +38,7 @@ Les routes du profil et le tableau de bord personnel utilisent maintenant les po
 | Nom affiché obligatoire | Présent : édition et refus d'une valeur vide |
 | Identifiant public facultatif | Présent : ajout, modification et suppression après confirmation |
 | Champs système protégés | Présents en lecture seule |
-| Informations de compte séparées | Route et page distinctes sous le module Auth |
+| Informations de compte séparées | Route et page distinctes sous le module Auth, avec état déconnecté explicite |
 | Paramètres du profil | Page de statut privé par défaut, sans faux interrupteur |
 | Aperçu public du profil | Page de statut honnête, sans projection publique fictive |
 | Avatar personnel | Résolution signée côté plateforme ; pas d'édition/upload dans la V1 documentée |
