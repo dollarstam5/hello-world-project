@@ -17,6 +17,10 @@ Le menu 2×2 sert de point d'accès aux espaces complémentaires. Il ne doit pas
 
 La page « Espace » devient un tableau de bord personnel organisé en entrées indépendantes. Chaque entrée ouvre sa propre page ou section de gestion.
 
+**Aucune complétion du profil n'est exigée pour utiliser Vitalis.** L'accès à Flash, Scan, En direct, Radar et aux autres fonctionnalités ne doit jamais être conditionné à un nom affiché, un identifiant public ou un pourcentage de profil complété. L'utilisateur peut ignorer, fermer ou remettre à plus tard toute proposition de compléter son profil et poursuivre son parcours sans pénalité.
+
+Vita, l'assistant et les services transversaux peuvent recueillir des informations au fil d'une communication humaine et proposer de les transmettre aux champs correspondants du profil. Ils ne doivent ni déduire silencieusement des données personnelles ni enregistrer automatiquement une information issue d'une conversation : le champ proposé, sa valeur et son usage doivent être présentés clairement, puis confirmés par l'utilisateur. La page Mon profil reste accessible à tout moment pour consulter les informations présentes et compléter directement les champs manquants.
+
 ### 2.1 Mes informations
 
 Informations liées au compte et à son fonctionnement, distinctes de ce que les autres personnes peuvent voir :
@@ -142,6 +146,8 @@ Les pages restent simples sur mobile : cartes lisibles, actions prioritaires vis
 - Une action de gestion ne doit modifier que les données appartenant à l'espace concerné.
 - Les réglages globaux restent dans Paramètres de l'application ; les réglages métier restent dans le moteur concerné.
 - Les informations privées du compte ne sont jamais assimilées aux informations du profil public.
+- Le profil est une ressource progressive, non un formulaire préalable ou un contrôle d'accès aux moteurs.
+- Une donnée suggérée par l'assistant ou un service ne devient une donnée de profil qu'après confirmation explicite ; le refus ou le report ne bloque aucune autre fonctionnalité.
 - L'aperçu rapide du profil reste une consultation courte ; la gestion complète se fait dans les pages dédiées.
 - Un état vide explique simplement ce qui apparaîtra ici et ne crée ni compteur, ni activité, ni résultat fictif.
 - Les exemples pédagogiques sont identifiés « Exemple » et ne sont jamais enregistrés comme des données métier.
