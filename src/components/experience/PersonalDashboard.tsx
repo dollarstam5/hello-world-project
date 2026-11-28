@@ -9,9 +9,9 @@ import {
 } from "lucide-react";
 import { Indicator } from "@/components/app/Indicator";
 import { Surface } from "@/components/app/Surface";
-import { useIdentity } from "@/domains/profile/model/identity";
-import { useAuth } from "@/domains/auth/model/useAuth";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useIdentity } from "@/modules/profile/model/identity";
+import { useAuth } from "@/modules/auth";
+import { useI18n } from "@/platform/internationalization/useI18n";
 
 const cards = [
   {
