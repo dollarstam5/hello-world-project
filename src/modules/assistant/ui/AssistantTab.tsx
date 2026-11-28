@@ -14,8 +14,11 @@ import type { MessageKey } from "@/platform/internationalization/messages";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import { useHybridAssistant } from "../model/useHybridAssistant";
 
-const messageToolbarClassName =
-  "mb-2 flex items-center justify-between gap-3 rounded-xl bg-muted/60 px-3 py-2 text-xs text-muted-foreground";
+const messageToolbarClassName = [
+  "mb-2 flex items-center justify-between gap-3",
+  "rounded-xl bg-muted/60 px-3 py-2",
+  "text-xs text-muted-foreground",
+].join(" ");
 
 const identityLabels: Record<UdiLevel, MessageKey> = {
   guest: "identity.guest",
