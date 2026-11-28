@@ -21,7 +21,7 @@ export type ProfileAccessRequest = {
 
 export interface ProfileAccessRepository {
   requestAccess(
-    profileOwnerId: string,
+    profileRef: string,
     engine: ProfileAccessEngine,
   ): Promise<{ request: ProfileAccessRequest | null; error: unknown | null }>;
   listIncoming(): Promise<{ requests: ProfileAccessRequest[]; error: unknown | null }>;
@@ -31,12 +31,8 @@ export interface ProfileAccessRepository {
     decision: "approved" | "denied",
   ): Promise<{ error: unknown | null }>;
   revoke(requestId: string): Promise<{ error: unknown | null }>;
-  hasApprovedAccess(
-    profileOwnerId: string,
-    engine: ProfileAccessEngine,
-  ): Promise<{ allowed: boolean; error: unknown | null }>;
   loadFullProfile(
-    profileOwnerId: string,
+    profileRef: string,
     engine: ProfileAccessEngine,
   ): Promise<{ profile: EngineFullProfile | null; error: unknown | null }>;
 }
