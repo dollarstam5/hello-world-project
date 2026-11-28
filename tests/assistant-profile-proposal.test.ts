@@ -170,4 +170,43 @@ describe("Vita profile proposal output", () => {
       proposal: null,
     });
   });
+  it("accepts an explicitly authored biography after Vita asks for it", () => {
+    const proposal = {
+      field: "bio" as const,
+      value: "J'aime transmettre mes connaissances.",
+      explanation: "You shared this self-description.",
+    };
+
+    expect(
+      isProposalGroundedInUserMessages(proposal, [
+        { role: "assistant", content: "Souhaitez-vous ajouter une courte biographie à votre profil ?" },
+        { role: "user", content: "J'aime transmettre mes connaissances." },
+      ]),
+    ).toBe(true);
+  });
+
+  it("rejects a biography inferred from unrelated conversation", () => {
+    const proposal = {
+      field: "bio" as const,
+      value: "Awa est une personne généreuse.",
+      explanation: "Inferred from the conversation.",
+    };
+
+    expect(
+      isProposalGroundedInUserMessages(proposal, [
+        { role: "user", content: "J'aide parfois mes voisins." },
+      ]),
+    ).toBe(false);
+  });
+
+  it("rejects biographies longer than the profile limit", () => {
+    const proposal = JSON.stringify({
+      field: "bio",
+      value: "x".repeat(501),
+      explanation: "Biography",
+    });
+
+    expect(parseAssistantProfileOutput(`Texte. [[VITALIS_PROFILE_PROPOSAL:${proposal}]]`).proposal).toBeNull();
+  });
+
 });
