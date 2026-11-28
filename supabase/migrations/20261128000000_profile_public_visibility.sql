@@ -20,7 +20,7 @@ CREATE OR REPLACE FUNCTION public.enforce_public_profile_visibility()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path = pg_catalog, public
-AS $
+AS $$
 BEGIN
   IF NEW.status <> 'active'
      OR NEW.deleted_at IS NOT NULL
@@ -30,7 +30,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.enforce_public_profile_visibility() FROM PUBLIC, anon, authenticated;
 
