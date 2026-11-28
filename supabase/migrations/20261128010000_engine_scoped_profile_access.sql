@@ -23,10 +23,7 @@ CREATE INDEX profile_access_requests_owner_inbox_idx
 
 ALTER TABLE public.profile_access_requests ENABLE ROW LEVEL SECURITY;
 
-REVOKE ALL ON public.profile_access_requests FROM PUBLIC, anon;
-GRANT SELECT ON public.profile_access_requests TO authenticated;
-GRANT UPDATE (status, updated_at, responded_at)
-  ON public.profile_access_requests TO authenticated;
+REVOKE ALL ON public.profile_access_requests FROM PUBLIC, anon, authenticated;
 
 CREATE POLICY "members read their own profile access requests"
   ON public.profile_access_requests
@@ -90,7 +87,14 @@ CREATE OR REPLACE FUNCTION public.request_engine_profile_access(
   p_profile_ref UUID,
   p_engine TEXT
 )
-RETURNS public.profile_access_requests
+RETURNS TABLE (
+  id UUID,
+  engine TEXT,
+  status TEXT,
+  created_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ,
+  responded_at TIMESTAMPTZ
+)
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = pg_catalog, public
@@ -128,14 +132,27 @@ BEGIN
     AND existing.status IN ('pending', 'approved');
 
   IF FOUND THEN
-    RETURN v_request;
+    RETURN QUERY SELECT
+      v_request.id,
+      v_request.engine,
+      v_request.status,
+      v_request.created_at,
+      v_request.updated_at,
+      v_request.responded_at;
+    RETURN;
   END IF;
 
   INSERT INTO public.profile_access_requests (requester_id, profile_owner_id, engine)
   VALUES (auth.uid(), v_owner_id, p_engine)
   RETURNING * INTO v_request;
 
-  RETURN v_request;
+  RETURN QUERY SELECT
+    v_request.id,
+    v_request.engine,
+    v_request.status,
+    v_request.created_at,
+    v_request.updated_at,
+    v_request.responded_at;
 END;
 $$;
 
@@ -283,6 +300,71 @@ COMMENT ON FUNCTION public.scan_public_flashes_with_author_preview(
 -- The profile owner needs enough context to make an informed decision.
 -- Expose only the requester's display name and request metadata, never auth IDs
 -- or the requester's full profile.
+CREATE OR REPLACE FUNCTION public.respond_engine_profile_access(
+  p_request_id UUID,
+  p_decision TEXT
+)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $
+DECLARE
+  v_updated INTEGER;
+BEGIN
+  IF auth.uid() IS NULL
+     OR p_request_id IS NULL
+     OR p_decision NOT IN ('approved', 'denied') THEN
+    RAISE EXCEPTION 'invalid_profile_access_response' USING ERRCODE = '22023';
+  END IF;
+
+  UPDATE public.profile_access_requests
+  SET status = p_decision
+  WHERE id = p_request_id
+    AND profile_owner_id = auth.uid()
+    AND status = 'pending';
+
+  GET DIAGNOSTICS v_updated = ROW_COUNT;
+  RETURN v_updated = 1;
+END;
+$;
+
+REVOKE ALL ON FUNCTION public.respond_engine_profile_access(UUID, TEXT)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.respond_engine_profile_access(UUID, TEXT)
+  TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.revoke_engine_profile_access(
+  p_request_id UUID
+)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $
+DECLARE
+  v_updated INTEGER;
+BEGIN
+  IF auth.uid() IS NULL OR p_request_id IS NULL THEN
+    RAISE EXCEPTION 'invalid_profile_access_revocation' USING ERRCODE = '22023';
+  END IF;
+
+  UPDATE public.profile_access_requests
+  SET status = 'revoked'
+  WHERE id = p_request_id
+    AND profile_owner_id = auth.uid()
+    AND status = 'approved';
+
+  GET DIAGNOSTICS v_updated = ROW_COUNT;
+  RETURN v_updated = 1;
+END;
+$;
+
+REVOKE ALL ON FUNCTION public.revoke_engine_profile_access(UUID)
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.revoke_engine_profile_access(UUID)
+  TO authenticated;
+
 CREATE OR REPLACE FUNCTION public.list_incoming_profile_access_requests()
 RETURNS TABLE (
   id UUID,
