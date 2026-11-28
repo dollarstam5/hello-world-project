@@ -30,7 +30,7 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const rows = await callAppRpc<ScanRow[]>(client, "scan_public_flashes", {
+  const rows = await callAppRpc<ScanRow[]>(client, "scan_public_flashes_with_author_preview", {
     p_text: query.text,
     p_category: query.category,
     p_latitude: query.latitude,
