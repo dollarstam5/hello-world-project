@@ -580,7 +580,22 @@ export type Database = {
       }
       request_engine_profile_access: {
         Args: { p_engine: string; p_profile_ref: string }
-        Returns: Database["public"]["Tables"]["profile_access_requests"]["Row"]
+        Returns: {
+          created_at: string
+          engine: string
+          id: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }[]
+      }
+      respond_engine_profile_access: {
+        Args: { p_decision: string; p_request_id: string }
+        Returns: boolean
+      }
+      revoke_engine_profile_access: {
+        Args: { p_request_id: string }
+        Returns: boolean
       }
       get_engine_profile_full: {
         Args: { p_engine: string; p_profile_ref: string }
