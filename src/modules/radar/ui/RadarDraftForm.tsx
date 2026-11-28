@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import { Radar as RadarIcon } from "lucide-react";
 import type { RadarRadiusKm } from "@eco/core-contracts";
-import type { MessageKey } from "@/lib/i18n/messages";
+import type { MessageKey } from "@/platform/internationalization/messages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
