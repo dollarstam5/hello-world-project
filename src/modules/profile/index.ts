@@ -7,9 +7,12 @@ export type {
   ProfileServiceLoadResult,
   ProfileUpdateProposal,
   ProfileProposalResult,
+  PublicProfilePreviewResult,
 } from "./services/profile.service";
 export type {
   ProfileRecord,
+  PublicProfilePreviewRecord,
+  PublicProfilePreviewLoadResult,
   EditableProfileField,
   ProfileLoadResult,
   ProfileMutationResult,
