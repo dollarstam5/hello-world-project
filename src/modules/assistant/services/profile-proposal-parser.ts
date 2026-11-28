@@ -60,6 +60,30 @@ export function parseAssistantProfileOutput(raw: string): ParsedAssistantProfile
 }
 
 /**
+ * Defense in depth: only accept values that the person actually supplied in
+ * their own messages. The model cannot create profile facts from inference.
+ */
+export function isProposalGroundedInUserMessages(
+  proposal: AssistantProfileProposal,
+  messages: readonly { role: string; content: string }[],
+): boolean {
+  const userText = messages
+    .filter((message) => message.role === "user")
+    .map((message) => message.content.toLocaleLowerCase())
+    .join("\\n");
+
+  if (proposal.field === "locale") {
+    const languageTerms =
+      proposal.value === "fr"
+        ? ["français", "francais", "french", "en français", "in french"]
+        : ["anglais", "english", "en anglais", "in english"];
+    return languageTerms.some((term) => userText.includes(term));
+  }
+
+  return userText.includes(proposal.value.toLocaleLowerCase());
+}
+
+/**
  * Keep a partial internal marker out of the streamed UI while Vita is still
  * generating the rest of the response.
  */
