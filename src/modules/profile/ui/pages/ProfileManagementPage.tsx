@@ -405,7 +405,7 @@ export function ProfileManagementPage() {
           <div className="flex gap-2">
             <Button
               type="button"
-              variant={(profile.locale || locale) === "fr" ? "default" : "outline"}
+              variant={locale === "fr" ? "default" : "outline"}
               disabled={saving}
               onClick={() => void changeLocale("fr")}
             >
@@ -413,7 +413,7 @@ export function ProfileManagementPage() {
             </Button>
             <Button
               type="button"
-              variant={(profile.locale || locale) === "en" ? "default" : "outline"}
+              variant={locale === "en" ? "default" : "outline"}
               disabled={saving}
               onClick={() => void changeLocale("en")}
             >
