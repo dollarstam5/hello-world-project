@@ -174,6 +174,17 @@ BEGIN
     RAISE EXCEPTION 'cannot_request_own_profile' USING ERRCODE = '22023';
   END IF;
 
+  SELECT * INTO v_request
+  FROM public.profile_access_requests AS existing
+  WHERE existing.requester_id = auth.uid()
+    AND existing.profile_owner_id = v_owner_id
+    AND existing.engine = p_engine
+    AND existing.status IN ('pending', 'approved');
+
+  IF FOUND THEN
+    RETURN v_request;
+  END IF;
+
   INSERT INTO public.profile_access_requests (requester_id, profile_owner_id, engine)
   VALUES (auth.uid(), v_owner_id, p_engine)
   RETURNING * INTO v_request;
@@ -303,7 +314,10 @@ AS $$
     p_text, p_category, p_latitude, p_longitude, p_radius_km, p_limit
   ) AS scanned
   JOIN public.flashes AS flash ON flash.id = scanned.id
-  LEFT JOIN public.profiles AS profile ON profile.id = flash.author_id
+  LEFT JOIN public.profiles AS profile
+    ON profile.id = flash.author_id
+   AND profile.status = 'active'
+   AND profile.deleted_at IS NULL
 $$;
 
 REVOKE ALL ON FUNCTION public.scan_public_flashes_with_author_preview(
