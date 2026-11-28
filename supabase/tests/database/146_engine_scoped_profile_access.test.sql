@@ -20,26 +20,20 @@ SELECT ok(EXISTS (
 ), 'only request participants can read request rows');
 
 SELECT ok(
-  has_function_privilege(
-    'authenticated',
-    'public.request_engine_profile_access(uuid,text)',
-    'EXECUTE'
-  )
-  AND NOT has_function_privilege(
-    'anon',
-    'public.request_engine_profile_access(uuid,text)',
-    'EXECUTE'
-  ),
-  'only authenticated members can create requests through the opaque profile reference RPC'
+  has_function_privilege('authenticated', 'public.request_engine_profile_access(uuid,text)', 'EXECUTE')
+  AND has_function_privilege('authenticated', 'public.respond_engine_profile_access(uuid,text)', 'EXECUTE')
+  AND has_function_privilege('authenticated', 'public.revoke_engine_profile_access(uuid)', 'EXECUTE')
+  AND NOT has_function_privilege('anon', 'public.request_engine_profile_access(uuid,text)', 'EXECUTE')
+  AND NOT has_function_privilege('anon', 'public.respond_engine_profile_access(uuid,text)', 'EXECUTE')
+  AND NOT has_function_privilege('anon', 'public.revoke_engine_profile_access(uuid)', 'EXECUTE'),
+  'only authenticated members can use the request, response and revocation RPCs'
 );
 
 SELECT ok(
-  NOT has_table_privilege(
-    'authenticated',
-    'public.profile_access_requests',
-    'INSERT'
-  ),
-  'requests cannot bypass the opaque-reference RPC with direct table inserts'
+  NOT has_table_privilege('authenticated', 'public.profile_access_requests', 'SELECT')
+  AND NOT has_table_privilege('authenticated', 'public.profile_access_requests', 'INSERT')
+  AND NOT has_table_privilege('authenticated', 'public.profile_access_requests', 'UPDATE'),
+  'requests cannot expose internal participant IDs or bypass consent RPCs through direct table access'
 );
 
 SELECT ok(EXISTS (
