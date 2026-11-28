@@ -1,11 +1,12 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(12);
+SELECT plan(16);
 
 SELECT ok(
   has_column_privilege('anon', 'public.profiles', 'public_profile_id', 'SELECT')
   AND has_column_privilege('anon', 'public.profiles', 'display_name', 'SELECT')
-  AND has_column_privilege('anon', 'public.profiles', 'bio', 'SELECT'),
+  AND has_column_privilege('anon', 'public.profiles', 'bio', 'SELECT')
+  AND has_column_privilege('anon', 'public.profiles', 'public_profile_enabled', 'SELECT'),
   'anonymous readers receive only the public preview allowlist'
 );
 SELECT ok(
@@ -24,6 +25,8 @@ SELECT ok(EXISTS (
     AND roles @> ARRAY['anon']::name[]
     AND cmd = 'SELECT'
 ), 'public profile reads are guarded by a dedicated anon RLS policy');
+SELECT ok(has_trigger('public', 'profiles', 'z_enforce_public_profile_visibility'),
+  'database trigger revokes public visibility for invalid profile states');
 SELECT ok(
   NOT has_table_privilege('anon', 'public.profiles', 'SELECT'),
   'anonymous role has no unrestricted table-level SELECT grant'
@@ -97,6 +100,28 @@ SET LOCAL ROLE anon;
 SELECT set_config('request.jwt.claims', '{"role":"anon"}', true);
 SELECT is((SELECT count(*)::integer FROM public.profiles), 0,
   'revoked public profiles disappear from subsequent anonymous reads');
+
+RESET ROLE;
+UPDATE public.profiles
+SET public_profile_enabled = true, status = 'suspended'
+WHERE id = 'd9000000-0000-4000-8000-000000000145';
+SELECT is((SELECT public_profile_enabled FROM public.profiles
+  WHERE id = 'd9000000-0000-4000-8000-000000000145'),
+  false, 'suspending an account automatically disables public visibility');
+
+UPDATE public.profiles
+SET public_profile_enabled = true, status = 'active', deleted_at = now()
+WHERE id = 'd9000000-0000-4000-8000-000000000145';
+SELECT is((SELECT public_profile_enabled FROM public.profiles
+  WHERE id = 'd9000000-0000-4000-8000-000000000145'),
+  false, 'soft deletion automatically disables public visibility');
+
+UPDATE public.profiles
+SET public_profile_enabled = true, deleted_at = NULL, display_name = ''
+WHERE id = 'd9000000-0000-4000-8000-000000000145';
+SELECT is((SELECT public_profile_enabled FROM public.profiles
+  WHERE id = 'd9000000-0000-4000-8000-000000000145'),
+  false, 'removing the display name automatically disables public visibility');
 
 SELECT * FROM finish();
 ROLLBACK;
