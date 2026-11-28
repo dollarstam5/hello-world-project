@@ -1,0 +1,97 @@
+-- Engine-scoped authorization to read a member's full profile.
+-- Presence discovery is deliberately not represented here: the En direct eye
+-- control belongs to the presence engine's own presence lifecycle.
+CREATE TABLE public.profile_access_requests (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  requester_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  profile_owner_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  engine TEXT NOT NULL CHECK (engine IN ('flash', 'scan', 'radar')),
+  status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'approved', 'denied', 'revoked')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  responded_at TIMESTAMPTZ,
+  CONSTRAINT profile_access_request_not_self CHECK (requester_id <> profile_owner_id)
+);
+
+CREATE UNIQUE INDEX profile_access_one_active_request_per_engine
+  ON public.profile_access_requests (requester_id, profile_owner_id, engine)
+  WHERE status IN ('pending', 'approved');
+
+CREATE INDEX profile_access_requests_owner_inbox_idx
+  ON public.profile_access_requests (profile_owner_id, status, created_at DESC);
+
+ALTER TABLE public.profile_access_requests ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.profile_access_requests FROM PUBLIC, anon;
+GRANT SELECT, INSERT ON public.profile_access_requests TO authenticated;
+GRANT UPDATE (status, updated_at, responded_at)
+  ON public.profile_access_requests TO authenticated;
+
+CREATE POLICY "members read their own profile access requests"
+  ON public.profile_access_requests
+  FOR SELECT
+  TO authenticated
+  USING (
+    requester_id = (SELECT auth.uid())
+    OR profile_owner_id = (SELECT auth.uid())
+  );
+
+CREATE POLICY "members request access to another profile"
+  ON public.profile_access_requests
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    requester_id = (SELECT auth.uid())
+    AND profile_owner_id <> (SELECT auth.uid())
+    AND status = 'pending'
+    AND responded_at IS NULL
+  );
+
+CREATE POLICY "profile owners respond to access requests"
+  ON public.profile_access_requests
+  FOR UPDATE
+  TO authenticated
+  USING (profile_owner_id = (SELECT auth.uid()))
+  WITH CHECK (profile_owner_id = (SELECT auth.uid()));
+
+CREATE OR REPLACE FUNCTION public.enforce_profile_access_request_transition()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  IF NEW.requester_id IS DISTINCT FROM OLD.requester_id
+     OR NEW.profile_owner_id IS DISTINCT FROM OLD.profile_owner_id
+     OR NEW.engine IS DISTINCT FROM OLD.engine
+     OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
+    RAISE EXCEPTION 'profile access request identity is immutable';
+  END IF;
+
+  IF auth.uid() IS DISTINCT FROM OLD.profile_owner_id THEN
+    RAISE EXCEPTION 'only the profile owner may respond';
+  END IF;
+
+  IF NOT (
+    (OLD.status = 'pending' AND NEW.status IN ('approved', 'denied'))
+    OR (OLD.status = 'approved' AND NEW.status = 'revoked')
+  ) THEN
+    RAISE EXCEPTION 'invalid profile access request transition';
+  END IF;
+
+  NEW.updated_at := now();
+  NEW.responded_at := CASE WHEN NEW.status = 'revoked' THEN now() ELSE now() END;
+  RETURN NEW;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.enforce_profile_access_request_transition()
+  FROM PUBLIC, anon, authenticated;
+
+CREATE TRIGGER enforce_profile_access_request_transition
+  BEFORE UPDATE ON public.profile_access_requests
+  FOR EACH ROW
+  EXECUTE FUNCTION public.enforce_profile_access_request_transition();
+
+COMMENT ON TABLE public.profile_access_requests IS
+  'Explicit per-engine consent requests to read a member profile in Flash, Scan or Radar. It does not control presence discovery.';
