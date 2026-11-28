@@ -3,7 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { BottomNav } from "@/app/navigation";
 import { useExperienceBoot } from "@/app/bootstrap";
 import { OfflineBanner } from "@/platform/offline/ui";
-import { AppHeader } from "@/components/experience/AppHeader";
+import { AppHeader } from "@/app/shell/AppHeader";
 import { InstallBanner } from "@/platform/pwa";
 import { UpdateBanner } from "@/platform/pwa";
 import { useResponsive } from "@/platform/device";
