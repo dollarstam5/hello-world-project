@@ -63,10 +63,12 @@ export function AssistantTab() {
   }
 
   function askAboutIdentification() {
-    const current = identification ? t(identityLabels[identification.currentLevel]) : t("profile.identity.unavailable");
+    const current = identification ? t(identityLabels[identification.currentLevel]) : t("assistant.identity.notAvailable");
     const next = identification?.nextStep
       ? t(identityLabels[identification.nextStep])
-      : t("assistant.identity.noNextStep");
+      : identification
+        ? t("assistant.identity.noNextStep")
+        : t("assistant.identity.notAvailable");
     const prompt = t("assistant.identity.prompt")
       .replace("{current}", current)
       .replace("{next}", next);
@@ -127,7 +129,7 @@ export function AssistantTab() {
           <Button type="button" size="sm" onClick={askAboutIdentification} disabled={pending || streaming}>
             {t("assistant.identity.ask")}
           </Button>
-          <Button asChild type="button" size="sm" variant="outline">
+          <Button asChild size="sm" variant="outline">
             <Link to="/espace/profil">{t("assistant.identity.manage")}</Link>
           </Button>
         </div>
