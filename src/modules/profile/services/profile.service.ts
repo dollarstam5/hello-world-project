@@ -24,7 +24,7 @@ export type ProfileServiceLoadResult = ProfileLoadResult & {
 export type ProfileUpdateProposal = {
   field: EditableProfileField;
   value: string | null;
-  source: "assistant";
+  source: "assistant" | "service";
   explanation: string;
 };
 
@@ -83,11 +83,12 @@ export function createProfileService(repository: ProfileRepository) {
       field: EditableProfileField,
       value: string | null,
       explanation: string,
+      source: "assistant" | "service" = "assistant",
     ): ProfileUpdateProposal {
       return {
         field,
         value: typeof value === "string" ? value.trim() : null,
-        source: "assistant",
+        source,
         explanation: explanation.trim(),
       };
     },
