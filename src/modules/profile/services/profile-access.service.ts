@@ -11,7 +11,7 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
       if (!profileRef.trim()) {
         return Promise.resolve({
           request: null,
-          error: new Error("profile.access.ownerRequired"),
+          error: new Error("profile.access.referenceRequired"),
         });
       }
       if (!engines.has(engine)) {
