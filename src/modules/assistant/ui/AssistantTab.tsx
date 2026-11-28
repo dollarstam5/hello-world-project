@@ -22,10 +22,24 @@ const identityLabels: Record<UdiLevel, MessageKey> = {
 export function AssistantTab() {
   const { t } = useI18n();
   const [question, setQuestion] = useState("");
-  const { signedIn, authLoading, messages, pending, streaming, failure, send, reset } =
-    useHybridAssistant();
-  const { loadCurrentProfile } = useProfileService();
+  const {
+    signedIn,
+    authLoading,
+    messages,
+    pending,
+    streaming,
+    failure,
+    send,
+    reset,
+    resolveProfileProposal,
+  } = useHybridAssistant();
+  const {
+    loadCurrentProfile,
+    proposeProfileUpdate,
+    confirmProfileUpdate,
+  } = useProfileService();
   const [identification, setIdentification] = useState<IdentificationGuidance | null>(null);
+  const [proposalErrors, setProposalErrors] = useState<Record<string, boolean>>({});
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -60,6 +74,38 @@ export function AssistantTab() {
     if (!value || pending || streaming) return;
     setQuestion("");
     await send(value);
+  }
+
+  async function confirmProposal(
+    messageId: string,
+    proposal: NonNullable<(typeof messages)[number]["profileProposal"]>,
+  ) {
+    const candidate = proposeProfileUpdate(
+      proposal.field,
+      proposal.value,
+      proposal.explanation,
+    );
+    const result = await confirmProfileUpdate(candidate, true);
+    if (result.error) {
+      setProposalErrors((current) => ({ ...current, [messageId]: true }));
+      return;
+    }
+    setProposalErrors((current) => ({ ...current, [messageId]: false }));
+    resolveProfileProposal(messageId, "saved");
+  }
+
+  function dismissProposal(
+    messageId: string,
+    proposal: NonNullable<(typeof messages)[number]["profileProposal"]>,
+  ) {
+    const candidate = proposeProfileUpdate(
+      proposal.field,
+      proposal.value,
+      proposal.explanation,
+    );
+    void confirmProfileUpdate(candidate, false);
+    setProposalErrors((current) => ({ ...current, [messageId]: false }));
+    resolveProfileProposal(messageId, "dismissed");
   }
 
   function askAboutIdentification() {
@@ -169,6 +215,57 @@ export function AssistantTab() {
                   : t("assistant.source.instant")}
               </div>
             )}
+            {message.profileProposal ? (
+              <Surface variant="elevated" padding="md" bordered className="ml-8 stack-2">
+                <p className="text-sm font-semibold">{t("assistant.profileProposal.title")}</p>
+                <p className="text-sm">
+                  <span className="font-medium">
+                    {t(
+                      message.profileProposal.field === "display_name"
+                        ? "profile.name"
+                        : message.profileProposal.field === "handle"
+                          ? "profile.handle"
+                          : "profile.locale",
+                    )}
+                    :
+                  </span>{" "}
+                  {message.profileProposal.value}
+                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {message.profileProposal.explanation}
+                </p>
+                {proposalErrors[message.id] ? (
+                  <p role="alert" className="text-xs text-destructive">
+                    {t("assistant.profileProposal.error")}
+                  </p>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => void confirmProposal(message.id, message.profileProposal!)}
+                  >
+                    {t("assistant.profileProposal.confirm")}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => dismissProposal(message.id, message.profileProposal!)}
+                  >
+                    {t("assistant.profileProposal.dismiss")}
+                  </Button>
+                </div>
+              </Surface>
+            ) : message.profileProposalStatus ? (
+              <p className="pl-9 text-xs text-muted-foreground" role="status">
+                {t(
+                  message.profileProposalStatus === "saved"
+                    ? "assistant.profileProposal.saved"
+                    : "assistant.profileProposal.dismissed",
+                )}
+              </p>
+            ) : null}
           </div>
         ))}
         {pending && (
