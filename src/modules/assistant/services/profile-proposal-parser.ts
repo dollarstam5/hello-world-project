@@ -23,7 +23,13 @@ function isProfileProposal(value: unknown): value is AssistantProfileProposal {
   }
 
   const normalized = candidate.value.trim();
-  if (!normalized || normalized.length > (candidate.field === "display_name" ? 40 : 80)) {
+  if (
+    !normalized ||
+    normalized.length > (candidate.field === "display_name" ? 40 : 80) ||
+    /[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}/i.test(normalized) ||
+    /https?:\\/\\//i.test(normalized) ||
+    /\\+?\\d[\\d\\s().-]{7,}\\d/.test(normalized)
+  ) {
     return false;
   }
   if (candidate.field === "locale" && normalized !== "fr" && normalized !== "en") {
