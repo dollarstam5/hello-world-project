@@ -37,7 +37,6 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
     display_name: string;
     handle: string | null;
     bio: string;
-    locale: string;
   } | null>(null);
   const [accessCheckFailed, setAccessCheckFailed] = useState(false);
   const areaLabel =
