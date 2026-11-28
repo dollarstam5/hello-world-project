@@ -2,55 +2,64 @@
 
 ## Principe directeur
 
-Chaque moteur Vitalis possède ses propres réglages de visibilité. Le profil global ne constitue pas une autorisation générale de tout montrer : chaque moteur ne reçoit et ne présente que les informations nécessaires à son usage, selon les choix explicites de l'utilisateur.
+La visibilité n'est pas un réglage public global du profil. Elle est définie par moteur et par contexte. Une autorisation donnée dans un moteur ne vaut jamais autorisation dans un autre.
 
-Les réglages d'un moteur ne doivent pas modifier ceux d'un autre. Une autorisation donnée dans En direct ne vaut donc pas autorisation dans Flash, Scan ou Radar.
+Le seul contrôle de présence dans les recherches de proximité est celui d'**En direct**, dans la page **En direct**, via l'icône en forme d'œil. Flash, Scan, Radar, la veille et l'assistant ne dépendent pas de ce réglage.
 
-## Contrôle par l'utilisateur
+## En direct — présence de proximité
 
-- Présenter les choix sous forme de cases à cocher, interrupteurs ou contrôles simples équivalents.
-- Expliquer en langage naturel ce que chaque choix rend visible, à qui et dans quel périmètre.
-- Appliquer le principe du refus par défaut : une information non autorisée reste privée.
-- Distinguer la visibilité d'une publication, la découverte de son auteur et l'accès au profil complet.
-- Lorsqu'une publication possède ses propres réglages, ceux-ci s'appliquent à cette publication sans élargir les autorisations générales du profil.
-- Une modification des réglages doit être vérifiée côté serveur ; masquer une information uniquement dans l'interface ne constitue pas une protection.
+- L'utilisateur active ou désactive lui-même sa présence depuis l'icône œil de la page En direct.
+- Ce contrôle détermine uniquement si sa présence est publiée et découverte dans les recherches de proximité d'En direct.
+- L'activation/désactivation est indépendante de la complétion du profil et des autorisations des autres moteurs.
+- Les données minimales de présence sont définies par le contrat En direct : nom, photo/avatar autorisé et description contextuelle de présence.
+- La description de présence ne remplace jamais la biographie générale du compte.
+- La consultation du profil complet depuis En direct est une permission distincte, facultative et désactivée par défaut. Elle ne découle pas du fait d'être visible dans les recherches de proximité.
 
-## Projection de profil propre à En direct
+La fiche détaillée est [En direct — périmètre du profil et visibilité](./reel/instant-profile-visibility.md).
 
-En direct expose par défaut uniquement le **nom**, la **photo/avatar** et la **description de présence** définie pour ce moteur. Cette description est contextuelle et ne remplace pas la biographie générale du compte.
+## Flash, Scan et Radar — aperçu et demande d'accès
 
-La consultation du profil complet depuis En direct est un choix distinct, propre à ce moteur, désactivé par défaut et activé uniquement par consentement explicite dans ses paramètres. Le retrait de ce consentement doit être appliqué côté serveur/API et aux consultations suivantes ; il ne doit pas ouvrir l'accès dans Flash, Scan ou Radar. Les fiches rapides restent limitées aux trois champs minimaux, même lorsqu'un accès distinct au profil complet est autorisé.
+Ces moteurs ne lisent pas et ne modifient pas le réglage de présence d'En direct.
 
-La fiche canonique détaillée de cette règle est [En direct — périmètre du profil et visibilité](./reel/instant-profile-visibility.md).
+Dans chacun de ces moteurs :
+- l'utilisateur peut consulter l'aperçu limité du profil de l'auteur associé à une annonce, un scan ou un élément Radar ;
+- l'aperçu ne vaut pas accès au profil complet ;
+- une action distincte permet de demander à l'auteur l'autorisation de consulter son profil complet ;
+- l'accès complet reste fermé tant que l'auteur n'a pas donné son accord explicite ;
+- l'autorisation est propre au moteur et ne se propage pas aux deux autres ;
+- le refus, l'absence de réponse ou le retrait d'autorisation ne doivent jamais être contournés par l'interface ou une donnée mise en cache ;
+- le serveur/API doit contrôler l'autorisation à chaque lecture du profil complet.
 
-## Fiche publique globale du profil — V1
+Les champs exacts de l'aperçu minimal et du profil complet restent définis par le contrat de chaque moteur. Aucun moteur ne doit exposer par défaut des champs privés simplement parce qu'il connaît l'auteur du contenu.
 
-La fiche publique globale est un choix distinct et facultatif, privé par défaut. Lorsqu'elle est activée, sa projection V1 expose uniquement l'identifiant public opaque, le nom d'affichage et la biographie rédigée par la personne. Le handle, la langue, l'avatar, l'identifiant Auth, l'UDI, la confiance, les coordonnées, la présence et les métadonnées internes restent exclus de cette projection.
+## Veille et assistant
 
-La lecture publique utilise un client anonyme dédié et une politique RLS réservée à `anon`. Les privilèges SQL limitent aussi les colonnes lisibles ; l'interface seule n'est jamais considérée comme une barrière de sécurité. La désactivation retire la fiche des lectures anonymes suivantes. Un trigger de base de données révoque également la visibilité si le compte est suspendu, supprimé logiquement ou si le nom d'affichage est effacé.
+- La veille n'utilise pas le réglage de présence d'En direct.
+- L'assistant Vita fonctionne indépendamment de la visibilité de proximité.
+- Vita et les services peuvent proposer à l'utilisateur de compléter son profil, mais toute écriture nécessite la présentation explicite du champ et de la valeur, puis une confirmation.
+- Refuser une proposition ne modifie aucune donnée et ne limite aucune fonctionnalité.
 
-Cette autorisation ne donne aucun accès supplémentaire à Flash, Scan, En direct ou Radar. Les réglages et consentements de chaque moteur restent autonomes et doivent être vérifiés par leurs propres API/RLS.
+## Profil facultatif
+
+Le profil peut rester incomplet. Aucun moteur ni fonctionnalité Vitalis ne doit exiger un nom, une biographie, une photo, un handle ou un score de complétion pour être accessible. Une donnée absente reste absente ; elle ne doit jamais être inventée.
 
 ## Périmètres à distinguer
 
-1. **Informations publiques de profil** : éléments que l'utilisateur a explicitement autorisés pour un moteur ou un contexte.
-2. **Public cible** : personnes auxquelles le contenu est destiné selon les critères choisis par son auteur.
-3. **Zone de découverte** : périmètre géographique ou contextuel dans lequel le contenu ou son auteur peut être découvert.
-4. **Découverte de l'expéditeur** : possibilité de découvrir qui a publié, sans pour autant ouvrir son profil complet.
-5. **Profil complet** : consultation distincte, qui nécessite une autorisation explicite et propre au moteur.
+1. **Présence de proximité** : possibilité d'être découvert dans les recherches En direct.
+2. **Aperçu d'auteur** : projection minimale visible dans le contexte d'une annonce, d'un scan ou d'un élément Radar.
+3. **Demande d'accès** : demande adressée à l'auteur pour consulter son profil complet.
+4. **Autorisation de profil complet** : permission explicite, révocable et limitée au moteur concerné.
+5. **Visibilité d'un contenu** : règles propres à l'annonce, au scan ou à l'élément Radar ; elles ne donnent pas automatiquement accès au profil de son auteur.
 
 Le public cible et la zone de découverte déterminent où et par qui un contenu peut être découvert ; ils ne donnent jamais, à eux seuls, accès à des données privées.
 
-## Interface de réglage
-
-Privilégier des cases à cocher et des choix courts, compréhensibles et réversibles. Ne pas imposer un long formulaire. Les options exactes sont définies dans la fiche de chaque moteur et ne doivent pas être inventées avant validation produit.
-
 ## Exigences techniques et tests
 
-- Appliquer les règles de visibilité à la lecture des données, dans les API et politiques d'accès, pas seulement dans les composants UI.
-- Vérifier les accès membre/invité et les accès depuis un autre compte.
-- Tester les combinaisons autorisé/non autorisé, public cible/hors cible et zone autorisée/hors zone.
+- Appliquer les règles à la lecture des données, dans les API et politiques d'accès, pas seulement dans les composants UI.
+- Tester séparément les permissions En direct, Flash, Scan et Radar.
+- Vérifier qu'une autorisation accordée dans un moteur ne donne aucun droit dans un autre.
+- Tester les états demande en attente, acceptée, refusée et révoquée.
+- Vérifier l'invalidation des données mises en cache après retrait d'autorisation.
+- Vérifier les parcours membre et invité.
 - Ne jamais exposer d'identifiants temporaires ou de champs privés dans les réponses réseau.
 - Documenter séparément les décisions validées, les questions ouvertes et les fonctions réellement déployées.
-
-Ce document définit le principe transversal ; les contrats spécifiques des moteurs restent prioritaires pour leurs propres fonctionnalités.
