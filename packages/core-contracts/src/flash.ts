@@ -47,8 +47,8 @@ export type FlashUrgency = (typeof FLASH_URGENCIES)[number];
 import type { PublicProfilePreview } from "./profile-preview";
 
 /**
- * The public shape of a Flash. Author details are omitted unless the person
- * has explicitly enabled the small public profile projection. Coordinates
+ * The public shape of a Flash. A limited author preview may accompany content
+ * the viewer can access; it is independent of En direct presence. Coordinates
  * and private account data always stay on the backend.
  */
 
