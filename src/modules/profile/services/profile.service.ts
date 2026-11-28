@@ -25,6 +25,7 @@ export type ProfileUpdateProposal = {
   field: EditableProfileField;
   value: string | null;
   source: "assistant" | "service";
+  ownerId: string;
   explanation: string;
 };
 
@@ -39,7 +40,11 @@ export type ProfileProposalResult = {
  * advance a UDI level.
  */
 export function createProfileService(repository: ProfileRepository) {
-  const updateProfileField = (field: EditableProfileField, value: string | null) => {
+  const updateProfileField = (
+    field: EditableProfileField,
+    value: string | null,
+    expectedUserId?: string,
+  ) => {
     const normalizedValue = typeof value === "string" ? value.trim() : null;
 
     // An empty display name is a valid, incomplete profile state.
@@ -47,7 +52,7 @@ export function createProfileService(repository: ProfileRepository) {
       if ((normalizedValue ?? "").length > 40) {
         return Promise.resolve({ error: new Error("profile.nameTooLong") });
       }
-      return repository.updateProfileField(field, normalizedValue ?? "");
+      return repository.updateProfileField(field, normalizedValue ?? "", expectedUserId);
     }
 
     if (field === "handle" && normalizedValue && normalizedValue.length > 80) {
@@ -58,7 +63,7 @@ export function createProfileService(repository: ProfileRepository) {
       return Promise.resolve({ error: new Error("profile.localeInvalid") });
     }
 
-    return repository.updateProfileField(field, normalizedValue);
+    return repository.updateProfileField(field, normalizedValue, expectedUserId);
   };
 
   return {
@@ -83,12 +88,14 @@ export function createProfileService(repository: ProfileRepository) {
       field: EditableProfileField,
       value: string | null,
       explanation: string,
+      ownerId: string,
       source: "assistant" | "service" = "assistant",
     ): ProfileUpdateProposal {
       return {
         field,
         value: typeof value === "string" ? value.trim() : null,
         source,
+        ownerId,
         explanation: explanation.trim(),
       };
     },
@@ -98,7 +105,11 @@ export function createProfileService(repository: ProfileRepository) {
       confirmed: boolean,
     ): Promise<ProfileProposalResult> {
       if (!confirmed) return { applied: false, error: null };
-      const result = await updateProfileField(proposal.field, proposal.value);
+      const result = await updateProfileField(
+        proposal.field,
+        proposal.value,
+        proposal.ownerId,
+      );
       return { applied: !result.error, error: result.error };
     },
   };
