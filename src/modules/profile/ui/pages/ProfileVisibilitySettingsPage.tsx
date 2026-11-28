@@ -11,6 +11,7 @@ export function ProfileVisibilitySettingsPage() {
   const { loadCurrentProfile, updateProfileVisibility } = useProfileService();
   const [userId, setUserId] = useState<string | null>(null);
   const [enabled, setEnabled] = useState(false);
+  const [publicProfileId, setPublicProfileId] = useState<string | null>(null);
   const [hasDisplayName, setHasDisplayName] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -24,6 +25,7 @@ export function ProfileVisibilitySettingsPage() {
         if (!active) return;
         setUserId(result.userId);
         setEnabled(result.profile?.public_profile_enabled ?? false);
+        setPublicProfileId(result.profile?.public_profile_id ?? null);
         setHasDisplayName(Boolean(result.profile?.display_name.trim()));
         if (result.error) setError("profile.error");
       })
@@ -104,6 +106,13 @@ export function ProfileVisibilitySettingsPage() {
             <Button asChild variant="outline">
               <Link to="/espace/apercu">{t("profile.visibility.preview")}</Link>
             </Button>
+            {enabled && publicProfileId ? (
+              <Button asChild variant="outline">
+                <Link to="/profil/$publicProfileId" params={{ publicProfileId }}>
+                  {t("profile.visibility.openPublic")}
+                </Link>
+              </Button>
+            ) : null}
           </Surface>
           <Surface variant="sunken" padding="md" bordered className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
