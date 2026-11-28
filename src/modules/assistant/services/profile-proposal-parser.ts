@@ -24,9 +24,11 @@ function isProfileProposal(value: unknown): value is AssistantProfileProposal {
   }
 
   const normalized = candidate.value.trim();
+  const maxLength =
+    candidate.field === "display_name" ? 40 : candidate.field === "bio" ? 500 : 80;
   if (
     !normalized ||
-    normalized.length > (candidate.field === "display_name" ? 40 : candidate.field === "bio" ? 500 : 80) ||
+    normalized.length > maxLength ||
     /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(normalized) ||
     /https?:\/\//i.test(normalized) ||
     /\+?\d[\d\s().-]{7,}\d/.test(normalized)
