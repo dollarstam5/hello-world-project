@@ -1,9 +1,7 @@
 export type {
   ProfileRecord,
-  PublicProfilePreviewRecord,
   EditableProfileField,
   ProfileLoadResult,
-  PublicProfilePreviewLoadResult,
   ProfileMutationResult,
   ProfileRepository,
   IdentityProgressRecord,
