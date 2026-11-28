@@ -9,7 +9,7 @@ import { UpdateBanner } from "@/platform/pwa";
 import { useResponsive } from "@/platform/device";
 import { useAssistantPreferences } from "@/lib/app/assistant-preferences";
 import { AssistantNoticeLayer } from "@/components/experience/AssistantNoticeLayer";
-import { useOnboarding } from "@/lib/experience/onboarding";
+import { useOnboarding } from "@/modules/onboarding";
 import { SyncEngineLoader } from "@/components/app/SyncEngineLoader";
 import { CommunicationRuntimeProvider } from "@/lib/communication/CommunicationRuntimeProvider";
 import { useAuth } from "@/modules/auth";
