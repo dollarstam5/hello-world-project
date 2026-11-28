@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(10);
+SELECT plan(11);
 
 SELECT has_table(
   'public', 'profile_access_requests',
@@ -31,6 +31,15 @@ SELECT ok(
     'EXECUTE'
   ),
   'only authenticated members can create requests through the opaque profile reference RPC'
+);
+
+SELECT ok(
+  NOT has_table_privilege(
+    'authenticated',
+    'public.profile_access_requests',
+    'INSERT'
+  ),
+  'requests cannot bypass the opaque-reference RPC with direct table inserts'
 );
 
 SELECT ok(EXISTS (
