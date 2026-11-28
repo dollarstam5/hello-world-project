@@ -173,8 +173,7 @@ CREATE OR REPLACE FUNCTION public.get_engine_profile_full(
 RETURNS TABLE (
   display_name TEXT,
   handle TEXT,
-  bio TEXT,
-  locale TEXT
+  bio TEXT
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -211,8 +210,7 @@ BEGIN
   SELECT
     profile.display_name,
     profile.handle,
-    profile.bio,
-    profile.locale
+    profile.bio
   FROM public.profiles AS profile
   WHERE profile.id = v_owner_id
     AND profile.status = 'active'
