@@ -5,7 +5,6 @@ export type EngineFullProfile = {
   display_name: string;
   handle: string | null;
   bio: string;
-  locale: string;
 };
 
 export type ProfileAccessRequest = {
