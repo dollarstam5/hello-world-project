@@ -179,7 +179,7 @@ describe("Vita profile proposal output", () => {
 
     expect(
       isProposalGroundedInUserMessages(proposal, [
-        { role: "assistant", content: "Souhaitez-vous ajouter une courte biographie à votre profil ?" },
+        { role: "assistant", content: "Souhaitez-vous ajouter une biographie ?" },
         { role: "user", content: "J'aime transmettre mes connaissances." },
       ]),
     ).toBe(true);
@@ -188,7 +188,7 @@ describe("Vita profile proposal output", () => {
   it("rejects a biography inferred from unrelated conversation", () => {
     const proposal = {
       field: "bio" as const,
-      value: "Awa est une personne généreuse.",
+      value: "J'aide parfois mes voisins.",
       explanation: "Inferred from the conversation.",
     };
 
