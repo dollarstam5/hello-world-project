@@ -8,3 +8,4 @@ export * from "./data";
 export { useFlashFeed } from "./hooks/useFlashFeed";
 export type { FlashFeedSource } from "./hooks/useFlashFeed";
 export { FlashFeed } from "./ui/FlashFeed";
+export { FlashExperienceScreen } from "./ui/FlashExperienceScreen";
