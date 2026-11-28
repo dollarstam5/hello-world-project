@@ -14,7 +14,8 @@ function isProfileProposal(value: unknown): value is AssistantProfileProposal {
   if (
     candidate.field !== "display_name" &&
     candidate.field !== "handle" &&
-    candidate.field !== "locale"
+    candidate.field !== "locale" &&
+    candidate.field !== "bio"
   ) {
     return false;
   }
@@ -25,7 +26,7 @@ function isProfileProposal(value: unknown): value is AssistantProfileProposal {
   const normalized = candidate.value.trim();
   if (
     !normalized ||
-    normalized.length > (candidate.field === "display_name" ? 40 : 80) ||
+    normalized.length > (candidate.field === "display_name" ? 40 : candidate.field === "bio" ? 500 : 80) ||
     /[\w.+-]+@[\w.-]+\.[a-z]{2,}/i.test(normalized) ||
     /https?:\/\//i.test(normalized) ||
     /\+?\d[\d\s().-]{7,}\d/.test(normalized)
@@ -115,18 +116,29 @@ export function isProposalGroundedInUserMessages(
             "username",
             "nom d'utilisateur",
           ].some((term) => previousAssistantText.includes(term))
-        : [
-            "langue",
-            "language",
-            "parler en",
-            "speak in",
-            "respond in",
-            "répondre en",
-            "en anglais",
-            "en français",
-            "in english",
-            "in french",
-          ].some((term) => previousAssistantText.includes(term));
+        : proposal.field === "bio"
+          ? [
+              "biographie",
+              "présentation",
+              "à propos de moi",
+              "parlez-moi de vous",
+              "about me",
+              "my bio",
+              "biography",
+              "introduce yourself",
+            ].some((term) => previousAssistantText.includes(term))
+          : [
+              "langue",
+              "language",
+              "parler en",
+              "speak in",
+              "respond in",
+              "répondre en",
+              "en anglais",
+              "en français",
+              "in english",
+              "in french",
+            ].some((term) => previousAssistantText.includes(term));
 
   if (proposal.field === "display_name") {
     return (
@@ -142,6 +154,20 @@ export function isProposalGroundedInUserMessages(
         "i'm called",
         "go by",
         "prefer to be called",
+      ].some((term) => userText.includes(term))
+    );
+  }
+
+  if (proposal.field === "bio") {
+    return (
+      assistantAskedForField ||
+      [
+        "ma biographie",
+        "ma présentation",
+        "à propos de moi",
+        "my biography",
+        "my bio",
+        "about me",
       ].some((term) => userText.includes(term))
     );
   }
