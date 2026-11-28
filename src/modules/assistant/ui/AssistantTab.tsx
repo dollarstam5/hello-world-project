@@ -260,7 +260,8 @@ export function AssistantTab() {
                 onDismiss={() =>
                   dismissProposal(message.id, message.profileProposal!)
                 }
-              />            ) : message.profileProposalStatus ? (
+              />
+            ) : message.profileProposalStatus ? (
               <p className="pl-9 text-xs text-muted-foreground" role="status">
                 {t(
                   message.profileProposalStatus === "saved"
