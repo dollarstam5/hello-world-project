@@ -64,6 +64,24 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
     }
   }
 
+  async function checkFullProfileAccess() {
+    if (origin !== "real" || checkingAccess) return;
+    setCheckingAccess(true);
+    setAccessCheckFailed(false);
+    try {
+      const result = await loadFullProfile(profile.profileRef, engine);
+      if (result.error) {
+        setAccessCheckFailed(true);
+      } else {
+        setFullProfile(result.profile);
+      }
+    } catch {
+      setAccessCheckFailed(true);
+    } finally {
+      setCheckingAccess(false);
+    }
+  }
+
   return (
     <>
       <button
