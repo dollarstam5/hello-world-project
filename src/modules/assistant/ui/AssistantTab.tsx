@@ -63,7 +63,9 @@ export function AssistantTab() {
   }
 
   function askAboutIdentification() {
-    const current = identification ? t(identityLabels[identification.currentLevel]) : t("assistant.identity.notAvailable");
+    const current = identification
+      ? t(identityLabels[identification.currentLevel])
+      : t("assistant.identity.notAvailable");
     const next = identification?.nextStep
       ? t(identityLabels[identification.nextStep])
       : identification
@@ -126,7 +128,12 @@ export function AssistantTab() {
           </p>
         ) : null}
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" size="sm" onClick={askAboutIdentification} disabled={pending || streaming}>
+          <Button
+            type="button"
+            size="sm"
+            onClick={askAboutIdentification}
+            disabled={pending || streaming}
+          >
             {t("assistant.identity.ask")}
           </Button>
           <Button asChild size="sm" variant="outline">
