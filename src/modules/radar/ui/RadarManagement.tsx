@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Pencil, X } from "lucide-react";
 import type { RadarRadiusKm, RadarRecord } from "@eco/core-contracts";
-import type { MessageKey } from "@/lib/i18n/messages";
+import type { MessageKey } from "@/platform/internationalization/messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,7 +17,7 @@ import { Indicator } from "@/shared/components/Indicator";
 import { RadarDraftForm } from "./RadarDraftForm";
 import { Surface } from "@/shared/components/Surface";
 import { useAuth } from "@/modules/auth/model/useAuth";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 import { formatCommunicationMessage } from "@/lib/communication/format";
 import { useCommunicationRuntime } from "@/lib/communication/CommunicationRuntimeProvider";
 import { publishRadarCommunicationEvent } from "../communication-events";
