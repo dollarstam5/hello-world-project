@@ -43,6 +43,7 @@ export function ProfileFieldRow({
               value={draft}
               onChange={(event) => onDraftChange(event.target.value)}
               className="h-11 min-w-0"
+              maxLength={field === "display_name" ? 40 : 80}
               aria-label={label}
             />
             <Button
