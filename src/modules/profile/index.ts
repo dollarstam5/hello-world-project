@@ -20,5 +20,6 @@ export type {
 export { useProfileService } from "./application/ProfileServiceContext";
 
 export { ProfileManagementPage } from "./ui/pages/ProfileManagementPage";
+export { ProfileUpdateProposalCard } from "./ui/components/ProfileUpdateProposalCard";
 export { ProfileVisibilitySettingsPage } from "./ui/pages/ProfileVisibilitySettingsPage";
 export { PublicProfilePreviewPage } from "./ui/pages/PublicProfilePreviewPage";
