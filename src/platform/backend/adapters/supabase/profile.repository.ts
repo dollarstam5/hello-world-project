@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type {
   EditableProfileField,
+  IdentityProgressRecord,
   ProfileRecord,
   ProfileRepository,
 } from "@/shared/types/profile";
@@ -10,31 +11,49 @@ export const supabaseProfileRepository = {
   async loadCurrentProfile() {
     const { data: authData, error: authError } = await supabase.auth.getUser();
 
-    // Supabase reports a missing session as an AuthSessionMissingError. That is
-    // a normal signed-out state, not a profile-loading failure.
+    // A missing session is a normal signed-out state, not a profile-loading failure.
     if (!authData.user) {
       const isSignedOut = !authError || authError.name === "AuthSessionMissingError";
       return {
         userId: null,
         profile: null,
+        identity: null,
+        identityError: null,
         error: isSignedOut ? null : authError,
       };
     }
 
     if (authError) {
-      return { userId: authData.user.id, profile: null, error: authError };
+      return {
+        userId: authData.user.id,
+        profile: null,
+        identity: null,
+        identityError: null,
+        error: authError,
+      };
     }
 
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("display_name,handle")
-      .eq("id", authData.user.id)
-      .maybeSingle();
+    const [profileResult, identityResult] = await Promise.all([
+      supabase
+        .from("profiles")
+        .select("display_name,handle,locale")
+        .eq("id", authData.user.id)
+        .maybeSingle(),
+      // UDI is server-managed. The authenticated member has read-only access
+      // to their own row under the existing RLS policy.
+      supabase
+        .from("udi")
+        .select("level,verified_at")
+        .eq("user_id", authData.user.id)
+        .maybeSingle(),
+    ]);
 
     return {
       userId: authData.user.id,
-      profile: data as ProfileRecord | null,
-      error,
+      profile: profileResult.data as ProfileRecord | null,
+      identity: identityResult.data as IdentityProgressRecord | null,
+      identityError: identityResult.error,
+      error: profileResult.error,
     };
   },
 
@@ -52,12 +71,19 @@ export const supabaseProfileRepository = {
             .eq("id", authData.user.id)
             .select("id")
             .maybeSingle()
-        : await supabase
-            .from("profiles")
-            .update({ display_name: value ?? "" })
-            .eq("id", authData.user.id)
-            .select("id")
-            .maybeSingle();
+        : field === "locale"
+          ? await supabase
+              .from("profiles")
+              .update({ locale: value ?? "fr" })
+              .eq("id", authData.user.id)
+              .select("id")
+              .maybeSingle()
+          : await supabase
+              .from("profiles")
+              .update({ display_name: value ?? "" })
+              .eq("id", authData.user.id)
+              .select("id")
+              .maybeSingle();
 
     return {
       error: result.error ?? (result.data ? null : new Error("Profile update was not applied.")),
