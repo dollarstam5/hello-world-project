@@ -1,2 +1,2 @@
-/** @deprecated Import from the Supabase platform adapter. */
-export { getMyProfileAvatarUrl } from "@/platform/backend/adapters/supabase/profile-avatar.repository";
+/** @deprecated Import from "@/platform/profile/profile-avatar". */
+export { getMyProfileAvatarUrl } from "@/platform/profile/profile-avatar";
