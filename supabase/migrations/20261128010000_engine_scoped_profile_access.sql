@@ -82,7 +82,7 @@ BEGIN
   END IF;
 
   NEW.updated_at := now();
-  NEW.responded_at := CASE WHEN NEW.status = 'revoked' THEN now() ELSE now() END;
+  NEW.responded_at := now();
   RETURN NEW;
 END;
 $$;
@@ -139,7 +139,9 @@ BEGIN
     profile.bio,
     profile.locale
   FROM public.profiles AS profile
-  WHERE profile.id = p_profile_owner_id;
+  WHERE profile.id = p_profile_owner_id
+    AND profile.status = 'active'
+    AND profile.deleted_at IS NULL;
 END;
 $$;
 
