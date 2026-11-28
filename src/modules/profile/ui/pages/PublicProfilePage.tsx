@@ -40,14 +40,20 @@ export function PublicProfilePage({ publicProfileId }: { publicProfileId: string
         <p className="text-subtitle">{t("profile.preview.publicDescription")}</p>
       </header>
       {loading ? (
-        <p role="status" className="text-sm text-muted-foreground">{t("app.loading")}</p>
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("app.loading")}
+        </p>
       ) : failed ? (
-        <p role="alert" className="text-sm text-destructive">{t("profile.error")}</p>
+        <p role="alert" className="text-sm text-destructive">
+          {t("profile.error")}
+        </p>
       ) : profile ? (
         <Surface variant="elevated" padding="lg" bordered className="stack-3">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
-              <AvatarFallback><UserRound className="h-5 w-5" aria-hidden /></AvatarFallback>
+              <AvatarFallback>
+                <UserRound className="h-5 w-5" aria-hidden />
+              </AvatarFallback>
             </Avatar>
             <h2 className="font-semibold">{profile.display_name}</h2>
           </div>
@@ -62,7 +68,9 @@ export function PublicProfilePage({ publicProfileId }: { publicProfileId: string
         <Surface variant="sunken" padding="lg" bordered className="stack-3">
           <EyeOff className="h-5 w-5 text-muted-foreground" aria-hidden />
           <h2 className="font-semibold">{t("profile.preview.notFound.title")}</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t("profile.preview.notFound.desc")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t("profile.preview.notFound.desc")}
+          </p>
         </Surface>
       )}
     </main>
