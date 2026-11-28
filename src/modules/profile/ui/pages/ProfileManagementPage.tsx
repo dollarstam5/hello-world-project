@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ProfileFieldRow } from "./ProfileFieldRow";
-import { supabase } from "@/integrations/supabase/client";
+import { loadCurrentProfile, updateProfileField, type ProfileRecord } from "@/modules/profile/services/profile.service";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -44,27 +44,15 @@ export function ProfileManagementPage() {
     async function loadProfile() {
       setLoading(true);
       try {
-        const { data: authData, error: authError } = await supabase.auth.getUser();
+        const result = await loadCurrentProfile();
         if (!active) return;
 
-        if (authError || !authData.user) {
-          setUserId(null);
-          return;
-        }
-
-        setUserId(authData.user.id);
-        const { data, error: profileError } = await supabase
-          .from("profiles")
-          .select("display_name,handle")
-          .eq("id", authData.user.id)
-          .maybeSingle();
-
-        if (!active) return;
-        if (profileError || !data) {
-          setError("profile.error");
+        setUserId(result.userId);
+        if (result.error || !result.profile) {
+          if (result.userId) setError("profile.error");
         } else {
-          setProfile(data);
-          setIdentityName(data.display_name || undefined, authData.user.id);
+          setProfile(result.profile);
+          setIdentityName(result.profile.display_name || undefined, result.userId);
         }
       } catch {
         if (active) setError("profile.error");
@@ -101,10 +89,11 @@ export function ProfileManagementPage() {
     const update = field === "handle" ? { handle: value || null } : { display_name: value };
 
     try {
-      const { error: updateError } = await supabase
-        .from("profiles")
-        .update(update)
-        .eq("id", userId);
+      const { error: updateError } = await updateProfileField(
+        userId,
+        field,
+        field === "handle" ? (value || null) : value,
+      );
 
       if (updateError) {
         setError("profile.error");
@@ -131,10 +120,7 @@ export function ProfileManagementPage() {
     setSaving(true);
     setError("");
     try {
-      const { error: updateError } = await supabase
-        .from("profiles")
-        .update({ handle: null })
-        .eq("id", userId);
+      const { error: updateError } = await updateProfileField(userId, "handle", null);
 
       if (updateError) {
         setError("profile.error");
