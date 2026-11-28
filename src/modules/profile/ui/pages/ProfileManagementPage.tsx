@@ -85,7 +85,6 @@ export function ProfileManagementPage() {
     setError("");
     try {
       const { error: updateError } = await updateProfileField(
-        userId,
         field,
         field === "handle" ? value || null : value,
       );
@@ -115,7 +114,7 @@ export function ProfileManagementPage() {
     setSaving(true);
     setError("");
     try {
-      const { error: updateError } = await updateProfileField(userId, "handle", null);
+      const { error: updateError } = await updateProfileField("handle", null);
 
       if (updateError) {
         setError("profile.error");
