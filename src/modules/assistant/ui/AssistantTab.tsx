@@ -5,6 +5,8 @@ import { AIBubble } from "@/components/app/AIBubble";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Surface } from "@/shared/components/Surface";
+import { useAuth } from "@/modules/auth";
+import { useIdentity } from "@/modules/profile/model/identity";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
 import type { UdiLevel } from "@/modules/profile/model/profile";
@@ -20,7 +22,9 @@ const identityLabels: Record<UdiLevel, MessageKey> = {
 };
 
 export function AssistantTab() {
-  const { t } = useI18n();
+  const { t, setLocale } = useI18n();
+  const { user } = useAuth();
+  const setIdentityName = useIdentity((state) => state.setDisplayName);
   const [question, setQuestion] = useState("");
   const {
     signedIn,
@@ -85,13 +89,23 @@ export function AssistantTab() {
       proposal.value,
       proposal.explanation,
     );
-    const result = await confirmProfileUpdate(candidate, true);
-    if (result.error) {
+    try {
+      const result = await confirmProfileUpdate(candidate, true);
+      if (result.error) {
+        setProposalErrors((current) => ({ ...current, [messageId]: true }));
+        return;
+      }
+      if (proposal.field === "locale" && (proposal.value === "fr" || proposal.value === "en")) {
+        setLocale(proposal.value);
+      }
+      if (proposal.field === "display_name" && user?.id) {
+        setIdentityName(proposal.value || undefined, user.id);
+      }
+      setProposalErrors((current) => ({ ...current, [messageId]: false }));
+      resolveProfileProposal(messageId, "saved");
+    } catch {
       setProposalErrors((current) => ({ ...current, [messageId]: true }));
-      return;
     }
-    setProposalErrors((current) => ({ ...current, [messageId]: false }));
-    resolveProfileProposal(messageId, "saved");
   }
 
   function dismissProposal(
