@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Trash2 } from "lucide-react";
+import { Check, Globe2, Trash2 } from "lucide-react";
 import { Surface } from "@/shared/components/Surface";
 import {
   AlertDialog,
@@ -14,18 +14,29 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ProfileFieldRow } from "./ProfileFieldRow";
-import type { ProfileRecord } from "@/modules/profile/model/profile";
+import type { ProfileRecord, UdiLevel } from "@/modules/profile/model/profile";
+import type { IdentificationGuidance } from "@/modules/profile/services/profile.service";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
 
 type EditableField = "display_name" | "handle";
+const identityLevels: UdiLevel[] = ["guest", "identified", "verified", "trusted"];
+const identityLabels: Record<UdiLevel, MessageKey> = {
+  guest: "identity.guest",
+  identified: "identity.identified",
+  verified: "identity.verified",
+  trusted: "identity.trusted",
+};
+
 export function ProfileManagementPage() {
-  const { t } = useI18n();
+  const { t, locale, setLocale } = useI18n();
   const { loadCurrentProfile, updateProfileField } = useProfileService();
   const setIdentityName = useIdentity((state) => state.setDisplayName);
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
+  const [identification, setIdentification] = useState<IdentificationGuidance | null>(null);
+  const [identityUnavailable, setIdentityUnavailable] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -49,6 +60,8 @@ export function ProfileManagementPage() {
         if (!active) return;
 
         setUserId(result.userId);
+        setIdentification(result.identification);
+        setIdentityUnavailable(Boolean(result.identityError) || !result.identification);
         if (result.error || (result.userId && !result.profile)) {
           setLoadFailed(true);
           setError("profile.error");
@@ -84,11 +97,6 @@ export function ProfileManagementPage() {
     if (!profile || !userId) return;
     const value = draft.trim();
 
-    if (field === "display_name" && !value) {
-      setError("profile.nameRequired");
-      return;
-    }
-
     setSaving(true);
     setError("");
     try {
@@ -104,9 +112,30 @@ export function ProfileManagementPage() {
           setProfile({ ...profile, handle: value || null });
         } else {
           setProfile({ ...profile, display_name: value });
+          setIdentityName(value || undefined, userId);
         }
-        if (field === "display_name") setIdentityName(value, userId);
         setEditing(null);
+        setNotice("profile.saved");
+      }
+    } catch {
+      setError("profile.error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function changeLocale(nextLocale: "fr" | "en") {
+    if (!profile || !userId || profile.locale === nextLocale) return;
+
+    setSaving(true);
+    setError("");
+    try {
+      const { error: updateError } = await updateProfileField("locale", nextLocale);
+      if (updateError) {
+        setError("profile.error");
+      } else {
+        setProfile({ ...profile, locale: nextLocale });
+        setLocale(nextLocale);
         setNotice("profile.saved");
       }
     } catch {
@@ -255,6 +284,81 @@ export function ProfileManagementPage() {
                 </Button>
               ) : null}
             </div>
+          </div>
+        </Surface>
+      </section>
+
+      <section className="stack-3">
+        <h2 className="text-base font-semibold">{t("profile.identity")}</h2>
+        <Surface variant="sunken" padding="lg" bordered className="stack-3">
+          {identification ? (
+            <>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm text-muted-foreground">{t("profile.identity.current")}</p>
+                <span className="rounded-full border border-border-soft px-3 py-1 text-sm font-medium">
+                  {t(identityLabels[identification.currentLevel])}
+                </span>
+              </div>
+              <ol aria-label={t("profile.identity.progress")} className="grid grid-cols-4 gap-2">
+                {identityLevels.map((level) => {
+                  const current = identityLevels.indexOf(identification.currentLevel);
+                  const reached = identityLevels.indexOf(level) <= current;
+                  return (
+                    <li key={level} className="min-w-0 text-center">
+                      <span
+                        className={`mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border ${reached ? "border-primary bg-primary-soft text-primary" : "border-border text-muted-foreground"}`}
+                        aria-current={level === identification.currentLevel ? "step" : undefined}
+                      >
+                        {reached ? <Check className="h-4 w-4" aria-hidden /> : <span className="text-xs">{identityLevels.indexOf(level) + 1}</span>}
+                      </span>
+                      <span className="block break-words text-[11px] leading-tight text-muted-foreground">
+                        {t(identityLabels[level])}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+              {identification.nextStep ? (
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t("profile.identity.next").replace(
+                    "{level}",
+                    t(identityLabels[identification.nextStep]),
+                  )}
+                </p>
+              ) : (
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t("profile.identity.currentComplete")}
+                </p>
+              )}
+            </>
+          ) : (
+            <p role={identityUnavailable ? "status" : undefined} className="text-sm text-muted-foreground">
+              {t("profile.identity.unavailable")}
+            </p>
+          )}
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {t("profile.identity.assistantHint")}
+          </p>
+        </Surface>
+      </section>
+
+      <section className="stack-3">
+        <h2 className="text-base font-semibold">{t("profile.section.preferences")}</h2>
+        <Surface variant="elevated" padding="lg" bordered className="stack-3">
+          <div className="flex items-start gap-3">
+            <Globe2 className="mt-1 h-5 w-5 shrink-0 text-muted-foreground" aria-hidden />
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{t("profile.locale")}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t("profile.localeHint")}</p>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button type="button" variant={(profile.locale || locale) === "fr" ? "default" : "outline"} disabled={saving} onClick={() => void changeLocale("fr")}>
+              Français
+            </Button>
+            <Button type="button" variant={(profile.locale || locale) === "en" ? "default" : "outline"} disabled={saving} onClick={() => void changeLocale("en")}>
+              English
+            </Button>
           </div>
         </Surface>
       </section>
