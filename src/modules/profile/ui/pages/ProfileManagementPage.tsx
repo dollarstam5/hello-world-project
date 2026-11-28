@@ -338,7 +338,11 @@ export function ProfileManagementPage() {
                   return (
                     <li key={level} className="min-w-0 text-center">
                       <span
-                        className={`mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border ${reached ? "border-primary bg-primary-soft text-primary" : "border-border text-muted-foreground"}`}
+                        className={`mx-auto mb-2 flex h-8 w-8 items-center justify-center rounded-full border ${
+                          reached
+                            ? "border-primary bg-primary-soft text-primary"
+                            : "border-border text-muted-foreground"
+                        }`}
                         aria-current={level === identification.currentLevel ? "step" : undefined}
                       >
                         {reached ? (
