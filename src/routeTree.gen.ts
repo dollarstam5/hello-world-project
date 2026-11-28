@@ -191,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/api/sync/push': typeof ApiSyncPushRoute
   '/espace/parametres/application': typeof EspaceParametresApplicationRoute
   '/espace/parametres/profil': typeof EspaceParametresProfilRoute
+  '/profil/$publicProfileId': typeof PublicProfileRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
