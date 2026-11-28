@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(3);
+SELECT plan(4);
 
 SELECT has_column(
   'public', 'profiles', 'bio',
@@ -20,6 +20,16 @@ SELECT ok(
 SELECT has_column(
   'public', 'profiles', 'profile_ref',
   'profiles has a stable opaque reference for engine-scoped author previews'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1
+    FROM pg_constraint
+    WHERE conrelid = 'public.profiles'::regclass
+      AND conname = 'profiles_profile_ref_unique'
+  ),
+  'opaque profile references are unique'
 );
 
 SELECT * FROM finish();
