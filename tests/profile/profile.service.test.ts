@@ -14,7 +14,14 @@ describe("profile application service", () => {
   it("loads the current profile and derives the next UDI step through its repository port", async () => {
     const result = {
       ...emptyLoadResult,
-      profile: { display_name: "Ada", handle: "ada", locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false },
+      profile: {
+        display_name: "Ada",
+        handle: "ada",
+        locale: "fr",
+        bio: "",
+        public_profile_id: "public-1",
+        public_profile_enabled: false,
+      },
       identity: { level: "identified" as const, verified_at: null },
     };
     const repository: ProfileRepository = {
@@ -62,7 +69,14 @@ describe("profile application service", () => {
     const repository: ProfileRepository = {
       loadCurrentProfile: vi.fn().mockResolvedValue({
         ...emptyLoadResult,
-        profile: { display_name: "", handle: null, locale: "fr", bio: "", public_profile_id: "public-1", public_profile_enabled: false },
+        profile: {
+          display_name: "",
+          handle: null,
+          locale: "fr",
+          bio: "",
+          public_profile_id: "public-1",
+          public_profile_enabled: false,
+        },
         identityError: new Error("UDI temporarily unavailable"),
       }),
       updateProfileField: vi.fn().mockResolvedValue({ error: null }),
