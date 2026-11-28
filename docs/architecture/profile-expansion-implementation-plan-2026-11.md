@@ -57,7 +57,7 @@ Le socle de consentement propre à Flash, Scan et Radar est présent :
 - boîte de réception via RPC propriétaire, qui renvoie uniquement le nom d'affichage du demandeur et les métadonnées nécessaires ;
 - décision et révocation via RPC réservées au propriétaire ;
 - transitions de statut contrôlées par trigger ;
-- RPC `get_engine_profile_full` qui vérifie côté serveur l'accord actif et le moteur demandé avant de retourner les champs du profil ;
+- RPC `get_engine_profile_full` qui vérifie côté serveur l'accord actif et le moteur demandé avant de retourner uniquement `display_name`, `handle` et `bio` ; la langue de l'application, l'UDI et les identifiants Auth restent exclus ;
 - service applicatif, dépôt Supabase et provider React raccordés à la composition racine ;
 - aperçu auteur limité attaché aux résultats Flash/Scan visibles ;
 - bouton de demande dans l'aperçu Flash/Scan et boîte de réception propriétaire dans la page Profil.
