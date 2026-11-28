@@ -12,7 +12,6 @@ function makeRepository(): ProfileAccessRepository {
     listOutgoing: vi.fn().mockResolvedValue({ requests: [], error: null }),
     respond: vi.fn().mockResolvedValue({ error: null }),
     revoke: vi.fn().mockResolvedValue({ error: null }),
-    hasApprovedAccess: vi.fn().mockResolvedValue({ allowed: false, error: null }),
     loadFullProfile: vi.fn().mockResolvedValue({ profile: null, error: null }),
   };
 }
@@ -22,16 +21,16 @@ describe("engine-scoped profile access service", () => {
     const repository = makeRepository();
     const service = createProfileAccessService(repository);
 
-    await service.requestAccess("owner-1", "flash");
-    await service.requestAccess("owner-1", "scan");
-    await service.requestAccess("owner-1", "radar");
+    await service.requestAccess("profile-ref-1", "flash");
+    await service.requestAccess("profile-ref-1", "scan");
+    await service.requestAccess("profile-ref-1", "radar");
 
-    expect(repository.requestAccess).toHaveBeenNthCalledWith(1, "owner-1", "flash");
-    expect(repository.requestAccess).toHaveBeenNthCalledWith(2, "owner-1", "scan");
-    expect(repository.requestAccess).toHaveBeenNthCalledWith(3, "owner-1", "radar");
+    expect(repository.requestAccess).toHaveBeenNthCalledWith(1, "profile-ref-1", "flash");
+    expect(repository.requestAccess).toHaveBeenNthCalledWith(2, "profile-ref-1", "scan");
+    expect(repository.requestAccess).toHaveBeenNthCalledWith(3, "profile-ref-1", "radar");
   });
 
-  it("rejects an empty owner before persistence", async () => {
+  it("rejects an empty profile reference before persistence", async () => {
     const repository = makeRepository();
     const service = createProfileAccessService(repository);
 
@@ -66,11 +65,11 @@ describe("engine-scoped profile access service", () => {
     });
     const service = createProfileAccessService(repository);
 
-    await expect(service.loadFullProfile("owner-1", "scan")).resolves.toMatchObject({
+    await expect(service.loadFullProfile("profile-ref-1", "scan")).resolves.toMatchObject({
       profile: { display_name: "Awa" },
       error: null,
     });
-    expect(repository.loadFullProfile).toHaveBeenCalledWith("owner-1", "scan");
+    expect(repository.loadFullProfile).toHaveBeenCalledWith("profile-ref-1", "scan");
   });
 
   it("fails closed for unsupported engines", async () => {
@@ -78,7 +77,7 @@ describe("engine-scoped profile access service", () => {
     const service = createProfileAccessService(repository);
 
     await expect(
-      service.loadFullProfile("owner-1", "reel" as ProfileAccessEngine),
+      service.loadFullProfile("profile-ref-1", "reel" as ProfileAccessEngine),
     ).resolves.toEqual({ profile: null, error: null });
     expect(repository.loadFullProfile).not.toHaveBeenCalled();
   });
