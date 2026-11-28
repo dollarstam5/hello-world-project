@@ -279,3 +279,46 @@ COMMENT ON FUNCTION public.scan_public_flashes_with_author_preview(
   TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER
 ) IS
   'Scan result projection with a minimal author preview attached to visible Flash content; does not consult En direct presence or a global profile visibility flag.';
+
+-- The profile owner needs enough context to make an informed decision.
+-- Expose only the requester's display name and request metadata, never auth IDs
+-- or the requester's full profile.
+CREATE OR REPLACE FUNCTION public.list_incoming_profile_access_requests()
+RETURNS TABLE (
+  id UUID,
+  requester_display_name TEXT,
+  engine TEXT,
+  status TEXT,
+  created_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ,
+  responded_at TIMESTAMPTZ
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+  SELECT
+    access_request.id,
+    COALESCE(NULLIF(BTRIM(requester.display_name), ''), 'Vitalis member'),
+    access_request.engine,
+    access_request.status,
+    access_request.created_at,
+    access_request.updated_at,
+    access_request.responded_at
+  FROM public.profile_access_requests AS access_request
+  LEFT JOIN public.profiles AS requester
+    ON requester.id = access_request.requester_id
+   AND requester.status = 'active'
+   AND requester.deleted_at IS NULL
+  WHERE access_request.profile_owner_id = auth.uid()
+  ORDER BY access_request.created_at DESC
+$$;
+
+REVOKE ALL ON FUNCTION public.list_incoming_profile_access_requests()
+  FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.list_incoming_profile_access_requests()
+  TO authenticated;
+
+COMMENT ON FUNCTION public.list_incoming_profile_access_requests() IS
+  'Lists requests for the authenticated profile owner with only the requester display name and request metadata; never exposes internal account IDs or the full requester profile.';
