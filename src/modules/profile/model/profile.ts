@@ -4,4 +4,6 @@ export type {
   ProfileLoadResult,
   ProfileMutationResult,
   ProfileRepository,
+  IdentityProgressRecord,
+  UdiLevel,
 } from "@/shared/types/profile";
