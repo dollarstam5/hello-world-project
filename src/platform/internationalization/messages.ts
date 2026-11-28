@@ -1065,6 +1065,7 @@ export const messages = {
     "auth.signUpSubtitle":
       "Quelques informations pour commencer. Vous pourrez compléter votre profil ensuite.",
     "auth.displayName": "Nom affiché",
+    "auth.displayNameOptional": "Nom affiché (facultatif)",
     "auth.displayNameRequired": "Saisissez un nom affiché d’au moins deux caractères.",
     "auth.email": "Adresse e-mail",
     "auth.password": "Mot de passe",
@@ -2201,6 +2202,7 @@ export const messages = {
     "auth.signUpSubtitle":
       "Just a few details to get started. You can complete your profile later.",
     "auth.displayName": "Display name",
+    "auth.displayNameOptional": "Display name (optional)",
     "auth.displayNameRequired": "Enter a display name with at least two characters.",
     "auth.email": "Email address",
     "auth.password": "Password",
