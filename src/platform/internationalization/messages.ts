@@ -219,7 +219,7 @@ export const messages = {
       "Enregistrez une recherche privée et retrouvez-la dans votre espace. Les correspondances automatiques ne sont pas encore disponibles.",
     "onboarding.ready.title": "Prêt à faire votre premier pas ?",
     "onboarding.ready.body":
-      "Choisissez un premier espace et prenez vos marques. Vous pourrez revenir aux autres quand vous en aurez besoin.",
+      "Choisissez un premier espace et prenez vos marques. Vous n’avez pas besoin de remplir votre profil pour commencer ; vous pourrez le compléter plus tard, avec Vita ou directement dans votre espace.",
     "onboarding.ready.guest":
       "Vous pouvez découvrir Vitalis sans compte. En direct propose un accès invité ; certaines actions, comme enregistrer un brouillon Flash, demandent un compte.",
     "onboarding.ready.member":
@@ -1370,7 +1370,7 @@ export const messages = {
       "Save a private search and find it in your space. Automatic matching is not available yet.",
     "onboarding.ready.title": "Ready to take your first step?",
     "onboarding.ready.body":
-      "Choose a first space and get comfortable. You can explore the others whenever you need them.",
+      "Choose a first space and get comfortable. You do not need to fill in your profile to get started; you can complete it later with Vita or directly in your personal space.",
     "onboarding.ready.guest":
       "You can explore Vitalis without an account. Live offers guest access; some actions, such as saving a Flash draft, require an account.",
     "onboarding.ready.member":
