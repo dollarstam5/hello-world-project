@@ -1,13 +1,21 @@
 export const PROFILE_DOMAIN = "profile" as const;
 export * from "./model/identity";
 export { createProfileService } from "./services/profile.service";
-export type { ProfileService } from "./services/profile.service";
+export type {
+  ProfileService,
+  IdentificationGuidance,
+  ProfileServiceLoadResult,
+  ProfileUpdateProposal,
+  ProfileProposalResult,
+} from "./services/profile.service";
 export type {
   ProfileRecord,
   EditableProfileField,
   ProfileLoadResult,
   ProfileMutationResult,
   ProfileRepository,
+  IdentityProgressRecord,
+  UdiLevel,
 } from "./model/profile";
 export { useProfileService } from "./application/ProfileServiceContext";
 
