@@ -23,7 +23,7 @@ Les composants Profile ne doivent pas importer le client Supabase. Les services 
 
 Les mutations sont liées à la session authentifiée : le contrat applicatif ne prend plus d'identifiant de compte fourni par l'interface. L'adaptateur relit l'utilisateur authentifié avant chaque écriture, cible uniquement son profil et vérifie qu'une ligne a effectivement été mise à jour. Le service applicatif normalise les espaces et refuse un nom affiché vide, même si un appelant contourne les contrôles de l'interface.
 
-L'aperçu rapide du header utilise maintenant `useProfileService().loadCurrentProfile()` au lieu d'effectuer sa propre requête Supabase. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
+Le header hydrate aussi les initiales depuis `useProfileService().loadCurrentProfile()` dès que la session est disponible ; l'aperçu rapide utilise le même service pour le handle et le détail du profil. Aucun des deux composants ne contacte Supabase directement. L'ancien composant de gestion sous `components/experience` est désormais une façade de compatibilité, et non une seconde implémentation. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
 
 ## Couverture fonctionnelle V1
 
