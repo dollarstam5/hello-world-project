@@ -24,7 +24,9 @@ CREATE INDEX profile_access_requests_owner_inbox_idx
 ALTER TABLE public.profile_access_requests ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.profile_access_requests FROM PUBLIC, anon;
-GRANT SELECT, INSERT ON public.profile_access_requests TO authenticated;
+GRANT SELECT ON public.profile_access_requests TO authenticated;
+GRANT INSERT (requester_id, profile_owner_id, engine)
+  ON public.profile_access_requests TO authenticated;
 GRANT UPDATE (status, updated_at, responded_at)
   ON public.profile_access_requests TO authenticated;
 
