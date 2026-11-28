@@ -148,12 +148,14 @@ describe("profile application service", () => {
       "display_name",
       "  Awa  ",
       "The member explicitly offered this preferred name.",
+      "user-1",
     );
 
     expect(proposal).toEqual({
       field: "display_name",
       value: "Awa",
       source: "assistant",
+      ownerId: "user-1",
       explanation: "The member explicitly offered this preferred name.",
     });
     expect(repository.updateProfileField).not.toHaveBeenCalled();
@@ -168,7 +170,30 @@ describe("profile application service", () => {
       applied: true,
       error: null,
     });
-    expect(repository.updateProfileField).toHaveBeenCalledWith("display_name", "Awa");
+    expect(repository.updateProfileField).toHaveBeenCalledWith("display_name", "Awa", "user-1");
+  });
+
+  it("does not apply a proposal after the authenticated account changes", async () => {
+    const repository: ProfileRepository = {
+      loadCurrentProfile: vi.fn().mockResolvedValue({
+        ...emptyLoadResult,
+        userId: "user-2",
+      }),
+      updateProfileField: vi.fn().mockResolvedValue({ error: null }),
+    };
+    const service = createProfileService(repository);
+    const proposal = service.proposeProfileUpdate(
+      "display_name",
+      "Awa",
+      "Explicitly provided",
+      "user-1",
+    );
+
+    await expect(service.confirmProfileUpdate(proposal, true)).resolves.toMatchObject({
+      applied: false,
+      error: expect.any(Error),
+    });
+    expect(repository.updateProfileField).not.toHaveBeenCalled();
   });
 
   it("supports proposals from trusted services as well as Vita", async () => {
@@ -178,10 +203,11 @@ describe("profile application service", () => {
     };
     const service = createProfileService(repository);
 
-    expect(service.proposeProfileUpdate("handle", "awa", "Explicitly provided", "service")).toEqual({
+    expect(service.proposeProfileUpdate("handle", "awa", "Explicitly provided", "user-1", "service")).toEqual({
       field: "handle",
       value: "awa",
       source: "service",
+      ownerId: "user-1",
       explanation: "Explicitly provided",
     });
   });
