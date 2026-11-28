@@ -2,12 +2,16 @@ import { useState } from "react";
 import { ChevronRight, MapPin, UserRound } from "lucide-react";
 import type { PublicProfilePreview as PublicProfilePreviewData } from "@eco/core-contracts";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import type { ProfileAccessEngine } from "@/shared/types/profile-access";
+import { useProfileAccessService } from "@/modules/profile/application/ProfileAccessServiceContext";
 import { Sheet } from "./Sheet";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 interface PublicProfilePreviewProps {
   profile: PublicProfilePreviewData;
   origin: "real" | "demo";
+  engine: ProfileAccessEngine;
 }
 
 function initials(name: string): string {
@@ -20,12 +24,34 @@ function initials(name: string): string {
     .toLocaleUpperCase();
 }
 
-/** Compact, consent-aware public identity preview with a lightweight profile sheet. */
-export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewProps) {
+/** Limited author preview with an explicit, engine-scoped full-profile request. */
+export function PublicProfilePreview({ profile, origin, engine }: PublicProfilePreviewProps) {
   const { t } = useI18n();
+  const { requestAccess } = useProfileAccessService();
   const [open, setOpen] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const [requestError, setRequestError] = useState(false);
   const areaLabel =
     profile.areaLabel === "Lieu non précisé" ? t("common.location.unspecified") : profile.areaLabel;
+
+  async function askForFullProfile() {
+    if (origin !== "real" || requesting || requested) return;
+    setRequesting(true);
+    setRequestError(false);
+    try {
+      const result = await requestAccess(profile.profileRef, engine);
+      if (result.error || !result.request) {
+        setRequestError(true);
+      } else {
+        setRequested(true);
+      }
+    } catch {
+      setRequestError(true);
+    } finally {
+      setRequesting(false);
+    }
+  }
 
   return (
     <>
@@ -42,7 +68,9 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
           </AvatarFallback>
         </Avatar>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{profile.displayName}</span>
+          <span className="block truncate text-sm font-medium">
+            {profile.displayName || t("profile.preview.member")}
+          </span>
           <span className="block truncate text-xs text-muted-foreground" title={profile.summary}>
             {profile.summary}
           </span>
@@ -60,11 +88,11 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
       <Sheet
         open={open}
         onOpenChange={setOpen}
-        title={profile.displayName}
+        title={profile.displayName || t("profile.preview.member")}
         description={
           origin === "demo"
             ? t("profile.preview.demoDescription")
-            : t("profile.preview.publicDescription")
+            : t("profile.preview.limitedDescription")
         }
         side="bottom"
         className="max-h-[82dvh] overflow-y-auto"
@@ -77,7 +105,7 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <p className="font-semibold">{profile.displayName}</p>
+            <p className="font-semibold">{profile.displayName || t("profile.preview.member")}</p>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" aria-hidden />
               {profile.areaLabel}
@@ -93,9 +121,29 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
           </p>
           <p className="text-sm leading-relaxed">{profile.summary}</p>
         </div>
-        {origin === "demo" ? (
+        {origin === "real" ? (
+          <div className="mt-4 space-y-2">
+            <Button
+              type="button"
+              className="w-full"
+              disabled={requesting || requested}
+              onClick={() => void askForFullProfile()}
+            >
+              {requested
+                ? t("profile.access.requested")
+                : requesting
+                  ? t("profile.access.requesting")
+                  : t("profile.access.request")}
+            </Button>
+            {requestError ? (
+              <p role="alert" className="text-xs text-destructive">
+                {t("profile.access.requestError")}
+              </p>
+            ) : null}
+          </div>
+        ) : (
           <p className="pt-3 text-xs text-muted-foreground">{t("demo.label")}</p>
-        ) : null}
+        )}
       </Sheet>
     </>
   );
