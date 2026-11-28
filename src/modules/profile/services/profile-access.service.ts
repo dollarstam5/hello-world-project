@@ -7,14 +7,14 @@ const engines = new Set<ProfileAccessEngine>(["flash", "scan", "radar"]);
 
 export function createProfileAccessService(repository: ProfileAccessRepository) {
   return {
-    requestAccess(profileOwnerId: string, engine: ProfileAccessEngine) {
-      if (!profileOwnerId.trim()) {
+    requestAccess(profileRef: string, engine: ProfileAccessEngine) {
+      if (!profileRef.trim()) {
         return Promise.resolve({ request: null, error: new Error("profile.access.ownerRequired") });
       }
       if (!engines.has(engine)) {
         return Promise.resolve({ request: null, error: new Error("profile.access.engineInvalid") });
       }
-      return repository.requestAccess(profileOwnerId, engine);
+      return repository.requestAccess(profileRef.trim(), engine);
     },
 
     listIncoming: repository.listIncoming,
@@ -34,19 +34,13 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
       return repository.revoke(requestId);
     },
 
-    loadFullProfile(profileOwnerId: string, engine: ProfileAccessEngine) {
-      if (!profileOwnerId.trim() || !engines.has(engine)) {
+    loadFullProfile(profileRef: string, engine: ProfileAccessEngine) {
+      if (!profileRef.trim() || !engines.has(engine)) {
         return Promise.resolve({ profile: null, error: null });
       }
-      return repository.loadFullProfile(profileOwnerId, engine);
+      return repository.loadFullProfile(profileRef.trim(), engine);
     },
 
-    hasApprovedAccess(profileOwnerId: string, engine: ProfileAccessEngine) {
-      if (!profileOwnerId.trim() || !engines.has(engine)) {
-        return Promise.resolve({ allowed: false, error: null });
-      }
-      return repository.hasApprovedAccess(profileOwnerId, engine);
-    },
   };
 }
 
