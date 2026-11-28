@@ -29,7 +29,7 @@ Le tableau de bord personnel `/espace` donne accès à des pages distinctes :
 - Identifiant public facultatif, ajoutable, modifiable et supprimable après confirmation.
 - Les niveaux UDI (`guest`, `identified`, `verified`, `trusted`), la confiance et les champs système restent pilotés par Vitalis ; l'interface les consulte mais ne peut pas les modifier.
 - Vita peut expliquer la prochaine étape UDI à partir du niveau courant, une question à la fois. Les étapes vérifiées restent décidées par le service d'identité de Vitalis.
-- La photo, la biographie et les informations de présentation ne sont pas proposées tant que leur stockage, leur consentement et leur visibilité ne sont pas sécurisés.
+- La photo existante peut être consultée en privé via une URL signée ; l'import et le remplacement ne sont pas encore proposés. La biographie et les informations de présentation attendent un contrat de données, un consentement et des règles de visibilité sécurisés.
 
 ## Règles d'interface
 
