@@ -140,7 +140,7 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
             <p className="font-semibold">{profile.displayName || t("profile.preview.member")}</p>
             <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="h-3.5 w-3.5" aria-hidden />
-              {profile.areaLabel}
+              {areaLabel}
             </p>
             <span className="mt-2 inline-flex rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary">
               {t(`flash.category.${profile.category}`)}
@@ -155,18 +155,24 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
         </div>
         {origin === "real" ? (
           <div className="mt-4 space-y-2">
-            <Button
-              type="button"
-              className="w-full"
-              disabled={requesting || Boolean(fullProfile)}
-              onClick={() => void askForFullProfile()}
-            >
-              {requested
-                ? t("profile.access.requestAgain")
-                : requesting
+            {fullProfile ? (
+              <p role="status" className="rounded-xl bg-primary-soft px-3 py-2 text-sm text-primary">
+                {t("profile.access.fullProfile")}
+              </p>
+            ) : (
+              <Button
+                type="button"
+                className="w-full"
+                disabled={requesting}
+                onClick={() => void askForFullProfile()}
+              >
+                {requesting
                   ? t("profile.access.requesting")
-                  : t("profile.access.request")}
-            </Button>
+                  : requested
+                    ? t("profile.access.requestAgain")
+                    : t("profile.access.request")}
+              </Button>
+            )}
             {requested && !fullProfile ? (
               <Button
                 type="button"
