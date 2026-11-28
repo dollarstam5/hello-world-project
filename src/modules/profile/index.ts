@@ -7,12 +7,9 @@ export type {
   ProfileServiceLoadResult,
   ProfileUpdateProposal,
   ProfileProposalResult,
-  PublicProfilePreviewResult,
 } from "./services/profile.service";
 export type {
   ProfileRecord,
-  PublicProfilePreviewRecord,
-  PublicProfilePreviewLoadResult,
   EditableProfileField,
   ProfileLoadResult,
   ProfileMutationResult,
@@ -24,6 +21,8 @@ export { useProfileService } from "./application/ProfileServiceContext";
 
 export { ProfileManagementPage } from "./ui/pages/ProfileManagementPage";
 export { ProfileUpdateProposalCard } from "./ui/components/ProfileUpdateProposalCard";
-export { ProfileVisibilitySettingsPage } from "./ui/pages/ProfileVisibilitySettingsPage";
-export { PublicProfilePreviewPage } from "./ui/pages/PublicProfilePreviewPage";
-export { PublicProfilePage } from "./ui/pages/PublicProfilePage";
+
+export { createProfileAccessService } from "./services/profile-access.service";
+export type { ProfileAccessService } from "./services/profile-access.service";
+export { useProfileAccessService } from "./application/ProfileAccessServiceContext";
+export type { ProfileAccessEngine, ProfileAccessStatus, ProfileAccessRequest, ProfileAccessRepository } from "@/shared/types/profile-access";
