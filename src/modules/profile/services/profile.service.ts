@@ -43,7 +43,14 @@ export function createProfileService(repository: ProfileRepository) {
 
     // An empty display name is a valid, incomplete profile state.
     if (field === "display_name") {
+      if ((normalizedValue ?? "").length > 40) {
+        return Promise.resolve({ error: new Error("profile.nameTooLong") });
+      }
       return repository.updateProfileField(field, normalizedValue ?? "");
+    }
+
+    if (field === "handle" && normalizedValue && normalizedValue.length > 80) {
+      return Promise.resolve({ error: new Error("profile.handleTooLong") });
     }
 
     if (field === "locale" && normalizedValue && !["fr", "en"].includes(normalizedValue)) {
