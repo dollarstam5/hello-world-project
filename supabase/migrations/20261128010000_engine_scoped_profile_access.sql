@@ -110,6 +110,15 @@ BEGIN
     RAISE EXCEPTION 'invalid_profile_access_request' USING ERRCODE = '22023';
   END IF;
 
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles AS actor
+    WHERE actor.id = auth.uid()
+      AND actor.status = 'active'
+      AND actor.deleted_at IS NULL
+  ) THEN
+    RAISE EXCEPTION 'requester_profile_not_active' USING ERRCODE = '42501';
+  END IF;
+
   SELECT profile.id INTO v_owner_id
   FROM public.profiles AS profile
   WHERE profile.profile_ref = p_profile_ref
@@ -186,6 +195,15 @@ BEGIN
      OR p_profile_ref IS NULL
      OR p_engine IS NULL
      OR p_engine NOT IN ('flash', 'scan', 'radar') THEN
+    RETURN;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles AS actor
+    WHERE actor.id = auth.uid()
+      AND actor.status = 'active'
+      AND actor.deleted_at IS NULL
+  ) THEN
     RETURN;
   END IF;
 
@@ -321,7 +339,13 @@ BEGIN
   SET status = p_decision
   WHERE id = p_request_id
     AND profile_owner_id = auth.uid()
-    AND status = 'pending';
+    AND status = 'pending'
+    AND EXISTS (
+      SELECT 1 FROM public.profiles AS owner
+      WHERE owner.id = auth.uid()
+        AND owner.status = 'active'
+        AND owner.deleted_at IS NULL
+    );
 
   GET DIAGNOSTICS v_updated = ROW_COUNT;
   RETURN v_updated = 1;
@@ -352,7 +376,13 @@ BEGIN
   SET status = 'revoked'
   WHERE id = p_request_id
     AND profile_owner_id = auth.uid()
-    AND status = 'approved';
+    AND status = 'approved'
+    AND EXISTS (
+      SELECT 1 FROM public.profiles AS owner
+      WHERE owner.id = auth.uid()
+        AND owner.status = 'active'
+        AND owner.deleted_at IS NULL
+    );
 
   GET DIAGNOSTICS v_updated = ROW_COUNT;
   RETURN v_updated = 1;
@@ -393,6 +423,12 @@ AS $$
    AND requester.status = 'active'
    AND requester.deleted_at IS NULL
   WHERE access_request.profile_owner_id = auth.uid()
+    AND EXISTS (
+      SELECT 1 FROM public.profiles AS owner
+      WHERE owner.id = auth.uid()
+        AND owner.status = 'active'
+        AND owner.deleted_at IS NULL
+    )
   ORDER BY access_request.created_at DESC
 $$;
 
