@@ -85,29 +85,67 @@ export function isProposalGroundedInUserMessages(
 
   const assistantAskedForField = assistantMessages.some((message) => {
     if (proposal.field === "display_name") {
-      return /nom affiché|votre nom|quel nom|what name|display name|call you/.test(message);
+      return [
+        "nom affiché",
+        "votre nom",
+        "quel nom",
+        "what name",
+        "display name",
+        "call you",
+      ].some((term) => message.includes(term));
     }
     if (proposal.field === "handle") {
-      return /identifiant public|pseudo|handle|username|nom d'utilisateur/.test(message);
+      return [
+        "identifiant public",
+        "pseudo",
+        "handle",
+        "username",
+        "nom d'utilisateur",
+      ].some((term) => message.includes(term));
     }
-    return /langue|language|parler en|speak in|respond in|répondre en|en anglais|en français|in english|in french/.test(message);
+    return [
+      "langue",
+      "language",
+      "parler en",
+      "speak in",
+      "respond in",
+      "répondre en",
+      "en anglais",
+      "en français",
+      "in english",
+      "in french",
+    ].some((term) => message.includes(term));
   });
 
   if (proposal.field === "display_name") {
     return (
       assistantAskedForField ||
-      /je m'appelle|mon nom (?:est|c'est)|appele-moi|appelle-moi|my name is|call me|i'm called|go by|prefer to be called/.test(
-        userMessages.join("\\n"),
-      )
+      [
+        "je m'appelle",
+        "mon nom est",
+        "mon nom c'est",
+        "appele-moi",
+        "appelle-moi",
+        "my name is",
+        "call me",
+        "i'm called",
+        "go by",
+        "prefer to be called",
+      ].some((term) => userMessages.join("\\n").includes(term))
     );
   }
 
   if (proposal.field === "handle") {
     return (
       assistantAskedForField ||
-      /mon identifiant|mon pseudo|mon nom d'utilisateur|my handle|my username|username is/.test(
-        userMessages.join("\\n"),
-      )
+      [
+        "mon identifiant",
+        "mon pseudo",
+        "mon nom d'utilisateur",
+        "my handle",
+        "my username",
+        "username is",
+      ].some((term) => userMessages.join("\\n").includes(term))
     );
   }
 
@@ -118,9 +156,25 @@ export function isProposalGroundedInUserMessages(
   return (
     languageTerms.some((term) => userMessages.some((message) => message.includes(term))) &&
     (assistantAskedForField ||
-      /langue|language|parle|speak|réponds|respond|switch to|change.*language|prefer|préfère|answer in|use english|use french|en anglais|en français|in english|in french/.test(
-        userMessages.join("\\n"),
-      ))
+      [
+        "langue",
+        "language",
+        "parle",
+        "speak",
+        "réponds",
+        "respond",
+        "switch to",
+        "change",
+        "prefer",
+        "préfère",
+        "answer in",
+        "use english",
+        "use french",
+        "en anglais",
+        "en français",
+        "in english",
+        "in french",
+      ].some((term) => userMessages.join("\\n").includes(term)))
   );
 }
 /**
