@@ -20,11 +20,6 @@ import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
 
 type EditableField = "display_name" | "handle";
-type ProfileRecord = {
-  display_name: string;
-  handle: string | null;
-};
-
 export function ProfileManagementPage() {
   const { t } = useI18n();
   const setIdentityName = useIdentity((state) => state.setDisplayName);
@@ -86,8 +81,6 @@ export function ProfileManagementPage() {
 
     setSaving(true);
     setError("");
-    const update = field === "handle" ? { handle: value || null } : { display_name: value };
-
     try {
       const { error: updateError } = await updateProfileField(
         userId,
