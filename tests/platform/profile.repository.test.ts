@@ -12,6 +12,11 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+describe("Supabase profile repository", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("returns a normal signed-out result when Supabase reports a missing session", async () => {
     mocks.getUser.mockResolvedValue({
       data: { user: null },
