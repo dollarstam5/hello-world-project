@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, EyeOff, UserRound } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Surface } from "@/shared/components/Surface";
 import { Button } from "@/components/ui/button";
+import { Surface } from "@/shared/components/Surface";
 import { useProfileService } from "@/modules/profile/application/ProfileServiceContext";
 import type { PublicProfilePreviewRecord } from "@/modules/profile/model/profile";
 import { useI18n } from "@/platform/internationalization/useI18n";
@@ -60,9 +60,13 @@ export function PublicProfilePreviewPage() {
       </header>
 
       {loading ? (
-        <p role="status" className="text-sm text-muted-foreground">{t("app.loading")}</p>
+        <p role="status" className="text-sm text-muted-foreground">
+          {t("app.loading")}
+        </p>
       ) : failed ? (
-        <p role="alert" className="text-sm text-destructive">{t("profile.error")}</p>
+        <p role="alert" className="text-sm text-destructive">
+          {t("profile.error")}
+        </p>
       ) : preview ? (
         <Surface variant="elevated" padding="lg" bordered className="stack-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -70,7 +74,9 @@ export function PublicProfilePreviewPage() {
           </p>
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
-              <AvatarFallback><UserRound className="h-5 w-5" aria-hidden /></AvatarFallback>
+              <AvatarFallback>
+                <UserRound className="h-5 w-5" aria-hidden />
+              </AvatarFallback>
             </Avatar>
             <h2 className="font-semibold">{preview.display_name}</h2>
           </div>
@@ -84,9 +90,19 @@ export function PublicProfilePreviewPage() {
       ) : (
         <Surface variant="sunken" padding="lg" bordered className="stack-3">
           <EyeOff className="h-5 w-5 text-muted-foreground" aria-hidden />
-          <h2 className="font-semibold">{t(enabled ? "profile.preview.unavailable.title" : "profile.visibility.private.title")}</h2>
+          <h2 className="font-semibold">
+            {t(
+              enabled
+                ? "profile.preview.unavailable.title"
+                : "profile.visibility.private.title",
+            )}
+          </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            {t(enabled ? "profile.preview.unavailable.desc" : "profile.preview.private.desc")}
+            {t(
+              enabled
+                ? "profile.preview.unavailable.desc"
+                : "profile.preview.private.desc",
+            )}
           </p>
           <Button asChild variant="outline">
             <Link to="/espace/parametres/profil">{t("profile.visibility.title")}</Link>
