@@ -14,7 +14,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ProfileFieldRow } from "./ProfileFieldRow";
-import { loadCurrentProfile, updateProfileField, type ProfileRecord } from "@/modules/profile/services/profile.service";
+import {
+  loadCurrentProfile,
+  updateProfileField,
+  type ProfileRecord,
+} from "@/modules/profile/services/profile.service";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import type { MessageKey } from "@/platform/internationalization/messages";
