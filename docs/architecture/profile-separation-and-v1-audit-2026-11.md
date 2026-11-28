@@ -18,6 +18,7 @@
 | Infrastructure | `src/platform/backend/adapters/supabase/profile.repository.ts` | Authentification et persistance du profil |
 | Média | `src/platform/backend/adapters/supabase/profile-avatar.repository.ts` | Résolution sécurisée de l'avatar privé du membre |
 | API de plateforme | `src/platform/profile/profile-avatar.ts` | Capacité média exposée aux modules |
+| Assistant | `src/modules/assistant/ui/AssistantTab.tsx`, `src/modules/assistant/services/profile-proposal-parser.ts`, `src/lib/ai/assistant-personality.ts` | Guidance UDI et propositions de champs facultatifs avec confirmation explicite |
 
 Les composants Profile ne doivent pas importer le client Supabase. Les services Profile ne doivent dépendre ni de React, ni du client Supabase. L'adaptateur Supabase est injecté au niveau de la composition de l'application.
 
@@ -34,6 +35,8 @@ Les routes du profil et le tableau de bord personnel utilisent maintenant les po
 Le profil ne constitue jamais un prérequis d'accès aux moteurs ni aux fonctionnalités de Vitalis. Aucun contrôle de complétion, nom affiché, handle ou score de profil ne doit bloquer la navigation. Le parcours de découverte/onboarding peut être ignoré et n'est pas un formulaire de profil.
 
 L'assistant Vita et les services transversaux peuvent aider à recueillir des informations au fil des échanges et proposer de les transmettre aux champs du profil. Cette capacité doit passer par le service Profile injecté, sans accès direct de l'assistant à Supabase. Avant toute écriture issue d'une conversation, l'utilisateur doit voir le champ et la valeur proposés puis confirmer explicitement. Un refus, une absence de réponse ou un report ne doit pas bloquer la demande en cours ni l'accès aux moteurs. L'utilisateur garde toujours l'accès direct à Mon profil pour consulter et compléter les champs manquants.
+
+La progression d'identité est séparée des champs modifiables du profil. L'adaptateur lit uniquement `udi.level` et `udi.verified_at` pour le membre authentifié. `nextIdentityStep` détermine la prochaine étape possible, mais le client n'écrit jamais dans `udi` et ne change jamais le niveau. Vita reçoit le niveau et l'étape uniquement lorsque la personne lui demande un accompagnement ; il pose une question à la fois et peut expliquer la démarche. La vérification et le passage de niveau restent sous l'autorité des processus de Vitalis.
 
 Le dépôt UDI est lu par l'adaptateur Profile avec la session courante. La politique RLS existante autorise la lecture de sa propre ligne et interdit aux membres les écritures directes sur UDI ; le client ne modifie donc jamais `udi.level`. Le service applicatif utilise la fonction métier `nextIdentityStep` pour produire une guidance non autoritaire à partir du niveau existant. L'interface Mon profil affiche les étapes et Vita peut consulter le même service pour expliquer la prochaine étape à la demande de l'utilisateur.
 
