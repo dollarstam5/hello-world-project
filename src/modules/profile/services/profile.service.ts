@@ -4,7 +4,6 @@ import type {
   ProfileRepository,
   ProfileLoadResult,
   UdiLevel,
-  PublicProfilePreviewRecord,
 } from "../model/profile";
 
 export type IdentificationGuidance = {
@@ -16,11 +15,6 @@ export type IdentificationGuidance = {
 
 export type ProfileServiceLoadResult = ProfileLoadResult & {
   identification: IdentificationGuidance | null;
-};
-
-export type PublicProfilePreviewResult = {
-  profile: PublicProfilePreviewRecord | null;
-  error: unknown | null;
 };
 
 /**
@@ -93,29 +87,6 @@ export function createProfileService(repository: ProfileRepository) {
     },
 
     updateProfileField,
-
-    async loadPublicProfilePreview(
-      publicProfileId: string,
-    ): Promise<PublicProfilePreviewResult> {
-      if (!publicProfileId.trim()) return { profile: null, error: null };
-      return repository.loadPublicProfilePreview(publicProfileId);
-    },
-
-    async updateProfileVisibility(enabled: boolean, expectedUserId: string) {
-      if (!expectedUserId) {
-        return { error: new Error("An authenticated session is required.") };
-      }
-
-      if (enabled) {
-        const current = await repository.loadCurrentProfile();
-        if (current.error) return { error: current.error };
-        if (!current.profile?.display_name.trim()) {
-          return { error: new Error("profile.visibility.nameRequired") };
-        }
-      }
-
-      return repository.updateProfileVisibility(enabled, expectedUserId);
-    },
 
     proposeProfileUpdate(
       field: EditableProfileField,
