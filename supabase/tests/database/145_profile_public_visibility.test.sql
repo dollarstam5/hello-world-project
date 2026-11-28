@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(14);
+SELECT plan(12);
 
 SELECT ok(
   has_column_privilege('anon', 'public.profiles', 'public_profile_id', 'SELECT')
