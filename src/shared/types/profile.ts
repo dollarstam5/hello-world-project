@@ -34,5 +34,6 @@ export interface ProfileRepository {
   updateProfileField(
     field: EditableProfileField,
     value: string | null,
+    expectedUserId?: string,
   ): Promise<ProfileMutationResult>;
 }
