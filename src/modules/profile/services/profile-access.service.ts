@@ -24,7 +24,6 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
     },
 
     listIncoming: repository.listIncoming,
-    listOutgoing: repository.listOutgoing,
 
     respond(requestId: string, decision: "approved" | "denied") {
       if (!requestId.trim()) {
