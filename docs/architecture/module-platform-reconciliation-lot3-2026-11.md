@@ -47,3 +47,27 @@ Consolider les frontières des modules déjà présents dans `src/modules/` et f
 ## État de validation
 
 Les modifications sont enregistrées sur la branche d'intégration. La validation complète (typecheck, lint, tests, build et workflows) reste à exécuter / confirmer. Cette branche ne doit pas être fusionnée dans `main` sans autorisation explicite.
+
+## Suite du lot 3 — extraction Discovery et Onboarding
+
+Deux extractions supplémentaires ont été réalisées en conservant les anciens chemins comme façades de compatibilité :
+
+| Fonction | Nouveau propriétaire | Compatibilité conservée | Consommateur migré |
+|---|---|---|---|
+| Registre de sections de découverte | `src/modules/discovery/` | `src/features/discovery/index.ts` réexporte le module | Aucun consommateur direct trouvé dans les fichiers contrôlés |
+| État et progression de l'onboarding | `src/modules/onboarding/` | `src/features/onboarding/index.ts` réexporte le module | `src/app/shell/AppShell.tsx` utilise désormais le module |
+
+### Décisions de propriété conservatrices
+
+- `src/features/search/` reste un placeholder vide : aucun comportement métier ou service à extraire.
+- `src/features/settings/` reste une façade d'accès au thème global ; déplacer ce store dans un module produit créerait une propriété artificielle.
+- `src/features/communication/` reste une composition transversale partagée. Son déplacement vers un module métier unique serait incorrect tant que ses consommateurs et contrats ne sont pas séparés.
+- Les adaptateurs Supabase restent dans `src/integrations/supabase/` : aucun répertoire canonique `src/platform/backend/adapters/supabase/` n'est encore établi sur cette branche. Pas de déplacement de client ni d'opération sur la base distante dans ce lot.
+
+### API publiques utilisées
+
+- Les routes Auth et Radar importent maintenant leurs vues via les barrels de modules.
+- `AppShell` consomme les barrels publics de Reel, Device, PWA, Offline UI et Onboarding.
+- Le barrel Radar expose ses contrats UI, données et événements de communication.
+
+Les validations CI et le typecheck restent à confirmer après l'ensemble du lot ; aucun résultat vert n'est présumé.
