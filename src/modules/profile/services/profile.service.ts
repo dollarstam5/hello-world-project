@@ -7,11 +7,8 @@ import type {
 export function createProfileService(repository: ProfileRepository) {
   return {
     loadCurrentProfile: () => repository.loadCurrentProfile(),
-    updateProfileField: (
-      userId: string,
-      field: EditableProfileField,
-      value: string | null,
-    ) => repository.updateProfileField(userId, field, value),
+    updateProfileField: (field: EditableProfileField, value: string | null) =>
+      repository.updateProfileField(field, value),
   };
 }
 
