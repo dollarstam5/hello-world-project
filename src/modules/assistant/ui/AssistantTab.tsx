@@ -91,11 +91,17 @@ export function AssistantTab() {
   async function confirmProposal(
     messageId: string,
     proposal: NonNullable<(typeof messages)[number]["profileProposal"]>,
+    proposalOwnerId?: string,
   ) {
+    if (!user?.id || proposalOwnerId !== user.id) {
+      setProposalErrors((current) => ({ ...current, [messageId]: true }));
+      return;
+    }
     const candidate = proposeProfileUpdate(
       proposal.field,
       proposal.value,
       proposal.explanation,
+      proposalOwnerId,
     );
     setSavingProposalId(messageId);
     try {
@@ -122,11 +128,17 @@ export function AssistantTab() {
   function dismissProposal(
     messageId: string,
     proposal: NonNullable<(typeof messages)[number]["profileProposal"]>,
+    proposalOwnerId?: string,
   ) {
+    if (!proposalOwnerId) {
+      resolveProfileProposal(messageId, "dismissed");
+      return;
+    }
     const candidate = proposeProfileUpdate(
       proposal.field,
       proposal.value,
       proposal.explanation,
+      proposalOwnerId,
     );
     void confirmProfileUpdate(candidate, false);
     setProposalErrors((current) => ({ ...current, [messageId]: false }));
@@ -255,10 +267,18 @@ export function AssistantTab() {
                 saving={savingProposalId === message.id}
                 error={Boolean(proposalErrors[message.id])}
                 onConfirm={() =>
-                  void confirmProposal(message.id, message.profileProposal!)
+                  void confirmProposal(
+                    message.id,
+                    message.profileProposal!,
+                    message.profileProposalOwnerId,
+                  )
                 }
                 onDismiss={() =>
-                  dismissProposal(message.id, message.profileProposal!)
+                  dismissProposal(
+                    message.id,
+                    message.profileProposal!,
+                    message.profileProposalOwnerId,
+                  )
                 }
               />
             ) : message.profileProposalStatus ? (
