@@ -1,0 +1,59 @@
+# Profil — séparation technique et couverture V1
+
+## Références produit
+
+- `docs/product/profile-experience-v1.md`
+- `docs/product/personal-and-engine-management-v1.md`
+- `docs/modules/visibility-and-profile-policy.md`
+- `docs/architecture/public-profile-preview-v1.md`
+
+## Architecture retenue
+
+| Couche | Emplacement | Responsabilité |
+|---|---|---|
+| Interface | `src/modules/profile/ui/`, `src/app/shell/ProfileQuickPreview.tsx` | Affichage, édition locale, états de chargement et retours utilisateur |
+| Application | `src/modules/profile/services/profile.service.ts` | Cas d'usage Profile et orchestration par contrat |
+| Port | `src/shared/types/profile.ts` | Contrats neutres de lecture, mutation et dépôt |
+| Injection | `src/app/providers/ProfileServiceProvider.tsx` | Composition de l'implémentation concrète |
+| Infrastructure | `src/platform/backend/adapters/supabase/profile.repository.ts` | Authentification et persistance du profil |
+| Média | `src/platform/backend/adapters/supabase/profile-avatar.repository.ts` | Résolution sécurisée de l'avatar privé du membre |
+| API de plateforme | `src/platform/profile/profile-avatar.ts` | Capacité média exposée aux modules |
+
+Les composants Profile ne doivent pas importer le client Supabase. Les services Profile ne doivent dépendre ni de React, ni du client Supabase. L'adaptateur Supabase est injecté au niveau de la composition de l'application.
+
+L'aperçu rapide du header utilise maintenant `useProfileService().loadCurrentProfile()` au lieu d'effectuer sa propre requête Supabase. Le module Reel utilise l'API de plateforme pour l'avatar et ne dépend pas de l'adaptateur concret.
+
+## Couverture fonctionnelle V1
+
+| Fonction documentée | État du code |
+|---|---|
+| Aperçu rapide depuis l'avatar | Présent : initiales, nom disponible, identifiant public disponible |
+| Accès explicite à « Mon profil » | Présent : lien vers `/espace/profil` |
+| Nom affiché obligatoire | Présent : édition et refus d'une valeur vide |
+| Identifiant public facultatif | Présent : ajout, modification et suppression après confirmation |
+| Champs système protégés | Présents en lecture seule |
+| Informations de compte séparées | Route et page distinctes sous le module Auth |
+| Paramètres du profil | Page de statut privé par défaut, sans faux interrupteur |
+| Aperçu public du profil | Page de statut honnête, sans projection publique fictive |
+| Avatar personnel | Résolution signée côté plateforme ; pas d'édition/upload dans la V1 documentée |
+| Présentation/biographie publique | Non proposée en V1 tant que stockage, contrat et consentement ne sont pas sécurisés |
+| Visibilité publique par moteur | Non activée sans contrat serveur, consentement et contrôle d'accès correspondant |
+
+## Garde-fous
+
+- Ne pas confondre publication publique et découverte de l'auteur.
+- Ne pas rendre les informations privées du compte visibles dans un aperçu public.
+- Ne pas exposer d'identifiant interne, de coordonnées précises, de présence, de confiance ou d'activité dans une projection publique.
+- Ne pas ajouter de réglage de visibilité purement visuel : les décisions doivent être appliquées côté API/serveur.
+- Ne pas transformer l'avatar signé pour le membre en URL publique.
+- Les changements de schéma, migrations et politiques RLS sont hors de ce chantier et nécessitent une revue de sécurité distincte.
+
+## Validation restante
+
+- Exécuter le typecheck, lint, tests Profile et tests globaux sur le commit final du lot.
+- Vérifier le parcours du header vers l'aperçu rapide puis vers le profil complet.
+- Vérifier l'édition du nom, l'ajout/modification/suppression du handle et les erreurs réseau.
+- Vérifier les cas membre déconnecté, profil absent et avatar absent.
+- Faire une revue dédiée des RPC et projections publiques avant toute activation de visibilité réelle.
+
+Ce document décrit le périmètre V1 réellement implémenté et les fonctions explicitement différées par la documentation. Il ne déclare pas les contrôles CI réussis.
