@@ -36,7 +36,11 @@ describe("profile application service", () => {
     await expect(service.updateProfileField("handle", "  ada  ")).resolves.toEqual({
       error: null,
     });
-    expect(repository.updateProfileField).toHaveBeenNthCalledWith(1, "display_name", "Ada Lovelace");
+    expect(repository.updateProfileField).toHaveBeenNthCalledWith(
+      1,
+      "display_name",
+      "Ada Lovelace",
+    );
     expect(repository.updateProfileField).toHaveBeenNthCalledWith(2, "handle", "ada");
   });
 
