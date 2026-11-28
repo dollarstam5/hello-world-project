@@ -4,7 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/platform/internationalization/useI18n";
 import { useAssistantPreferences } from "@/app/preferences/assistant-preferences";
 import { useReelActivityProjection } from "@/modules/reel";
-import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
+import { useCommunicationRuntime } from "@/app/providers/CommunicationRuntimeProvider";
 import { useNetworkStatus } from "@/platform/network/useNetworkStatus";
 
 export function getReelActivityStatusKey(
