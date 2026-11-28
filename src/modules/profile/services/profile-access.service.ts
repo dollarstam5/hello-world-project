@@ -9,10 +9,16 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
   return {
     requestAccess(profileRef: string, engine: ProfileAccessEngine) {
       if (!profileRef.trim()) {
-        return Promise.resolve({ request: null, error: new Error("profile.access.ownerRequired") });
+        return Promise.resolve({
+          request: null,
+          error: new Error("profile.access.ownerRequired"),
+        });
       }
       if (!engines.has(engine)) {
-        return Promise.resolve({ request: null, error: new Error("profile.access.engineInvalid") });
+        return Promise.resolve({
+          request: null,
+          error: new Error("profile.access.engineInvalid"),
+        });
       }
       return repository.requestAccess(profileRef.trim(), engine);
     },
@@ -22,14 +28,18 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
 
     respond(requestId: string, decision: "approved" | "denied") {
       if (!requestId.trim()) {
-        return Promise.resolve({ error: new Error("profile.access.requestRequired") });
+        return Promise.resolve({
+          error: new Error("profile.access.requestRequired"),
+        });
       }
       return repository.respond(requestId, decision);
     },
 
     revoke(requestId: string) {
       if (!requestId.trim()) {
-        return Promise.resolve({ error: new Error("profile.access.requestRequired") });
+        return Promise.resolve({
+          error: new Error("profile.access.requestRequired"),
+        });
       }
       return repository.revoke(requestId);
     },
@@ -40,7 +50,6 @@ export function createProfileAccessService(repository: ProfileAccessRepository) 
       }
       return repository.loadFullProfile(profileRef.trim(), engine);
     },
-
   };
 }
 
