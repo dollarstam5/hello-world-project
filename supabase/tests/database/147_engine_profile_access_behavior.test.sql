@@ -98,14 +98,16 @@ SELECT set_config(
   true
 );
 
-SELECT lives_ok(
-  $$ UPDATE public.profile_access_requests
-     SET status = 'revoked'
+SELECT is(
+  public.revoke_engine_profile_access(
+    (SELECT id FROM public.profile_access_requests
      WHERE requester_id = 'd9000000-0000-4000-8000-000000000147'
        AND profile_owner_id = auth.uid()
        AND engine = 'flash'
-       AND status = 'approved' $$,
-  'the profile owner can revoke previously approved consent'
+     LIMIT 1)
+  ),
+  true,
+  'the profile owner can revoke previously approved consent through the RPC'
 );
 
 RESET ROLE;
