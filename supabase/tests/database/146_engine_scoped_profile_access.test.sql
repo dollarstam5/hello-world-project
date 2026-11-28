@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(9);
+SELECT plan(10);
 
 SELECT has_table(
   'public', 'profile_access_requests',
@@ -72,6 +72,20 @@ SELECT ok(EXISTS (
   WHERE conrelid = 'public.profile_access_requests'::regclass
     AND conname = 'profile_access_requests_engine_check'
 ), 'only supported engines can request access');
+
+SELECT ok(
+  has_function_privilege(
+    'anon',
+    'public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)',
+    'EXECUTE'
+  )
+  AND has_function_privilege(
+    'authenticated',
+    'public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)',
+    'EXECUTE'
+  ),
+  'visible content may expose only the limited author preview to feed readers'
+);
 
 SELECT * FROM finish();
 ROLLBACK;
