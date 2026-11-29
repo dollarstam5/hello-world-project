@@ -51,6 +51,8 @@ Aucune interface ni donnée de compétences/expériences en V1. Elles seront tra
 L'ancienne fiche publique globale a été retirée du code applicatif : les champs `public_profile_enabled` et `public_profile_id`, les pages de visibilité/aperçu public, la route publique et le client Supabase anonyme ne font plus partie du contrat applicatif. La migration de profil ajoute seulement la biographie facultative et une référence opaque de profil.
 
 Le socle de consentement propre à Flash, Scan et Radar est présent :
+- la lecture directe de `profiles` par un membre est limitée à sa propre ligne par RLS ; le transport de synchronisation conserve son `SELECT *` sans exposer les lignes des autres membres ;
+- le propriétaire lit ses champs privés via `get_own_profile`, tandis que les autres membres passent par l'aperçu limité ou par le RPC de profil complet soumis au consentement ;
 - table `profile_access_requests` avec statuts `pending`, `approved`, `denied`, `revoked` ;
 - aucune lecture/écriture directe de la table depuis les rôles clients ; les RLS restent actives en défense en profondeur ;
 - création via RPC authentifiée utilisant `profile_ref`, avec retour limité aux métadonnées de la demande et sans exposer les identifiants Auth ;
