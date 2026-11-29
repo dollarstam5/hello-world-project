@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(14);
+SELECT plan(17);
 
 SELECT has_column('public', 'profiles', 'profile_ref', 'profiles expose an opaque public reference, not the auth user ID');
 
@@ -8,6 +8,27 @@ SELECT ok(
   position('bio' IN pg_get_functiondef('public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)'::regprocedure)) = 0
   AND position('summary' IN pg_get_functiondef('public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)'::regprocedure)) > 0,
   'limited author preview never exposes biography'
+);
+
+SELECT ok(
+  NOT has_table_privilege('authenticated', 'public.profiles', 'SELECT')
+  AND has_column_privilege('authenticated', 'public.profiles', 'id', 'SELECT')
+  AND has_column_privilege('authenticated', 'public.profiles', 'avatar_media_id', 'SELECT')
+  AND NOT has_column_privilege('authenticated', 'public.profiles', 'handle', 'SELECT')
+  AND NOT has_column_privilege('authenticated', 'public.profiles', 'bio', 'SELECT'),
+  'direct profile reads expose only limited fields; handle and bio require an RPC'
+);
+
+SELECT ok(
+  has_function_privilege('authenticated', 'public.get_own_profile()', 'EXECUTE')
+  AND NOT has_function_privilege('anon', 'public.get_own_profile()', 'EXECUTE'),
+  'only authenticated owners can load their private profile fields'
+);
+
+SELECT ok(
+  position('access_request.engine = p_engine' IN pg_get_functiondef('public.get_engine_profile_full(uuid,text)'::regprocedure)) > 0
+  AND position('access_request.status = ''approved''' IN pg_get_functiondef('public.get_engine_profile_full(uuid,text)'::regprocedure)) > 0,
+  'full profile reads require approval for the exact requested engine'
 );
 
 SELECT has_table(
