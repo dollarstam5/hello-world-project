@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { formatCommunicationMessage } from "@/lib/communication/format";
 import { useI18n } from "@/platform/internationalization/useI18n";
+import type { MessageKey } from "@/platform/internationalization/messages";
 import { useScanFlow } from "../hooks/useScanFlow";
 import { ScanResults } from "./ScanResults";
 import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
@@ -140,7 +141,7 @@ export function ScanPanel() {
                   role="status"
                   aria-live="polite"
                 >
-                  {t(`scan.voice.${voice.voiceStatus}`)}
+                  {t(`scan.voice.${voice.voiceStatus}` as MessageKey)}
                 </p>
               ) : null}
               <button
