@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { RadarDraftInput } from "@eco/core-contracts";
 import {
   FLASH_CATEGORIES,
   RADAR_MAX_DURATION_DAYS,
@@ -44,6 +45,26 @@ export const radarDraftSchema = z
     }
   });
 
+/**
+ * Revalidates the complete draft after applying an edit. Partial patches alone
+ * cannot enforce cross-field invariants such as the allowed lifetime.
+ */
+export function validateRadarDraftPatch(
+  current: RadarDraftInput,
+  patch: Partial<RadarDraftInput>,
+): RadarDraftInput {
+  const safePatch = z.object({
+    title: radarDraftSchema.shape.title.optional(),
+    query: radarDraftSchema.shape.query.optional(),
+    category: radarDraftSchema.shape.category.optional(),
+    areaLabel: radarDraftSchema.shape.areaLabel.optional(),
+    radiusKm: radarDraftSchema.shape.radiusKm.optional(),
+    startsAt: radarDraftSchema.shape.startsAt.optional(),
+    expiresAt: radarDraftSchema.shape.expiresAt.optional(),
+  }).strict().parse(patch);
+
+  return radarDraftSchema.parse({ ...current, ...safePatch });
+}
 export const radarCommandSchema = z
   .object({
     radarId: z.string().uuid(),
