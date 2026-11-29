@@ -5,15 +5,15 @@ import { Surface } from "@/components/app/Surface";
 import { Button } from "@/components/ui/button";
 import { PublicProfilePreview } from "@/components/app/PublicProfilePreview";
 import { Indicator } from "@/components/app/Indicator";
-import { useI18n } from "@/lib/i18n/useI18n";
-import { useIdentity } from "@/domains/profile/model/identity";
-import { useAuth } from "@/domains/auth/model/useAuth";
+import { useI18n } from "@/platform/internationalization/useI18n";
+import { useIdentity } from "@/modules/profile/model/identity";
+import { useAuth } from "@/modules/auth";
 import {
   claimNameGreetingForSession,
   getHomeGreetingKey,
 } from "@/features/communication/model/greeting";
 import { formatCommunicationMessage } from "@/features/communication/model/format";
-import { createDemoFlashes } from "@/domains/flash/model/demo-flashes";
+import { createDemoFlashes } from "@/modules/flash/model/demo-flashes";
 import { VitalisVisionCard } from "@/components/experience/VitalisVisionCard";
 import { HomeEngineCard } from "@/components/experience/HomeEngineCard";
 import heroPhoto from "@/assets/images/experience/home-neighbours-1600.webp";
