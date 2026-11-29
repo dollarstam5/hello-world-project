@@ -110,6 +110,48 @@ describe("Supabase profile repository", () => {
     expect(select).toHaveBeenCalledWith("id");
   });
 
+  it("persists the optional biography through the explicitly granted bio column", async () => {
+    const update = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const select = vi.fn().mockReturnThis();
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "member-1" }, error: null });
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-1" } },
+      error: null,
+    });
+    mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
+
+    await expect(
+      supabaseProfileRepository.updateProfileField(
+        "bio",
+        "Une biographie facultative",
+        "member-1",
+      ),
+    ).resolves.toEqual({ error: null });
+
+    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(update).toHaveBeenCalledWith({ bio: "Une biographie facultative" });
+    expect(eq).toHaveBeenCalledWith("id", "member-1");
+    expect(select).toHaveBeenCalledWith("id");
+    expect(maybeSingle).toHaveBeenCalledOnce();
+  });
+
+  it("reports a missing profile row instead of treating a no-op update as success", async () => {
+    const update = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const select = vi.fn().mockReturnThis();
+    const maybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
+    mocks.getUser.mockResolvedValue({
+      data: { user: { id: "member-1" } },
+      error: null,
+    });
+    mocks.from.mockReturnValue({ update, eq, select, maybeSingle });
+
+    await expect(
+      supabaseProfileRepository.updateProfileField("display_name", "Awa", "member-1"),
+    ).resolves.toMatchObject({ error: expect.any(Error) });
+  });
+
   it("reads only the signed-in member profile and read-only UDI projection", async () => {
     const profile = {
       display_name: "",
