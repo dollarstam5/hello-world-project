@@ -44,8 +44,6 @@ Les demandes de profil complet actuellement prévues concernent Flash, Scan et R
 - [ ] Le contrôle œil n'a aucun effet sur Flash, Scan, Radar, la veille ou Vita.
 - [ ] Les parcours invité et membre restent séparés.
 
-## Points à préciser pendant la conception détaillée
+## Hors périmètre V1
 
-- Liste exacte des champs du profil complet consultable depuis En direct.
-- Durée et stratégie d'invalidation des données mises en cache.
-- Comportement si l'autorisation est retirée pendant qu'une fiche est ouverte.
+Aucun accès au profil complet depuis En direct n'est défini ou autorisé par cette spécification. Si ce besoin est retenu ultérieurement, il nécessitera une décision produit explicite et un contrat de consentement propre à En direct ; les autorisations Flash, Scan et Radar ne pourront pas être réutilisées.
