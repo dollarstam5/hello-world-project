@@ -233,7 +233,7 @@ export function HomeFoundation() {
                 {demoTitles[flash.id] ?? t("home.demo.fallback")}
               </p>
               {flash.authorPreview ? (
-                <PublicProfilePreview profile={flash.authorPreview} origin="demo" />
+                <PublicProfilePreview profile={flash.authorPreview} origin="demo" engine="flash" />
               ) : null}
             </Surface>
           ))}
