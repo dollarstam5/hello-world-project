@@ -1,9 +1,11 @@
--- Direct profile reads are limited to the fields used for identity hints,
--- avatar lookup and account-state checks. Handle and biography are private:
--- the owner reads them through get_own_profile; other members need engine consent.
-REVOKE SELECT ON public.profiles FROM authenticated;
-GRANT SELECT (id, display_name, avatar_media_id, status, deleted_at, profile_ref)
-  ON public.profiles TO authenticated;
+-- Keep the authenticated sync transport working with SELECT * while
+-- preventing one member from reading another member's full profile row.
+-- Other engines receive only their explicitly projected author preview RPC.
+DROP POLICY IF EXISTS "profiles readable by members" ON public.profiles;
+DROP POLICY IF EXISTS "own profile readable" ON public.profiles;
+CREATE POLICY "own profile readable"
+  ON public.profiles FOR SELECT TO authenticated
+  USING (id = (SELECT auth.uid()));
 
 CREATE OR REPLACE FUNCTION public.get_own_profile()
 RETURNS TABLE (display_name TEXT, handle TEXT, locale TEXT, bio TEXT)
