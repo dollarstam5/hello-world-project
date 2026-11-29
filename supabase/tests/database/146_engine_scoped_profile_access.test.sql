@@ -11,12 +11,19 @@ SELECT ok(
 );
 
 SELECT ok(
-  NOT has_table_privilege('authenticated', 'public.profiles', 'SELECT')
-  AND has_column_privilege('authenticated', 'public.profiles', 'id', 'SELECT')
-  AND has_column_privilege('authenticated', 'public.profiles', 'avatar_media_id', 'SELECT')
-  AND NOT has_column_privilege('authenticated', 'public.profiles', 'handle', 'SELECT')
-  AND NOT has_column_privilege('authenticated', 'public.profiles', 'bio', 'SELECT'),
-  'direct profile reads expose only limited fields; handle and bio require an RPC'
+  has_table_privilege('authenticated', 'public.profiles', 'SELECT')
+  AND EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'profiles'
+      AND policyname = 'own profile readable' AND cmd = 'SELECT'
+      AND qual LIKE '%auth.uid()%'
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'profiles'
+      AND policyname = 'profiles readable by members'
+  ),
+  'sync retains SELECT access but RLS restricts profile rows to their owner'
 );
 
 SELECT ok(
