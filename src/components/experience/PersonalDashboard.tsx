@@ -5,8 +5,8 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import { Indicator } from "@/components/app/Indicator";
-import { Surface } from "@/components/app/Surface";
+import { Indicator } from "@/shared/components/Indicator";
+import { Surface } from "@/shared/components/Surface";
 import { useIdentity } from "@/modules/profile/model/identity";
 import { useAuth } from "@/modules/auth";
 import { useI18n } from "@/platform/internationalization/useI18n";

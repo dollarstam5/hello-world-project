@@ -1,4 +1,5 @@
-import { readdir, stat } from "node:fs/promises";
+import { readdir, stat, readFile } from "node:fs/promises";
+import ts from "typescript";
 import { dirname, extname, join, resolve } from "node:path";
 
 const root = process.cwd();
@@ -69,14 +70,31 @@ async function walk(directory) {
   return files;
 }
 
-function extractSpecifiers(source) {
-  const specifiers = [];
-  const staticImport =
-    /\b(?:import|export)\s+(?:type\s+)?(?:[^'";]*?\s+from\s*)?["']([^"']+)["']/gs;
-  const dynamicImport = /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g;
-  for (const match of source.matchAll(staticImport)) specifiers.push(match[1]);
-  for (const match of source.matchAll(dynamicImport)) specifiers.push(match[1]);
-  return [...new Set(specifiers)];
+function extractSpecifiers(source, file) {
+  const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX :
+    file.endsWith(".jsx") ? ts.ScriptKind.JSX :
+    /\\.[cm]?js$/.test(file) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
+  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, kind);
+  const specifiers = new Set();
+  const visit = (node) => {
+    if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+      specifiers.add(node.moduleSpecifier.text);
+    }
+    if (ts.isCallExpression(node) &&
+        node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+        node.arguments.length === 1 && ts.isStringLiteral(node.arguments[0])) {
+      specifiers.add(node.arguments[0].text);
+    }
+    if (ts.isImportTypeNode(node) &&
+        ts.isLiteralTypeNode(node.argument) &&
+        ts.isStringLiteral(node.argument.literal)) {
+      specifiers.add(node.argument.literal.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return [...specifiers];
 }
 
 function localBase(specifier, importer) {
@@ -116,7 +134,7 @@ let localImportCount = 0;
 
 for (const file of files) {
   const source = await (await import("node:fs/promises")).readFile(file, "utf8");
-  for (const specifier of extractSpecifiers(source)) {
+  for (const specifier of extractSpecifiers(source, file)) {
     const base = localBase(specifier, file);
     if (!base) continue;
     localImportCount += 1;
