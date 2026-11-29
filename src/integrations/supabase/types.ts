@@ -550,6 +550,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_own_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bio: string
+          display_name: string
+          handle: string | null
+          locale: string
+        }[]
+      }
       command_radar: {
         Args: { p_action: string; p_radar_id: string }
         Returns: {
