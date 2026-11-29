@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 import { SmartCard } from "./SmartCard";
 import { Icon } from "./Icon";
 import { Indicator } from "./Indicator";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { useI18n } from "@/platform/internationalization/useI18n";
 
 interface TrustCardProps {
   title: ReactNode;

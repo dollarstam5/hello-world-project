@@ -28,6 +28,18 @@ vi.mock("@/features/communication/CommunicationRuntimeProvider", () => ({
   useCommunicationRuntime: () => ({ getEvents: () => state.events }),
 }));
 
+vi.mock("@/modules/profile/application/ProfileServiceContext", () => ({
+  useProfileService: () => ({
+    loadCurrentProfile: vi.fn().mockResolvedValue({
+      userId: null,
+      profile: null,
+      identity: null,
+      identityError: null,
+      error: null,
+    }),
+  }),
+}));
+
 vi.mock("@/domains/presence/model/reel-activity-projection", () => ({
   useReelActivityProjection: (
     selector: (state: { pendingBips: number; bipsReady: boolean }) => unknown,

@@ -314,9 +314,44 @@ export type Database = {
         }
         Relationships: []
       }
+      profile_access_requests: {
+        Row: {
+          created_at: string
+          engine: string
+          id: string
+          profile_owner_id: string
+          requester_id: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          engine: string
+          id?: string
+          profile_owner_id: string
+          requester_id: string
+          responded_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          engine?: string
+          id?: string
+          profile_owner_id?: string
+          requester_id?: string
+          responded_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_media_id: string | null
+          bio: string
+          profile_ref: string
           created_at: number
           deleted_at: number | null
           display_name: string
@@ -331,6 +366,8 @@ export type Database = {
         }
         Insert: {
           avatar_media_id?: string | null
+          bio?: string
+          profile_ref?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
@@ -345,6 +382,8 @@ export type Database = {
         }
         Update: {
           avatar_media_id?: string | null
+          bio?: string
+          profile_ref?: string
           created_at?: number
           deleted_at?: number | null
           display_name?: string
@@ -511,6 +550,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_own_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          bio: string
+          display_name: string
+          handle: string | null
+          locale: string
+        }[]
+      }
       command_radar: {
         Args: { p_action: string; p_radar_id: string }
         Returns: {
@@ -539,6 +587,45 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      request_engine_profile_access: {
+        Args: { p_engine: string; p_profile_ref: string }
+        Returns: {
+          created_at: string
+          engine: string
+          id: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }[]
+      }
+      respond_engine_profile_access: {
+        Args: { p_decision: string; p_request_id: string }
+        Returns: boolean
+      }
+      revoke_engine_profile_access: {
+        Args: { p_request_id: string }
+        Returns: boolean
+      }
+      get_engine_profile_full: {
+        Args: { p_engine: string; p_profile_ref: string }
+        Returns: {
+          bio: string
+          display_name: string
+          handle: string | null
+        }[]
+      }
+      list_incoming_profile_access_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          engine: string
+          id: string
+          requester_display_name: string
+          responded_at: string | null
+          status: string
+          updated_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -552,6 +639,28 @@ export type Database = {
           area_label: string
           category: string
           created_at: number
+          expires_at: number
+          id: string
+          kind: string
+          time_slot: string
+          title: string
+        }[]
+      }
+      scan_public_flashes_with_author_preview: {
+        Args: {
+          p_category?: string
+          p_latitude?: number
+          p_limit?: number
+          p_longitude?: number
+          p_radius_km?: number
+          p_text?: string
+        }
+        Returns: {
+          area_label: string
+          author_preview: Json | null
+          category: string
+          created_at: number
+          distance_km: number
           expires_at: number
           id: string
           kind: string

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PublicFlash } from "@eco/core-contracts";
-import { createDemoFlashes, selectFlashFeedItems } from "@/domains/flash/model/demo-flashes";
+import { createDemoFlashes, selectFlashFeedItems } from "@/modules/flash/model/demo-flashes";
 
 const NOW = Date.UTC(2026, 10, 10, 12);
 
@@ -44,9 +44,9 @@ describe("Flash demo feed", () => {
     expect(selectFlashFeedItems([], false, NOW)).toEqual([]);
   });
 
-  it("keeps an explicitly public author preview attached to a real result", () => {
+  it("keeps a limited author preview attached to a real result", () => {
     const authorPreview = {
-      publicProfileId: "public-profile-1",
+      profileRef: "public-profile-1",
       displayName: "Nadia M.",
       avatarUrl: null,
       areaLabel: "Douala",
@@ -62,7 +62,7 @@ describe("Flash demo feed", () => {
     expect(rows[0]?.authorPreview).toEqual(authorPreview);
   });
 
-  it("uses only public fields and synthetic demo identifiers", () => {
+  it("uses only limited preview fields and synthetic demo references", () => {
     const fixtures = createDemoFlashes(NOW);
 
     expect(fixtures).toHaveLength(3);
@@ -81,7 +81,7 @@ describe("Flash demo feed", () => {
       "Mariama Fall",
     ]);
     expect(fixtures.every((row) => row.authorPreview.avatarUrl === null)).toBe(true);
-    expect(fixtures.every((row) => row.authorPreview.publicProfileId.startsWith("demo:"))).toBe(
+    expect(fixtures.every((row) => row.authorPreview.profileRef.startsWith("demo:"))).toBe(
       true,
     );
     expect(fixtures.every((row) => row.authorPreview.summary.length <= 100)).toBe(true);

@@ -1,0 +1,82 @@
+import { supabase } from "@/integrations/supabase/client";
+import type {
+  EngineFullProfile,
+  ProfileAccessRepository,
+  ProfileAccessRequest,
+} from "@/shared/types/profile-access";
+
+async function currentUserId() {
+  const { data, error } = await supabase.auth.getUser();
+  return { userId: data.user?.id ?? null, error };
+}
+
+function sessionError(error: unknown) {
+  return error ?? new Error("An authenticated session is required.");
+}
+
+export const supabaseProfileAccessRepository: ProfileAccessRepository = {
+  async requestAccess(profileRef, engine) {
+    const auth = await currentUserId();
+    if (auth.error || !auth.userId) {
+      return { request: null, error: sessionError(auth.error) };
+    }
+
+    const { data, error } = await supabase.rpc("request_engine_profile_access", {
+      p_profile_ref: profileRef,
+      p_engine: engine,
+    });
+
+    const request = Array.isArray(data) ? data[0] : data;
+    return { request: (request ?? null) as ProfileAccessRequest | null, error };
+  },
+
+  async listIncoming() {
+    const auth = await currentUserId();
+    if (auth.error || !auth.userId) {
+      return { requests: [], error: sessionError(auth.error) };
+    }
+
+    const { data, error } = await supabase.rpc("list_incoming_profile_access_requests");
+
+    return { requests: (data ?? []) as ProfileAccessRequest[], error };
+  },
+
+
+  async respond(requestId, decision) {
+    const auth = await currentUserId();
+    if (auth.error || !auth.userId) return { error: sessionError(auth.error) };
+
+    const { data, error } = await supabase.rpc("respond_engine_profile_access", {
+      p_request_id: requestId,
+      p_decision: decision,
+    });
+
+    return { error: error ?? (data ? null : new Error("profile.access.requestNotPending")) };
+  },
+
+  async revoke(requestId) {
+    const auth = await currentUserId();
+    if (auth.error || !auth.userId) return { error: sessionError(auth.error) };
+
+    const { data, error } = await supabase.rpc("revoke_engine_profile_access", {
+      p_request_id: requestId,
+    });
+
+    return { error: error ?? (data ? null : new Error("profile.access.notApproved")) };
+  },
+
+  async loadFullProfile(profileRef, engine) {
+    const auth = await currentUserId();
+    if (auth.error || !auth.userId) {
+      return { profile: null, error: sessionError(auth.error) };
+    }
+
+    const { data, error } = await supabase.rpc("get_engine_profile_full", {
+      p_profile_ref: profileRef,
+      p_engine: engine,
+    });
+    const row = Array.isArray(data) ? data[0] : null;
+
+    return { profile: (row ?? null) as EngineFullProfile | null, error };
+  },
+};

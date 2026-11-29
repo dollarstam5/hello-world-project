@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ResetPasswordView } from "@/domains/auth/ui/ResetPasswordView";
+import { ResetPasswordView } from "@/modules/auth";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({

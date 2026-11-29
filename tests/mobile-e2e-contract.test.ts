@@ -1,5 +1,5 @@
 import script from "../scripts/test-mobile-e2e.sh?raw";
-import scrollCheck from "../scripts/check-mobile-scroll.mjs?raw";
+import scrollCheck from "../tooling/scripts/check-mobile-scroll.mjs?raw";
 import workflow from "../.github/workflows/reel-validation.yml?raw";
 import { describe, expect, it } from "vitest";
 
@@ -9,7 +9,7 @@ describe("mobile visual smoke contract", () => {
     for (const route of ['"/"', '"/flash"', '"/scan"', '"/reel"', '"/radar"']) {
       expect(script).toContain(route);
     }
-    expect(script).toContain("scripts/check-mobile-scroll.mjs");
+    expect(script).toContain("tooling/scripts/check-mobile-scroll.mjs");
   });
 
   it("serves the generated production Worker rather than a development server", () => {
@@ -63,7 +63,7 @@ describe("mobile visual smoke contract", () => {
   });
 
   it("asserts bottom-scroll clearance above the fixed navigation for Flash and Scan", () => {
-    expect(script).toContain("scripts/check-mobile-scroll.mjs");
+    expect(script).toContain("tooling/scripts/check-mobile-scroll.mjs");
     expect(script).toContain("bottom-scroll clearance assertions");
   });
 });

@@ -22,7 +22,7 @@ export interface ScanResult {
   distanceKm: number;
   createdAt: number;
   expiresAt: number;
-  /** Optional, consent-gated public author summary. */
+  /** Optional limited author preview attached to visible content; independent of presence visibility. */
   authorPreview?: PublicProfilePreview | null;
   /** Source-backed matching evidence; absent means unknown, never a positive match. */
   evidence?: ScanCandidateEvidence | null;

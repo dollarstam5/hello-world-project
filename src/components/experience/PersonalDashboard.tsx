@@ -1,17 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
-  Eye,
   Settings2,
   ShieldCheck,
-  SlidersHorizontal,
   UserRound,
 } from "lucide-react";
-import { Indicator } from "@/components/app/Indicator";
-import { Surface } from "@/components/app/Surface";
-import { useIdentity } from "@/domains/profile/model/identity";
-import { useAuth } from "@/domains/auth/model/useAuth";
-import { useI18n } from "@/lib/i18n/useI18n";
+import { Indicator } from "@/shared/components/Indicator";
+import { Surface } from "@/shared/components/Surface";
+import { useIdentity } from "@/modules/profile/model/identity";
+import { useAuth } from "@/modules/auth";
+import { useI18n } from "@/platform/internationalization/useI18n";
 
 const cards = [
   {
@@ -25,18 +23,6 @@ const cards = [
     icon: ShieldCheck,
     titleKey: "space.card.info.title",
     descKey: "space.card.info.desc",
-  },
-  {
-    to: "/espace/parametres/profil",
-    icon: SlidersHorizontal,
-    titleKey: "space.card.profileSettings.title",
-    descKey: "space.card.profileSettings.desc",
-  },
-  {
-    to: "/espace/apercu",
-    icon: Eye,
-    titleKey: "space.card.preview.title",
-    descKey: "space.card.preview.desc",
   },
   {
     to: "/espace/parametres/application",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldShowFlashDemo } from "@/domains/flash/model/demo-flashes";
+import { shouldShowFlashDemo } from "@/modules/flash/model/demo-flashes";
 
 describe("first-visit Flash discovery examples", () => {
   const readyFeed = {

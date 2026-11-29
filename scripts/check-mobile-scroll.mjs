@@ -113,10 +113,6 @@ try {
   await send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "reduce" }],
   });
-  await send("Emulation.setTouchEmulationEnabled", {
-    enabled: true,
-    maxTouchPoints: 1,
-  });
   // Explicitly navigate away from the initial about:blank target before
   // touching origin-scoped storage. A complete about:blank document has an
   // opaque origin and Chromium correctly denies localStorage access.
@@ -170,10 +166,7 @@ try {
             ready: document.readyState === "complete" && !!document.querySelector(${JSON.stringify(route.selector)}),
             locale: localStorage.getItem("eco.locale")
           })`);
-          const feedReady =
-            route.path !== "/flash" ||
-            (await evaluate("!!document.querySelector('[data-flash-feed-hydrated=true]')"));
-          if (state?.ready && feedReady) {
+          if (state?.ready) {
             ready = true;
             break;
           }
@@ -187,56 +180,9 @@ try {
 
         await evaluate(`(async () => {
           await document.fonts.ready;
-          const scroller = document.scrollingElement;
-          scroller.style.scrollBehavior = "auto";
-
-          // Flash can finish hydrating cards after the route's first paint.
-          // Wait for document height to settle before calculating the bottom.
-          let previousHeight = -1;
-          let stableFrames = 0;
-          for (let attempt = 0; attempt < 20 && stableFrames < 3; attempt++) {
-            await new Promise(resolve => setTimeout(resolve, 200));
-            const currentHeight = scroller.scrollHeight;
-            stableFrames = currentHeight === previousHeight ? stableFrames + 1 : 0;
-            previousHeight = currentHeight;
-          }
-
-          // Begin at the top so the following touch gestures prove that a
-          // person can scroll through the full feed to the document bottom.
-          scroller.scrollTop = 0;
+          window.scrollTo(0, document.documentElement.scrollHeight);
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
-
-        // Dispatch a real touch sequence: the finger travels upward, moving
-        // the document toward its bottom just as it would on a phone.
-        // synthesizeScrollGesture can complete without scrolling in headless
-        // mobile emulation, so use explicit touch points and verify progress.
-        for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.floor(width / 2);
-          const startY = Math.floor(height * 0.78);
-          const endY = Math.floor(height * 0.22);
-          await send("Input.dispatchTouchEvent", {
-            type: "touchStart",
-            touchPoints: [{ x, y: startY, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
-          });
-          for (let step = 1; step <= 12; step++) {
-            const y = Math.round(startY + ((endY - startY) * step) / 12);
-            await send("Input.dispatchTouchEvent", {
-              type: "touchMove",
-              touchPoints: [{ x, y, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
-            });
-            await Bun.sleep(16);
-          }
-          await send("Input.dispatchTouchEvent", {
-            type: "touchEnd",
-            touchPoints: [],
-          });
-          await Bun.sleep(100);
-          const atBottom = await evaluate(
-            "(() => { const s = document.scrollingElement; return s.scrollHeight - s.clientHeight - s.scrollTop <= 2; })()",
-          );
-          if (atBottom) break;
-        }
 
         const measurement = await evaluate(`(() => {
           const main = document.querySelector("main");

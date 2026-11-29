@@ -1,2 +1,2 @@
-export const PROFILE_DOMAIN = "profile" as const;
-export * from "./model";
+/** @deprecated Import identity contracts from "@/modules/profile". */
+export * from "@/modules/profile";
