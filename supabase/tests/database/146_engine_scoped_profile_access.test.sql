@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(17);
+SELECT plan(19);
 
 SELECT has_column('public', 'profiles', 'profile_ref', 'profiles expose an opaque public reference, not the auth user ID');
 
@@ -32,6 +32,16 @@ SELECT ok(
   'only authenticated owners can load their private profile fields'
 );
 
+SELECT ok(
+  position('profile.id = auth.uid()' IN pg_get_functiondef('public.get_own_profile()'::regprocedure)) > 0,
+  'owner profile RPC can return only the caller profile row'
+);
+
+SELECT ok(EXISTS (
+  SELECT 1 FROM pg_constraint
+  WHERE conrelid = 'public.profiles'::regclass
+    AND conname = 'profiles_profile_ref_unique'
+), 'opaque profile references are unique');
 SELECT ok(
   position('access_request.engine = p_engine' IN pg_get_functiondef('public.get_engine_profile_full(uuid,text)'::regprocedure)) > 0
   AND position('access_request.status = ''approved''' IN pg_get_functiondef('public.get_engine_profile_full(uuid,text)'::regprocedure)) > 0,
