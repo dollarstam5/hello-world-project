@@ -3,12 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   getUser: vi.fn(),
   from: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: { getUser: mocks.getUser },
     from: mocks.from,
+    rpc: mocks.rpc,
   },
 }));
 
@@ -161,8 +163,6 @@ describe("Supabase profile repository", () => {
     };
     const identity = { level: "guest", verified_at: null };
     const profileQuery = {
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({ data: profile, error: null }),
     };
     const identityQuery = {
@@ -174,9 +174,8 @@ describe("Supabase profile repository", () => {
       data: { user: { id: "member-1" } },
       error: null,
     });
-    mocks.from.mockImplementation((table: string) =>
-      table === "profiles" ? profileQuery : identityQuery,
-    );
+    mocks.rpc.mockReturnValue(profileQuery);
+    mocks.from.mockReturnValue(identityQuery);
 
     await expect(supabaseProfileRepository.loadCurrentProfile()).resolves.toEqual({
       userId: "member-1",
@@ -186,9 +185,8 @@ describe("Supabase profile repository", () => {
       error: null,
     });
 
-    expect(mocks.from).toHaveBeenCalledWith("profiles");
+    expect(mocks.rpc).toHaveBeenCalledWith("get_own_profile");
     expect(mocks.from).toHaveBeenCalledWith("udi");
-    expect(profileQuery.eq).toHaveBeenCalledWith("id", "member-1");
     expect(identityQuery.eq).toHaveBeenCalledWith("user_id", "member-1");
   });
 });
