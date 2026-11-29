@@ -21,7 +21,7 @@ import connectionsHookSource from "../../src/modules/reel/model/reel-proximity/u
 import realtimeServiceSource from "../../src/modules/reel/services/reel-activity-realtime.service.ts?raw";
 import communicationBridgeSource from "../../src/modules/reel/model/ReelCommunicationBridge.tsx?raw";
 import appShellSource from "../../src/app/shell/AppShell.tsx?raw";
-import memberAvatarSource from "../../src/modules/profile/api/profile-avatar.client.ts?raw";
+import memberAvatarSource from "../../src/platform/backend/adapters/supabase/profile-avatar.repository.ts?raw";
 
 const screenSource = `${screenCompositionSource}\n${radarComponentsSource}\n${guidedTourSource}\n${settingsHelpSource}\n${profileSheetSource}\n${settingsPanelSource}\n${activityPanelSource}\n${headerSource}\n${discoveryPromptSource}\n${nearbyPreviewSource}\n${globalPanelSource}\n${peoplePanelSource}`;
 const activityLifecycleSource = activityHookSource;
