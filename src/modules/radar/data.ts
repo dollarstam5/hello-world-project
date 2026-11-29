@@ -1,5 +1,5 @@
 import type { RadarDraftInput, RadarRecord } from "@eco/core-contracts";
-import { radarDraftSchema } from "./model/radar.schema";
+import { radarDraftSchema, validateRadarDraftPatch } from "./model/radar.schema";
 import { radarsRepository, useLocalQuery } from "@/platform/offline";
 
 export function useMyRadars(ownerId: string | null | undefined) {
@@ -15,8 +15,23 @@ export function createRadarDraft(input: RadarDraftInput) {
   return radarsRepository.create(valid);
 }
 
-export function editRadarDraft(id: string, patch: Partial<RadarDraftInput>) {
-  return radarsRepository.editDraft(id, patch);
+export async function editRadarDraft(id: string, patch: Partial<RadarDraftInput>) {
+  const current = await radarsRepository.get(id);
+  if (!current) {
+    throw new Error("Radar draft not found.");
+  }
+
+  const currentDraft: RadarDraftInput = {
+    title: current.title,
+    query: current.query,
+    category: current.category,
+    areaLabel: current.areaLabel,
+    radiusKm: current.radiusKm,
+    startsAt: current.startsAt,
+    expiresAt: current.expiresAt,
+  };
+  const validated = validateRadarDraftPatch(currentDraft, patch);
+  return radarsRepository.editDraft(id, validated);
 }
 
 export function activateRadar(id: string) {
