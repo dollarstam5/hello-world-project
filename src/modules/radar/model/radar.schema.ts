@@ -9,7 +9,7 @@ import {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export const radarDraftSchema = z
+const radarDraftBaseSchema = z
   .object({
     title: z.string().trim().min(3).max(160),
     query: z.string().trim().min(3).max(2_000),
@@ -26,8 +26,9 @@ export const radarDraftSchema = z
     startsAt: z.number().int().nonnegative(),
     expiresAt: z.number().int().positive(),
   })
-  .strict()
-  .superRefine((value, context) => {
+  .strict();
+
+export const radarDraftSchema = radarDraftBaseSchema.superRefine((value, context) => {
     const duration = value.expiresAt - value.startsAt;
     if (duration < RADAR_MIN_DURATION_DAYS * DAY_MS) {
       context.addIssue({
@@ -53,15 +54,7 @@ export function validateRadarDraftPatch(
   current: RadarDraftInput,
   patch: Partial<RadarDraftInput>,
 ): RadarDraftInput {
-  const safePatch = z.object({
-    title: radarDraftSchema.shape.title.optional(),
-    query: radarDraftSchema.shape.query.optional(),
-    category: radarDraftSchema.shape.category.optional(),
-    areaLabel: radarDraftSchema.shape.areaLabel.optional(),
-    radiusKm: radarDraftSchema.shape.radiusKm.optional(),
-    startsAt: radarDraftSchema.shape.startsAt.optional(),
-    expiresAt: radarDraftSchema.shape.expiresAt.optional(),
-  }).strict().parse(patch);
+  const safePatch = radarDraftBaseSchema.partial().strict().parse(patch);
 
   return radarDraftSchema.parse({ ...current, ...safePatch });
 }

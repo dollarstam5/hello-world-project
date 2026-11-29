@@ -58,7 +58,6 @@ export function ProfileUpdateProposalCard({
         <Button
           type="button"
           size="sm"
-          loading={saving}
           disabled={saving}
           onClick={onConfirm}
         >
