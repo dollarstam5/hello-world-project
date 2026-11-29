@@ -107,6 +107,14 @@ export function PublicProfilePreview({ profile, origin, engine }: PublicProfileP
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("profile.preview.about")}</p>
           <p className="text-sm leading-relaxed">{profile.summary}</p>
         </div> : null}
+        {fullProfile ? (
+          <section className="mt-4 rounded-2xl border border-primary/20 bg-primary/5 p-4" aria-label={t("profile.access.fullProfile")}>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("profile.access.fullProfile")}</p>
+            <p className="mt-2 font-semibold">{fullProfile.display_name || t("profile.preview.member")}</p>
+            {fullProfile.handle ? <p className="mt-1 text-sm text-muted-foreground">@{fullProfile.handle}</p> : null}
+            {fullProfile.bio ? <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed">{fullProfile.bio}</p> : null}
+          </section>
+        ) : null}
         {origin === "real" ? <div className="mt-4 space-y-2">
           {fullProfile ? <p role="status" className="rounded-xl bg-primary-soft px-3 py-2 text-sm text-primary">{t("profile.access.fullProfile")}</p> : (
             <Button type="button" className="w-full" disabled={requesting} onClick={() => void askForFullProfile()}>
