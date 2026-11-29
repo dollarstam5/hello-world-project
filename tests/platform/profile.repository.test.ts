@@ -14,6 +14,8 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
+import { supabaseProfileRepository } from "@/platform/backend/adapters/supabase/profile.repository";
+
 describe("Supabase profile repository", () => {
   beforeEach(() => {
     vi.clearAllMocks();
