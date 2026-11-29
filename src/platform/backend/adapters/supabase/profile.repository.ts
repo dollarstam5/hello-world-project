@@ -35,9 +35,7 @@ export const supabaseProfileRepository = {
 
     const [profileResult, identityResult] = await Promise.all([
       supabase
-        .from("profiles")
-        .select("display_name,handle,locale,bio")
-        .eq("id", authData.user.id)
+        .rpc("get_own_profile")
         .maybeSingle(),
       // UDI is server-managed. The authenticated member has read-only access
       // to their own row under the existing RLS policy.
