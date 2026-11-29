@@ -68,7 +68,7 @@ export function AccountInformationPage() {
         <div className="stack-3">
           <p className="text-sm text-muted-foreground">{t("profile.signInHint")}</p>
           <Button asChild className="h-12 rounded-xl">
-            <Link to="/auth">{t("auth.signIn")}</Link>
+            <Link to="/auth" search={{ mode: undefined }}>{t("auth.signIn")}</Link>
           </Button>
         </div>
       ) : null}
