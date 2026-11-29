@@ -311,7 +311,7 @@ export const messages = {
     "profile.identity.currentComplete": "Votre niveau actuel est confirmé. Toute évolution ultérieure dépend des vérifications et décisions de Vitalis.",
     "profile.identity.systemManaged": "La progression vers le niveau de confiance est gérée par les mécanismes de Vitalis, pas par une demande ou une modification manuelle.",
     "profile.identity.unavailable": "Le niveau d’identification n’est pas disponible pour le moment. Vos autres informations de profil restent accessibles.",
-    "profile.identity.assistantHint": "Vita peut vous accompagner progressivement, une question à la fois. Aucune information n’est enregistrée depuis une conversation sans votre confirmation."
+    "profile.identity.assistantHint": "Vita peut vous accompagner progressivement, une question à la fois. Aucune information n’est enregistrée depuis une conversation sans votre confirmation.",
     "profile.name": "Nom affiché",
     "profile.handle": "Identifiant public",
     "profile.audience": "Vous utilisez Vitalis comme",
@@ -1532,7 +1532,7 @@ export const messages = {
     "profile.identity.currentComplete": "Your current level is confirmed. Any further change depends on Vitalis verification and decisions.",
     "profile.identity.systemManaged": "Progression to the trusted level is managed by Vitalis systems, not by a manual request or edit.",
     "profile.identity.unavailable": "Your identity level is unavailable right now. Your other profile information remains accessible.",
-    "profile.identity.assistantHint": "Vita can guide you progressively, one question at a time. Nothing from a conversation is saved without your confirmation."
+    "profile.identity.assistantHint": "Vita can guide you progressively, one question at a time. Nothing from a conversation is saved without your confirmation.",
     "profile.name": "Display name",
     "profile.handle": "Public handle",
     "profile.audience": "You use Vitalis as",

@@ -35,7 +35,7 @@ export async function getMyProfileAvatarUrl(memberId: string): Promise<string | 
     if (
       !path.startsWith(`${memberId}/`) ||
       segments.some((segment) => !segment || segment === "." || segment === "..") ||
-      path.includes("\\\\")
+      path.includes("\\")
     ) {
       return null;
     }
