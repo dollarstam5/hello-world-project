@@ -1,7 +1,21 @@
--- Opaque, non-account identifier used by author previews and consent requests.
-ALTER TABLE public.profiles
-  ADD COLUMN profile_ref UUID NOT NULL DEFAULT gen_random_uuid();
-CREATE UNIQUE INDEX profiles_profile_ref_uidx ON public.profiles (profile_ref);
+-- Direct profile reads are limited to the fields used for identity hints,
+-- avatar lookup and account-state checks. Handle and biography are private:
+-- the owner reads them through get_own_profile; other members need engine consent.
+REVOKE SELECT ON public.profiles FROM authenticated;
+GRANT SELECT (id, display_name, avatar_media_id, status, deleted_at, profile_ref)
+  ON public.profiles TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.get_own_profile()
+RETURNS TABLE (display_name TEXT, handle TEXT, locale TEXT, bio TEXT)
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+  SELECT profile.display_name, profile.handle, profile.locale, profile.bio
+  FROM public.profiles AS profile
+  WHERE profile.id = auth.uid()
+$$;
+REVOKE ALL ON FUNCTION public.get_own_profile() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_own_profile() TO authenticated;
 
 -- Engine-scoped authorization to read a member's full profile.
 -- Presence discovery is deliberately not represented here: the En direct eye
