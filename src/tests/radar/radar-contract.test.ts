@@ -5,7 +5,7 @@ import {
   RADAR_RADII_KM,
   RADAR_STATUSES,
 } from "@eco/core-contracts";
-import { radarDraftSchema } from "@/modules/radar/model/radar.schema";
+import { radarDraftSchema, validateRadarDraftPatch } from "@/modules/radar/model/radar.schema";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -54,6 +54,26 @@ describe("Radar contract", () => {
         ...valid,
         expiresAt: valid.startsAt + (RADAR_MAX_DURATION_DAYS + 1) * DAY_MS,
       }),
+    ).toThrow();
+  });
+  it("revalidates the complete draft after applying a partial edit", () => {
+    expect(validateRadarDraftPatch(valid, { query: "Cherche un professeur de physique" })).toEqual({
+      ...valid,
+      query: "Cherche un professeur de physique",
+    });
+  });
+
+  it("rejects an edit that makes the complete draft duration invalid", () => {
+    expect(() =>
+      validateRadarDraftPatch(valid, { expiresAt: valid.startsAt + DAY_MS }),
+    ).toThrow();
+  });
+
+  it("rejects unknown fields in an edit patch", () => {
+    expect(() =>
+      validateRadarDraftPatch(valid, {
+        unexpected: true,
+      } as never),
     ).toThrow();
   });
 });
