@@ -25,7 +25,7 @@ export const supabaseProfileRepository = {
 
     if (authError) {
       return {
-        userId: authData.user.id,
+        userId: null,
         profile: null,
         identity: null,
         identityError: null,
