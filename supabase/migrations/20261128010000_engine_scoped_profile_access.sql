@@ -1,3 +1,8 @@
+-- Opaque, non-account identifier used by author previews and consent requests.
+ALTER TABLE public.profiles
+  ADD COLUMN profile_ref UUID NOT NULL DEFAULT gen_random_uuid();
+CREATE UNIQUE INDEX profiles_profile_ref_uidx ON public.profiles (profile_ref);
+
 -- Engine-scoped authorization to read a member's full profile.
 -- Presence discovery is deliberately not represented here: the En direct eye
 -- control belongs to the presence engine's own presence lifecycle.
