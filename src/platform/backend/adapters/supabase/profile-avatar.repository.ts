@@ -30,7 +30,8 @@ export async function getMyProfileAvatarUrl(memberId: string): Promise<string | 
 
     if (mediaError || !media?.remote_path) return null;
 
-    const path = media.remote_path.replace(/^\\/+/, "");
+    let path = media.remote_path;
+    while (path.startsWith("/")) path = path.slice(1);
     const segments = path.split("/");
     if (
       !path.startsWith(`${memberId}/`) ||
