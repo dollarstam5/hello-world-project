@@ -1,6 +1,14 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(12);
+SELECT plan(14);
+
+SELECT has_column('public', 'profiles', 'profile_ref', 'profiles expose an opaque public reference, not the auth user ID');
+
+SELECT ok(
+  position('profile.bio' IN pg_get_functiondef('public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)'::regprocedure)) = 0
+  AND position("'summary', ''" IN pg_get_functiondef('public.scan_public_flashes_with_author_preview(text,text,double precision,double precision,double precision,integer)'::regprocedure)) > 0,
+  'limited author preview never exposes biography'
+);
 
 SELECT has_table(
   'public', 'profile_access_requests',
