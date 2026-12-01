@@ -68,6 +68,22 @@ describe("PWA install assets", () => {
   });
 });
 
+describe("PWA offline navigation safety", () => {
+  it("does not collapse unknown routes onto the home-page cache key", () => {
+    expect(serviceWorker).toContain("return SHELL_ROUTES.includes(path) ? path : null;");
+  });
+
+  it("does not cache network navigation responses that may contain personalized HTML", () => {
+    expect(serviceWorker).toContain("Never persist personalized navigation HTML");
+    expect(serviceWorker).not.toContain("cache.put(key");
+  });
+
+  it("keeps API and server-function requests outside the navigation cache strategy", () => {
+    expect(serviceWorker).toContain('if (url.pathname.startsWith("/api/")) return;');
+    expect(serviceWorker).toContain('if (url.pathname.startsWith("/_serverFn/")) return;');
+  });
+});
+
 describe("platform-specific installation guidance", () => {
   it("offers iOS manual installation only in a supported secure PWA context", () => {
     expect(getManualInstallInstructions("ios", true, false)).toBe("ios");
