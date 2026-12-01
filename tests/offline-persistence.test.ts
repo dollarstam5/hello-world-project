@@ -16,7 +16,7 @@ import {
   readPending,
   writeCursor,
 } from "@eco/core-db";
-import { SYNCED_TABLES } from "@eco/core-contracts";
+import { asId, SYNCED_TABLES } from "@eco/core-contracts";
 import type { PullResult, PushResult } from "@eco/core-contracts";
 import { createSyncEngine } from "@eco/core-sync";
 
@@ -39,7 +39,7 @@ describe("offline persistence and reconnect", () => {
     const flashId = "00000000-0000-4000-8000-000000000101";
     const flash = await flashesRepository.create({
       id: flashId,
-      authorId: scope.ownerId,
+      authorId: asId<"UserId">(scope.ownerId),
       title: "Besoin de fournitures scolaires",
       body: "Besoin de fournitures scolaires",
       status: "draft",
