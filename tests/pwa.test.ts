@@ -73,6 +73,10 @@ describe("PWA offline navigation safety", () => {
     expect(serviceWorker).toContain("return SHELL_ROUTES.includes(path) ? path : null;");
   });
 
+  it("pre-caches the shell without sending the current user's credentials", () => {
+    expect(serviceWorker).toContain('credentials: "omit"');
+  });
+
   it("does not cache network navigation responses that may contain personalized HTML", () => {
     expect(serviceWorker).toContain("Never persist personalized navigation HTML");
     expect(serviceWorker).not.toContain("cache.put(key");
