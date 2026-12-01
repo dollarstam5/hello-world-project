@@ -69,6 +69,10 @@ describe("PWA install assets", () => {
 });
 
 describe("PWA offline navigation safety", () => {
+  it("uses a new cache namespace for the updated offline strategy", () => {
+    expect(serviceWorker).toContain('const VERSION = "vitalis-v6";');
+  });
+
   it("does not collapse unknown routes onto the home-page cache key", () => {
     expect(serviceWorker).toContain("return SHELL_ROUTES.includes(path) ? path : null;");
   });
