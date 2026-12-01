@@ -1,5 +1,5 @@
 /* Service worker: installable shell + reliable offline access.
- * Data never passes through here â€” Dexie owns local data and the sync worker
+ * Data never passes through here — Dexie owns local data and the sync worker
  * owns the network exchange with the backend.
  */
 const VERSION = "vitalis-v5";
@@ -52,9 +52,10 @@ function isHashedAsset(url) {
   return /\.(?:js|mjs|css|woff2?|png|jpe?g|svg|webp|avif|ico)$/.test(url.pathname);
 }
 
+/** Only pre-cached application routes have a navigation cache key. */
 function navigationKey(url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
-  return SHELL_ROUTES.includes(path) ? path : "/";
+  return SHELL_ROUTES.includes(path) ? path : null;
 }
 
 async function trimCache(cache, maximum) {
@@ -73,23 +74,19 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
   if (url.pathname.startsWith("/_serverFn/")) return;
 
-  // Pages: network first, fall back to the last good copy of that page.
+  // Pages: network first. Only the install-time shell snapshot is used offline.
+  // Never persist personalized navigation HTML in the shared Cache Storage.
   if (request.mode === "navigate") {
     const key = navigationKey(url);
     event.respondWith(
       (async () => {
         try {
           const preloaded = await event.preloadResponse;
-          const response = preloaded || (await fetch(request));
-          if (response && response.ok) {
-            const copy = response.clone();
-            event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.put(key, copy)));
-          }
-          return response;
+          return preloaded || (await fetch(request));
         } catch {
           const cache = await caches.open(SHELL_CACHE);
           return (
-            (await cache.match(key)) ??
+            (key ? await cache.match(key) : null) ??
             (await cache.match("/")) ??
             (await cache.match(OFFLINE_URL)) ??
             Response.error()
