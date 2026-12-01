@@ -23,7 +23,7 @@ const SHELL_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
-      await cache.addAll(SHELL_URLS.map((url) => new Request(url, { cache: "reload" })));
+      await cache.addAll(SHELL_URLS.map((url) => new Request(url, { cache: "reload", credentials: "omit" })));
     }),
   );
 });
