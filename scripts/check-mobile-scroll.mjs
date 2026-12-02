@@ -207,12 +207,27 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Dispatch a real touch sequence: the finger travels upward, moving
-        // the document toward its bottom just as it would on a phone.
-        // synthesizeScrollGesture can complete without scrolling in headless
-        // mobile emulation, so use explicit touch points and verify progress.
-        // Long Flash feeds at phone widths need more than 20 short touch swipes to reach the document bottom.
-        for (let gesture = 0; gesture < 80; gesture++) {
+        // Use Chromium's input pipeline to scroll the emulated mobile document.
+        // A sequence of synthetic touch moves can be coalesced by headless
+        // Chromium and stop partway through long feeds even after many gestures.
+        for (let gesture = 0; gesture < 12; gesture++) {
+          await send("Input.dispatchMouseEvent", {
+            type: "mouseWheel",
+            x: Math.floor(width / 2),
+            y: Math.floor(height / 2),
+            deltaX: 0,
+            deltaY: Math.floor(height * 0.8),
+          });
+          await Bun.sleep(120);
+          const atBottom = await evaluate(
+            "(() => { const s = document.scrollingElement; return s.scrollHeight - s.clientHeight - s.scrollTop <= 2; })()",
+          );
+          if (atBottom) break;
+        }
+
+        // Retain a real touch fallback for Chromium configurations where
+        // wheel input is not applied to a touch-emulated viewport.
+        for (let gesture = 0; gesture < 20; gesture++) {
           const x = Math.floor(width / 2);
           const startY = Math.floor(height * 0.78);
           const endY = Math.floor(height * 0.22);
