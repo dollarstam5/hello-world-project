@@ -293,6 +293,10 @@ try {
           };
         })()`);
 
+        if (measurement && !measurement.error) {
+          measurement.gestureDiagnostics = gestureDiagnostics;
+        }
+
         checked++;
         if (
           measurement?.error ||
