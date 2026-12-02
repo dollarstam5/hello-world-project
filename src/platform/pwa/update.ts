@@ -56,29 +56,32 @@ export function useAppUpdate() {
 
     setApplying(true);
     let settled = false;
+    let timeout: number | undefined;
+
+    const onControllerChange = () => {
+      if (settled) return;
+      settled = true;
+      if (timeout !== undefined) window.clearTimeout(timeout);
+      // Reload only after the new worker has actually taken control.
+      window.location.reload();
+    };
+
     const finishWithoutReload = () => {
       if (settled) return;
       settled = true;
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
       setApplying(false);
     };
-    const onControllerChange = () => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      // Reload only after the new worker has actually taken control.
-      window.location.reload();
-    };
 
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, {
       once: true,
     });
-    const timeout = window.setTimeout(finishWithoutReload, 10000);
+    timeout = window.setTimeout(finishWithoutReload, 10000);
 
     try {
       worker.postMessage({ type: "SKIP_WAITING" });
     } catch {
-      window.clearTimeout(timeout);
+      if (timeout !== undefined) window.clearTimeout(timeout);
       finishWithoutReload();
     }
   }
