@@ -60,6 +60,7 @@ export function createHttpTransport(options: HttpTransportOptions): SyncTranspor
     const timeout = setTimeout(() => controller.abort(), requestTimeoutMs);
 
     let response: Response;
+    let payload: unknown;
     try {
       response = await doFetch(`${options.baseUrl}${path}`, {
         method: "POST",
@@ -70,9 +71,16 @@ export function createHttpTransport(options: HttpTransportOptions): SyncTranspor
         body: JSON.stringify(body),
         signal: controller.signal,
       });
+
+      if (response.ok) {
+        payload = await response.json();
+      }
     } catch (error) {
       if (controller.signal.aborted) {
         throw new SyncNetworkError("request_timeout");
+      }
+      if (error instanceof SyncAuthError || error instanceof SyncProtocolError) {
+        throw error;
       }
       throw new SyncNetworkError(error instanceof Error ? error.message : "network");
     } finally {
@@ -88,11 +96,10 @@ export function createHttpTransport(options: HttpTransportOptions): SyncTranspor
     if (!response.ok) {
       throw new SyncNetworkError(`http_${response.status}`);
     }
-    try {
-      return (await response.json()) as TResult;
-    } catch {
+    if (payload === undefined) {
       throw new SyncProtocolError("invalid_json_response");
     }
+    return payload as TResult;
   }
 
   return {
