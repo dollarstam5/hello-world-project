@@ -2,7 +2,8 @@
  * Data never passes through here — Dexie owns local data and the sync worker
  * owns the network exchange with the backend.
  */
-const VERSION = "vitalis-v6";
+const CACHE_NAMESPACE = "vitalis-";
+const VERSION = "vitalis-v7";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OFFLINE_URL = "/offline.html";
@@ -32,8 +33,10 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
+      // Only retire caches owned by Vitalis. Cache Storage is origin-wide:
+      // deleting every non-current cache could break another app on this origin.
       await Promise.all(
-        keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key)),
+        keys.filter((key) => key.startsWith(CACHE_NAMESPACE) && !key.startsWith(VERSION)).map((key) => caches.delete(key)),
       );
       if (self.registration.navigationPreload) {
         await self.registration.navigationPreload.enable().catch(() => undefined);
