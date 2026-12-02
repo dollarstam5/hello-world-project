@@ -211,7 +211,8 @@ try {
         // the document toward its bottom just as it would on a phone.
         // synthesizeScrollGesture can complete without scrolling in headless
         // mobile emulation, so use explicit touch points and verify progress.
-        for (let gesture = 0; gesture < 20; gesture++) {
+        // Long Flash feeds at phone widths need more than 20 short touch swipes to reach the document bottom.
+        for (let gesture = 0; gesture < 80; gesture++) {
           const x = Math.floor(width / 2);
           const startY = Math.floor(height * 0.78);
           const endY = Math.floor(height * 0.22);
