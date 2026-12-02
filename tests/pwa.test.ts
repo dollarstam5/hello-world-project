@@ -69,8 +69,13 @@ describe("PWA install assets", () => {
 });
 
 describe("PWA offline navigation safety", () => {
+  it("only deletes old caches owned by Vitalis", () => {
+    expect(serviceWorker).toContain('const CACHE_NAMESPACE = "vitalis-";');
+    expect(serviceWorker).toContain('key.startsWith(CACHE_NAMESPACE) && !key.startsWith(VERSION)');
+  });
+
   it("uses a new cache namespace for the updated offline strategy", () => {
-    expect(serviceWorker).toContain('const VERSION = "vitalis-v6";');
+    expect(serviceWorker).toContain('const VERSION = "vitalis-v7";');
   });
 
   it("does not collapse unknown routes onto the home-page cache key", () => {
