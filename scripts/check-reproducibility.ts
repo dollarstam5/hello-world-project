@@ -10,17 +10,28 @@ function filesUnder(directory: string): string[] {
   });
 }
 
-function publicBuildDigest(): string {
+function publicBuildFiles(): Map<string, string> {
   const directory = ".output/public";
   if (!statSync(directory).isDirectory()) {
     throw new Error("Reproducibility check failed: .output/public is missing.");
   }
 
+  return new Map(
+    filesUnder(directory)
+      .sort()
+      .map((path) => [
+        relative(directory, path),
+        createHash("sha256").update(readFileSync(path)).digest("hex"),
+      ]),
+  );
+}
+
+function publicBuildDigest(files: Map<string, string>): string {
   const hash = createHash("sha256");
-  for (const path of filesUnder(directory).sort()) {
-    hash.update(relative(directory, path));
+  for (const [path, digest] of files) {
+    hash.update(path);
     hash.update("\0");
-    hash.update(readFileSync(path));
+    hash.update(digest);
     hash.update("\0");
   }
   return hash.digest("hex");
@@ -32,15 +43,25 @@ function build(): void {
 
 rmSync(".output", { recursive: true, force: true });
 build();
-const first = publicBuildDigest();
+const firstFiles = publicBuildFiles();
+const first = publicBuildDigest(firstFiles);
 
 rmSync(".output", { recursive: true, force: true });
 build();
-const second = publicBuildDigest();
+const secondFiles = publicBuildFiles();
+const second = publicBuildDigest(secondFiles);
 
 if (first !== second) {
+  const paths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
+  const differences = paths
+    .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
+    .map((path) => ({
+      path,
+      first: firstFiles.get(path) ?? null,
+      second: secondFiles.get(path) ?? null,
+    }));
   throw new Error(
-    `Reproducibility check failed: public build digests differ (first=${first}, second=${second}).`,
+    `Reproducibility check failed: public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
   );
 }
 
