@@ -207,28 +207,14 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Use Chromium's input pipeline to scroll the emulated mobile document.
-        // A sequence of synthetic touch moves can be coalesced by headless
-        // Chromium and stop partway through long feeds even after many gestures.
-        for (let gesture = 0; gesture < 12; gesture++) {
-          await send("Input.dispatchMouseEvent", {
-            type: "mouseWheel",
-            x: Math.floor(width / 2),
-            y: Math.floor(height / 2),
-            deltaX: 0,
-            deltaY: Math.floor(height * 0.8),
-          });
-          await Bun.sleep(120);
-          const atBottom = await evaluate(
-            "(() => { const s = document.scrollingElement; return s.scrollHeight - s.clientHeight - s.scrollTop <= 2; })()",
-          );
-          if (atBottom) break;
-        }
-
         // Retain a real touch fallback for Chromium configurations where
         // wheel input is not applied to a touch-emulated viewport.
         for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.floor(width / 2);
+          // Start in the page's left gutter, not on Flash's location-action
+          // button. Buttons use touch-action: manipulation, which correctly
+          // prevents a drag beginning on the button from becoming page scroll.
+          // AppShell's main surface explicitly allows vertical panning.
+          const x = Math.min(8, Math.floor(width / 4));
           const startY = Math.floor(height * 0.78);
           const endY = Math.floor(height * 0.22);
           await send("Input.dispatchTouchEvent", {
