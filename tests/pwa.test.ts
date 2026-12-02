@@ -54,9 +54,24 @@ describe("PWA install assets", () => {
     };
     expect(parsed.icons).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }),
-        expect.objectContaining({ src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }),
-        expect.objectContaining({ src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }),
+        expect.objectContaining({
+          src: "/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        }),
+        expect.objectContaining({
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        }),
+        expect.objectContaining({
+          src: "/icon-maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        }),
       ]),
     );
   });
