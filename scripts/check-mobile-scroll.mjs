@@ -266,7 +266,7 @@ try {
             after: after?.scrollTop,
             delta: Math.round(((after?.scrollTop ?? 0) - (before?.scrollTop ?? 0)) * 100) / 100,
             maxScroll: after?.maxScroll,
-            target: before?.target
+            target: before?.target,
           });
           if ((after?.maxScroll ?? 0) - (after?.scrollTop ?? 0) <= 2) break;
           if ((after?.scrollTop ?? 0) <= (before?.scrollTop ?? 0) + 1) break;
