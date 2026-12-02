@@ -207,16 +207,31 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Retain a real touch fallback for Chromium configurations where
-        // wheel input is not applied to a touch-emulated viewport.
+        // Use explicit touch points, but wait for each gesture's inertial
+        // scrolling to settle before starting the next one. Starting a new
+        // touch while Chromium is still flinging can cancel that fling and
+        // make a multi-gesture bottom-scroll check stop halfway down.
+        const gestureDiagnostics = [];
         for (let gesture = 0; gesture < 20; gesture++) {
-          // Start in the page's left gutter, not on Flash's location-action
-          // button. Buttons use touch-action: manipulation, which correctly
-          // prevents a drag beginning on the button from becoming page scroll.
-          // AppShell's main surface explicitly allows vertical panning.
           const x = Math.min(8, Math.floor(width / 4));
           const startY = Math.floor(height * 0.78);
           const endY = Math.floor(height * 0.22);
+          const before = await evaluate(`(() => {
+            const scroller = document.scrollingElement;
+            const target = document.elementFromPoint(${x}, ${startY});
+            const ancestors = [];
+            for (let node = target; node && ancestors.length < 6; node = node.parentElement) {
+              const style = getComputedStyle(node);
+              ancestors.push({
+                tag: node.tagName,
+                id: node.id || null,
+                className: typeof node.className === "string" ? node.className.slice(0, 120) : null,
+                touchAction: style.touchAction,
+                overflowY: style.overflowY
+              });
+            }
+            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight, target: ancestors };
+          })()`);
           await send("Input.dispatchTouchEvent", {
             type: "touchStart",
             touchPoints: [{ x, y: startY, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
@@ -233,11 +248,28 @@ try {
             type: "touchEnd",
             touchPoints: [],
           });
-          await Bun.sleep(100);
-          const atBottom = await evaluate(
-            "(() => { const s = document.scrollingElement; return s.scrollHeight - s.clientHeight - s.scrollTop <= 2; })()",
-          );
-          if (atBottom) break;
+          const after = await evaluate(`(async () => {
+            const scroller = document.scrollingElement;
+            let previous = scroller.scrollTop;
+            let stableFrames = 0;
+            for (let frame = 0; frame < 45 && stableFrames < 4; frame++) {
+              await new Promise(resolve => requestAnimationFrame(resolve));
+              const current = scroller.scrollTop;
+              stableFrames = Math.abs(current - previous) < 0.5 ? stableFrames + 1 : 0;
+              previous = current;
+            }
+            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight };
+          })()`);
+          gestureDiagnostics.push({
+            gesture: gesture + 1,
+            before: before?.scrollTop,
+            after: after?.scrollTop,
+            delta: Math.round(((after?.scrollTop ?? 0) - (before?.scrollTop ?? 0)) * 100) / 100,
+            maxScroll: after?.maxScroll,
+            target: before?.target
+          });
+          if ((after?.maxScroll ?? 0) - (after?.scrollTop ?? 0) <= 2) break;
+          if ((after?.scrollTop ?? 0) <= (before?.scrollTop ?? 0) + 1) break;
         }
 
         const measurement = await evaluate(`(() => {
