@@ -212,7 +212,11 @@ try {
         // synthesizeScrollGesture can complete without scrolling in headless
         // mobile emulation, so use explicit touch points and verify progress.
         for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.floor(width / 2);
+          // Start in the page's left gutter, not on Flash's location-action
+          // button. Buttons use touch-action: manipulation, which correctly
+          // prevents a drag beginning on the button from becoming page scroll.
+          // AppShell's main surface explicitly allows vertical panning.
+          const x = Math.min(8, Math.floor(width / 4));
           const startY = Math.floor(height * 0.78);
           const endY = Math.floor(height * 0.22);
           await send("Input.dispatchTouchEvent", {
