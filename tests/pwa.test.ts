@@ -5,6 +5,7 @@ import { registerServiceWorker, useAppUpdate, useInstallPrompt } from "@/platfor
 import { getManualInstallInstructions } from "@/platform/pwa/install";
 import manifest from "../public/manifest.webmanifest?raw";
 import serviceWorker from "../public/sw.js?raw";
+import updateModule from "../src/platform/pwa/update.ts?raw";
 
 describe("PWA platform exports", () => {
   it("keeps installation unavailable on the first render, even on a secure Android device", () => {
@@ -44,6 +45,20 @@ describe("PWA platform exports", () => {
     expect(registerServiceWorker).toBeTypeOf("function");
     expect(useInstallPrompt).toBeTypeOf("function");
     expect(useAppUpdate).toBeTypeOf("function");
+  });
+});
+
+describe("PWA update safety", () => {
+  it("reloads only after the service worker controller changes", () => {
+    expect(updateModule).toContain('addEventListener("controllerchange"');
+    expect(updateModule).toContain("window.location.reload()");
+    expect(updateModule).not.toContain("if (!reloaded) window.location.reload()");
+  });
+
+  it("allows retry when the new worker does not take control", () => {
+    expect(updateModule).toContain("window.clearTimeout(timeout)");
+    expect(updateModule).toContain("setApplying(false)");
+    expect(updateModule).toContain("10000");
   });
 });
 
