@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { LocalDataScope, SyncWorkerCommand, SyncWorkerEvent } from "@eco/core-contracts";
+import type { SyncWorkerCommand, SyncWorkerEvent } from "@eco/core-contracts";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { resetSyncStatus, useSyncStatusStore } from "./sync-status";
@@ -113,7 +113,6 @@ function startWorker(): void {
     if (worker !== created) return;
 
     if (event.data.type === "state") {
-      restartAttempts = 0;
       useSyncStatusStore.getState().setState(event.data.state);
     }
   });
