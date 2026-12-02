@@ -73,7 +73,11 @@ export function createHttpTransport(options: HttpTransportOptions): SyncTranspor
       });
 
       if (response.ok) {
-        payload = await response.json();
+        try {
+          payload = await response.json();
+        } catch {
+          throw new SyncProtocolError("invalid_json_response");
+        }
       }
     } catch (error) {
       if (controller.signal.aborted) {
