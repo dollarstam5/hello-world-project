@@ -207,18 +207,18 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Use explicit touch points, but wait for each gesture's inertial
-        // scrolling to settle before starting the next one. Starting a new
-        // touch while Chromium is still flinging can cancel that fling and
-        // make a multi-gesture bottom-scroll check stop halfway down.
+        // Drive the browser's native touch-scroll gesture through CDP rather
+        // than manually dispatching touchStart/touchMove/touchEnd packets.
+        // Chromium owns the gesture lifecycle (including touch-action and
+        // momentum), which avoids synthetic packet sequences being dropped
+        // after the first drag on long, hydrated feeds.
         const gestureDiagnostics = [];
         for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.min(8, Math.floor(width / 4));
-          const startY = Math.floor(height * 0.78);
-          const endY = Math.floor(height * 0.22);
+          const x = Math.min(24, Math.floor(width / 2));
+          const y = Math.floor(height * 0.72);
           const before = await evaluate(`(() => {
             const scroller = document.scrollingElement;
-            const target = document.elementFromPoint(${x}, ${startY});
+            const target = document.elementFromPoint(${x}, ${y});
             const ancestors = [];
             for (let node = target; node && ancestors.length < 6; node = node.parentElement) {
               const style = getComputedStyle(node);
@@ -232,27 +232,18 @@ try {
             }
             return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight, target: ancestors };
           })()`);
-          await send("Input.dispatchTouchEvent", {
-            type: "touchStart",
-            touchPoints: [{ x, y: startY, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
-          });
-          for (let step = 1; step <= 12; step++) {
-            const y = Math.round(startY + ((endY - startY) * step) / 12);
-            await send("Input.dispatchTouchEvent", {
-              type: "touchMove",
-              touchPoints: [{ x, y, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
-            });
-            await Bun.sleep(16);
-          }
-          await send("Input.dispatchTouchEvent", {
-            type: "touchEnd",
-            touchPoints: [],
+          await send("Input.synthesizeScrollGesture", {
+            x,
+            y,
+            yDistance: -Math.max(240, Math.floor(height * 0.58)),
+            speed: 900,
+            gestureSourceType: "touch",
           });
           const after = await evaluate(`(async () => {
             const scroller = document.scrollingElement;
             let previous = scroller.scrollTop;
             let stableFrames = 0;
-            for (let frame = 0; frame < 45 && stableFrames < 4; frame++) {
+            for (let frame = 0; frame < 60 && stableFrames < 4; frame++) {
               await new Promise(resolve => requestAnimationFrame(resolve));
               const current = scroller.scrollTop;
               stableFrames = Math.abs(current - previous) < 0.5 ? stableFrames + 1 : 0;
