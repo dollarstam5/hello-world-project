@@ -51,19 +51,39 @@ export function useAppUpdate() {
   }, []);
 
   function apply() {
-    if (!waitingWorker) return;
+    const worker = waitingWorker;
+    if (!worker || applying) return;
+
     setApplying(true);
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (reloaded) return;
-      reloaded = true;
+    let settled = false;
+    let timeout: number | undefined;
+
+    const onControllerChange = () => {
+      if (settled) return;
+      settled = true;
+      if (timeout !== undefined) window.clearTimeout(timeout);
+      // Reload only after the new worker has actually taken control.
       window.location.reload();
+    };
+
+    const finishWithoutReload = () => {
+      if (settled) return;
+      settled = true;
+      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      setApplying(false);
+    };
+
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, {
+      once: true,
     });
-    waitingWorker.postMessage({ type: "SKIP_WAITING" });
-    // Safety net if the takeover event never arrives.
-    window.setTimeout(() => {
-      if (!reloaded) window.location.reload();
-    }, 3000);
+    timeout = window.setTimeout(finishWithoutReload, 10000);
+
+    try {
+      worker.postMessage({ type: "SKIP_WAITING" });
+    } catch {
+      if (timeout !== undefined) window.clearTimeout(timeout);
+      finishWithoutReload();
+    }
   }
 
   return { ready, applying, apply };
