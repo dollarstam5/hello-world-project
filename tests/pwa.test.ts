@@ -3,6 +3,8 @@ import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { registerServiceWorker, useAppUpdate, useInstallPrompt } from "@/platform/pwa";
 import { getManualInstallInstructions } from "@/platform/pwa/install";
+import manifest from "../public/manifest.webmanifest?raw";
+import serviceWorker from "../public/sw.js?raw";
 
 describe("PWA platform exports", () => {
   it("keeps installation unavailable on the first render, even on a secure Android device", () => {
@@ -42,6 +44,42 @@ describe("PWA platform exports", () => {
     expect(registerServiceWorker).toBeTypeOf("function");
     expect(useInstallPrompt).toBeTypeOf("function");
     expect(useAppUpdate).toBeTypeOf("function");
+  });
+});
+
+describe("PWA install assets", () => {
+  it("uses raster PNG icons with the required install sizes and maskable purpose", () => {
+    const parsed = JSON.parse(manifest) as {
+      icons: Array<{ src: string; sizes: string; type: string; purpose: string }>;
+    };
+    expect(parsed.icons).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          src: "/icon-192.png",
+          sizes: "192x192",
+          type: "image/png",
+          purpose: "any",
+        }),
+        expect.objectContaining({
+          src: "/icon-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "any",
+        }),
+        expect.objectContaining({
+          src: "/icon-maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        }),
+      ]),
+    );
+  });
+
+  it("pre-caches the exact PNG icon assets declared by the manifest", () => {
+    for (const iconPath of ["/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]) {
+      expect(serviceWorker).toContain(`"${iconPath}"`);
+    }
   });
 });
 

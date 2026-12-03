@@ -207,35 +207,60 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Dispatch a real touch sequence: the finger travels upward, moving
-        // the document toward its bottom just as it would on a phone.
-        // synthesizeScrollGesture can complete without scrolling in headless
-        // mobile emulation, so use explicit touch points and verify progress.
+        // Drive the browser's native touch-scroll gesture through CDP rather
+        // than manually dispatching touchStart/touchMove/touchEnd packets.
+        // Chromium owns the gesture lifecycle (including touch-action and
+        // momentum), which avoids synthetic packet sequences being dropped
+        // after the first drag on long, hydrated feeds.
+        const gestureDiagnostics = [];
         for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.floor(width / 2);
-          const startY = Math.floor(height * 0.78);
-          const endY = Math.floor(height * 0.22);
-          await send("Input.dispatchTouchEvent", {
-            type: "touchStart",
-            touchPoints: [{ x, y: startY, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
+          const x = Math.min(24, Math.floor(width / 2));
+          const y = Math.floor(height * 0.72);
+          const before = await evaluate(`(() => {
+            const scroller = document.scrollingElement;
+            const target = document.elementFromPoint(${x}, ${y});
+            const ancestors = [];
+            for (let node = target; node && ancestors.length < 6; node = node.parentElement) {
+              const style = getComputedStyle(node);
+              ancestors.push({
+                tag: node.tagName,
+                id: node.id || null,
+                className: typeof node.className === "string" ? node.className.slice(0, 120) : null,
+                touchAction: style.touchAction,
+                overflowY: style.overflowY
+              });
+            }
+            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight, target: ancestors };
+          })()`);
+          await send("Input.synthesizeScrollGesture", {
+            x,
+            y,
+            yDistance: -Math.max(240, Math.floor(height * 0.58)),
+            speed: 900,
+            gestureSourceType: "touch",
           });
-          for (let step = 1; step <= 12; step++) {
-            const y = Math.round(startY + ((endY - startY) * step) / 12);
-            await send("Input.dispatchTouchEvent", {
-              type: "touchMove",
-              touchPoints: [{ x, y, id: 1, radiusX: 2, radiusY: 2, force: 1 }],
-            });
-            await Bun.sleep(16);
-          }
-          await send("Input.dispatchTouchEvent", {
-            type: "touchEnd",
-            touchPoints: [],
+          const after = await evaluate(`(async () => {
+            const scroller = document.scrollingElement;
+            let previous = scroller.scrollTop;
+            let stableFrames = 0;
+            for (let frame = 0; frame < 60 && stableFrames < 4; frame++) {
+              await new Promise(resolve => requestAnimationFrame(resolve));
+              const current = scroller.scrollTop;
+              stableFrames = Math.abs(current - previous) < 0.5 ? stableFrames + 1 : 0;
+              previous = current;
+            }
+            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight };
+          })()`);
+          gestureDiagnostics.push({
+            gesture: gesture + 1,
+            before: before?.scrollTop,
+            after: after?.scrollTop,
+            delta: Math.round(((after?.scrollTop ?? 0) - (before?.scrollTop ?? 0)) * 100) / 100,
+            maxScroll: after?.maxScroll,
+            target: before?.target,
           });
-          await Bun.sleep(100);
-          const atBottom = await evaluate(
-            "(() => { const s = document.scrollingElement; return s.scrollHeight - s.clientHeight - s.scrollTop <= 2; })()",
-          );
-          if (atBottom) break;
+          if ((after?.maxScroll ?? 0) - (after?.scrollTop ?? 0) <= 2) break;
+          if ((after?.scrollTop ?? 0) <= (before?.scrollTop ?? 0) + 1) break;
         }
 
         const measurement = await evaluate(`(() => {
@@ -258,6 +283,10 @@ try {
             navBorderRadius: navStyle.borderRadius,
           };
         })()`);
+
+        if (measurement && !measurement.error) {
+          measurement.gestureDiagnostics = gestureDiagnostics;
+        }
 
         checked++;
         if (
