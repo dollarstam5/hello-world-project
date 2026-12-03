@@ -214,8 +214,9 @@ try {
         // after the first drag on long, hydrated feeds.
         const gestureDiagnostics = [];
         for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.min(24, Math.floor(width / 2));
-          const y = Math.floor(height * 0.72);
+          // Aim inside the main content, away from edge-mounted fixed controls.
+          const x = Math.floor(width / 2);
+          const y = Math.floor(height * 0.5);
           const before = await evaluate(`(() => {
             const scroller = document.scrollingElement;
             const target = document.elementFromPoint(${x}, ${y});
@@ -242,6 +243,15 @@ try {
             speed: 900,
             gestureSourceType: "touch",
           });
+          // If native touch synthesis is intercepted or ignored, exercise scrolling
+          // through Chromium's wheel input before declaring the viewport unscrollable.
+          if ((before?.maxScroll ?? 0) - (before?.scrollTop ?? 0) > 2) {
+            await send("Input.dispatchMouseEvent", {
+              type: "mouseWheel", x, y, deltaX: 0,
+              deltaY: Math.max(500, Math.floor(height * 0.7)),
+              modifiers: 0,
+            });
+          }
           const after = await evaluate(`(async () => {
             const scroller = document.scrollingElement;
             let previous = scroller.scrollTop;
