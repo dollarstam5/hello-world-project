@@ -22,12 +22,12 @@ import { Route as TalentsRouteImport } from './routes/talents'
 import { Route as VisionRouteImport } from './routes/vision'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
-import { Route as ApiCronMaintenanceRouteImport } from './routes/api/cron/maintenance'
 import { Route as EspaceApercuRouteImport } from './routes/espace.apercu'
 import { Route as EspaceInformationsRouteImport } from './routes/espace.informations'
 import { Route as EspaceProfilRouteImport } from './routes/espace.profil'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminModuleRouteImport } from './routes/_authenticated/admin.$module'
+import { Route as ApiCronMaintenanceRouteImport } from './routes/api/cron/maintenance'
 import { Route as ApiPublicAssistantRouteImport } from './routes/api/public/assistant'
 import { Route as ApiSyncPullRouteImport } from './routes/api/sync/pull'
 import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
@@ -100,11 +100,6 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCronMaintenanceRoute = ApiCronMaintenanceRouteImport.update({
-  id: '/api/cron/maintenance',
-  path: '/api/cron/maintenance',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EspaceApercuRoute = EspaceApercuRouteImport.update({
   id: '/apercu',
   path: '/apercu',
@@ -135,6 +130,11 @@ const AuthenticatedAdminModuleRoute =
   } as any).lazy(() =>
     import('./routes/_authenticated/admin.$module.lazy').then((d) => d.Route),
   )
+const ApiCronMaintenanceRoute = ApiCronMaintenanceRouteImport.update({
+  id: '/api/cron/maintenance',
+  path: '/api/cron/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAssistantRoute = ApiPublicAssistantRouteImport.update({
   id: '/api/public/assistant',
   path: '/api/public/assistant',
@@ -175,11 +175,11 @@ export interface FileRoutesByFullPath {
   '/vision': typeof VisionRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/health': typeof ApiHealthRoute
-  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/espace/apercu': typeof EspaceApercuRoute
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/admin/$module': typeof AuthenticatedAdminModuleRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
@@ -188,7 +188,6 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
-  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/espace': typeof EspaceRouteWithChildren
@@ -204,6 +203,7 @@ export interface FileRoutesByTo {
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/admin/$module': typeof AuthenticatedAdminModuleRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
@@ -212,7 +212,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
-  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
@@ -231,6 +230,7 @@ export interface FileRoutesById {
   '/espace/informations': typeof EspaceInformationsRoute
   '/espace/profil': typeof EspaceProfilRoute
   '/_authenticated/admin/$module': typeof AuthenticatedAdminModuleRoute
+  '/api/cron/maintenance': typeof ApiCronMaintenanceRoute
   '/api/public/assistant': typeof ApiPublicAssistantRoute
   '/api/sync/pull': typeof ApiSyncPullRoute
   '/api/sync/push': typeof ApiSyncPushRoute
@@ -253,11 +253,11 @@ export interface FileRouteTypes {
     | '/vision'
     | '/admin'
     | '/api/health'
-    | '/api/cron/maintenance'
     | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/admin/$module'
+    | '/api/cron/maintenance'
     | '/api/public/assistant'
     | '/api/sync/pull'
     | '/api/sync/push'
@@ -277,11 +277,11 @@ export interface FileRouteTypes {
     | '/talents'
     | '/vision'
     | '/api/health'
-    | '/api/cron/maintenance'
     | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/admin/$module'
+    | '/api/cron/maintenance'
     | '/api/public/assistant'
     | '/api/sync/pull'
     | '/api/sync/push'
@@ -303,11 +303,11 @@ export interface FileRouteTypes {
     | '/vision'
     | '/_authenticated/admin'
     | '/api/health'
-    | '/api/cron/maintenance'
     | '/espace/apercu'
     | '/espace/informations'
     | '/espace/profil'
     | '/_authenticated/admin/$module'
+    | '/api/cron/maintenance'
     | '/api/public/assistant'
     | '/api/sync/pull'
     | '/api/sync/push'
@@ -329,7 +329,6 @@ export interface RootRouteChildren {
   TalentsRoute: typeof TalentsRoute
   VisionRoute: typeof VisionRoute
   ApiHealthRoute: typeof ApiHealthRoute
-  ApiCronMaintenanceRoute: typeof ApiCronMaintenanceRoute
   ApiCronMaintenanceRoute: typeof ApiCronMaintenanceRoute
   ApiPublicAssistantRoute: typeof ApiPublicAssistantRoute
   ApiSyncPullRoute: typeof ApiSyncPullRoute
@@ -429,13 +428,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/cron/maintenance': {
-      id: '/api/cron/maintenance'
-      path: '/api/cron/maintenance'
-      fullPath: '/api/cron/maintenance'
-      preLoaderRoute: typeof ApiCronMaintenanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/espace/apercu': {
       id: '/espace/apercu'
       path: '/apercu'
@@ -470,6 +462,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/$module'
       preLoaderRoute: typeof AuthenticatedAdminModuleRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/api/cron/maintenance': {
+      id: '/api/cron/maintenance'
+      path: '/api/cron/maintenance'
+      fullPath: '/api/cron/maintenance'
+      preLoaderRoute: typeof ApiCronMaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/assistant': {
       id: '/api/public/assistant'
@@ -565,7 +564,6 @@ const rootRouteChildren: RootRouteChildren = {
   TalentsRoute: TalentsRoute,
   VisionRoute: VisionRoute,
   ApiHealthRoute: ApiHealthRoute,
-  ApiCronMaintenanceRoute: ApiCronMaintenanceRoute,
   ApiCronMaintenanceRoute: ApiCronMaintenanceRoute,
   ApiPublicAssistantRoute: ApiPublicAssistantRoute,
   ApiSyncPullRoute: ApiSyncPullRoute,

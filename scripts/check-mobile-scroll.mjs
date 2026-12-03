@@ -207,39 +207,8 @@ try {
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         })()`);
 
-        // Drive the browser's native touch-scroll gesture through CDP rather
-        // than manually dispatching touchStart/touchMove/touchEnd packets.
-        // Chromium owns the gesture lifecycle (including touch-action and
-        // momentum), which avoids synthetic packet sequences being dropped
-        // after the first drag on long, hydrated feeds.
-        const gestureDiagnostics = [];
-        for (let gesture = 0; gesture < 20; gesture++) {
-          const x = Math.min(24, Math.floor(width / 2));
-          const y = Math.floor(height * 0.72);
-          const before = await evaluate(`(() => {
-            const scroller = document.scrollingElement;
-            const target = document.elementFromPoint(${x}, ${y});
-            const ancestors = [];
-            for (let node = target; node && ancestors.length < 6; node = node.parentElement) {
-              const style = getComputedStyle(node);
-              ancestors.push({
-                tag: node.tagName,
-                id: node.id || null,
-                className: typeof node.className === "string" ? node.className.slice(0, 120) : null,
-                touchAction: style.touchAction,
-                overflowY: style.overflowY
-              });
-            }
-            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight, target: ancestors };
-          })()`);
-          await send("Input.synthesizeScrollGesture", {
-            x,
-            y,
-            yDistance: -Math.max(240, Math.floor(height * 0.58)),
-            speed: 900,
-            gestureSourceType: "touch",
-          });
-          const after = await evaluate(`(async () => {
+        const waitForScrollToSettle = () =>
+          evaluate(`(async () => {
             const scroller = document.scrollingElement;
             let previous = scroller.scrollTop;
             let stableFrames = 0;
@@ -249,15 +218,118 @@ try {
               stableFrames = Math.abs(current - previous) < 0.5 ? stableFrames + 1 : 0;
               previous = current;
             }
-            return { scrollTop: scroller.scrollTop, maxScroll: scroller.scrollHeight - scroller.clientHeight };
+            return {
+              scrollTop: scroller.scrollTop,
+              maxScroll: scroller.scrollHeight - scroller.clientHeight,
+            };
           })()`);
+
+        const dispatchTouchDrag = async (x, startY, endY) => {
+          const steps = 10;
+          await send("Input.dispatchTouchEvent", {
+            type: "touchStart",
+            touchPoints: [{ x, y: startY, id: 1 }],
+          });
+          for (let step = 1; step <= steps; step++) {
+            const y = Math.round(startY + ((endY - startY) * step) / steps);
+            await send("Input.dispatchTouchEvent", {
+              type: "touchMove",
+              touchPoints: [{ x, y, id: 1 }],
+            });
+            await Bun.sleep(16);
+          }
+          await send("Input.dispatchTouchEvent", {
+            type: "touchEnd",
+            touchPoints: [],
+          });
+        };
+
+        // Exercise real user scroll gestures through CDP: primary vertical touch
+        // drag (touchStart -> touchMove -> touchEnd) inside the main content area,
+        // with a realistic mouseWheel fallback if touch input is ignored on a
+        // non-mobile viewport. Never force scrollTop programmatically.
+        const gestureDiagnostics = [];
+        for (let gesture = 0; gesture < 20; gesture++) {
+          const x = Math.floor(width / 2);
+          const probeY = Math.floor(height * 0.5);
+          const before = await evaluate(`(() => {
+            const scroller = document.scrollingElement;
+            const nav = document.querySelector(".reel-bottom-nav");
+            const navRect = nav ? nav.getBoundingClientRect() : null;
+            const target = document.elementFromPoint(${x}, ${probeY});
+            const ancestors = [];
+            for (let node = target; node && ancestors.length < 6; node = node.parentElement) {
+              const style = getComputedStyle(node);
+              ancestors.push({
+                tag: node.tagName,
+                id: node.id || null,
+                className: typeof node.className === "string" ? node.className.slice(0, 120) : null,
+                touchAction: style.touchAction,
+                overflowY: style.overflowY,
+                position: style.position,
+              });
+            }
+            const internalScrollables = [...document.querySelectorAll("*")]
+              .filter((el) => {
+                const st = getComputedStyle(el);
+                return (st.overflowY === "auto" || st.overflowY === "scroll") && el.scrollHeight > el.clientHeight + 2;
+              })
+              .slice(0, 5)
+              .map((el) => ({
+                tag: el.tagName,
+                id: el.id || null,
+                className: typeof el.className === "string" ? el.className.slice(0, 80) : null,
+                scrollTop: el.scrollTop,
+                maxScroll: el.scrollHeight - el.clientHeight,
+              }));
+            return {
+              scrollTop: scroller.scrollTop,
+              maxScroll: scroller.scrollHeight - scroller.clientHeight,
+              navTop: navRect ? navRect.top : null,
+              target: ancestors,
+              internalScrollables,
+            };
+          })()`);
+
+          if ((before?.maxScroll ?? 0) - (before?.scrollTop ?? 0) <= 2) break;
+
+          const safeBottom = before?.navTop ? Math.min(height, before.navTop) - 32 : height * 0.72;
+          const startY = Math.max(
+            Math.floor(height * 0.35),
+            Math.min(Math.floor(height * 0.72), Math.floor(safeBottom)),
+          );
+          const endY = Math.max(80, startY - Math.max(240, Math.floor(height * 0.48)));
+
+          let method = "touchDrag";
+          await dispatchTouchDrag(x, startY, endY);
+          let after = await waitForScrollToSettle();
+
+          if (
+            (after?.scrollTop ?? 0) <= (before?.scrollTop ?? 0) + 1 &&
+            (before?.maxScroll ?? 0) - (before?.scrollTop ?? 0) > 2
+          ) {
+            method = "touchDrag+mouseWheel";
+            await send("Input.dispatchMouseEvent", {
+              type: "mouseWheel",
+              x,
+              y: probeY,
+              deltaX: 0,
+              deltaY: Math.max(360, Math.floor(height * 0.6)),
+              modifiers: 0,
+            });
+            after = await waitForScrollToSettle();
+          }
+
           gestureDiagnostics.push({
             gesture: gesture + 1,
+            method,
+            point: { x, startY, endY },
             before: before?.scrollTop,
             after: after?.scrollTop,
             delta: Math.round(((after?.scrollTop ?? 0) - (before?.scrollTop ?? 0)) * 100) / 100,
             maxScroll: after?.maxScroll,
             target: before?.target,
+            internalScrollables: before?.internalScrollables,
           });
           if ((after?.maxScroll ?? 0) - (after?.scrollTop ?? 0) <= 2) break;
           if ((after?.scrollTop ?? 0) <= (before?.scrollTop ?? 0) + 1) break;
