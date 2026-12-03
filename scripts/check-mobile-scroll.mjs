@@ -235,7 +235,10 @@ try {
           await send("Input.synthesizeScrollGesture", {
             x,
             y,
-            yDistance: -Math.max(240, Math.floor(height * 0.58)),
+            // CDP positive yDistance scrolls the document downward (toward its bottom).
+            // Negative distance attempted to scroll upward from scrollTop=0, so the
+            // checker never exercised bottom clearance and reported false failures.
+            yDistance: Math.max(240, Math.floor(height * 0.58)),
             speed: 900,
             gestureSourceType: "touch",
           });
