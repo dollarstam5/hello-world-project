@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { registerServiceWorker, useAppUpdate, useInstallPrompt } from "@/platform/pwa";
@@ -93,5 +93,230 @@ describe("platform-specific installation guidance", () => {
   it("offers Android manual installation when native prompt is unavailable", () => {
     expect(getManualInstallInstructions("android", true, false)).toBe("android");
     expect(getManualInstallInstructions("windows", true, false)).toBeNull();
+  });
+});
+
+interface FakeCache {
+  added: Array<{ url: string; cache?: RequestCache; credentials?: RequestCredentials }>;
+  puts: Array<{ key: unknown; response: Response }>;
+  matchedKeys: unknown[];
+  addAll: (
+    requests: Array<{ url: string; cache?: RequestCache; credentials?: RequestCredentials }>,
+  ) => Promise<void>;
+  put: (key: unknown, response: Response) => Promise<void>;
+  match: (key: unknown) => Promise<Response | undefined>;
+  keys: () => Promise<unknown[]>;
+  delete: (key: unknown) => Promise<boolean>;
+}
+
+function createSwHarness(options?: {
+  cachedByPath?: Record<string, Response>;
+  fetchImpl?: (request: unknown) => Promise<Response>;
+}) {
+  const listeners = new Map<string, (event: Record<string, unknown>) => void>();
+  const openedCaches = new Map<string, FakeCache>();
+  const store = new Map<string, Response>(Object.entries(options?.cachedByPath ?? {}));
+
+  const getOrCreateCache = (name: string): FakeCache => {
+    const existing = openedCaches.get(name);
+    if (existing) return existing;
+    const cache: FakeCache = {
+      added: [],
+      puts: [],
+      matchedKeys: [],
+      addAll: async (requests) => {
+        cache.added.push(...requests);
+      },
+      put: async (key, response) => {
+        cache.puts.push({ key, response });
+      },
+      match: async (key) => {
+        cache.matchedKeys.push(key);
+        return typeof key === "string" ? store.get(key) : undefined;
+      },
+      keys: async () => Array.from(store.keys()),
+      delete: async (key) => (typeof key === "string" ? store.delete(key) : false),
+    };
+    openedCaches.set(name, cache);
+    return cache;
+  };
+
+  const fakeCaches = {
+    open: vi.fn(async (name: string) => getOrCreateCache(name)),
+    keys: vi.fn(async () => Array.from(openedCaches.keys())),
+    delete: vi.fn(async (name: string) => openedCaches.delete(name)),
+  };
+
+  class FakeRequest {
+    url: string;
+    cache?: RequestCache;
+    credentials?: RequestCredentials;
+    method: string;
+    mode: RequestMode;
+    constructor(input: string, init?: RequestInit) {
+      this.url = new URL(input, "https://vitalis.cm").toString();
+      if (init?.cache) this.cache = init.cache;
+      if (init?.credentials) this.credentials = init.credentials;
+      this.method = init?.method ?? "GET";
+      this.mode = init?.mode ?? "cors";
+    }
+  }
+
+  const fakeSelf = {
+    location: { origin: "https://vitalis.cm" },
+    registration: { navigationPreload: { enable: vi.fn(async () => undefined) } },
+    clients: { claim: vi.fn(async () => undefined) },
+    skipWaiting: vi.fn(),
+    addEventListener: (type: string, handler: (event: Record<string, unknown>) => void) => {
+      listeners.set(type, handler);
+    },
+  };
+
+  const fakeFetch = vi.fn(
+    options?.fetchImpl ?? (async () => new Response("live-html", { status: 200 })),
+  );
+
+  const runner = new Function(
+    "self",
+    "caches",
+    "fetch",
+    "Request",
+    "Response",
+    "URL",
+    `${serviceWorker}\nreturn { navigationKey };`,
+  );
+  const exports = runner(fakeSelf, fakeCaches, fakeFetch, FakeRequest, Response, URL) as {
+    navigationKey: (url: URL) => string | null;
+  };
+
+  return {
+    listeners,
+    openedCaches,
+    fakeCaches,
+    fakeFetch,
+    navigationKey: exports.navigationKey,
+    async dispatchInstall() {
+      const pending: Array<Promise<unknown>> = [];
+      listeners.get("install")?.({ waitUntil: (p: Promise<unknown>) => pending.push(p) });
+      await Promise.all(pending);
+    },
+    async dispatchNavigate(pathname: string, preloadResponse?: Promise<Response | undefined>) {
+      let responsePromise: Promise<Response> | undefined;
+      const pending: Array<Promise<unknown>> = [];
+      const respondWith = vi.fn((p: Promise<Response>) => {
+        responsePromise = p;
+      });
+      listeners.get("fetch")?.({
+        request: new FakeRequest(pathname, { method: "GET", mode: "navigate" }),
+        preloadResponse: preloadResponse ?? Promise.resolve(undefined),
+        respondWith,
+        waitUntil: (p: Promise<unknown>) => pending.push(p),
+      });
+      const response = responsePromise ? await responsePromise : undefined;
+      await Promise.all(pending);
+      return { respondWith, response };
+    },
+  };
+}
+
+describe("Service worker P1 offline navigation safety", () => {
+  it("precaches shell assets under vitalis-v6 with reload cache mode and omitted credentials", async () => {
+    const sw = createSwHarness();
+    await sw.dispatchInstall();
+
+    expect(sw.fakeCaches.open).toHaveBeenCalledWith("vitalis-v6-shell");
+    const shellCache = sw.openedCaches.get("vitalis-v6-shell");
+    expect(shellCache?.added.length).toBeGreaterThan(0);
+    for (const req of shellCache?.added ?? []) {
+      expect(req.cache).toBe("reload");
+      expect(req.credentials).toBe("omit");
+    }
+  });
+
+  it("normalizes known shell routes in navigationKey and returns null for unknown routes", () => {
+    const sw = createSwHarness();
+
+    expect(sw.navigationKey(new URL("https://vitalis.cm/"))).toBe("/");
+    expect(sw.navigationKey(new URL("https://vitalis.cm/flash/"))).toBe("/flash");
+    expect(sw.navigationKey(new URL("https://vitalis.cm/reel///"))).toBe("/reel");
+    expect(sw.navigationKey(new URL("https://vitalis.cm/unknown-page"))).toBeNull();
+    expect(sw.navigationKey(new URL("https://vitalis.cm/flash/details"))).toBeNull();
+  });
+
+  it("returns network or preloaded navigation responses directly without persisting HTML in Cache Storage", async () => {
+    const sw = createSwHarness({
+      fetchImpl: async () => new Response("fresh-network-html", { status: 200 }),
+    });
+
+    const liveResult = await sw.dispatchNavigate("/flash");
+    expect(await liveResult.response?.text()).toBe("fresh-network-html");
+
+    const preloadedResult = await sw.dispatchNavigate(
+      "/unknown-route",
+      Promise.resolve(new Response("preloaded-html", { status: 200 })),
+    );
+    expect(await preloadedResult.response?.text()).toBe("preloaded-html");
+
+    for (const cache of sw.openedCaches.values()) {
+      expect(cache.puts).toHaveLength(0);
+    }
+  });
+
+  it("applies offline navigation fallback in strict order: known key -> / -> OFFLINE_URL -> Response.error()", async () => {
+    const networkDown = async () => {
+      throw new TypeError("offline");
+    };
+
+    // 1. Known route hits its own cached key first
+    const swKnown = createSwHarness({
+      fetchImpl: networkDown,
+      cachedByPath: {
+        "/flash": new Response("cached-flash"),
+        "/": new Response("cached-root"),
+        "/offline.html": new Response("cached-offline"),
+      },
+    });
+    const resKnown = await swKnown.dispatchNavigate("/flash/");
+    expect(await resKnown.response?.text()).toBe("cached-flash");
+
+    // 2. Unknown route skips key lookup and falls back to "/"
+    const swUnknown = createSwHarness({
+      fetchImpl: networkDown,
+      cachedByPath: {
+        "/": new Response("cached-root"),
+        "/offline.html": new Response("cached-offline"),
+      },
+    });
+    const resUnknown = await swUnknown.dispatchNavigate("/unmatched-path");
+    expect(await resUnknown.response?.text()).toBe("cached-root");
+    expect(swUnknown.openedCaches.get("vitalis-v6-shell")?.matchedKeys).toEqual(["/"]);
+
+    // 3. When "/" is absent, falls back to OFFLINE_URL
+    const swOffline = createSwHarness({
+      fetchImpl: networkDown,
+      cachedByPath: {
+        "/offline.html": new Response("cached-offline"),
+      },
+    });
+    const resOffline = await swOffline.dispatchNavigate("/radar");
+    expect(await resOffline.response?.text()).toBe("cached-offline");
+    expect(swOffline.openedCaches.get("vitalis-v6-shell")?.matchedKeys).toEqual([
+      "/radar",
+      "/",
+      "/offline.html",
+    ]);
+
+    // 4. When all fallbacks are missing, returns Response.error()
+    const swEmpty = createSwHarness({ fetchImpl: networkDown });
+    const resEmpty = await swEmpty.dispatchNavigate("/unknown");
+    expect(resEmpty.response?.type).toBe("error");
+  });
+
+  it("does not intercept /api/ or /_serverFn/ requests", async () => {
+    const sw = createSwHarness();
+    for (const path of ["/api/health", "/api/scan", "/_serverFn/test"]) {
+      const result = await sw.dispatchNavigate(path);
+      expect(result.respondWith).not.toHaveBeenCalled();
+    }
   });
 });

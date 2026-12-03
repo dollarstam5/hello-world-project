@@ -2,7 +2,7 @@
  * Data never passes through here â€” Dexie owns local data and the sync worker
  * owns the network exchange with the backend.
  */
-const VERSION = "vitalis-v5";
+const VERSION = "vitalis-v6";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OFFLINE_URL = "/offline.html";
@@ -23,7 +23,9 @@ const SHELL_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
-      await cache.addAll(SHELL_URLS.map((url) => new Request(url, { cache: "reload" })));
+      await cache.addAll(
+        SHELL_URLS.map((url) => new Request(url, { cache: "reload", credentials: "omit" })),
+      );
     }),
   );
 });
@@ -54,7 +56,7 @@ function isHashedAsset(url) {
 
 function navigationKey(url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
-  return SHELL_ROUTES.includes(path) ? path : "/";
+  return SHELL_ROUTES.includes(path) ? path : null;
 }
 
 async function trimCache(cache, maximum) {
@@ -80,16 +82,11 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         try {
           const preloaded = await event.preloadResponse;
-          const response = preloaded || (await fetch(request));
-          if (response && response.ok) {
-            const copy = response.clone();
-            event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.put(key, copy)));
-          }
-          return response;
+          return preloaded || (await fetch(request));
         } catch {
           const cache = await caches.open(SHELL_CACHE);
           return (
-            (await cache.match(key)) ??
+            (key ? await cache.match(key) : null) ??
             (await cache.match("/")) ??
             (await cache.match(OFFLINE_URL)) ??
             Response.error()
