@@ -4,7 +4,9 @@ import syncController from "../src/platform/offline/sync-controller.ts?raw";
 describe("sync session isolation", () => {
   it("resolves the next owner and stops the previous worker before activating the new local scope", () => {
     const resolveScope = syncController.indexOf("const nextScope = resolveLocalDataScope(userId)");
-    const stopPreviousWorker = syncController.indexOf("if (worker && activeOwnerId !== nextScope.ownerId)");
+    const stopPreviousWorker = syncController.indexOf(
+      "if (worker && activeOwnerId !== nextScope.ownerId)",
+    );
     const activateScope = syncController.indexOf("const scope = activateLocalDataScope(userId)");
 
     expect(resolveScope).toBeGreaterThanOrEqual(0);
