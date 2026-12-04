@@ -47,6 +47,17 @@ describe("PWA platform exports", () => {
   });
 });
 
+describe("PWA cache namespace ownership", () => {
+  it("only deletes old caches owned by Vitalis", () => {
+    expect(serviceWorker).toContain('const CACHE_NAMESPACE = "vitalis-";');
+    expect(serviceWorker).toContain("key.startsWith(CACHE_NAMESPACE) && !key.startsWith(VERSION)");
+  });
+
+  it("uses a new cache namespace version", () => {
+    expect(serviceWorker).toContain('const VERSION = "vitalis-v7";');
+  });
+});
+
 describe("PWA install assets", () => {
   it("uses raster PNG icons with the required install sizes and maskable purpose", () => {
     const parsed = JSON.parse(manifest) as {
