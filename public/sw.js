@@ -37,7 +37,9 @@ self.addEventListener("activate", (event) => {
       const keys = await caches.keys();
       // Cache Storage is origin-wide; retire only caches owned by Vitalis.
       await Promise.all(
-        keys.filter((key) => key.startsWith(CACHE_NAMESPACE) && !key.startsWith(VERSION)).map((key) => caches.delete(key)),
+        keys
+          .filter((key) => key.startsWith(CACHE_NAMESPACE) && !key.startsWith(VERSION))
+          .map((key) => caches.delete(key)),
       );
       if (self.registration.navigationPreload) {
         await self.registration.navigationPreload.enable().catch(() => undefined);
