@@ -73,6 +73,7 @@ export function useAppUpdate() {
       setApplying(false);
     };
 
+    const timeout = window.setTimeout(finishWithoutReload, 10000);
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, {
       once: true,
     });
