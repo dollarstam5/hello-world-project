@@ -3,7 +3,11 @@ import type { SyncWorkerCommand, SyncWorkerEvent } from "@eco/core-contracts";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { resetSyncStatus, useSyncStatusStore } from "./sync-status";
-import { activateLocalDataScope, deactivateLocalDataScope } from "./local-scope";
+import {
+  activateLocalDataScope,
+  deactivateLocalDataScope,
+  resolveLocalDataScope,
+} from "./local-scope";
 
 /**
  * Bridge between the application and the synchronisation worker.
@@ -38,6 +42,10 @@ function createWorker(): Worker | null {
   });
 
   created.addEventListener("message", (event: MessageEvent<SyncWorkerEvent>) => {
+    // A queued message from a replaced worker must never overwrite the new
+    // account's synchronization state.
+    if (worker !== created) return;
+
     if (event.data.type === "state") {
       useSyncStatusStore.getState().setState(event.data.state);
     }
@@ -51,18 +59,24 @@ function createWorker(): Worker | null {
 function stopWorker(): void {
   if (!worker) return;
 
-  worker.postMessage({
-    type: "stop",
-  } satisfies SyncWorkerCommand);
-
+  // terminate() is the actual lifecycle boundary. Posting "stop" immediately
+  // before terminate() is not reliable because the worker may never process it.
   worker.terminate();
   worker = null;
 }
 
 function applySession(session: Session | null): void {
   const userId = session?.user.id ?? null;
-  const scope = activateLocalDataScope(userId);
+  const nextScope = resolveLocalDataScope(userId);
   const accessToken = session?.access_token ?? null;
+
+  // Stop the previous account's worker before opening the next local scope.
+  // This narrows the window in which an old session could continue syncing.
+  if (worker && activeOwnerId !== nextScope.ownerId) {
+    stopWorker();
+  }
+
+  const scope = activateLocalDataScope(userId);
 
   if (worker && activeOwnerId === scope.ownerId) {
     send({
