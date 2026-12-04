@@ -57,7 +57,6 @@ export function useAppUpdate() {
     setApplying(true);
     let settled = false;
 
-
     const onControllerChange = () => {
       if (settled) return;
       settled = true;
