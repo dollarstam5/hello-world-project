@@ -56,7 +56,7 @@ export function useAppUpdate() {
 
     setApplying(true);
     let settled = false;
-    let timeout: number | undefined;
+
 
     const onControllerChange = () => {
       if (settled) return;
@@ -76,8 +76,6 @@ export function useAppUpdate() {
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, {
       once: true,
     });
-    timeout = window.setTimeout(finishWithoutReload, 10000);
-
     try {
       worker.postMessage({ type: "SKIP_WAITING" });
     } catch {
