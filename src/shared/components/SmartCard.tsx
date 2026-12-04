@@ -69,14 +69,14 @@ export function SmartCard({
         bordered={tone !== "elevated"}
         glow={glow}
         className={cn(
-          "flex flex-col gap-3",
+          "flex min-w-0 max-w-full flex-col gap-3",
           interactive && "cursor-pointer tap focus-ring select-none",
           className,
         )}
         {...rest}
       >
         {(eyebrow || title || description || leading || trailing) && (
-          <header className="flex items-start gap-3">
+          <header className="flex min-w-0 items-start gap-3">
             {leading && <div className="shrink-0">{leading}</div>}
             <div className="min-w-0 flex-1 space-y-1">
               {eyebrow && <div className="eyebrow">{eyebrow}</div>}
@@ -91,7 +91,7 @@ export function SmartCard({
           </header>
         )}
         {children}
-        {footer && <footer className="pt-1">{footer}</footer>}
+        {footer && <footer className="min-w-0 pt-1">{footer}</footer>}
       </Surface>
     </Wrapper>
   );

@@ -33,9 +33,9 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t("profile.preview.open")}
-        className="flex min-h-12 w-full items-center gap-2.5 rounded-xl text-left outline-none transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex min-h-12 w-full min-w-0 max-w-full items-center gap-2.5 rounded-xl text-left outline-none transition-colors hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <Avatar className="h-9 w-9 border border-border-soft">
+        <Avatar className="h-9 w-9 shrink-0 border border-border-soft">
           {profile.avatarUrl ? <AvatarImage src={profile.avatarUrl} alt="" /> : null}
           <AvatarFallback className="bg-primary-soft text-xs font-semibold text-primary">
             {initials(profile.displayName) || <UserRound className="h-4 w-4" aria-hidden />}
@@ -51,7 +51,7 @@ export function PublicProfilePreview({ profile, origin }: PublicProfilePreviewPr
             <span className="truncate">{areaLabel}</span>
           </span>
         </span>
-        <span className="max-w-24 truncate rounded-full bg-surface px-2 py-1 text-[10px] font-medium text-muted-foreground">
+        <span className="max-w-24 shrink-0 truncate rounded-full bg-surface px-2 py-1 text-[10px] font-medium text-muted-foreground">
           {t(`flash.category.${profile.category}`)}
         </span>
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

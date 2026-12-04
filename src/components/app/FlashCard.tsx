@@ -50,7 +50,7 @@ export function FlashCard({
       trailing={ttl ? <Indicator tone="warning" label={ttl} /> : undefined}
       footer={
         authorPreview || action ? (
-          <div className="grid gap-2">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
             {authorPreview ? <ProfilePreview profile={authorPreview} origin={origin} /> : null}
             {action}
           </div>
