@@ -20,7 +20,8 @@ describe("mobile visual smoke contract", () => {
     expect(script).toContain('test -d ".output/public"');
     expect(script).toContain("bunx wrangler dev");
     expect(script).toContain('--config ".output/server/wrangler.json"');
-    expect(script).not.toContain(".output/");
+    expect(script).toContain(".output/server/wrangler.json");
+    expect(script).not.toContain("dist/");
     expect(script).not.toContain("bun run dev");
     expect(script).not.toContain("bun run preview");
     expect(script).not.toContain("bunx nitro preview");
