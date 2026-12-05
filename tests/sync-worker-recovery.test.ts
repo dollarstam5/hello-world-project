@@ -16,7 +16,7 @@ describe("sync worker recovery", () => {
 
   it("guards stale failures and preserves only in-memory startup context", () => {
     expect(syncController).toContain("if (worker !== failedWorker) return;");
-    expect(syncController).toContain("lastStartCommand = { type: \"start\", scope, accessToken }");
+    expect(syncController).toContain('lastStartCommand = { type: "start", scope, accessToken }');
     expect(syncController).toContain("created.postMessage(lastStartCommand)");
   });
 
