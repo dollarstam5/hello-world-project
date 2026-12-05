@@ -2318,7 +2318,7 @@
 }
 
 .reel-tour-backdrop {
-  z-index: 60;
+  z-index: 110;
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
 }
 
