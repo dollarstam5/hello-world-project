@@ -22,7 +22,7 @@ import communicationBridgeSource from "../../src/domains/presence/model/ReelComm
 import appShellSource from "../../src/components/app/AppShell.tsx?raw";
 import memberAvatarSource from "../../src/domains/profile/api/profile-avatar.client.ts?raw";
 
-const screenSource = `${screenCompositionSource}\n${radarComponentsSource}\n${guidedTourSource}\n${settingsHelpSource}\n${profileSheetSource}\n${settingsPanelSource}\n${activityPanelSource}\n${headerSource}\n${discoveryPromptSource}\n${nearbyPreviewSource}\n${globalPanelSource}\n${peoplePanelSource}`;
+const screenSource = `${screenCompositionSource}\n${radarComponentsSource}\n${guidedTourSource}\n${settingsHelpSource}\n${profileSheetSource}\n${settingsPanelSource}\n${activityPanelSource}\n${headerSource}\n${discoveryPromptSource}\n${nearbyPreviewSource}\n${peoplePanelSource}`;
 const activityLifecycleSource = activityHookSource;
 const activityBipsConnectionsSource = bipsHookSource + connectionsHookSource;
 const memberProfileModelSource = memberProfileHookSource;
@@ -223,6 +223,10 @@ describe("En direct architecture boundaries", () => {
     expect(settingsPanelSource).toContain("onOpenTour");
     expect(settingsPanelSource).toContain('t("reel.ui.tour.open")');
     expect(headerSource).not.toContain("onOpenTour");
+    expect(headerSource).not.toContain("Bluetooth");
+    expect(headerSource).not.toContain("bluetooth");
+    expect(screenSource).not.toContain("reel-calm-shortcuts");
+    expect(screenSource).not.toContain("ReelGlobalPanel");
     expect(screenSource).toContain('aria-modal="true"');
     expect(screenSource).toContain('t("reel.ui.tour.finish")');
     expect(guidedTourSource).toContain('t("reel.ui.tour.finish")');
