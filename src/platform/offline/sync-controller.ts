@@ -51,10 +51,7 @@ function scheduleRecovery(): void {
     return;
   }
 
-  const delay = Math.min(
-    INITIAL_RESTART_DELAY_MS * 2 ** restartAttempts,
-    MAX_RESTART_DELAY_MS,
-  );
+  const delay = Math.min(INITIAL_RESTART_DELAY_MS * 2 ** restartAttempts, MAX_RESTART_DELAY_MS);
   restartAttempts += 1;
   recoveryTimer = window.setTimeout(() => {
     recoveryTimer = null;
