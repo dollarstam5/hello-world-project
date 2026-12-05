@@ -14,12 +14,12 @@ describe("mobile visual smoke contract", () => {
 
   it("serves the generated production Worker rather than a development server", () => {
     expect(script).toContain("bun run build:check");
-    expect(script).toContain('test -s "dist/nitro.json"');
-    expect(script).toContain('test -s "dist/server/index.mjs"');
-    expect(script).toContain('test -s "dist/server/wrangler.json"');
-    expect(script).toContain('test -d "dist/client"');
+    expect(script).toContain('test -s ".output/nitro.json"');
+    expect(script).toContain('test -s ".output/server/index.mjs"');
+    expect(script).toContain('test -s ".output/server/wrangler.json"');
+    expect(script).toContain('test -d ".output/public"');
     expect(script).toContain("bunx wrangler dev");
-    expect(script).toContain('--config "dist/server/wrangler.json"');
+    expect(script).toContain('--config ".output/server/wrangler.json"');
     expect(script).not.toContain(".output/");
     expect(script).not.toContain("bun run dev");
     expect(script).not.toContain("bun run preview");
