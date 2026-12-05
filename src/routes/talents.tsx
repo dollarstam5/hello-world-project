@@ -6,10 +6,29 @@ import { SectionFoundation } from "@/components/experience/SectionFoundation";
 export const Route = createFileRoute("/talents")({
   head: () => ({
     meta: [
-      { title: "Talents — Vitalis" },
-      { name: "description", content: "Connaissances vivantes, échanges humains." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      {
+        title: "Talents — Vitalis",
+      },
+      {
+        name: "description",
+        content: "Connaissances vivantes, échanges humains.",
+      },
+      {
+        property: "og:title",
+        content: "Talents — Vitalis",
+      },
+      {
+        property: "og:description",
+        content: "Connaissances vivantes, échanges humains.",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        name: "twitter:card",
+        content: "summary",
+      },
     ],
   }),
   component: () => (

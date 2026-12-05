@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, rmSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 function filesUnder(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -42,10 +43,9 @@ function canonicalPath(path: string): string {
   );
 }
 
-function publicBuildFiles(): Map<string, string> {
-  const directory = ".output/public";
-  if (!statSync(directory).isDirectory()) {
-    throw new Error("Reproducibility check failed: .output/public is missing.");
+export function publicBuildFiles(directory = "dist/client"): Map<string, string> {
+  if (!existsSync(directory) || !statSync(directory).isDirectory()) {
+    throw new Error(`Reproducibility check failed: ${directory} is missing.`);
   }
 
   const normalized = filesUnder(directory).map((path) => {
@@ -81,10 +81,10 @@ function publicBuildDigest(files: Map<string, string>): string {
   return hash.digest("hex");
 }
 
-function cleanBuildArtifacts(): void {
-  // TanStack Start, Vinxi and Nitro keep generated manifests between builds.
-  for (const directory of [".output", ".tanstack", ".vinxi", ".nitro"]) {
-    rmSync(directory, { recursive: true, force: true });
+export function cleanBuildArtifacts(root = "."): void {
+  // Remove current output as well as legacy caches before comparing clean builds.
+  for (const directory of ["dist", ".output", ".tanstack", ".vinxi", ".nitro"]) {
+    rmSync(join(root, directory), { recursive: true, force: true });
   }
 }
 
@@ -93,26 +93,33 @@ function build(): void {
   execFileSync("bun", ["run", "build:check"], { stdio: "inherit" });
 }
 
-build();
-const firstFiles = publicBuildFiles();
-const first = publicBuildDigest(firstFiles);
+function checkReproducibility(): void {
+  build();
+  const firstFiles = publicBuildFiles();
+  const first = publicBuildDigest(firstFiles);
 
-build();
-const secondFiles = publicBuildFiles();
-const second = publicBuildDigest(secondFiles);
+  build();
+  const secondFiles = publicBuildFiles();
+  const second = publicBuildDigest(secondFiles);
 
-if (first !== second) {
-  const paths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
-  const differences = paths
-    .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
-    .map((path) => ({
-      path,
-      first: firstFiles.get(path) ?? null,
-      second: secondFiles.get(path) ?? null,
-    }));
-  throw new Error(
-    `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
-  );
+  if (first !== second) {
+    const paths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
+    const differences = paths
+      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
+      .map((path) => ({
+        path,
+        first: firstFiles.get(path) ?? null,
+        second: secondFiles.get(path) ?? null,
+      }));
+    throw new Error(
+      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
+    );
+  }
+
+  console.log(JSON.stringify({ status: "ok", normalizedPublicBuildSha256: first }));
 }
 
-console.log(JSON.stringify({ status: "ok", normalizedPublicBuildSha256: first }));
+// Imports may exercise artifact handling without launching two release builds.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  checkReproducibility();
+}

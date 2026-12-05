@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as Char91indexChar93RouteImport } from './routes/[index]'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -34,6 +35,11 @@ import { Route as ApiSyncPushRouteImport } from './routes/api/sync/push'
 import { Route as EspaceParametresApplicationRouteImport } from './routes/espace.parametres.application'
 import { Route as EspaceParametresProfilRouteImport } from './routes/espace.parametres.profil'
 
+const Char91indexChar93Route = Char91indexChar93RouteImport.update({
+  id: '/index',
+  path: '/index',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/espace': typeof EspaceRouteWithChildren
   '/flash': typeof FlashRoute
+  '/index': typeof Char91indexChar93Route
   '/radar': typeof RadarRoute
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -192,6 +199,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/espace': typeof EspaceRouteWithChildren
   '/flash': typeof FlashRoute
+  '/index': typeof Char91indexChar93Route
   '/radar': typeof RadarRoute
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -218,6 +226,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/espace': typeof EspaceRouteWithChildren
   '/flash': typeof FlashRoute
+  '/index': typeof Char91indexChar93Route
   '/radar': typeof RadarRoute
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/espace'
     | '/flash'
+    | '/index'
     | '/radar'
     | '/reel'
     | '/reset-password'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/espace'
     | '/flash'
+    | '/index'
     | '/radar'
     | '/reel'
     | '/reset-password'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/espace'
     | '/flash'
+    | '/index'
     | '/radar'
     | '/reel'
     | '/reset-password'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   EspaceRoute: typeof EspaceRouteWithChildren
   FlashRoute: typeof FlashRoute
+  Char91indexChar93Route: typeof Char91indexChar93Route
   RadarRoute: typeof RadarRoute
   ReelRoute: typeof ReelRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -337,6 +350,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/index': {
+      id: '/index'
+      path: '/index'
+      fullPath: '/index'
+      preLoaderRoute: typeof Char91indexChar93RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -557,6 +577,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   EspaceRoute: EspaceRouteWithChildren,
   FlashRoute: FlashRoute,
+  Char91indexChar93Route: Char91indexChar93Route,
   RadarRoute: RadarRoute,
   ReelRoute: ReelRoute,
   ResetPasswordRoute: ResetPasswordRoute,
