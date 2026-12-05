@@ -27,7 +27,9 @@ function normalizeAssetHashes(value: string): string {
 function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
   if (value && typeof value === "object") {
-    const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b));
+    const entries = Object.entries(value as Record<string, unknown>).sort(([a], [b]) =>
+      a.localeCompare(b),
+    );
     return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${canonicalJson(item)}`).join(",")}}`;
   }
   return JSON.stringify(value);
@@ -57,15 +59,15 @@ function publicBuildFiles(): Map<string, string> {
     return { path: canonicalPath(relativePath), digest: sha256(content) };
   });
 
-  normalized.sort((a, b) =>
-    a.path.localeCompare(b.path) || a.digest.localeCompare(b.digest),
-  );
+  normalized.sort((a, b) => a.path.localeCompare(b.path) || a.digest.localeCompare(b.digest));
   const occurrences = new Map<string, number>();
-  return new Map(normalized.map(({ path, digest }) => {
-    const index = occurrences.get(path) ?? 0;
-    occurrences.set(path, index + 1);
-    return [`${path}#${index}`, digest];
-  }));
+  return new Map(
+    normalized.map(({ path, digest }) => {
+      const index = occurrences.get(path) ?? 0;
+      occurrences.set(path, index + 1);
+      return [`${path}#${index}`, digest];
+    }),
+  );
 }
 
 function publicBuildDigest(files: Map<string, string>): string {
