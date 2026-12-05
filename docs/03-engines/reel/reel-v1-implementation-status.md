@@ -396,7 +396,6 @@ Le Quality suivant, sur le SHA `2538cfca62af617e5e29d7d597bedf1fa6ba09f0`, a dé
 - Ajout de `tests/presence/reel-architecture.test.ts` pour empêcher les imports API/Supabase/policy dans la couche de présentation et les imports visuels dans le contrôleur.
 - Remplacement des confirmations natives du navigateur lors de la fermeture d'une mise en relation par un dialogue intégré à En direct.
 - Styles et structure de confirmation mobile ajoutés.
-- Le bouton Bluetooth reste dans le rendu et n'est pas activé pour la V1 ; son développement reste réservé à la V3.
 
 ### Contrôle CI — preuves disponibles
 
@@ -497,7 +496,6 @@ Cette section est la référence la plus récente pour l'interface de la PR #80.
 | Aide des paramètres | Ouvre une fenêtre explicative en cinq thèmes : découverte, présence, radar, rayon/durée, confidentialité | Fenêtre modale scrollable, fermeture et bouton de fin | L'aide ne déclenche aucune permission et ne modifie aucun réglage |
 | Visite guidée | Présente quatre étapes, peut être ignorée, fermée ou relancée par l'aide | Progression en quatre segments et actions précédent/suivant/ignorer | La visite ne déclenche aucune permission et ne publie aucune présence |
 | Notifications / activité | Ouvre les notifications, bips et mises en relation disponibles | États de chargement, erreurs et états vides issus du contrôleur | Activité désactivée tant qu'aucune découverte ni présence n'est autorisée |
-| Bluetooth | Reste affiché comme fonction future | Contrôle désactivé avec indication V3 | Ne pas présenter cette fonction comme disponible |
 
 ### Règles membre / invité / visiteur
 
