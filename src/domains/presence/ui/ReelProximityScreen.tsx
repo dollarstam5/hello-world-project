@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useI18n } from "@/lib/i18n/useI18n";
-import { ChevronDown, Globe, History, WifiOff, X } from "lucide-react";
+import { WifiOff, X } from "lucide-react";
 import { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 import { haptic } from "@/platform/device/haptics";
 import { RingPerson, SelfRadarIdentity } from "./components/ReelRadarIdentity";
@@ -13,7 +13,6 @@ import { ReelHeader } from "./components/ReelHeader";
 import { ReelAtmospherePill } from "./components/ReelAtmospherePill";
 import { ReelDiscoveryPrompt } from "./components/ReelDiscoveryPrompt";
 import { ReelNearbyPreview } from "./components/ReelNearbyPreview";
-import { ReelGlobalPanel } from "./components/ReelGlobalPanel";
 import { ReelPeoplePanel } from "./components/ReelPeoplePanel";
 import "./reel-proximity.css";
 
@@ -22,21 +21,7 @@ export function ReelProximityScreen() {
   const [tourOpen, setTourOpen] = useState(false);
   const [tourStep, setTourStep] = useState(0);
   const [settingsHelpOpen, setSettingsHelpOpen] = useState(false);
-  useEffect(() => {
-    try {
-      setTourOpen(window.localStorage.getItem("vitalis-reel-tour-seen") !== "true");
-    } catch {
-      setTourOpen(true);
-    }
-  }, []);
-  const closeTour = () => {
-    setTourOpen(false);
-    try {
-      window.localStorage.setItem("vitalis-reel-tour-seen", "true");
-    } catch {
-      // The guide remains dismissible for this visit when storage is unavailable.
-    }
-  };
+  const closeTour = () => setTourOpen(false);
   const openTour = () => {
     setTourStep(0);
     setTourOpen(true);
@@ -80,7 +65,7 @@ export function ReelProximityScreen() {
       className={`reel-proximity${controller.isOnline ? "" : " is-offline"}`}
       aria-label={t("reel.ui.screenLabel")}
     >
-      <ReelHeader controller={controller} onOpenTour={openTour} />
+      <ReelHeader controller={controller} />
       <ReelAtmospherePill
         ambiance={controller.ambiance}
         onClickPrompt={() => setPanel(controller.ambiance.count > 0 ? "people" : "settings")}
@@ -174,26 +159,6 @@ export function ReelProximityScreen() {
 
       <ReelNearbyPreview controller={controller} />
 
-      {!discoveryEnabled && discoveryAccess !== "prompt" && discoveryAccess !== "requesting" && (
-        <div className="reel-calm-shortcuts" aria-label={t("reel.ui.otherWays")}>
-          <button type="button" onClick={() => setPanel("global")}>
-            <Globe aria-hidden="true" />
-            <span>
-              <strong>{t("reel.ui.global")}</strong>
-              <small>{t("reel.ui.discoverPrivate")}</small>
-            </span>
-            <ChevronDown aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => openActivity("connections")}>
-            <History aria-hidden="true" />
-            <span>
-              <strong>{t("reel.ui.pastActivity")}</strong>
-              <small>{t("reel.ui.pastActivityHint")}</small>
-            </span>
-            <ChevronDown aria-hidden="true" />
-          </button>
-        </div>
-      )}
 
       <ReelSettingsHelp
         open={settingsHelpOpen && panel === "settings"}
@@ -228,13 +193,13 @@ export function ReelProximityScreen() {
             {panel === "settings" && (
               <ReelSettingsPanel
                 controller={controller}
+                onOpenTour={openTour}
                 onOpenHelp={() => setSettingsHelpOpen(true)}
                 onClose={() => setPanel(null)}
               />
             )}
 
-            {panel === "global" && <ReelGlobalPanel />}
-
+            
             {panel === "activity" && <ReelActivityPanel controller={controller} />}
 
             {panel === "people" && <ReelPeoplePanel controller={controller} />}
