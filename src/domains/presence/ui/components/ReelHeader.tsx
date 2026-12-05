@@ -1,23 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import {
-  Bell,
-  Eye,
-  EyeOff,
-  Home,
-  RadioTower,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Bell, Eye, EyeOff, Home, RadioTower, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { haptic } from "@/platform/device/haptics";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 
 type ReelController = ReturnType<typeof useReelProximityController>;
 
-export function ReelHeader({
-  controller,
-}: {
-  controller: ReelController;
-}) {
+export function ReelHeader({ controller }: { controller: ReelController }) {
   const { t } = useI18n();
   const {
     currentPresence,
