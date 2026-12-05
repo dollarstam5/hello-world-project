@@ -3,7 +3,11 @@ import type { SyncWorkerCommand, SyncWorkerEvent } from "@eco/core-contracts";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { resetSyncStatus, useSyncStatusStore } from "./sync-status";
-import { activateLocalDataScope, deactivateLocalDataScope, resolveLocalDataScope } from "./local-scope";
+import {
+  activateLocalDataScope,
+  deactivateLocalDataScope,
+  resolveLocalDataScope,
+} from "./local-scope";
 
 /**
  * Bridge between the application and the synchronisation worker.
