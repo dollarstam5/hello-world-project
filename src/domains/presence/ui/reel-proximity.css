@@ -410,24 +410,7 @@
   font-weight: 600;
 }
 
-.reel-nearby__bluetooth {
-  display: grid;
-  width: 4rem;
-  aspect-ratio: 1;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 0;
-  border-radius: var(--reel-round-xl);
-  background: linear-gradient(145deg, #ffffff, #e2efff);
-  color: #2878f0;
-  box-shadow: var(--reel-shadow-soft);
-}
 
-.reel-nearby__bluetooth svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  stroke-width: 2.2;
-}
 
 @keyframes reel-radar-wave {
   0% {
@@ -520,23 +503,8 @@
   stroke-width: 1.9;
 }
 
-.reel-proximity__bluetooth {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.05rem;
-}
 
-.reel-proximity__bluetooth svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
 
-.reel-proximity__bluetooth-label {
-  font-size: 0.5rem;
-  font-weight: 700;
-  line-height: 1;
-}
 
 .reel-proximity__heading {
   display: flex;
@@ -773,7 +741,6 @@
 .reel-radar__me,
 .reel-nearby__profile,
 .reel-nearby__count,
-.reel-nearby__bluetooth,
 .reel-nearby__all,
 .reel-panel button {
   cursor: pointer;
@@ -785,7 +752,6 @@
 }
 
 .reel-proximity__header-action:active,
-.reel-nearby__bluetooth:active,
 .reel-nearby__all:active {
   transform: scale(0.97);
 }
@@ -1325,66 +1291,13 @@
   }
 }
 
-.reel-calm-shortcuts {
-  display: grid;
-  width: 100%;
-  max-width: 38rem;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
 
-.reel-calm-shortcuts button {
-  display: flex;
-  min-height: 4.25rem;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid rgb(69 124 220 / 14%);
-  border-radius: var(--reel-round-lg);
-  background: rgb(255 255 255 / 82%);
-  color: var(--reel-ink);
-  text-align: left;
-  box-shadow: 0 0.35rem 1rem rgb(50 91 160 / 7%);
-}
 
-.reel-calm-shortcuts button > svg:first-child {
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: 0 0 auto;
-  color: var(--reel-blue-start);
-}
 
-.reel-calm-shortcuts button > svg:last-child {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
-  transform: rotate(-90deg);
-  color: #71839d;
-}
 
-.reel-calm-shortcuts button span {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.2rem;
-}
 
-.reel-calm-shortcuts button strong {
-  font-size: var(--text-sm);
-  line-height: var(--leading-tight);
-}
 
-.reel-calm-shortcuts button small {
-  color: #60718a;
-  font-size: var(--text-xs);
-  line-height: var(--leading-tight);
-}
 
-.reel-nearby__bluetooth:disabled {
-  cursor: not-allowed;
-  opacity: 0.58;
-}
 
 .reel-proximity__header-action:disabled {
   cursor: not-allowed;
@@ -1507,13 +1420,8 @@
   color: #c9ddf7;
 }
 
-.dark .reel-nearby__bluetooth {
-  background: linear-gradient(145deg, #2b3a50, #202d40);
-  color: #83bdff;
-}
 
-.dark .reel-location-card,
-.dark .reel-calm-shortcuts button {
+.dark .reel-location-card {
   border-color: rgb(143 177 220 / 18%);
   background: rgb(35 48 67 / 94%);
   color: #e7eef9;
@@ -1525,8 +1433,7 @@
   color: #8fc4ff;
 }
 
-.dark .reel-location-card__copy p,
-.dark .reel-calm-shortcuts button small {
+.dark .reel-location-card__copy p {
   color: #a9bad1;
 }
 
