@@ -3,7 +3,9 @@ import { createHttpTransport, SyncNetworkError } from "@eco/core-sync";
 
 function waitForAbort(signal: AbortSignal): Promise<never> {
   return new Promise((_resolve, reject) => {
-    signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")),\n      { once: true },\n    );
+    signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")),
+      { once: true },
+    );
   });
 }
 
