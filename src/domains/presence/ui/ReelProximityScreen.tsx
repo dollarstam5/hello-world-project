@@ -68,7 +68,7 @@ export function ReelProximityScreen() {
       <ReelHeader controller={controller} />
       <ReelAtmospherePill
         ambiance={controller.ambiance}
-        onClickPrompt={() => setPanel(controller.ambiance.count > 0 ? "people" : "settings")}
+        discoveryEnabled={discoveryEnabled}
       />
       {!controller.isOnline && (
         <div className="reel-offline-banner" role="status" aria-live="polite">
