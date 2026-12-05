@@ -1939,7 +1939,6 @@ export const messages = {
     "reel.ui.closeConnection": "End this connection?",
     "reel.ui.backPreview": "Back to overview",
     "reel.ui.fullProfile": "View full profile",
-    "reel.ui.globalPaused": "No nearby activity is loaded while you keep your location private.",
     "reel.ui.receivedBips": "Bips received",
     "reel.ui.publishToReceive": "Share your presence to receive signals from people nearby.",
     "reel.ui.noBips": "No bips received just yet",
