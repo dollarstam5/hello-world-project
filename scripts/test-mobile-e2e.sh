@@ -91,15 +91,15 @@ bun run build:check
 
 # Keep explicit artifact assertions in sync with the contract test; print the
 # generated tree when one of the expected production files is absent.
-test -s "dist/nitro.json" || { echo "ERROR: missing dist/nitro.json" >&2; find dist -maxdepth 3 -print >&2 || true; exit 1; }
-test -s "dist/server/index.mjs" || { echo "ERROR: missing dist/server/index.mjs" >&2; find dist -maxdepth 3 -print >&2 || true; exit 1; }
-test -s "dist/server/wrangler.json" || { echo "ERROR: missing dist/server/wrangler.json" >&2; find dist -maxdepth 3 -print >&2 || true; exit 1; }
-test -d "dist/client" || { echo "ERROR: missing dist/client directory" >&2; find dist -maxdepth 3 -print >&2 || true; exit 1; }
+test -s ".output/nitro.json" || { echo "ERROR: missing .output/nitro.json" >&2; find .output -maxdepth 3 -print >&2 || true; exit 1; }
+test -s ".output/server/index.mjs" || { echo "ERROR: missing .output/server/index.mjs" >&2; find .output -maxdepth 3 -print >&2 || true; exit 1; }
+test -s ".output/server/wrangler.json" || { echo "ERROR: missing .output/server/wrangler.json" >&2; find .output -maxdepth 3 -print >&2 || true; exit 1; }
+test -d ".output/public" || { echo "ERROR: missing .output/public directory" >&2; find .output -maxdepth 3 -print >&2 || true; exit 1; }
 
 # Nitro's cloudflare preview wrapper currently fails before its preview handler
 # initializes. Start the generated production Worker directly with Wrangler.
 setsid bunx wrangler dev \
-  --config "dist/server/wrangler.json" \
+  --config ".output/server/wrangler.json" \
   --local \
   --ip "$HOST" \
   --port "$PORT" >"$SERVER_LOG" 2>&1 &
