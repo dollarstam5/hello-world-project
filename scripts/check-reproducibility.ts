@@ -37,16 +37,23 @@ function publicBuildDigest(files: Map<string, string>): string {
   return hash.digest("hex");
 }
 
+function cleanBuildArtifacts(): void {
+  // TanStack Start, Vinxi and Nitro keep generated manifests between builds.
+  // Remove their caches as well as the public output so both runs start clean.
+  for (const directory of [".output", ".tanstack", ".vinxi", ".nitro"]) {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
 function build(): void {
+  cleanBuildArtifacts();
   execFileSync("bun", ["run", "build:check"], { stdio: "inherit" });
 }
 
-rmSync(".output", { recursive: true, force: true });
 build();
 const firstFiles = publicBuildFiles();
 const first = publicBuildDigest(firstFiles);
 
-rmSync(".output", { recursive: true, force: true });
 build();
 const secondFiles = publicBuildFiles();
 const second = publicBuildDigest(secondFiles);
