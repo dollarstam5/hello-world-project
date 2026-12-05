@@ -57,7 +57,9 @@ function publicBuildFiles(): Map<string, string> {
     return { path: canonicalPath(relativePath), digest: sha256(content) };
   });
 
-  normalized.sort((a, b) => a.path.localeCompare(b.path) || a.digest.localeCompare(b.digest));
+  normalized.sort((a, b) =>
+    a.path.localeCompare(b.path) || a.digest.localeCompare(b.digest),
+  );
   const occurrences = new Map<string, number>();
   return new Map(normalized.map(({ path, digest }) => {
     const index = occurrences.get(path) ?? 0;
