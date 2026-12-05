@@ -16,8 +16,56 @@ import {
  * who is signed in and when it might be worth trying again.
  */
 
+const MAX_AUTOMATIC_RESTARTS = 5;
+const INITIAL_RESTART_DELAY_MS = 1_000;
+const MAX_RESTART_DELAY_MS = 30_000;
+
 let worker: Worker | null = null;
 let activeOwnerId: string | null = null;
+let lastStartCommand: Extract<SyncWorkerCommand, { type: "start" }> | null = null;
+let recoveryTimer: number | null = null;
+let restartAttempts = 0;
+
+function clearRecoveryTimer(): void {
+  if (recoveryTimer !== null && typeof window !== "undefined") {
+    window.clearTimeout(recoveryTimer);
+  }
+  recoveryTimer = null;
+}
+
+function setWorkerFailureState(): void {
+  // A worker crash does not imply queued local mutations were discarded.
+  useSyncStatusStore.getState().setState({
+    phase: "error",
+    messageKey: "sync.retrying",
+  });
+}
+
+function scheduleRecovery(): void {
+  if (
+    !isSupported() ||
+    !lastStartCommand ||
+    recoveryTimer !== null ||
+    restartAttempts >= MAX_AUTOMATIC_RESTARTS
+  ) {
+    return;
+  }
+
+  const delay = Math.min(INITIAL_RESTART_DELAY_MS * 2 ** restartAttempts, MAX_RESTART_DELAY_MS);
+  restartAttempts += 1;
+  recoveryTimer = window.setTimeout(() => {
+    recoveryTimer = null;
+    startWorker();
+  }, delay);
+}
+
+function handleWorkerFailure(failedWorker: Worker): void {
+  if (worker !== failedWorker) return;
+  failedWorker.terminate();
+  worker = null;
+  setWorkerFailureState();
+  scheduleRecovery();
+}
 
 function isSupported(): boolean {
   return typeof window !== "undefined" && typeof Worker !== "undefined";
@@ -27,19 +75,32 @@ function send(command: SyncWorkerCommand): void {
   worker?.postMessage(command);
 }
 
-/** Asks the worker to synchronise right now, if it is running. */
-export function requestSyncNow(): void {
-  send({
-    type: "sync-now",
-  });
+function retryWorkerNow(): void {
+  if (!lastStartCommand) return;
+  clearRecoveryTimer();
+  restartAttempts = 0;
+  if (worker) send({ type: "sync-now" });
+  else startWorker();
 }
 
-function createWorker(): Worker | null {
-  if (!isSupported()) return null;
+/** Asks the worker to synchronise now, recovering it when absent. */
+export function requestSyncNow(): void {
+  retryWorkerNow();
+}
 
-  const created = new Worker(new URL("./sync.worker.ts", import.meta.url), {
-    type: "module",
-  });
+function startWorker(): void {
+  if (!isSupported() || !lastStartCommand || worker) return;
+
+  let created: Worker;
+  try {
+    created = new Worker(new URL("./sync.worker.ts", import.meta.url), {
+      type: "module",
+    });
+  } catch {
+    setWorkerFailureState();
+    scheduleRecovery();
+    return;
+  }
 
   created.addEventListener("message", (event: MessageEvent<SyncWorkerEvent>) => {
     // Drop queued events from a worker that no longer owns this controller.
@@ -52,7 +113,17 @@ function createWorker(): Worker | null {
 
   worker = created;
 
-  return created;
+  created.addEventListener("error", (event: ErrorEvent) => {
+    event.preventDefault();
+    handleWorkerFailure(created);
+  });
+  created.addEventListener("messageerror", () => handleWorkerFailure(created));
+
+  try {
+    created.postMessage(lastStartCommand);
+  } catch {
+    handleWorkerFailure(created);
+  }
 }
 
 function stopWorker(): void {
@@ -73,6 +144,12 @@ function applySession(session: Session | null): void {
     stopWorker();
   }
 
+  const ownerChanged = activeOwnerId !== nextScope.ownerId;
+  if (ownerChanged) {
+    clearRecoveryTimer();
+    restartAttempts = 0;
+  }
+
   const scope = activateLocalDataScope(userId);
 
   if (worker && activeOwnerId === scope.ownerId) {
@@ -86,17 +163,11 @@ function applySession(session: Session | null): void {
   }
 
   stopWorker();
-  resetSyncStatus();
+  if (ownerChanged) resetSyncStatus();
 
   activeOwnerId = scope.ownerId;
-
-  const created = createWorker();
-
-  created?.postMessage({
-    type: "start",
-    scope,
-    accessToken,
-  } satisfies SyncWorkerCommand);
+  lastStartCommand = { type: "start", scope, accessToken };
+  startWorker();
 }
 
 /**
@@ -152,6 +223,9 @@ export function useSyncEngine(): void {
 
       document.removeEventListener("visibilitychange", onVisible);
 
+      clearRecoveryTimer();
+      lastStartCommand = null;
+      restartAttempts = 0;
       stopWorker();
       activeOwnerId = null;
 
