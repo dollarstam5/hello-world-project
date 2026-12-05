@@ -150,7 +150,7 @@ for locale in fr en; do
         --wait-for-selector="$selector" \
         --wait-for-timeout=1800 \
         "$BASE_URL$route?__vitalis_smoke=1" \
-        "$output" >/dev/null
+        "$output"
       test -s "$output"
     done
   done
