@@ -66,10 +66,7 @@ export function ReelProximityScreen() {
       aria-label={t("reel.ui.screenLabel")}
     >
       <ReelHeader controller={controller} />
-      <ReelAtmospherePill
-        ambiance={controller.ambiance}
-        discoveryEnabled={discoveryEnabled}
-      />
+      <ReelAtmospherePill ambiance={controller.ambiance} discoveryEnabled={discoveryEnabled} />
       {!controller.isOnline && (
         <div className="reel-offline-banner" role="status" aria-live="polite">
           <WifiOff size={14} aria-hidden="true" />
@@ -159,7 +156,6 @@ export function ReelProximityScreen() {
 
       <ReelNearbyPreview controller={controller} />
 
-
       <ReelSettingsHelp
         open={settingsHelpOpen && panel === "settings"}
         onClose={() => setSettingsHelpOpen(false)}
@@ -199,7 +195,6 @@ export function ReelProximityScreen() {
               />
             )}
 
-            
             {panel === "activity" && <ReelActivityPanel controller={controller} />}
 
             {panel === "people" && <ReelPeoplePanel controller={controller} />}
