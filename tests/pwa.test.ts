@@ -246,12 +246,12 @@ function createSwHarness(options?: {
 }
 
 describe("Service worker P1 offline navigation safety", () => {
-  it("precaches shell assets under vitalis-v6 with reload cache mode and omitted credentials", async () => {
+  it("precaches shell assets under vitalis-v7 with reload cache mode and omitted credentials", async () => {
     const sw = createSwHarness();
     await sw.dispatchInstall();
 
-    expect(sw.fakeCaches.open).toHaveBeenCalledWith("vitalis-v6-shell");
-    const shellCache = sw.openedCaches.get("vitalis-v6-shell");
+    expect(sw.fakeCaches.open).toHaveBeenCalledWith("vitalis-v7-shell");
+    const shellCache = sw.openedCaches.get("vitalis-v7-shell");
     expect(shellCache?.added.length).toBeGreaterThan(0);
     for (const req of shellCache?.added ?? []) {
       expect(req.cache).toBe("reload");
@@ -315,7 +315,7 @@ describe("Service worker P1 offline navigation safety", () => {
     });
     const resUnknown = await swUnknown.dispatchNavigate("/unmatched-path");
     expect(await resUnknown.response?.text()).toBe("cached-root");
-    expect(swUnknown.openedCaches.get("vitalis-v6-shell")?.matchedKeys).toEqual(["/"]);
+    expect(swUnknown.openedCaches.get("vitalis-v7-shell")?.matchedKeys).toEqual(["/"]);
 
     // 3. When "/" is absent, falls back to OFFLINE_URL
     const swOffline = createSwHarness({
@@ -326,7 +326,7 @@ describe("Service worker P1 offline navigation safety", () => {
     });
     const resOffline = await swOffline.dispatchNavigate("/radar");
     expect(await resOffline.response?.text()).toBe("cached-offline");
-    expect(swOffline.openedCaches.get("vitalis-v6-shell")?.matchedKeys).toEqual([
+    expect(swOffline.openedCaches.get("vitalis-v7-shell")?.matchedKeys).toEqual([
       "/radar",
       "/",
       "/offline.html",
