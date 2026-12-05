@@ -14,7 +14,7 @@ export interface Person {
   avatarKey?: string | null;
 }
 
-export type Panel = "settings" | "activity" | "people" | "global" | null;
+export type Panel = "settings" | "activity" | "people" | null;
 export type ActivityTab = "notifications" | "bips" | "connections";
 
 export type ReelAmbiance = {

@@ -4,10 +4,10 @@ import { useI18n } from "@/lib/i18n/useI18n";
 
 interface ReelAtmospherePillProps {
   ambiance: ReelAmbiance;
-  onClickPrompt?: () => void;
+  discoveryEnabled: boolean;
 }
 
-export function ReelAtmospherePill({ ambiance, onClickPrompt }: ReelAtmospherePillProps) {
+export function ReelAtmospherePill({ ambiance, discoveryEnabled }: ReelAtmospherePillProps) {
   const { t } = useI18n();
   const icon = (() => {
     switch (ambiance.status) {
@@ -28,22 +28,21 @@ export function ReelAtmospherePill({ ambiance, onClickPrompt }: ReelAtmospherePi
     }
   })();
 
+  const labelKey = discoveryEnabled ? ambiance.labelKey : "reel.ambiance.disabled";
   const label =
-    ambiance.status === "dense" && ambiance.labelKey === "reel.ambiance.dense"
+    ambiance.status === "dense" && labelKey === "reel.ambiance.dense"
       ? t("reel.ambiance.dense").replace("{count}", String(ambiance.count))
-      : t(ambiance.labelKey);
+      : t(labelKey);
 
   return (
-    <button
-      type="button"
+    <div
       className={`reel-atmosphere-pill reel-atmosphere-pill--${ambiance.status}`}
-      onClick={onClickPrompt}
-      disabled={!onClickPrompt}
+      role="status"
       aria-live="polite"
     >
       <span className="reel-atmosphere-pill__pulse" aria-hidden="true" />
       {icon}
       <span className="reel-atmosphere-pill__text">{label}</span>
-    </button>
+    </div>
   );
 }
