@@ -72,7 +72,7 @@ export function RadarDraftForm({
         </label>
         <label className="stack-1 text-sm font-medium" htmlFor="radar-area">
           {t("radar.manage.area.label")}{" "}
-          <span className="font-normal text-muted-foreground">(facultatif)</span>
+          <span className="font-normal text-muted-foreground">{t("radar.manage.optional")}</span>
           <Input
             id="radar-area"
             value={areaLabel}
@@ -82,7 +82,10 @@ export function RadarDraftForm({
             disabled={busy}
           />
         </label>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <details className="rounded-xl border border-border bg-surface/60 px-4 py-3">
+          <summary className="cursor-pointer text-sm font-medium">{t("radar.manage.settings.summary")}</summary>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("radar.manage.settings.help")}</p>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="stack-1 text-sm font-medium" htmlFor="radar-radius">
             {t("radar.manage.radius.label")}
             <select
@@ -115,7 +118,8 @@ export function RadarDraftForm({
               ))}
             </select>
           </label>
-        </div>
+          </div>
+        </details>
         <div className="flex flex-wrap justify-end gap-2">
           {editingId ? (
             <Button type="button" variant="ghost" disabled={busy} onClick={onCancelEdit}>
