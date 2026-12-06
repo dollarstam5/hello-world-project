@@ -3,7 +3,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 import { WifiOff, X } from "lucide-react";
 import { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 import { haptic } from "@/platform/device/haptics";
-import { RingPerson, SelfRadarIdentity } from "./components/ReelRadarIdentity";
+import { SelfRadarIdentity } from "./components/ReelRadarIdentity";
 import { ReelGuidedTour } from "./components/ReelGuidedTour";
 import { ReelSettingsHelp } from "./components/ReelSettingsHelp";
 import { ReelProfileSheet } from "./components/ReelProfileSheet";
@@ -45,7 +45,6 @@ export function ReelProximityScreen() {
     currentPresence,
     canUseMemberReel,
     discoveryEnabled,
-    visiblePeople,
     sendBipToSelectedPerson,
     pendingConnectionEnd,
     confirmEndConnection,
@@ -59,6 +58,34 @@ export function ReelProximityScreen() {
     openActivity,
   } = controller;
   const isPresenceActive = Boolean(currentPresence || guestPresence);
+  const togglePresence = () => {
+    if (currentPresence) {
+      haptic.tap();
+      void stopPresence();
+    } else if (guestPresence) {
+      haptic.tap();
+      void stopGuestPresence();
+    } else if (
+      access.mode === "guest" &&
+      guestPresenceConsent &&
+      guestDisplayName.trim() &&
+      guestAreaLabel.trim() &&
+      presenceDescription.trim()
+    ) {
+      haptic.toggle();
+      void activateGuestPresence();
+    } else if (
+      access.mode === "member" &&
+      canUseMemberReel &&
+      presenceConsent &&
+      presenceDescription.trim()
+    ) {
+      haptic.toggle();
+      void activatePresence();
+    } else {
+      setPanel("settings");
+    }
+  };
 
   return (
     <section
@@ -81,46 +108,15 @@ export function ReelProximityScreen() {
       />
 
       <ReelDiscoveryPrompt controller={controller} />
-
       <div
         className={`reel-proximity__radar${discoveryEnabled ? "" : " reel-proximity__radar--calm"}`}
       >
-        <div className="reel-radar__outer-halo" aria-hidden="true" />
-        <div className="reel-radar__outer-ring" aria-hidden="true" />
-        <div className="reel-radar__inner-ring" aria-hidden="true" />
-        <div className="reel-radar__sweep" aria-hidden="true" />
+        <div className="reel-radar__rays" aria-hidden="true" />
         <div className="reel-radar__core">
           <button
             type="button"
             className={`reel-radar__me${isPresenceActive ? " is-presence-active" : ""}`}
-            onClick={() => {
-              if (currentPresence) {
-                haptic.tap();
-                void stopPresence();
-              } else if (guestPresence) {
-                haptic.tap();
-                void stopGuestPresence();
-              } else if (
-                access.mode === "guest" &&
-                guestPresenceConsent &&
-                guestDisplayName.trim() &&
-                guestAreaLabel.trim() &&
-                presenceDescription.trim()
-              ) {
-                haptic.toggle();
-                void activateGuestPresence();
-              } else if (
-                access.mode === "member" &&
-                canUseMemberReel &&
-                presenceConsent &&
-                presenceDescription.trim()
-              ) {
-                haptic.toggle();
-                void activatePresence();
-              } else {
-                setPanel("settings");
-              }
-            }}
+            onClick={togglePresence}
             disabled={presenceLoading}
             aria-pressed={isPresenceActive}
             aria-label={
@@ -137,21 +133,18 @@ export function ReelProximityScreen() {
             />
           </button>
         </div>
-        {visiblePeople.map((person, idx) => (
-          <RingPerson
-            key={person.id}
-            person={person}
-            index={idx}
-            onSelect={(p) => {
-              haptic.tap();
-              openProfile(p);
-            }}
-            onQuickBip={(p) => {
-              openProfile(p);
-              void sendBipToSelectedPerson(p);
-            }}
-          />
-        ))}
+      </div>
+
+      <div className="reel-presence-action" aria-live="polite">
+        <p>{isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}</p>
+        <button
+          type="button"
+          onClick={togglePresence}
+          disabled={presenceLoading}
+          aria-pressed={isPresenceActive}
+        >
+          {isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
+        </button>
       </div>
 
       <ReelNearbyPreview controller={controller} />
