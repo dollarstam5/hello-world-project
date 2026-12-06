@@ -1,27 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import {
-  Bell,
-  Bluetooth,
-  CircleHelp,
-  Eye,
-  EyeOff,
-  Home,
-  RadioTower,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Bell, Eye, EyeOff, Home, RadioTower, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { haptic } from "@/platform/device/haptics";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 
 type ReelController = ReturnType<typeof useReelProximityController>;
 
-export function ReelHeader({
-  controller,
-  onOpenTour,
-}: {
-  controller: ReelController;
-  onOpenTour: () => void;
-}) {
+export function ReelHeader({ controller }: { controller: ReelController }) {
   const { t } = useI18n();
   const {
     currentPresence,
@@ -106,28 +91,6 @@ export function ReelHeader({
           title={discoveryEnabled ? t("reel.ui.disableDiscovery") : t("reel.ui.enableDiscovery")}
         >
           {discoveryEnabled ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
-        </button>
-        <button
-          type="button"
-          className="reel-proximity__header-action native-press reel-proximity__tour-trigger"
-          onClick={() => {
-            haptic.tap();
-            onOpenTour();
-          }}
-          aria-label={t("reel.ui.tour.open")}
-          title={t("reel.ui.tour.open")}
-        >
-          <CircleHelp aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          className="reel-proximity__header-action reel-proximity__bluetooth"
-          disabled
-          aria-label={t("reel.ui.bluetooth")}
-          title={t("reel.ui.bluetoothTitle")}
-        >
-          <Bluetooth aria-hidden="true" />
-          <span className="reel-proximity__bluetooth-label">V3</span>
         </button>
       </nav>
     </header>

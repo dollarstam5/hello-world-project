@@ -1,4 +1,4 @@
-import { CircleHelp, Settings2, ShieldCheck, Clock } from "lucide-react";
+import { BookOpen, CircleHelp, Settings2, ShieldCheck, Clock } from "lucide-react";
 import { haptic } from "@/platform/device/haptics";
 import { useI18n } from "@/lib/i18n/useI18n";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
@@ -9,10 +9,12 @@ type ReelController = ReturnType<typeof useReelProximityController>;
 export function ReelSettingsPanel({
   controller,
   onOpenHelp,
+  onOpenTour,
   onClose,
 }: {
   controller: ReelController;
   onOpenHelp: () => void;
+  onOpenTour: () => void;
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -41,6 +43,10 @@ export function ReelSettingsPanel({
       <button type="button" className="reel-panel__help-trigger" onClick={onOpenHelp}>
         <CircleHelp aria-hidden="true" />
         {t("reel.ui.settingsHelp")}
+      </button>
+      <button type="button" className="reel-panel__help-trigger" onClick={onOpenTour}>
+        <BookOpen aria-hidden="true" />
+        {t("reel.ui.tour.open")}
       </button>
 
       <div className="reel-panel__section">

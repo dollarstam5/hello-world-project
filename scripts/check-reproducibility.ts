@@ -43,7 +43,7 @@ function canonicalPath(path: string): string {
   );
 }
 
-export function publicBuildFiles(directory = "dist/client"): Map<string, string> {
+export function publicBuildFiles(directory = ".output/public"): Map<string, string> {
   if (!existsSync(directory) || !statSync(directory).isDirectory()) {
     throw new Error(`Reproducibility check failed: ${directory} is missing.`);
   }

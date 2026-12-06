@@ -39,7 +39,6 @@ En direct reste un moteur autonome de Vitalis. Son écran ne porte pas les règl
 - La barre propre à En direct est montée par `AppShell`, une seule fois, et conserve les cinq entrées Vitalis avec En direct au centre.
 - Les actions destructives utilisent une confirmation intégrée à l'interface, pas une boîte de dialogue native du navigateur.
 - Les animations respectent la préférence de réduction du mouvement.
-- Le bouton Bluetooth reste visible dans l'interface existante et son fonctionnement demeure réservé à la V3 ; il ne doit pas être supprimé ni présenté comme actif en V1.
 
 ## Périmètre UI/UX V1 — En direct
 
@@ -66,7 +65,6 @@ En direct est le nom affiché du moteur historiquement nommé En direct. Les rou
 - Activité : notifications, bips reçus et mises en relation.
 - Préférences : réglages du rayon, de la durée et des informations de présence.
 - Ma présence : activation ou arrêt explicite de sa propre présence, indépendant de l'autorisation de découverte.
-- Bluetooth : emplacement visible réservé à la V3, désactivé en V1.
 
 ### États et limites à respecter
 

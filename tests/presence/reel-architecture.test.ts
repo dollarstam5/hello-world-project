@@ -9,7 +9,6 @@ import activityPanelSource from "../../src/domains/presence/ui/components/ReelAc
 import headerSource from "../../src/domains/presence/ui/components/ReelHeader.tsx?raw";
 import discoveryPromptSource from "../../src/domains/presence/ui/components/ReelDiscoveryPrompt.tsx?raw";
 import nearbyPreviewSource from "../../src/domains/presence/ui/components/ReelNearbyPreview.tsx?raw";
-import globalPanelSource from "../../src/domains/presence/ui/components/ReelGlobalPanel.tsx?raw";
 import peoplePanelSource from "../../src/domains/presence/ui/components/ReelPeoplePanel.tsx?raw";
 
 import controllerSource from "../../src/domains/presence/model/useReelProximityController.ts?raw";
@@ -23,7 +22,7 @@ import communicationBridgeSource from "../../src/domains/presence/model/ReelComm
 import appShellSource from "../../src/components/app/AppShell.tsx?raw";
 import memberAvatarSource from "../../src/domains/profile/api/profile-avatar.client.ts?raw";
 
-const screenSource = `${screenCompositionSource}\n${radarComponentsSource}\n${guidedTourSource}\n${settingsHelpSource}\n${profileSheetSource}\n${settingsPanelSource}\n${activityPanelSource}\n${headerSource}\n${discoveryPromptSource}\n${nearbyPreviewSource}\n${globalPanelSource}\n${peoplePanelSource}`;
+const screenSource = `${screenCompositionSource}\n${radarComponentsSource}\n${guidedTourSource}\n${settingsHelpSource}\n${profileSheetSource}\n${settingsPanelSource}\n${activityPanelSource}\n${headerSource}\n${discoveryPromptSource}\n${nearbyPreviewSource}\n${peoplePanelSource}`;
 const activityLifecycleSource = activityHookSource;
 const activityBipsConnectionsSource = bipsHookSource + connectionsHookSource;
 const memberProfileModelSource = memberProfileHookSource;
@@ -221,8 +220,13 @@ describe("En direct architecture boundaries", () => {
   });
 
   it("offers a short, dismissible guided tour without enabling discovery or presence", () => {
-    expect(screenSource).toContain('window.localStorage.getItem("vitalis-reel-tour-seen")');
-    expect(headerSource).toContain("onOpenTour();");
+    expect(settingsPanelSource).toContain("onOpenTour");
+    expect(settingsPanelSource).toContain('t("reel.ui.tour.open")');
+    expect(headerSource).not.toContain("onOpenTour");
+    expect(headerSource).not.toContain("Bluetooth");
+    expect(headerSource).not.toContain("bluetooth");
+    expect(screenSource).not.toContain("reel-calm-shortcuts");
+    expect(screenSource).not.toContain("ReelGlobalPanel");
     expect(screenSource).toContain('aria-modal="true"');
     expect(screenSource).toContain('t("reel.ui.tour.finish")');
     expect(guidedTourSource).toContain('t("reel.ui.tour.finish")');
