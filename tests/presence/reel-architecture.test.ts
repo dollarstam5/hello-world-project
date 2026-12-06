@@ -233,4 +233,14 @@ describe("En direct architecture boundaries", () => {
     expect(guidedTourSource).not.toContain("requestDiscovery");
     expect(guidedTourSource).not.toContain("activatePresence");
   });
+
+  it("scatters nearby profiles without radar rings and groups overflow into a +N disc", () => {
+    expect(screenCompositionSource).toContain("MAX_SCATTERED_PEOPLE");
+    expect(screenCompositionSource).toContain("<RingPerson");
+    expect(screenCompositionSource).toContain("<OverflowPeopleDisc");
+    expect(screenCompositionSource).not.toContain("reel-radar__outer-ring");
+    expect(screenCompositionSource).not.toContain("reel-radar__inner-ring");
+    expect(radarComponentsSource).toContain("export const MAX_SCATTERED_PEOPLE = 6");
+    expect(radarComponentsSource).toContain("+{overflowCount}");
+  });
 });

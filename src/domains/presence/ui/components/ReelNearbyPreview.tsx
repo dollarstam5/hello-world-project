@@ -1,5 +1,6 @@
 import { ChevronDown, UsersRound } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
+import { haptic } from "@/platform/device/haptics";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 import { PersonAvatar } from "./ReelRadarIdentity";
 
@@ -7,17 +8,30 @@ type ReelController = ReturnType<typeof useReelProximityController>;
 
 export function ReelNearbyPreview({ controller }: { controller: ReelController }) {
   const { t } = useI18n();
-  const { discoveryEnabled, availablePeople, setPanel, openProfile } = controller;
+  const { discoveryEnabled, availablePeople, additionalCount, setPanel, openProfile } = controller;
 
   if (discoveryEnabled && availablePeople.length > 0) {
     return (
       <section className="reel-nearby-preview" aria-label={t("reel.ui.peopleNearby")}>
         <div className="reel-nearby-preview__header">
-          <div>
+          <div className="reel-nearby-preview__summary">
+            <span className="reel-nearby-preview__discs" aria-hidden="true">
+              {availablePeople.slice(0, 3).map((person) => (
+                <PersonAvatar key={person.id} person={person} size="small" />
+              ))}
+              {additionalCount > 0 && (
+                <span className="reel-nearby-preview__overflow">+{additionalCount}</span>
+              )}
+            </span>
             <p>{t("reel.ui.peopleNearby")}</p>
             <strong>{availablePeople.length}</strong>
           </div>
-          <button type="button" onClick={() => setPanel("people")}>
+          <button
+            type="button"
+            className="native-press"
+            onPointerDown={() => haptic.tap()}
+            onClick={() => setPanel("people")}
+          >
             {t("reel.ui.allNearby")}
             <ChevronDown aria-hidden="true" />
           </button>

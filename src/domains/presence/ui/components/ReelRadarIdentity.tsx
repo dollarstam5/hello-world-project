@@ -10,6 +10,8 @@ import type { Person } from "@/domains/presence/model/useReelProximityController
 import { haptic } from "@/platform/device/haptics";
 import { useI18n } from "@/lib/i18n/useI18n";
 
+export const MAX_SCATTERED_PEOPLE = 6;
+
 export function PersonAvatar({
   person,
   size = "person",
@@ -148,6 +150,38 @@ export function RingPerson({
         </div>
       )}
     </div>
+  );
+}
+
+export function OverflowPeopleDisc({
+  overflowPeople,
+  overflowCount,
+  onOpenAll,
+}: {
+  overflowPeople: Person[];
+  overflowCount: number;
+  onOpenAll: () => void;
+}) {
+  const { t } = useI18n();
+  if (overflowCount <= 0) return null;
+
+  return (
+    <button
+      type="button"
+      className="reel-overflow-disc native-press"
+      onClick={() => {
+        haptic.tap();
+        onOpenAll();
+      }}
+      aria-label={`${t("reel.ui.allNearby")} (+${overflowCount})`}
+    >
+      <span className="reel-overflow-disc__avatars" aria-hidden="true">
+        {overflowPeople.slice(0, 3).map((person) => (
+          <PersonAvatar key={person.id} person={person} size="small" />
+        ))}
+      </span>
+      <span className="reel-overflow-disc__count">+{overflowCount}</span>
+    </button>
   );
 }
 

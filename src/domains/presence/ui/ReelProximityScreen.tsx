@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/useI18n";
-import { WifiOff, X } from "lucide-react";
+import { Radio, WifiOff, X } from "lucide-react";
 import { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
 import { haptic } from "@/platform/device/haptics";
-import { SelfRadarIdentity } from "./components/ReelRadarIdentity";
+import {
+  MAX_SCATTERED_PEOPLE,
+  OverflowPeopleDisc,
+  RingPerson,
+  SelfRadarIdentity,
+} from "./components/ReelRadarIdentity";
 import { ReelGuidedTour } from "./components/ReelGuidedTour";
 import { ReelSettingsHelp } from "./components/ReelSettingsHelp";
 import { ReelProfileSheet } from "./components/ReelProfileSheet";
@@ -45,6 +50,8 @@ export function ReelProximityScreen() {
     currentPresence,
     canUseMemberReel,
     discoveryEnabled,
+    availablePeople,
+    visiblePeople,
     sendBipToSelectedPerson,
     pendingConnectionEnd,
     confirmEndConnection,
@@ -58,6 +65,13 @@ export function ReelProximityScreen() {
     openActivity,
   } = controller;
   const isPresenceActive = Boolean(currentPresence || guestPresence);
+  const scatteredPeople = discoveryEnabled ? visiblePeople.slice(0, MAX_SCATTERED_PEOPLE) : [];
+  const overflowCount = discoveryEnabled
+    ? Math.max(0, availablePeople.length - scatteredPeople.length)
+    : 0;
+  const overflowPeople = discoveryEnabled
+    ? availablePeople.slice(scatteredPeople.length, scatteredPeople.length + 3)
+    : [];
   const togglePresence = () => {
     if (currentPresence) {
       haptic.tap();
@@ -112,6 +126,25 @@ export function ReelProximityScreen() {
         className={`reel-proximity__radar${discoveryEnabled ? "" : " reel-proximity__radar--calm"}`}
       >
         <div className="reel-radar__rays" aria-hidden="true" />
+        {scatteredPeople.map((person, index) => (
+          <RingPerson
+            key={person.id}
+            person={person}
+            index={index}
+            onSelect={openProfile}
+            onQuickBip={(target) => {
+              openProfile(target);
+              void sendBipToSelectedPerson(target);
+            }}
+          />
+        ))}
+        {overflowCount > 0 && (
+          <OverflowPeopleDisc
+            overflowPeople={overflowPeople}
+            overflowCount={overflowCount}
+            onOpenAll={() => setPanel("people")}
+          />
+        )}
         <div className="reel-radar__core">
           <button
             type="button"
@@ -135,19 +168,21 @@ export function ReelProximityScreen() {
         </div>
       </div>
 
-      <div className="reel-presence-action" aria-live="polite">
-        <p>{isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}</p>
+      <div className="reel-bottom-dock">
         <button
           type="button"
+          className={`reel-bottom-dock__presence native-press${isPresenceActive ? " is-active" : ""}`}
           onClick={togglePresence}
           disabled={presenceLoading}
           aria-pressed={isPresenceActive}
         >
-          {isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
+          <Radio size={16} aria-hidden="true" />
+          <span>
+            {isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
+          </span>
         </button>
+        <ReelNearbyPreview controller={controller} />
       </div>
-
-      <ReelNearbyPreview controller={controller} />
 
       <ReelSettingsHelp
         open={settingsHelpOpen && panel === "settings"}
