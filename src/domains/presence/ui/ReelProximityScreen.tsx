@@ -108,7 +108,6 @@ export function ReelProximityScreen() {
       />
 
       <ReelDiscoveryPrompt controller={controller} />
-
       <div
         className={`reel-proximity__radar${discoveryEnabled ? "" : " reel-proximity__radar--calm"}`}
       >
@@ -120,7 +119,9 @@ export function ReelProximityScreen() {
             onClick={togglePresence}
             disabled={presenceLoading}
             aria-pressed={isPresenceActive}
-            aria-label={isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
+            aria-label={
+              isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")
+            }
             title={isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
           >
             <SelfRadarIdentity
@@ -134,7 +135,19 @@ export function ReelProximityScreen() {
         </div>
       </div>
 
-      <div className="reel-presence-action" aria-live="polite">\n        <p>{isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}</p>\n        <button type="button" onClick={togglePresence} disabled={presenceLoading} aria-pressed={isPresenceActive}>\n          {isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}\n        </button>\n      </div>\n\n      <ReelNearbyPreview controller={controller} />
+      <div className="reel-presence-action" aria-live="polite">
+        <p>{isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}</p>
+        <button
+          type="button"
+          onClick={togglePresence}
+          disabled={presenceLoading}
+          aria-pressed={isPresenceActive}
+        >
+          {isPresenceActive ? t("reel.ui.hideMyPresence") : t("reel.ui.showMyPresence")}
+        </button>
+      </div>
+
+      <ReelNearbyPreview controller={controller} />
 
       <ReelSettingsHelp
         open={settingsHelpOpen && panel === "settings"}
