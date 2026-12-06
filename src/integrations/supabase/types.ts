@@ -399,7 +399,7 @@ export type Database = {
           updated_at?: number
         }
         Update: {
-          area_label?: string
+          area_label?: string | null
           category?: string | null
           created_at?: number
           deleted_at?: number | null
