@@ -83,44 +83,47 @@ export function RadarDraftForm({
           />
         </label>
         <details className="rounded-xl border border-border bg-surface/60 px-4 py-3">
-          <summary className="cursor-pointer text-sm font-medium">{t("radar.manage.settings.summary")}</summary>
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("radar.manage.settings.help")}</p>
+          <summary className="cursor-pointer text-sm font-medium">
+            {t("radar.manage.settings.summary")}
+          </summary>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {t("radar.manage.settings.help")}
+          </p>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <label className="stack-1 text-sm font-medium" htmlFor="radar-radius">
-            {t("radar.manage.radius.label")}
-            <select
-              id="radar-radius"
-              value={radiusKm}
-              onChange={(event) => onRadiusChange(Number(event.target.value) as RadarRadiusKm)}
-              disabled={busy}
-              className="min-h-12 w-full rounded-xl border border-border bg-surface px-3 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-            >
-              {radii.map((radius) => (
-                <option key={radius} value={radius}>
-                  {radius} km
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="stack-1 text-sm font-medium" htmlFor="radar-duration">
-            {t("radar.manage.duration.label")}
-            <select
-              id="radar-duration"
-              value={durationDays}
-              onChange={(event) => onDurationChange(Number(event.target.value) as DurationDays)}
-              disabled={busy}
-              className="min-h-12 w-full rounded-xl border border-border bg-surface px-3 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-            >
-              {durations.map((days) => (
-                <option key={days} value={days}>
-                  {t("radar.manage.duration.days").replace("{count}", String(days))}
-                </option>
-              ))}
-            </select>
-          </label>
+            <label className="stack-1 text-sm font-medium" htmlFor="radar-radius">
+              {t("radar.manage.radius.label")}
+              <select
+                id="radar-radius"
+                value={radiusKm}
+                onChange={(event) => onRadiusChange(Number(event.target.value) as RadarRadiusKm)}
+                disabled={busy}
+                className="min-h-12 w-full rounded-xl border border-border bg-surface px-3 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              >
+                {radii.map((radius) => (
+                  <option key={radius} value={radius}>
+                    {radius} km
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="stack-1 text-sm font-medium" htmlFor="radar-duration">
+              {t("radar.manage.duration.label")}
+              <select
+                id="radar-duration"
+                value={durationDays}
+                onChange={(event) => onDurationChange(Number(event.target.value) as DurationDays)}
+                disabled={busy}
+                className="min-h-12 w-full rounded-xl border border-border bg-surface px-3 text-sm font-normal text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              >
+                {durations.map((days) => (
+                  <option key={days} value={days}>
+                    {t("radar.manage.duration.days").replace("{count}", String(days))}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-        </details>
-        <div className="flex flex-wrap justify-end gap-2">
+        </details>        <div className="flex flex-wrap justify-end gap-2">
           {editingId ? (
             <Button type="button" variant="ghost" disabled={busy} onClick={onCancelEdit}>
               {t("common.cancel")}
