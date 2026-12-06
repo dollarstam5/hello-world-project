@@ -191,7 +191,7 @@ export function RadarManagement() {
                     <div className="min-w-0 flex-1">
                       <p className="font-medium leading-snug">{record.title}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {record.areaLabel}
+                        {record.areaLabel ?? t("radar.manage.area.unspecified")}
                         {" · "}
                         {record.radiusKm} km
                         {" · "}
