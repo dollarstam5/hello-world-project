@@ -16,6 +16,7 @@ const requiredMigrations = [
   "20260912010000_secure_radar_lifecycle.sql",
   "20260912011000_radar_offline_sync.sql",
   "20260912012000_radar_matches_notifications.sql",
+  "20261206001000_radar_optional_area.sql",
 ];
 
 const failures = [];
