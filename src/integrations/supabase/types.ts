@@ -361,7 +361,7 @@ export type Database = {
       }
       radars: {
         Row: {
-          area_label: string
+          area_label: string | null
           category: string | null
           created_at: number
           deleted_at: number | null
@@ -380,7 +380,7 @@ export type Database = {
           updated_at: number
         }
         Insert: {
-          area_label: string
+          area_label?: string | null
           category?: string | null
           created_at?: number
           deleted_at?: number | null
