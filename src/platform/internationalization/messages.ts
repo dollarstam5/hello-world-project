@@ -944,7 +944,8 @@ export const messages = {
     "radar.manage.create.title": "Enregistrer une intention",
     "radar.manage.optional": "facultatif",
     "radar.manage.settings.summary": "Préciser les paramètres (facultatif)",
-    "radar.manage.settings.help": "Valeurs proposées au départ : 5 km et 7 jours. Vous pouvez les ajuster.",
+    "radar.manage.settings.help":
+      "Valeurs proposées au départ : 5 km et 7 jours. Vous pouvez les ajuster.",
     "radar.manage.area.unspecified": "Zone à préciser",
     "radar.manage.query.label": "Que souhaitez-vous trouver ?",
     "radar.manage.query.placeholder": "Ex. : Une garde d'enfants pour les prochains week-ends",
