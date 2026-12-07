@@ -29,7 +29,7 @@ const mission: MissionRecord = {
   status: "open",
   rewardAmount: 0,
   rewardCurrency: "XAF",
-  dueAt: undefined,
+  dueAt: null,
 };
 const flash: FlashRecord = {
   ...base,
@@ -43,8 +43,8 @@ const flash: FlashRecord = {
   timeSlot: "today",
   scope: "whole_city",
   urgency: "anytime",
-  areaLabel: null,
-  expiresAt: undefined,
+  areaLabel: undefined,
+  expiresAt: null,
 };
 
 describe("Radar matching pass orchestration", () => {
