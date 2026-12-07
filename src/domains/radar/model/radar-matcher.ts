@@ -1,7 +1,7 @@
 import type { FlashRecord, MissionRecord, RadarRecord } from "@eco/core-contracts";
 
 export type RadarMatchSource =
-  | { type: "flash"; record: FlashRecord }
+  { type: "flash"; record: FlashRecord }
   | { type: "mission"; record: MissionRecord };
 
 export interface RadarOpportunity {
