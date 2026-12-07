@@ -975,6 +975,10 @@ export const messages = {
     "radar.manage.status.expired": "Terminée",
     "radar.manage.status.cancelled": "Annulée",
     "radar.manage.results.title": "Résultats et alertes",
+    "radar.discover.action": "Rechercher les Flashs publics maintenant",
+    "radar.discover.loading": "Recherche des Flashs publics…",
+    "radar.discover.privacy": "Recherche ponctuelle autour de votre position GPS actuelle. Votre position n’est pas affichée. Aucun suivi en arrière-plan.",
+    "radar.discover.error": "Recherche impossible : vérifiez l’autorisation de localisation et votre connexion, puis réessayez.",
     "radar.manage.results.desc":
       "La recherche automatique n'est pas encore raccordée. Vos critères sont enregistrés, mais aucune correspondance n'est recherchée ni affichée pour le moment.",
     "radar.manage.alerts.desc": "Aucune alerte n'est envoyée pour le moment.",
@@ -2108,6 +2112,10 @@ export const messages = {
     "radar.manage.status.expired": "Ended",
     "radar.manage.status.cancelled": "Cancelled",
     "radar.manage.results.title": "Results and alerts",
+    "radar.discover.action": "Search public Flash posts now",
+    "radar.discover.loading": "Searching public Flash posts…",
+    "radar.discover.privacy": "One-time search around your current GPS location. Your location is not displayed. No background tracking.",
+    "radar.discover.error": "Search failed. Check location permission and your connection, then try again.",
     "radar.manage.results.desc":
       "Automatic search is not connected yet. Your criteria are saved, but no matches are being searched for or displayed at this time.",
     "radar.manage.alerts.desc": "No alerts are being sent yet.",
