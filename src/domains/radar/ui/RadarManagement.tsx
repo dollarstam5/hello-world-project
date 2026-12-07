@@ -59,7 +59,7 @@ export function RadarManagement() {
   const [discoveringId, setDiscoveringId] = useState<string | null>(null);
   const [discoveryErrorId, setDiscoveryErrorId] = useState<string | null>(null);
   const [discoveryResults, setDiscoveryResults] = useState<
-Record<string, ReturnType<typeof matchRadarPublicFlashResults>>
+    Record<string, ReturnType<typeof matchRadarPublicFlashResults>>
   >({});
   const [discoveryRows, setDiscoveryRows] = useState<Record<string, ScanResult[]>>({});
   const records = useMyRadars(authLoading ? undefined : userId);
