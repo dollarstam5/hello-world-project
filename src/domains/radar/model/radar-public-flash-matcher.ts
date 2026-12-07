@@ -45,8 +45,7 @@ export function matchRadarPublicFlashResults(
     })
     .sort(
       (a, b) =>
-        b.score - a.score || b.sourceCreatedAt - a.sourceCreatedAt ||
-        a.id.localeCompare(b.id),
+        b.score - a.score || b.sourceCreatedAt - a.sourceCreatedAt || a.id.localeCompare(b.id),
     );
 }
 
