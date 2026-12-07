@@ -76,7 +76,7 @@ describe("Vitalis onboarding", () => {
     }
   });
 
-  it("shows onboarding when its stored completion flag cannot be read", () => {
+  it("does not open the introduction automatically when storage cannot be read", () => {
     const storage = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("storage unavailable");
     });
@@ -86,7 +86,7 @@ describe("Vitalis onboarding", () => {
       expect(useOnboarding.getState()).toMatchObject({
         hydrated: true,
         completed: false,
-        shouldShow: true,
+        shouldShow: false,
         step: 0,
       });
     } finally {
@@ -94,14 +94,14 @@ describe("Vitalis onboarding", () => {
     }
   });
 
-  it("shows the new introduction even when the previous welcome flag exists", () => {
+  it("does not open the introduction automatically on a first visit", () => {
     window.localStorage.setItem("eco.onboarding.v1", "1");
 
     useOnboarding.getState().hydrate();
 
     expect(useOnboarding.getState()).toMatchObject({
       hydrated: true,
-      shouldShow: true,
+      shouldShow: false,
       step: 0,
     });
   });

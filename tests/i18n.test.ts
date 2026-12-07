@@ -35,6 +35,18 @@ describe("internationalization catalog", () => {
     }
   });
 
+  it("starts in French on a first visit even when the browser prefers English", () => {
+    window.localStorage.removeItem("eco.locale");
+    const languages = vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-US"]);
+    try {
+      initI18n();
+      expect(useI18nStore.getState().locale).toBe("fr");
+      expect(document.documentElement.lang).toBe("fr");
+    } finally {
+      languages.mockRestore();
+    }
+  });
+
   it("does not contain empty user-facing messages", () => {
     for (const locale of locales) {
       for (const [key, value] of Object.entries(messages[locale])) {

@@ -8,8 +8,6 @@ interface I18nState {
 }
 
 const STORAGE_KEY = "eco.locale";
-let hasExplicitLocalePreference = false;
-let languageChangeListenerAttached = false;
 
 /** Resolve browser/system language preferences against the locales Vitalis supports. */
 export function resolveBrowserLocale(
@@ -36,26 +34,9 @@ function readStoredLocale(): Locale | null {
   }
 }
 
-function detectBrowserLocale(): Locale {
-  if (typeof window === "undefined") return defaultLocale;
-  try {
-    return resolveBrowserLocale(window.navigator.languages ?? [], window.navigator.language);
-  } catch {
-    return defaultLocale;
-  }
-}
-
-function syncWithBrowserLanguage() {
-  if (hasExplicitLocalePreference || typeof window === "undefined") return;
-  const locale = detectBrowserLocale();
-  document.documentElement.lang = locale;
-  useI18nStore.setState({ locale });
-}
-
 export const useI18nStore = create<I18nState>((set) => ({
   locale: defaultLocale,
   setLocale: (locale) => {
-    hasExplicitLocalePreference = true;
     if (typeof window !== "undefined") {
       try {
         window.localStorage.setItem(STORAGE_KEY, locale);
@@ -68,19 +49,12 @@ export const useI18nStore = create<I18nState>((set) => ({
   },
 }));
 
+/** French is the starting language; only an explicit choice by the person overrides it. */
 export function initI18n() {
   if (typeof window === "undefined") return;
-  const stored = readStoredLocale();
-  hasExplicitLocalePreference = stored !== null;
-  const locale = stored ?? detectBrowserLocale();
+  const locale = readStoredLocale() ?? defaultLocale;
   document.documentElement.lang = locale;
   useI18nStore.setState({ locale });
-
-  // Follow later system/browser language changes only until the person chooses a language.
-  if (!languageChangeListenerAttached) {
-    window.addEventListener("languagechange", syncWithBrowserLanguage);
-    languageChangeListenerAttached = true;
-  }
 }
 
 export function useI18n() {

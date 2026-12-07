@@ -54,6 +54,7 @@ export const useOnboarding = create<OnboardingState>((set) => ({
     } catch {
       // Show onboarding when its completion state cannot be read.
     }
-    set({ hydrated: true, completed: done, shouldShow: !done, step: 0 });
+    // The app always opens on the home page; the introduction is never shown automatically.
+    set({ hydrated: true, completed: done, shouldShow: false, step: 0 });
   },
 }));
