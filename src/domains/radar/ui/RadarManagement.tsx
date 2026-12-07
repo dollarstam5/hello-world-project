@@ -1,4 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import type { ScanResult } from "@eco/core-contracts";
+import { discoverRadarPublicFlashes } from "../api/radar-discover.functions";
+import { matchRadarPublicFlashResults } from "../model/radar-public-flash-matcher";
+import { RadarMatchesPanel } from "./RadarMatchesPanel";
 import { Pencil, X } from "lucide-react";
 import type { RadarRadiusKm, RadarRecord } from "@eco/core-contracts";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -50,6 +55,11 @@ export function RadarManagement() {
   >(null);
   const [pendingCancel, setPendingCancel] = useState<RadarRecord | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const discover = useServerFn(discoverRadarPublicFlashes);
+  const [discoveringId, setDiscoveringId] = useState<string | null>(null);
+  const [discoveryErrorId, setDiscoveryErrorId] = useState<string | null>(null);
+  const [discoveryResults, setDiscoveryResults] = useState<Record<string, ReturnType<typeof matchRadarPublicFlashResults>>>({});
+  const [discoveryRows, setDiscoveryRows] = useState<Record<string, ScanResult[]>>({});
   const records = useMyRadars(authLoading ? undefined : userId);
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -89,6 +99,23 @@ export function RadarManagement() {
       setActionError(true);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function runPublicDiscovery(record: RadarRecord) {
+    if (discoveringId) return;
+    setDiscoveringId(record.id);
+    setDiscoveryErrorId(null);
+    try {
+      if (typeof navigator === "undefined" || !navigator.geolocation?.getCurrentPosition) throw new Error("geolocation-unsupported");
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 8000 }));
+      const rows = await discover({ data: { text: record.query.slice(0, 160), category: record.category, latitude: position.coords.latitude, longitude: position.coords.longitude, radiusKm: record.radiusKm } });
+      setDiscoveryRows((current) => ({ ...current, [record.id]: rows }));
+      setDiscoveryResults((current) => ({ ...current, [record.id]: matchRadarPublicFlashResults(record, rows, Date.now()) }));
+    } catch {
+      setDiscoveryErrorId(record.id);
+    } finally {
+      setDiscoveringId(null);
     }
   }
 
@@ -208,6 +235,16 @@ export function RadarManagement() {
                       label={t(statusKeys[record.status])}
                     />
                   </div>
+                  {(record.status === "active" || record.status === "watching") ? (
+                    <div className="mt-3 stack-2">
+                      <Button type="button" size="sm" variant="outline" disabled={discoveringId !== null} onClick={() => void runPublicDiscovery(record)}>
+                        {discoveringId === record.id ? t("radar.discover.loading") : t("radar.discover.action")}
+                      </Button>
+                      <p className="text-xs text-muted-foreground">{t("radar.discover.privacy")}</p>
+                      {discoveryErrorId === record.id ? <p role="alert" className="text-sm text-destructive">{t("radar.discover.error")}</p> : null}
+                      {discoveryRows[record.id] ? <RadarMatchesPanel matches={discoveryResults[record.id] ?? []} /> : null}
+                    </div>
+                  ) : null}
                   {record.status === "draft" ? (
                     <div className="mt-3 flex flex-wrap justify-end gap-2">
                       <Button
