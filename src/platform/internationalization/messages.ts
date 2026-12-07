@@ -980,8 +980,10 @@ export const messages = {
     "radar.manage.alerts.desc": "Aucune alerte n'est envoyée pour le moment.",
     "radar.matches.title": "Correspondances détectées",
     "radar.matches.loading": "Chargement des correspondances autorisées…",
-    "radar.matches.error": "Impossible de charger les sources de correspondance. Réessayez plus tard.",
-    "radar.matches.empty": "Aucune correspondance pertinente dans les sources consultées. Cela ne signifie pas qu'aucune opportunité n'existe.",
+    "radar.matches.error":
+      "Impossible de charger les sources de correspondance. Réessayez plus tard.",
+    "radar.matches.empty":
+      "Aucune correspondance pertinente dans les sources consultées. Cela ne signifie pas qu'aucune opportunité n'existe.",
     "radar.matches.source.flash": "Flash",
     "radar.matches.source.mission": "Mission",
     "radar.matches.sourceId": "Référence {id}",
@@ -2111,8 +2113,10 @@ export const messages = {
     "radar.manage.alerts.desc": "No alerts are being sent yet.",
     "radar.matches.title": "Matching opportunities",
     "radar.matches.loading": "Loading permitted matching sources…",
-    "radar.matches.error": "Matching sources could not be loaded. Please try again later.",
-    "radar.matches.empty": "No relevant matches in the sources checked. This does not mean no opportunity exists.",
+    "radar.matches.error":
+      "Matching sources could not be loaded. Please try again later.",
+    "radar.matches.empty":
+      "No relevant matches in the sources checked. This does not mean no opportunity exists.",
     "radar.matches.source.flash": "Flash",
     "radar.matches.source.mission": "Mission",
     "radar.matches.sourceId": "Reference {id}",
