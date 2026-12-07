@@ -2115,7 +2115,8 @@ export const messages = {
     "radar.matches.loading": "Loading permitted matching sources…",
     "radar.matches.error":
       "Matching sources could not be loaded. Please try again later.",
-    "radar.matches.empty": "No relevant matches in the sources checked. This does not mean no opportunity exists.",
+    "radar.matches.empty":
+      "No relevant matches in the sources checked. This does not mean no opportunity exists.",
     "radar.matches.source.flash": "Flash",
     "radar.matches.source.mission": "Mission",
     "radar.matches.sourceId": "Reference {id}",
