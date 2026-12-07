@@ -7,5 +7,3 @@ export type { RadarMatchingSnapshot, RadarMatchBatchItem } from "./model/radar-m
 
 export { RadarMatchesPanel } from "./ui/RadarMatchesPanel";
 export type { RadarMatchesPanelProps } from "./ui/RadarMatchesPanel";
-
-export { discoverOpenMissions, radarFlashDiscoveryStatus } from "./authorized-discovery";
