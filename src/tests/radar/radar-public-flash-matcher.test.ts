@@ -52,7 +52,7 @@ describe("Radar matching of authorized public Scan projections", () => {
   it("filters category and weak title-only overlap without inventing body text", () => {
     expect(
       matchRadarPublicFlashResults(
-        radar,
+        { ...radar, query: "professeur mathématiques sciences" },
         [row({ category: "food" }), row({ id: "weak", title: "Professeur" })],
         now,
       ),
