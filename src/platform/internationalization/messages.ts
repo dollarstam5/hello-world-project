@@ -977,7 +977,7 @@ export const messages = {
     "radar.manage.results.title": "Résultats et alertes",
     "radar.discover.action": "Rechercher les Flashs publics maintenant",
     "radar.discover.loading": "Recherche des Flashs publics…",
-    "radar.discover.privacy": "Recherche ponctuelle autour de votre position GPS actuelle. Votre position n’est pas affichée. Aucun suivi en arrière-plan.",
+    "radar.discover.privacy": "Recherche ponctuelle autour de votre position GPS actuelle. Le libellé de zone enregistré n’est pas appliqué. Votre position n’est pas affichée et aucun suivi en arrière-plan n’a lieu.",
     "radar.discover.error": "Recherche impossible : vérifiez l’autorisation de localisation et votre connexion, puis réessayez.",
     "radar.manage.results.desc":
       "La recherche ponctuelle de Flashs publics est disponible sur les veilles actives. Aucun traitement automatique en arrière-plan ni aucune alerte n'est exécuté.",
@@ -2114,7 +2114,7 @@ export const messages = {
     "radar.manage.results.title": "Results and alerts",
     "radar.discover.action": "Search public Flash posts now",
     "radar.discover.loading": "Searching public Flash posts…",
-    "radar.discover.privacy": "One-time search around your current GPS location. Your location is not displayed. No background tracking.",
+    "radar.discover.privacy": "One-time search around your current GPS location. The saved area label is not applied. Your location is not displayed and there is no background tracking.",
     "radar.discover.error": "Search failed. Check location permission and your connection, then try again.",
     "radar.manage.results.desc":
       "One-time public Flash searches are available for active watches. No background processing or alerts are running.",
