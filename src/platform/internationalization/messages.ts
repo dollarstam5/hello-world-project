@@ -980,7 +980,7 @@ export const messages = {
     "radar.discover.privacy": "Recherche ponctuelle autour de votre position GPS actuelle. Votre position n’est pas affichée. Aucun suivi en arrière-plan.",
     "radar.discover.error": "Recherche impossible : vérifiez l’autorisation de localisation et votre connexion, puis réessayez.",
     "radar.manage.results.desc":
-      "La recherche automatique n'est pas encore raccordée. Vos critères sont enregistrés, mais aucune correspondance n'est recherchée ni affichée pour le moment.",
+      "La recherche ponctuelle de Flashs publics est disponible sur les veilles actives. Aucun traitement automatique en arrière-plan ni aucune alerte n'est exécuté.",
     "radar.manage.alerts.desc": "Aucune alerte n'est envoyée pour le moment.",
     "radar.matches.title": "Correspondances détectées",
     "radar.matches.loading": "Chargement des correspondances autorisées…",
@@ -2117,7 +2117,7 @@ export const messages = {
     "radar.discover.privacy": "One-time search around your current GPS location. Your location is not displayed. No background tracking.",
     "radar.discover.error": "Search failed. Check location permission and your connection, then try again.",
     "radar.manage.results.desc":
-      "Automatic search is not connected yet. Your criteria are saved, but no matches are being searched for or displayed at this time.",
+      "One-time public Flash searches are available for active watches. No background processing or alerts are running.",
     "radar.manage.alerts.desc": "No alerts are being sent yet.",
     "radar.matches.title": "Matching opportunities",
     "radar.matches.loading": "Loading permitted matching sources…",
