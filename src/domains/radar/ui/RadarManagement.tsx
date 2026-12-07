@@ -141,6 +141,123 @@ export function RadarManagement() {
       setDiscoveringId(null);
     }
   }
+
+  async function confirmCancel() {
+    if (!pendingCancel) return;
+    setBusyId(pendingCancel.id);
+    setActionError(false);
+    setActionNotice(null);
+    try {
+      const cancelled = await cancelRadar(pendingCancel.id);
+      publishRadarCommunicationEvent(communication, cancelled, "cancelled");
+      setActionNotice("radar.manage.cancelled");
+      setPendingCancel(null);
+    } catch {
+      setActionError(true);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  if (authLoading) {
+    return (
+      <p className="text-sm text-muted-foreground" role="status">
+        {t("app.loading")}
+      </p>
+    );
+  }
+
+  if (!userId || records === null) {
+    return (
+      <Surface variant="sunken" padding="md" bordered>
+        <p className="text-sm text-muted-foreground">{t("radar.manage.signIn")}</p>
+      </Surface>
+    );
+  }
+
+  if (records === undefined) {
+    return (
+      <p className="text-sm text-muted-foreground" role="status">
+        {t("app.loading")}
+      </p>
+    );
+  }
+
+  return (
+    <div className="stack-5">
+      <RadarDraftForm
+        editingId={editingId}
+        busy={busy}
+        query={query}
+        areaLabel={areaLabel}
+        radiusKm={radiusKm}
+        durationDays={durationDays}
+        radii={RADII}
+        durations={DURATIONS}
+        t={t}
+        onQueryChange={setQuery}
+        onAreaChange={setAreaLabel}
+        onRadiusChange={setRadiusKm}
+        onDurationChange={setDurationDays}
+        onSubmit={(event) => void save(event)}
+        onCancelEdit={() => {
+          setEditingId(null);
+          setQuery("");
+          setAreaLabel("");
+          setRadiusKm(5);
+          setDurationDays(7);
+        }}
+      />
+
+      {actionError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {formatCommunicationMessage(t, "radar.manage.actionError")}
+        </p>
+      ) : actionNotice ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {formatCommunicationMessage(t, actionNotice)}
+        </p>
+      ) : null}
+
+      <section className="stack-3" aria-labelledby="radar-mine-heading">
+        <div className="flex items-center justify-between gap-3">
+          <h3 id="radar-mine-heading" className="font-semibold">
+            {t("radar.manage.mine.title")}
+          </h3>
+          <Indicator tone="neutral" label={String(records.length)} />
+        </div>
+        {records.length === 0 ? (
+          <Surface variant="sunken" padding="md" bordered>
+            <p className="text-sm text-muted-foreground">{t("radar.manage.empty")}</p>
+          </Surface>
+        ) : (
+          <div className="stack-3">
+            {records
+              .slice()
+              .sort((a, b) => b.updatedAt - a.updatedAt)
+              .map((record) => (
+                <Surface key={record.id} variant="elevated" padding="md" bordered>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium leading-snug">{record.title}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {record.areaLabel ?? t("radar.manage.area.unspecified")}
+                        {" · "}
+                        {record.radiusKm} km
+                        {" · "}
+                        {t("radar.manage.until").replace(
+                          "{date}",
+                          new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+                            record.expiresAt,
+                          ),
+                        )}
+                      </p>
+                    </div>
+                    <Indicator
+                      tone={statusTones[record.status]}
+                      label={t(statusKeys[record.status])}
+                    />
+                  </div>
                   {record.status === "active" || record.status === "watching" ? (
                     <div className="mt-3 stack-2">
                       <Button
@@ -171,4 +288,77 @@ export function RadarManagement() {
                       ) : null}
                     </div>
                   ) : null}
+                  {record.status === "draft" ? (
+                    <div className="mt-3 flex flex-wrap justify-end gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={busyId !== null || busy || editingId !== null}
+                        onClick={() => {
+                          setEditingId(record.id);
+                          setQuery(record.query);
+                          setAreaLabel(record.areaLabel ?? "");
+                          setRadiusKm(record.radiusKm);
+                          const savedDays = Math.round(
+                            (record.expiresAt - record.startsAt) / DAY_MS,
+                          ) as (typeof DURATIONS)[number];
+                          setDurationDays(DURATIONS.includes(savedDays) ? savedDays : 7);
+                        }}
+                      >
+                        <Pencil className="mr-2 h-4 w-4" aria-hidden />
+                        {t("radar.manage.edit")}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={busyId !== null || busy}
+                        onClick={() => setPendingCancel(record)}
+                      >
+                        <X className="mr-2 h-4 w-4" aria-hidden />
+                        {t("radar.manage.cancel")}
+                      </Button>
+                    </div>
+                  ) : null}
+                </Surface>
+              ))}
+          </div>
+        )}
+      </section>
 
+      <Surface variant="sunken" padding="md" bordered className="stack-2">
+        <h3 className="font-semibold">{t("radar.manage.results.title")}</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {t("radar.manage.results.desc")}
+        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {t("radar.manage.alerts.desc")}
+        </p>
+      </Surface>
+
+      <AlertDialog
+        open={pendingCancel !== null}
+        onOpenChange={(open) => {
+          if (!open && !busyId) setPendingCancel(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("radar.manage.cancel.title")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("radar.manage.cancel.confirm")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={busyId !== null}>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={!pendingCancel || busyId !== null}
+              onClick={() => void confirmCancel()}
+            >
+              {t("radar.manage.cancel")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
