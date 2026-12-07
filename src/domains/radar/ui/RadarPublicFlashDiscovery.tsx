@@ -23,10 +23,7 @@ export function RadarPublicFlashDiscovery({ radar }: { radar: RadarRecord }) {
     setError(false);
     setMatches(null);
     try {
-      if (
-        typeof navigator === "undefined" ||
-        !navigator.geolocation?.getCurrentPosition
-      ) {
+      if (typeof navigator === "undefined" || !navigator.geolocation?.getCurrentPosition) {
         throw new Error("geolocation-unsupported");
       }
       const position = await new Promise<GeolocationPosition>((resolve, reject) =>
