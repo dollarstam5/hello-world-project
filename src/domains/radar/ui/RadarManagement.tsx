@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import type { ScanResult } from "@eco/core-contracts";
+
 import { discoverRadarPublicFlashes } from "../api/radar-discover.functions";
 import { matchRadarPublicFlashResults } from "../model/radar-public-flash-matcher";
 import { RadarMatchesPanel } from "./RadarMatchesPanel";
 import { Pencil, X } from "lucide-react";
-import type { RadarRadiusKm, RadarRecord } from "@eco/core-contracts";
+import type { RadarRadiusKm, RadarRecord, ScanResult } from "@eco/core-contracts";
 import type { MessageKey } from "@/platform/internationalization/messages";
 import {
   AlertDialog,
@@ -108,6 +108,16 @@ export function RadarManagement() {
     if (discoveringId) return;
     setDiscoveringId(record.id);
     setDiscoveryErrorId(null);
+    setDiscoveryRows((current) => {
+      const next = { ...current };
+      delete next[record.id];
+      return next;
+    });
+    setDiscoveryResults((current) => {
+      const next = { ...current };
+      delete next[record.id];
+      return next;
+    });
     try {
       if (
         typeof navigator === "undefined" ||
