@@ -242,7 +242,7 @@ export function RadarManagement() {
                       </Button>
                       <p className="text-xs text-muted-foreground">{t("radar.discover.privacy")}</p>
                       {discoveryErrorId === record.id ? <p role="alert" className="text-sm text-destructive">{t("radar.discover.error")}</p> : null}
-                      {discoveryRows[record.id] ? <RadarMatchesPanel matches={discoveryResults[record.id] ?? []} /> : null}
+                      {discoveryRows[record.id] ? <RadarMatchesPanel matches={discoveryResults[record.id] ?? []} loading={discoveringId === record.id} error={discoveryErrorId === record.id} /> : null}
                     </div>
                   ) : null}
                   {record.status === "draft" ? (
