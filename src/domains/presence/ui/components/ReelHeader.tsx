@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { Bell, Eye, EyeOff, Home, RadioTower, SlidersHorizontal } from "lucide-react";
+import { Bell, Eye, EyeOff, RadioTower, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { haptic } from "@/platform/device/haptics";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
@@ -34,15 +33,6 @@ export function ReelHeader({ controller }: { controller: ReelController }) {
         {isPresenceActive && <span className="reel-proximity__live-indicator" aria-hidden="true" />}
       </div>
       <nav className="reel-proximity__header-actions" aria-label={t("reel.ui.screenLabel")}>
-        <Link
-          to="/"
-          onClick={() => haptic.tap()}
-          className="reel-proximity__header-action native-press"
-          aria-label={t("reel.ui.home")}
-          title={t("reel.ui.homeTitle")}
-        >
-          <Home aria-hidden="true" />
-        </Link>
         <button
           type="button"
           className="reel-proximity__header-action native-press reel-proximity__notification"
