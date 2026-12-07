@@ -24,7 +24,7 @@ export function RadarPublicFlashDiscovery({ radar }: { radar: RadarRecord }) {
     setMatches(null);
     try {
       if (
-        typeof navigator === "undefined"" + " ||
+        typeof navigator === "undefined" ||
         !navigator.geolocation?.getCurrentPosition
       ) {
         throw new Error("geolocation-unsupported");
