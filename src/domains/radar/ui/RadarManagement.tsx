@@ -1,9 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
 
-import { discoverRadarPublicFlashes } from "../api/radar-discover.functions";
-import { matchRadarPublicFlashResults } from "../model/radar-public-flash-matcher";
-import { RadarMatchesPanel } from "./RadarMatchesPanel";
 import { Pencil, X } from "lucide-react";
 import type { RadarRadiusKm, RadarRecord } from "@eco/core-contracts";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -36,8 +32,7 @@ const DURATIONS = [3, 7, 14, 30, 60, 90] as const;
 
 /**
  * Radar V1: save and manage private search intentions offline-first.
- * Automatic matching and alerts stay explicitly unavailable until their engine
- * and scheduled processing are connected.
+ * Public Flash matching is user-triggered; scheduled matching and alerts remain unavailable.
  */
 export function RadarManagement() {
   const { t, locale } = useI18n();
