@@ -45,3 +45,4 @@ Références normatives : Bible du projet, `ARCHITECTURE.md`, `docs/05-ai/CONTRI
 
 - Production validation uses `dist/client` and `dist/server/wrangler.json`; clean `dist` before reproducibility comparisons to avoid validating stale artifacts.
 - Preserve the legacy `/index` URL through an escaped TanStack route redirect to `/`; never create a second home page or edit the generated route tree.
+- Tests run only through the official Vitest configuration reached by `bun run test:run`; the root `vitest.config.ts` delegates to it and `scripts/check-test-command.ts` fails CI on any other runner invocation.
