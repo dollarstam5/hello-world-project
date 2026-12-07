@@ -60,17 +60,9 @@ describe("Radar matching of authorized public Scan projections", () => {
   });
 
   it("does not match inactive, not-yet-started, expired or deleted Radar", () => {
-    expect(
-      matchRadarPublicFlashResults({ ...radar, status: "paused" }, [row()], now),
-    ).toEqual([]);
-    expect(
-      matchRadarPublicFlashResults({ ...radar, startsAt: now + 1 }, [row()], now),
-    ).toEqual([]);
-    expect(
-      matchRadarPublicFlashResults({ ...radar, expiresAt: now }, [row()], now),
-    ).toEqual([]);
-    expect(
-      matchRadarPublicFlashResults({ ...radar, deletedAt: now }, [row()], now),
-    ).toEqual([]);
+    expect(matchRadarPublicFlashResults({ ...radar, status: "paused" }, [row()], now)).toEqual([]);
+    expect(matchRadarPublicFlashResults({ ...radar, startsAt: now + 1 }, [row()], now)).toEqual([]);
+    expect(matchRadarPublicFlashResults({ ...radar, expiresAt: now }, [row()], now)).toEqual([]);
+    expect(matchRadarPublicFlashResults({ ...radar, deletedAt: now }, [row()], now)).toEqual([]);
   });
 });
