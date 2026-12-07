@@ -22,11 +22,12 @@ export interface RadarMatchBatchItem {
  */
 export function runRadarMatchingPass(snapshot: RadarMatchingSnapshot): RadarMatchBatchItem[] {
   return snapshot.radars
-    .filter((radar) =>
-      radar.deletedAt === null &&
-      radar.startsAt <= snapshot.now &&
-      radar.expiresAt > snapshot.now &&
-      (radar.status === "active" || radar.status === "watching"),
+    .filter(
+      (radar) =>
+        radar.deletedAt === null &&
+        radar.startsAt <= snapshot.now &&
+        radar.expiresAt > snapshot.now &&
+        (radar.status === "active" || radar.status === "watching"),
     )
     .slice()
     .sort((a, b) => a.id.localeCompare(b.id))
