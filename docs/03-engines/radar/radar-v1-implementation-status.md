@@ -39,3 +39,11 @@ Les rayons autorisés sont 1, 3, 5, 10, 25 et 50 km. Une veille dure de 3 à 90 
 5. Vérifier les politiques RLS, les tests d'isolation entre propriétaires et le fonctionnement offline avant d'activer ces capacités.
 
 Ne pas présenter Radar comme une veille automatique tant que ces étapes ne sont pas livrées et vérifiées.
+
+## Première intégration publique Flash — périmètre proposé
+
+- Scan expose une fonction serveur POST validée par Zod (`scanNearby`) qui appelle la RPC autorisée `scan_public_flashes` via le service neutre `discoverPublicFlashes`.
+- Cette projection publique (`ScanResult`) ne contient pas le corps Flash. Radar ne doit donc pas la convertir en `FlashRecord` ni inventer du contenu : un matcher dédié ne compare que les termes du titre public et garde la distance fournie par Scan comme donnée d'affichage, pas comme preuve de pertinence textuelle.
+- Périmètre de première PR : matcher pur sur résultats `ScanResult`, tests unitaires et documentation. Pas encore de déclenchement UI Radar, géolocalisation, persistance des résultats, Mission, scheduler ni alertes.
+- L'appel effectif depuis Radar nécessitera une action utilisateur explicite, consentement géolocalisation au moment de la recherche et validation des contraintes radius/limit côté serveur. Ne pas dériver latitude/longitude d'areaLabel.
+- Le matcher dédié et ses tests sont une étape préparatoire; ils ne signifient pas que la découverte Radar est activée dans le produit.

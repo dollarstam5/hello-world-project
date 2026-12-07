@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+
 import { Pencil, X } from "lucide-react";
 import type { RadarRadiusKm, RadarRecord } from "@eco/core-contracts";
 import type { MessageKey } from "@/platform/internationalization/messages";
@@ -15,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Indicator } from "@/components/app/Indicator";
 import { RadarDraftForm } from "./RadarDraftForm";
+import { RadarPublicFlashDiscovery } from "./RadarPublicFlashDiscovery";
 import { Surface } from "@/components/app/Surface";
 import { useAuth } from "@/domains/auth/model/useAuth";
 import { useI18n } from "@/lib/i18n/useI18n";
@@ -30,8 +32,7 @@ const DURATIONS = [3, 7, 14, 30, 60, 90] as const;
 
 /**
  * Radar V1: save and manage private search intentions offline-first.
- * Automatic matching and alerts stay explicitly unavailable until their engine
- * and scheduled processing are connected.
+ * Public Flash matching is user-triggered; scheduled matching and alerts remain unavailable.
  */
 export function RadarManagement() {
   const { t, locale } = useI18n();
@@ -208,6 +209,9 @@ export function RadarManagement() {
                       label={t(statusKeys[record.status])}
                     />
                   </div>
+                  {record.status === "active" || record.status === "watching" ? (
+                    <RadarPublicFlashDiscovery radar={record} />
+                  ) : null}
                   {record.status === "draft" ? (
                     <div className="mt-3 flex flex-wrap justify-end gap-2">
                       <Button

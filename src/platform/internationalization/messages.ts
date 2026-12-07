@@ -975,8 +975,14 @@ export const messages = {
     "radar.manage.status.expired": "Terminée",
     "radar.manage.status.cancelled": "Annulée",
     "radar.manage.results.title": "Résultats et alertes",
+    "radar.discover.action": "Rechercher les Flashs publics maintenant",
+    "radar.discover.loading": "Recherche des Flashs publics…",
+    "radar.discover.privacy":
+      "Recherche ponctuelle autour de votre position GPS actuelle. Le libellé de zone enregistré n’est pas appliqué. Votre position n’est pas affichée et aucun suivi en arrière-plan n’a lieu.",
+    "radar.discover.error":
+      "Recherche impossible : vérifiez l’autorisation de localisation et votre connexion, puis réessayez.",
     "radar.manage.results.desc":
-      "La recherche automatique n'est pas encore raccordée. Vos critères sont enregistrés, mais aucune correspondance n'est recherchée ni affichée pour le moment.",
+      "La recherche ponctuelle de Flashs publics est disponible sur les veilles actives. Aucun traitement automatique en arrière-plan ni aucune alerte n'est exécuté.",
     "radar.manage.alerts.desc": "Aucune alerte n'est envoyée pour le moment.",
     "radar.matches.title": "Correspondances détectées",
     "radar.matches.loading": "Chargement des correspondances autorisées…",
@@ -2108,8 +2114,14 @@ export const messages = {
     "radar.manage.status.expired": "Ended",
     "radar.manage.status.cancelled": "Cancelled",
     "radar.manage.results.title": "Results and alerts",
+    "radar.discover.action": "Search public Flash posts now",
+    "radar.discover.loading": "Searching public Flash posts…",
+    "radar.discover.privacy":
+      "One-time search around your current GPS location. The saved area label is not applied. Your location is not displayed and there is no background tracking.",
+    "radar.discover.error":
+      "Search failed. Check location permission and your connection, then try again.",
     "radar.manage.results.desc":
-      "Automatic search is not connected yet. Your criteria are saved, but no matches are being searched for or displayed at this time.",
+      "One-time public Flash searches are available for active watches. No background processing or alerts are running.",
     "radar.manage.alerts.desc": "No alerts are being sent yet.",
     "radar.matches.title": "Matching opportunities",
     "radar.matches.loading": "Loading permitted matching sources…",
