@@ -49,11 +49,16 @@ describe("Radar matching of authorized public Scan projections", () => {
     });
   });
 
-  it("filters category and weak title-only overlap without inventing body text", () => {
+  it("filters category, expiry, radius and weak title-only overlap", () => {
     expect(
       matchRadarPublicFlashResults(
         { ...radar, query: "professeur mathématiques sciences" },
-        [row({ category: "food" }), row({ id: "weak", title: "Professeur" })],
+        [
+          row({ category: "food" }),
+          row({ id: "weak", title: "Professeur" }),
+          row({ id: "expired", expiresAt: now }),
+          row({ id: "far", distanceKm: 8 }),
+        ],
         now,
       ),
     ).toEqual([]);
