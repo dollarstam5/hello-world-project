@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { FLASH_CATEGORIES } from "@eco/core-contracts";
 import type { ScanResult } from "@eco/core-contracts";
-import { scanNearby } from "@/domains/scan/api/scan.functions";
+import { discoverPublicFlashes } from "@/services/public-flash-discovery.server";
 
 const publicRadarScanSchema = z.object({
   text: z.string().trim().min(1).max(160),
@@ -17,5 +17,5 @@ export const discoverRadarPublicFlashes = createServerFn({ method: "POST" })
   .validator(publicRadarScanSchema)
   .handler(async ({ data }): Promise<ScanResult[]> => {
     // Delegate to Scan's public RPC boundary; never query private Flash/Mission tables here.
-    return scanNearby({ data: { ...data, limit: 30 } });
+    return discoverPublicFlashes({ ...data, limit: 30 });
   });
