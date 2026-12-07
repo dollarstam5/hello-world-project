@@ -30,20 +30,36 @@ export function matchRadarPublicFlashResults(
       const matchedTerms = queryTerms.filter((term) => sourceTerms.has(term));
       const score = matchedTerms.length / queryTerms.length;
       if (score < 0.5) return [];
-      return [{
-        id: "flash:" + result.id,
-        sourceType: "flash",
-        sourceId: result.id,
-        title: result.title,
-        excerpt: result.title,
-        matchedTerms,
-        score,
-        sourceCreatedAt: result.createdAt,
-      }];
+      return [
+        {
+          id: "flash:" + result.id,
+          sourceType: "flash",
+          sourceId: result.id,
+          title: result.title,
+          excerpt: result.areaLabel + " · " + result.distanceKm.toFixed(1) + " km",
+          matchedTerms,
+          score,
+          sourceCreatedAt: result.createdAt,
+        },
+      ];
     })
-    .sort((a, b) => b.score - a.score || b.sourceCreatedAt - a.sourceCreatedAt || a.id.localeCompare(b.id));
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.sourceCreatedAt - a.sourceCreatedAt ||
+        a.id.localeCompare(b.id),
+    );
 }
 
 function tokenize(value: string): string[] {
-  return [...new Set(value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("fr").split(/[^a-z0-9]+/).filter((term) => term.length >= 3))];
+  return [
+    ...new Set(
+      value
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("fr")
+        .split(/[^a-z0-9]+/)
+        .filter((term) => term.length >= 3),
+    ),
+  ];
 }
