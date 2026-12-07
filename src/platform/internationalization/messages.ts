@@ -2113,8 +2113,7 @@ export const messages = {
     "radar.manage.alerts.desc": "No alerts are being sent yet.",
     "radar.matches.title": "Matching opportunities",
     "radar.matches.loading": "Loading permitted matching sources…",
-    "radar.matches.error":
-      "Matching sources could not be loaded. Please try again later.",
+    "radar.matches.error": "Matching sources could not be loaded. Please try again later.",
     "radar.matches.empty":
       "No relevant matches in the sources checked. This does not mean no opportunity exists.",
     "radar.matches.source.flash": "Flash",
