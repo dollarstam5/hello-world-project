@@ -1,6 +1,5 @@
 import { createLazyFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
-import { EnginePreviewCard } from "@/components/experience/EnginePreviewCard";
 import { SectionFoundation } from "@/components/experience/SectionFoundation";
 import { RadarManagement } from "@/domains/radar/ui/RadarManagement";
 
@@ -22,17 +21,6 @@ function RadarRoute() {
           titleKey: "radar.section.management",
           perf: "short",
           render: () => <RadarManagement />,
-        },
-        {
-          key: "example",
-          titleKey: "home.demo.title",
-          perf: "short",
-          render: () => (
-            <EnginePreviewCard
-              titleKey="home.engine.radar.title"
-              descriptionKey="home.engine.radar.example"
-            />
-          ),
         },
       ]}
     />
