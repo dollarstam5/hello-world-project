@@ -28,6 +28,7 @@ export type Database = {
           target_table: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -78,6 +79,7 @@ export type Database = {
           title: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           accuracy_meters?: number | null
           area_label?: string | null
@@ -139,6 +141,7 @@ export type Database = {
           updated_at: number
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           byte_size?: number
           created_at?: number
@@ -190,6 +193,7 @@ export type Database = {
           title: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           author_id: string
@@ -231,7 +235,7 @@ export type Database = {
           created_at: number
           deleted_at: number | null
           id: string
-          params: Json
+          params: NonNullable<Json>
           read_at: number | null
           recipient_id: string
           revision: number
@@ -239,13 +243,14 @@ export type Database = {
           title_key: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           body_key?: string
           channel?: string
           created_at?: number
           deleted_at?: number | null
           id?: string
-          params?: Json
+          params?: NonNullable<Json>
           read_at?: number | null
           recipient_id: string
           revision?: number
@@ -259,7 +264,7 @@ export type Database = {
           created_at?: number
           deleted_at?: number | null
           id?: string
-          params?: Json
+          params?: NonNullable<Json>
           read_at?: number | null
           recipient_id?: string
           revision?: number
@@ -284,6 +289,7 @@ export type Database = {
           updated_at: number
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body?: string
@@ -329,6 +335,7 @@ export type Database = {
           trust_score: number
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
           avatar_media_id?: string | null
           created_at?: number
@@ -361,7 +368,7 @@ export type Database = {
       }
       radars: {
         Row: {
-          area_label: string | null
+          area_label: string
           category: string | null
           created_at: number
           deleted_at: number | null
@@ -379,8 +386,9 @@ export type Database = {
           title: string
           updated_at: number
         }
+        ComputedFields: never
         Insert: {
-          area_label?: string | null
+          area_label: string
           category?: string | null
           created_at?: number
           deleted_at?: number | null
@@ -399,7 +407,7 @@ export type Database = {
           updated_at?: number
         }
         Update: {
-          area_label?: string | null
+          area_label?: string
           category?: string | null
           created_at?: number
           deleted_at?: number | null
@@ -428,6 +436,7 @@ export type Database = {
           record_id: string
           response: Json | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string
           logical_table: string
@@ -448,7 +457,7 @@ export type Database = {
       }
       udi: {
         Row: {
-          attributes: Json
+          attributes: NonNullable<Json>
           created_at: number
           deleted_at: number | null
           id: string
@@ -459,8 +468,9 @@ export type Database = {
           user_id: string
           verified_at: number | null
         }
+        ComputedFields: never
         Insert: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: number
           deleted_at?: number | null
           id?: string
@@ -472,7 +482,7 @@ export type Database = {
           verified_at?: number | null
         }
         Update: {
-          attributes?: Json
+          attributes?: NonNullable<Json>
           created_at?: number
           deleted_at?: number | null
           id?: string
@@ -492,6 +502,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
