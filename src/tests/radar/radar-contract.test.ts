@@ -6,6 +6,7 @@ import {
   RADAR_STATUSES,
 } from "@eco/core-contracts";
 import { radarDraftSchema } from "@/domains/radar/model/radar.schema";
+import { mapRadarRow } from "@/domains/radar/model/radar.mapper";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -40,6 +41,28 @@ describe("Radar contract", () => {
   it("accepts a draft without a specified area", () => {
     const withoutArea = { ...valid, areaLabel: null };
     expect(radarDraftSchema.parse(withoutArea)).toEqual(withoutArea);
+  });
+
+  it("maps an unspecified area to null instead of the string null", () => {
+    const record = mapRadarRow({
+      id: "radar-id",
+      owner_id: "owner-id",
+      title: "Recherche",
+      query: "Je cherche une opportunité",
+      category: null,
+      area_label: null,
+      radius_km: 5,
+      starts_at: 1_000,
+      expires_at: 1_000 + 7 * DAY_MS,
+      status: "draft",
+      next_review_at: null,
+      last_reviewed_at: null,
+      created_at: 1_000,
+      updated_at: 1_000,
+      deleted_at: null,
+      revision: 1,
+    });
+    expect(record.areaLabel).toBeNull();
   });
 
   it("rejects durations outside three to ninety days", () => {
