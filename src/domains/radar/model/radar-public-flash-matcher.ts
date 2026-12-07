@@ -24,7 +24,13 @@ export function matchRadarPublicFlashResults(
   }
 
   return results
-    .filter((result) => radar.category === null || radar.category === result.category)
+    .filter(
+      (result) =>
+        result.expiresAt > now &&
+        result.distanceKm >= 0 &&
+        result.distanceKm <= radar.radiusKm &&
+        (radar.category === null || radar.category === result.category),
+    )
     .flatMap((result): RadarOpportunity[] => {
       const sourceTerms = new Set(tokenize(result.title));
       const matchedTerms = queryTerms.filter((term) => sourceTerms.has(term));
