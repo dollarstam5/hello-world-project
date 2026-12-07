@@ -123,7 +123,8 @@ export function RadarDraftForm({
               </select>
             </label>
           </div>
-        </details>        <div className="flex flex-wrap justify-end gap-2">
+        </details>
+        <div className="flex flex-wrap justify-end gap-2">
           {editingId ? (
             <Button type="button" variant="ghost" disabled={busy} onClick={onCancelEdit}>
               {t("common.cancel")}
