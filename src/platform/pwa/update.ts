@@ -100,7 +100,9 @@ export function useAppUpdate() {
   useEffect(() => {
     const listener = (value: boolean) => setReady(value);
     listeners.add(listener);
-    return () => listeners.delete(listener);
+    return () => {
+      listeners.delete(listener);
+    };
   }, []);
 
   function apply() {
