@@ -87,9 +87,12 @@ export function watchForUpdates(registration: ServiceWorkerRegistration): void {
     });
   });
 
-  const interval = window.setInterval(() => {
-    void registration.update().catch(() => undefined);
-  }, 60 * 60 * 1000);
+  const interval = window.setInterval(
+    () => {
+      void registration.update().catch(() => undefined);
+    },
+    60 * 60 * 1000,
+  );
   window.addEventListener("pagehide", () => window.clearInterval(interval), { once: true });
 }
 
@@ -129,7 +132,6 @@ export function useAppUpdate() {
       setApplying(false);
     }
   }
-
 
   return { ready, applying, apply };
 }
