@@ -213,6 +213,7 @@ function createSwHarness(options?: {
   );
   const exports = runner(fakeSelf, fakeCaches, fakeFetch, FakeRequest, Response, URL) as {
     navigationKey: (url: URL) => string | null;
+    isHashedAsset: (url: URL) => boolean;
   };
 
   return {
@@ -221,10 +222,23 @@ function createSwHarness(options?: {
     fakeCaches,
     fakeFetch,
     navigationKey: exports.navigationKey,
+    isHashedAsset: exports.isHashedAsset,
     async dispatchInstall() {
       const pending: Array<Promise<unknown>> = [];
       listeners.get("install")?.({ waitUntil: (p: Promise<unknown>) => pending.push(p) });
       await Promise.all(pending);
+    },
+    async dispatchResource(pathname: string) {
+      let responsePromise: Promise<Response> | undefined;
+      const respondWith = vi.fn((p: Promise<Response>) => {
+        responsePromise = p;
+      });
+      listeners.get("fetch")?.({
+        request: new FakeRequest(pathname, { method: "GET", mode: "cors" }),
+        respondWith,
+        waitUntil: (p: Promise<unknown>) => void p,
+      });
+      return { respondWith, response: responsePromise ? await responsePromise : undefined };
     },
     async dispatchNavigate(pathname: string, preloadResponse?: Promise<Response | undefined>) {
       let responsePromise: Promise<Response> | undefined;
@@ -244,6 +258,33 @@ function createSwHarness(options?: {
     },
   };
 }
+
+describe("Service worker static resource cache correctness", () => {
+  it("only applies the long-lived asset cache strategy to fingerprinted filenames", () => {
+    const sw = createSwHarness();
+    expect(sw.isHashedAsset(new URL("https://vitalis.cm/assets/app-a1b2c3d4.js"))).toBe(true);
+    expect(sw.isHashedAsset(new URL("https://vitalis.cm/assets/styles-abcdefgh.css"))).toBe(true);
+    expect(sw.isHashedAsset(new URL("https://vitalis.cm/app.js"))).toBe(false);
+    expect(sw.isHashedAsset(new URL("https://vitalis.cm/icon-192.png"))).toBe(false);
+  });
+
+  it("serves pre-cached manifest and icon resources from the shell cache when offline", async () => {
+    const sw = createSwHarness({
+      cachedByPath: {
+        "/manifest.webmanifest": new Response("cached-manifest"),
+        "/icon-192.png": new Response("cached-icon"),
+      },
+      fetchImpl: async () => { throw new TypeError("offline"); },
+    });
+
+    const manifestResponse = await sw.dispatchResource("/manifest.webmanifest");
+    const iconResponse = await sw.dispatchResource("/icon-192.png");
+    expect(await manifestResponse.response?.text()).toBe("cached-manifest");
+    expect(await iconResponse.response?.text()).toBe("cached-icon");
+    expect(manifestResponse.respondWith).toHaveBeenCalled();
+    expect(iconResponse.respondWith).toHaveBeenCalled();
+  });
+});
 
 describe("Service worker P1 offline navigation safety", () => {
   it("precaches shell assets under vitalis-v7 with reload cache mode and omitted credentials", async () => {
