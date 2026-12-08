@@ -33,7 +33,8 @@
     "check:reproducibility": "bun run scripts/check-reproducibility.ts",
     "check:go-no-go": "bun run scripts/check-go-no-go.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check:architecture": "node scripts/check-architecture-boundaries.mjs"
+    "check:architecture": "node scripts/check-architecture-boundaries.mjs",
+    "check:pwa-multitab": "bun scripts/check-pwa-multitab.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
