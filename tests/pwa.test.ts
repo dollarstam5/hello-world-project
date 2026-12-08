@@ -83,6 +83,9 @@ describe("PWA multi-tab update coordination", () => {
   it("deduplicates registration watchers and reloads only after explicit activation", () => {
     expect(updateModule).toContain("watchedRegistrations.has(registration)");
     expect(updateModule).toContain("if (!reloadOnControllerChange) return;");
+    expect(updateModule).toContain("function armReloadSignal()");
+    expect(updateModule).toContain("reloadSignalTimeout = window.setTimeout");
+    expect(updateModule).toContain("window.clearTimeout(reloadSignalTimeout)");
   });
 });
 
