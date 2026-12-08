@@ -99,32 +99,15 @@ export function useAppUpdate() {
     reloadOnControllerChange = true;
     signalOtherTabs();
 
-    let settled = false;
-    const finishWithoutReload = () => {
-      if (settled) return;
-      settled = true;
-      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+    const timeout = window.setTimeout(() => {
       reloadOnControllerChange = false;
       setApplying(false);
-    };
-    const onControllerChange = () => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      waitingWorker = null;
-      announce(null);
-      window.location.reload();
-    };
-
-    const timeout = window.setTimeout(finishWithoutReload, 10000);
-    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, { once: true });
+    }, 10000);
     try {
       worker.postMessage({ type: "SKIP_WAITING" });
     } catch {
       window.clearTimeout(timeout);
-      finishWithoutReload();
+      reloadOnControllerChange = false;
+      setApplying(false);
     }
   }
-
-  return { ready, applying, apply };
-}
