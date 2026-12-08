@@ -209,7 +209,7 @@ function createSwHarness(options?: {
     "Request",
     "Response",
     "URL",
-    `${serviceWorker}\nreturn { navigationKey };`,
+    `${serviceWorker}\nreturn { navigationKey, isHashedAsset };`,
   );
   const exports = runner(fakeSelf, fakeCaches, fakeFetch, FakeRequest, Response, URL) as {
     navigationKey: (url: URL) => string | null;
