@@ -55,7 +55,13 @@ self.addEventListener("message", (event) => {
 });
 
 function isHashedAsset(url) {
-  return /\.(?:js|mjs|css|woff2?|png|jpe?g|svg|webp|avif|ico)$/.test(url.pathname);
+  return /-[A-Za-z0-9_-]{8,}\.(?:js|mjs|css|woff2?|png|jpe?g|svg|webp|avif|ico)$/.test(
+    url.pathname,
+  );
+}
+
+function isPrecachedShellResource(pathname) {
+  return SHELL_URLS.includes(pathname);
 }
 
 function navigationKey(url) {
@@ -101,7 +107,30 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Assets: serve instantly from cache, refresh in the background.
+  // Exact static shell resources (manifest, offline page, and icons) were
+  // precached at install. Serve those copies offline; do not cache arbitrary
+  // public URLs under a cache-first policy.
+  if (isPrecachedShellResource(url.pathname)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(SHELL_CACHE);
+        const cached = await cache.match(url.pathname);
+        if (cached) return cached;
+        try {
+          const response = await fetch(request);
+          if (response && response.status === 200 && response.type === "basic") {
+            await cache.put(url.pathname, response.clone());
+          }
+          return response;
+        } catch {
+          return Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Fingerprinted assets: serve instantly from cache, refresh in the background.
   if (isHashedAsset(url)) {
     event.respondWith(
       (async () => {
