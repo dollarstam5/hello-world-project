@@ -73,6 +73,19 @@ describe("PWA install lifecycle reliability", () => {
   });
 });
 
+describe("PWA multi-tab update coordination", () => {
+  it("broadcasts explicit update activation to sibling tabs", () => {
+    expect(updateModule).toContain("new BroadcastChannel(UPDATE_SIGNAL_KEY)");
+    expect(updateModule).toContain('channel.postMessage("apply")');
+    expect(updateModule).toContain('addEventListener("storage"');
+  });
+
+  it("deduplicates registration watchers and reloads only after explicit activation", () => {
+    expect(updateModule).toContain("watchedRegistrations.has(registration)");
+    expect(updateModule).toContain("if (!reloadOnControllerChange) return;");
+  });
+});
+
 describe("PWA update safety", () => {
   it("reloads only after the service worker controller changes", () => {
     expect(updateModule).toContain('addEventListener("controllerchange"');
@@ -81,7 +94,7 @@ describe("PWA update safety", () => {
   });
 
   it("allows retry when the new worker does not take control", () => {
-    expect(updateModule).toContain("window.clearTimeout(timeout)");
+    expect(updateModule).toContain("window.setTimeout");
     expect(updateModule).toContain("setApplying(false)");
     expect(updateModule).toContain("10000");
   });
