@@ -55,7 +55,7 @@ describe("PWA cache namespace ownership", () => {
   });
 
   it("uses a new cache namespace version", () => {
-    expect(serviceWorker).toContain('const VERSION = "vitalis-v7";');
+    expect(serviceWorker).toContain('const VERSION = "vitalis-v8";');
   });
 });
 
@@ -287,12 +287,12 @@ describe("Service worker static resource cache correctness", () => {
 });
 
 describe("Service worker P1 offline navigation safety", () => {
-  it("precaches shell assets under vitalis-v7 with reload cache mode and omitted credentials", async () => {
+  it("precaches shell assets under vitalis-v8 with reload cache mode and omitted credentials", async () => {
     const sw = createSwHarness();
     await sw.dispatchInstall();
 
-    expect(sw.fakeCaches.open).toHaveBeenCalledWith("vitalis-v7-shell");
-    const shellCache = sw.openedCaches.get("vitalis-v7-shell");
+    expect(sw.fakeCaches.open).toHaveBeenCalledWith("vitalis-v8-shell");
+    const shellCache = sw.openedCaches.get("vitalis-v8-shell");
     expect(shellCache?.added.length).toBeGreaterThan(0);
     for (const req of shellCache?.added ?? []) {
       expect(req.cache).toBe("reload");
