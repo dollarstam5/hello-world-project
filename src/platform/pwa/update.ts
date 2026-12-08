@@ -61,6 +61,8 @@ if (typeof window !== "undefined") {
   navigator.serviceWorker?.addEventListener("controllerchange", () => {
     if (!reloadOnControllerChange) return;
     reloadOnControllerChange = false;
+    if (reloadSignalTimeout !== undefined) window.clearTimeout(reloadSignalTimeout);
+    reloadSignalTimeout = undefined;
     waitingWorker = null;
     window.location.reload();
   });
@@ -106,11 +108,13 @@ export function useAppUpdate() {
     if (!worker || applying) return;
 
     setApplying(true);
-    reloadOnControllerChange = true;
+    armReloadSignal();
     signalOtherTabs();
 
     const timeout = window.setTimeout(() => {
       reloadOnControllerChange = false;
+      if (reloadSignalTimeout !== undefined) window.clearTimeout(reloadSignalTimeout);
+      reloadSignalTimeout = undefined;
       setApplying(false);
     }, 10000);
     try {
@@ -118,6 +122,8 @@ export function useAppUpdate() {
     } catch {
       window.clearTimeout(timeout);
       reloadOnControllerChange = false;
+      if (reloadSignalTimeout !== undefined) window.clearTimeout(reloadSignalTimeout);
+      reloadSignalTimeout = undefined;
       setApplying(false);
     }
   }
