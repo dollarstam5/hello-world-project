@@ -12,7 +12,11 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-export function getManualInstallInstructions(\n  os: PlatformOS,\n  secureContext: boolean,\n  standalone: boolean,\n): "ios" | "android" | null {
+export function getManualInstallInstructions(
+  os: PlatformOS,
+  secureContext: boolean,
+  standalone: boolean,
+): "ios" | "android" | null {
   if (standalone || !secureContext) return null;
   return os === "ios" || os === "android" ? os : null;
 }
@@ -53,13 +57,22 @@ attachInstallLifecycleListeners();
 
 /** Registers the service worker once, in production, even when load has passed. */
 export function registerServiceWorker(): void {
-  if (\n    typeof window === "undefined" ||\n    !("serviceWorker" in navigator) ||\n    !import.meta.env.PROD ||\n    registrationScheduled\n  ) {\n    return;\n  }
+  if (
+    typeof window === "undefined" ||
+    !("serviceWorker" in navigator) ||
+    !import.meta.env.PROD ||
+    registrationScheduled
+  ) {
+    return;
+  }
   registrationScheduled = true;
 
   const register = () => {
     void navigator.serviceWorker.register("/sw.js", { scope: "/" })
       .then((registration) => watchForUpdates(registration))
-      .catch(() => {\n        registrationScheduled = false;\n      });
+      .catch(() => {
+        registrationScheduled = false;
+      });
   };
 
   if (document.readyState === "complete") register();
@@ -107,7 +120,11 @@ export function useInstallPrompt() {
   }
 
   const isInstalled = installed || appInstalledInSession || capabilities.standalone;
-  const manualInstructions = getManualInstallInstructions(\n    capabilities.os,\n    capabilities.secureContext,\n    isInstalled,\n  );
+  const manualInstructions = getManualInstallInstructions(
+    capabilities.os,
+    capabilities.secureContext,
+    isInstalled,
+  );
   return {
     available: hydrated && !isInstalled && (available || manualInstructions !== null),
     installed: isInstalled,
