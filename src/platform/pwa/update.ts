@@ -1,19 +1,66 @@
 /**
- * Service worker update awareness: exposes "a new version is ready" as
- * reactive state, plus the action that applies it. No UI, no business logic.
+ * Coordinates explicit service-worker updates and reloads across open tabs.
  */
 import { useEffect, useState } from "react";
 
 let waitingWorker: ServiceWorker | null = null;
+let reloadOnControllerChange = false;
 const listeners = new Set<(ready: boolean) => void>();
+const watchedRegistrations = new WeakSet<ServiceWorkerRegistration>();
+const UPDATE_SIGNAL_KEY = "vitalis:pwa:update-activation";
 
 function announce(worker: ServiceWorker | null) {
   waitingWorker = worker;
   listeners.forEach((listener) => listener(worker !== null));
 }
 
-/** Called once by the registration layer, with the fresh registration. */
+function signalOtherTabs() {
+  try {
+    if ("BroadcastChannel" in window) {
+      const channel = new BroadcastChannel(UPDATE_SIGNAL_KEY);
+      channel.postMessage("apply");
+      channel.close();
+    }
+  } catch {
+    // Storage event below is the compatibility fallback.
+  }
+  try {
+    localStorage.setItem(UPDATE_SIGNAL_KEY, String(Date.now()));
+    localStorage.removeItem(UPDATE_SIGNAL_KEY);
+  } catch {
+    // Cross-tab coordination is best effort in restricted storage contexts.
+  }
+}
+
+if (typeof window !== "undefined") {
+  try {
+    if ("BroadcastChannel" in window) {
+      const channel = new BroadcastChannel(UPDATE_SIGNAL_KEY);
+      channel.addEventListener("message", (event) => {
+        if (event.data === "apply") reloadOnControllerChange = true;
+      });
+    }
+  } catch {
+    // Use the storage event fallback.
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === UPDATE_SIGNAL_KEY && event.newValue) {
+      reloadOnControllerChange = true;
+    }
+  });
+  navigator.serviceWorker?.addEventListener("controllerchange", () => {
+    if (!reloadOnControllerChange) return;
+    reloadOnControllerChange = false;
+    waitingWorker = null;
+    window.location.reload();
+  });
+}
+
+/** Called with the fresh registration; safe if multiple app roots invoke it. */
 export function watchForUpdates(registration: ServiceWorkerRegistration): void {
+  if (watchedRegistrations.has(registration)) return;
+  watchedRegistrations.add(registration);
+
   if (registration.waiting && navigator.serviceWorker.controller) {
     announce(registration.waiting);
   }
@@ -28,13 +75,9 @@ export function watchForUpdates(registration: ServiceWorkerRegistration): void {
     });
   });
 
-  // Periodic check so long-lived sessions still learn about new releases.
-  const interval = window.setInterval(
-    () => {
-      void registration.update().catch(() => undefined);
-    },
-    60 * 60 * 1000,
-  );
+  const interval = window.setInterval(() => {
+    void registration.update().catch(() => undefined);
+  }, 60 * 60 * 1000);
   window.addEventListener("pagehide", () => window.clearInterval(interval), { once: true });
 }
 
@@ -45,9 +88,7 @@ export function useAppUpdate() {
   useEffect(() => {
     const listener = (value: boolean) => setReady(value);
     listeners.add(listener);
-    return () => {
-      listeners.delete(listener);
-    };
+    return () => listeners.delete(listener);
   }, []);
 
   function apply() {
@@ -55,31 +96,32 @@ export function useAppUpdate() {
     if (!worker || applying) return;
 
     setApplying(true);
+    reloadOnControllerChange = true;
+    signalOtherTabs();
+
     let settled = false;
-
-    const onControllerChange = () => {
-      if (settled) return;
-      settled = true;
-      if (timeout !== undefined) window.clearTimeout(timeout);
-      // Reload only after the new worker has actually taken control.
-      window.location.reload();
-    };
-
     const finishWithoutReload = () => {
       if (settled) return;
       settled = true;
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      reloadOnControllerChange = false;
       setApplying(false);
+    };
+    const onControllerChange = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      waitingWorker = null;
+      announce(null);
+      window.location.reload();
     };
 
     const timeout = window.setTimeout(finishWithoutReload, 10000);
-    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, {
-      once: true,
-    });
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange, { once: true });
     try {
       worker.postMessage({ type: "SKIP_WAITING" });
     } catch {
-      if (timeout !== undefined) window.clearTimeout(timeout);
+      window.clearTimeout(timeout);
       finishWithoutReload();
     }
   }
