@@ -38,7 +38,7 @@ try {
   let port;
   for (let i = 0; i < 60; i++) {
     try {
-      port = Number((await readFile(portFile, "utf8")).split("\\n")[0].trim());
+      port = Number((await readFile(portFile, "utf8")).split("\n")[0].trim());
       if (port > 0 && (await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break;
     } catch {
       // Chromium may not have written its debug-port file yet.
@@ -97,9 +97,7 @@ try {
     await send("Page.navigate", { url: baseUrl });
     let ready = false;
     for (let i = 0; i < 80; i++) {
-      ready = await evaluate(
-        "document.readyState === 'complete' && location.origin !== 'null'",
-      );
+      ready = await evaluate("document.readyState === 'complete' && location.origin !== 'null'");
       if (ready) break;
       await Bun.sleep(150);
     }
