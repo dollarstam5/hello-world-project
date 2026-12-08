@@ -6,6 +6,7 @@ import { getManualInstallInstructions } from "@/platform/pwa/install";
 import manifest from "../public/manifest.webmanifest?raw";
 import serviceWorker from "../public/sw.js?raw";
 import updateModule from "../src/platform/pwa/update.ts?raw";
+import installModule from "../src/platform/pwa/install.ts?raw";
 
 describe("PWA platform exports", () => {
   it("keeps installation unavailable on the first render, even on a secure Android device", () => {
@@ -56,6 +57,19 @@ describe("PWA cache namespace ownership", () => {
 
   it("uses a new cache namespace version", () => {
     expect(serviceWorker).toContain('const VERSION = "vitalis-v7";');
+  });
+});
+
+describe("PWA install lifecycle reliability", () => {
+  it("captures install events independently of React effect timing", () => {
+    expect(installModule).toContain("attachInstallLifecycleListeners();");
+    expect(installModule).toContain('addEventListener("beforeinstallprompt"');
+    expect(installModule).toContain('addEventListener("appinstalled"');
+  });
+
+  it("handles prompt failures as unavailable and clears stale deferred prompts", () => {
+    expect(installModule).toContain("catch {");
+    expect(installModule).toContain('return "unavailable";');
   });
 });
 
