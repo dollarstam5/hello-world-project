@@ -27,7 +27,7 @@ try {
   let port;
   for (let i = 0; i < 60; i++) {
     try {
-      port = Number((await readFile(portFile, "utf8")).split("\\n")[0].trim());
+      port = Number((await readFile(portFile, "utf8")).split("\n")[0].trim());
       if (port > 0 && (await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break;
     } catch {}
     await Bun.sleep(300);
