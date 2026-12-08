@@ -1,6 +1,6 @@
 /**
- * Installability platform layer: registers the service worker and exposes the
- * native install prompt as reactive state. No UI, no business logic.
+ * Installability platform layer: captures browser install lifecycle events
+ * independently of React mount timing and exposes them as reactive state.
  */
 import { useEffect, useState } from "react";
 
@@ -23,6 +23,8 @@ export function getManualInstallInstructions(
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
 let registrationScheduled = false;
+let installListenersAttached = false;
+let appInstalledInSession = false;
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -32,6 +34,26 @@ function notify() {
 function isStandalone(): boolean {
   return getPlatformCapabilities().standalone;
 }
+
+/** Capture beforeinstallprompt even when React mounts after the browser event. */
+function attachInstallLifecycleListeners(): void {
+  if (typeof window === "undefined" || installListenersAttached) return;
+  installListenersAttached = true;
+
+  window.addEventListener("beforeinstallprompt", (event: Event) => {
+    event.preventDefault();
+    deferredPrompt = event as BeforeInstallPromptEvent;
+    notify();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    appInstalledInSession = true;
+    notify();
+  });
+}
+
+attachInstallLifecycleListeners();
 
 /** Registers the service worker once, in production, even when load has passed. */
 export function registerServiceWorker(): void {
@@ -43,7 +65,6 @@ export function registerServiceWorker(): void {
   ) {
     return;
   }
-
   registrationScheduled = true;
 
   const register = () => {
@@ -55,65 +76,59 @@ export function registerServiceWorker(): void {
       });
   };
 
-  if (document.readyState === "complete") {
-    register();
-  } else {
-    window.addEventListener("load", register, { once: true });
-  }
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 }
 
 export function useInstallPrompt() {
   const capabilities = getPlatformCapabilities();
   const [hydrated, setHydrated] = useState(false);
   const [available, setAvailable] = useState(deferredPrompt !== null);
-  const [installed, setInstalled] = useState(capabilities.standalone);
+  const [installed, setInstalled] = useState(appInstalledInSession || capabilities.standalone);
 
   useEffect(() => {
+    attachInstallLifecycleListeners();
     setHydrated(true);
-    const onListener = () => setAvailable(deferredPrompt !== null);
-    listeners.add(onListener);
-
-    const onBeforeInstall = (event: Event) => {
-      event.preventDefault();
-      deferredPrompt = event as BeforeInstallPromptEvent;
-      notify();
+    const sync = () => {
+      setAvailable(deferredPrompt !== null);
+      setInstalled(appInstalledInSession || isStandalone());
     };
-    const onInstalled = () => {
-      deferredPrompt = null;
-      setInstalled(true);
-      notify();
-    };
+    listeners.add(sync);
+    sync();
 
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    window.addEventListener("appinstalled", onInstalled);
-    setInstalled(isStandalone());
-
+    const displayMode = window.matchMedia("(display-mode: standalone)");
+    displayMode.addEventListener?.("change", sync);
     return () => {
-      listeners.delete(onListener);
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
-      window.removeEventListener("appinstalled", onInstalled);
+      listeners.delete(sync);
+      displayMode.removeEventListener?.("change", sync);
     };
   }, []);
 
   async function install(): Promise<"accepted" | "dismissed" | "unavailable"> {
-    if (!deferredPrompt) return "unavailable";
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    notify();
-    return outcome;
+    const promptEvent = deferredPrompt;
+    if (!promptEvent) return "unavailable";
+    try {
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
+      if (deferredPrompt === promptEvent) deferredPrompt = null;
+      notify();
+      return outcome;
+    } catch {
+      if (deferredPrompt === promptEvent) deferredPrompt = null;
+      notify();
+      return "unavailable";
+    }
   }
 
+  const isInstalled = installed || appInstalledInSession || capabilities.standalone;
   const manualInstructions = getManualInstallInstructions(
     capabilities.os,
     capabilities.secureContext,
-    installed,
+    isInstalled,
   );
-  const canOfferManualInstall = manualInstructions !== null;
-
   return {
-    available: hydrated && !installed && (available || canOfferManualInstall),
-    installed,
+    available: hydrated && !isInstalled && (available || manualInstructions !== null),
+    installed: isInstalled,
     install,
     manualInstructions: available ? null : manualInstructions,
   };

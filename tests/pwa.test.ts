@@ -6,6 +6,7 @@ import { getManualInstallInstructions } from "@/platform/pwa/install";
 import manifest from "../public/manifest.webmanifest?raw";
 import serviceWorker from "../public/sw.js?raw";
 import updateModule from "../src/platform/pwa/update.ts?raw";
+import installModule from "../src/platform/pwa/install.ts?raw";
 
 describe("PWA platform exports", () => {
   it("keeps installation unavailable on the first render, even on a secure Android device", () => {
@@ -59,6 +60,35 @@ describe("PWA cache namespace ownership", () => {
   });
 });
 
+describe("PWA install lifecycle reliability", () => {
+  it("captures install events independently of React effect timing", () => {
+    expect(installModule).toContain("attachInstallLifecycleListeners();");
+    expect(installModule).toContain('addEventListener("beforeinstallprompt"');
+    expect(installModule).toContain('addEventListener("appinstalled"');
+  });
+
+  it("handles prompt failures as unavailable and clears stale deferred prompts", () => {
+    expect(installModule).toContain("catch {");
+    expect(installModule).toContain('return "unavailable";');
+  });
+});
+
+describe("PWA multi-tab update coordination", () => {
+  it("broadcasts explicit update activation to sibling tabs", () => {
+    expect(updateModule).toContain("new BroadcastChannel(UPDATE_SIGNAL_KEY)");
+    expect(updateModule).toContain('channel.postMessage("apply")');
+    expect(updateModule).toContain('addEventListener("storage"');
+  });
+
+  it("deduplicates registration watchers and reloads only after explicit activation", () => {
+    expect(updateModule).toContain("watchedRegistrations.has(registration)");
+    expect(updateModule).toContain("if (!reloadOnControllerChange) return;");
+    expect(updateModule).toContain("function armReloadSignal()");
+    expect(updateModule).toContain("reloadSignalTimeout = window.setTimeout");
+    expect(updateModule).toContain("window.clearTimeout(reloadSignalTimeout)");
+  });
+});
+
 describe("PWA update safety", () => {
   it("reloads only after the service worker controller changes", () => {
     expect(updateModule).toContain('addEventListener("controllerchange"');
@@ -67,7 +97,7 @@ describe("PWA update safety", () => {
   });
 
   it("allows retry when the new worker does not take control", () => {
-    expect(updateModule).toContain("window.clearTimeout(timeout)");
+    expect(updateModule).toContain("window.setTimeout");
     expect(updateModule).toContain("setApplying(false)");
     expect(updateModule).toContain("10000");
   });
