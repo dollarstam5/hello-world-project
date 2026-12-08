@@ -274,7 +274,9 @@ describe("Service worker static resource cache correctness", () => {
         "/manifest.webmanifest": new Response("cached-manifest"),
         "/icon-192.png": new Response("cached-icon"),
       },
-      fetchImpl: async () => { throw new TypeError("offline"); },
+      fetchImpl: async () => {
+        throw new TypeError("offline");
+      },
     });
 
     const manifestResponse = await sw.dispatchResource("/manifest.webmanifest");
