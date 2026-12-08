@@ -111,3 +111,7 @@ export function useAppUpdate() {
       setApplying(false);
     }
   }
+
+
+  return { ready, applying, apply };
+}
