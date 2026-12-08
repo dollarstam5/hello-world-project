@@ -55,7 +55,7 @@ if (typeof window !== "undefined") {
   }
   window.addEventListener("storage", (event) => {
     if (event.key === UPDATE_SIGNAL_KEY && event.newValue) {
-      reloadOnControllerChange = true;
+      armReloadSignal();
     }
   });
   navigator.serviceWorker?.addEventListener("controllerchange", () => {
