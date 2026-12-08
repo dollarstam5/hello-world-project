@@ -5,6 +5,16 @@ import { useEffect, useState } from "react";
 
 let waitingWorker: ServiceWorker | null = null;
 let reloadOnControllerChange = false;
+let reloadSignalTimeout: number | undefined;
+
+function armReloadSignal(): void {
+  reloadOnControllerChange = true;
+  if (reloadSignalTimeout !== undefined) window.clearTimeout(reloadSignalTimeout);
+  reloadSignalTimeout = window.setTimeout(() => {
+    reloadOnControllerChange = false;
+    reloadSignalTimeout = undefined;
+  }, 10000);
+}
 const listeners = new Set<(ready: boolean) => void>();
 const watchedRegistrations = new WeakSet<ServiceWorkerRegistration>();
 const UPDATE_SIGNAL_KEY = "vitalis:pwa:update-activation";
@@ -37,7 +47,7 @@ if (typeof window !== "undefined") {
     if ("BroadcastChannel" in window) {
       const channel = new BroadcastChannel(UPDATE_SIGNAL_KEY);
       channel.addEventListener("message", (event) => {
-        if (event.data === "apply") reloadOnControllerChange = true;
+        if (event.data === "apply") armReloadSignal();
       });
     }
   } catch {
