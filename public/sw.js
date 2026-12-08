@@ -3,7 +3,7 @@
  * owns the network exchange with the backend.
  */
 const CACHE_NAMESPACE = "vitalis-";
-const VERSION = "vitalis-v7";
+const VERSION = "vitalis-v8";
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OFFLINE_URL = "/offline.html";
