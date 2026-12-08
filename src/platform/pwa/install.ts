@@ -68,7 +68,8 @@ export function registerServiceWorker(): void {
   registrationScheduled = true;
 
   const register = () => {
-    void navigator.serviceWorker.register("/sw.js", { scope: "/" })
+    void navigator.serviceWorker
+      .register("/sw.js", { scope: "/" })
       .then((registration) => watchForUpdates(registration))
       .catch(() => {
         registrationScheduled = false;
