@@ -21,16 +21,21 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     throw new Error("Scan conversation must be confirmed before planning a search.");
   }
 
-  const filters = Object.values(conversation.slots)
+  const preferenceFilters = Object.values(conversation.slots)
     .filter((slot) => slot.status === "confirmed" && slot.value)
     .map((slot) => ({
       id: slot.id,
       value: slot.value as string,
-      mode: conversation.interpretation.requiredCriteria.includes(slot.value as string)
-        ? ("strict" as const)
-        : ("preference" as const),
+      mode: "preference" as const,
       confirmedByUser: true,
     }));
+  const strictFilters = conversation.interpretation.requiredCriteria.map((value, index) => ({
+    id: `required-${index + 1}`,
+    value,
+    mode: "strict" as const,
+    confirmedByUser: true,
+  }));
+  const filters = [...strictFilters, ...preferenceFilters];
 
   return {
     version: 1,
