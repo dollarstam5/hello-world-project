@@ -84,8 +84,7 @@ export function ScanVisionPage() {
               href="#scan-detail-navigation"
               className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {t("scan.detail.eyebrow")}
-              <span className="sr-only"> — {t("scan.detail.title")}</span>
+              {t("scan.detail.backToIndex")}
             </a>
           </article>
         ))}
