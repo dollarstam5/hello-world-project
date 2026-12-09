@@ -3,7 +3,7 @@ import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
-import { interpretScanRequest } from "@eco/core-logic";
+import { buildScanSearchPlan, interpretScanRequest } from "@eco/core-logic";
 import { useScanConversation } from "./useScanConversation";
 
 const SCAN_LIMIT = 20;
@@ -106,19 +106,32 @@ export function useScanFlow() {
   });
 
   const start = useCallback(() => {
-    if (stage !== "final" || !needText.trim() || busy || locating) return;
+    if (
+      stage !== "final" ||
+      !needText.trim() ||
+      !conversation ||
+      conversation.stage !== "confirmed" ||
+      busy ||
+      locating
+    ) return;
     setStarted(true);
     void locate().then((coordinates) => {
       if (!coordinates) return;
-      void execute({
-        text: needText.trim(),
-        category: null,
-        ...coordinates,
+      const plan = buildScanSearchPlan({
+        conversation,
         radiusKm,
         limit: SCAN_LIMIT,
+        location: { mode: "consented_device", ...coordinates },
+      });
+      void execute({
+        text: plan.text,
+        category: plan.category,
+        ...coordinates,
+        radiusKm: plan.radiusKm,
+        limit: plan.limit,
       });
     });
-  }, [stage, needText, busy, locating, locate, execute, radiusKm]);
+  }, [stage, needText, conversation, busy, locating, locate, execute, radiusKm]);
 
   return {
     rows,
