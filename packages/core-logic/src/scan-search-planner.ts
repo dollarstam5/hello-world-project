@@ -1,8 +1,4 @@
-import type {
-  ScanConversation,
-  ScanSearchLocation,
-  ScanSearchPlan,
-} from "@eco/core-contracts";
+import type { ScanConversation, ScanSearchLocation, ScanSearchPlan } from "@eco/core-contracts";
 
 export interface BuildScanSearchPlanInput {
   conversation: ScanConversation;
@@ -24,10 +20,11 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
   // Location and quantity remain unapplied. A confirmed distance slot is
   // converted to a numeric maximum and enforced by the spatial query.
   const preferenceFilters = Object.values(conversation.slots)
-    .filter((slot) =>
-      slot.status === "confirmed" &&
-      slot.value &&
-      ["time", "task", "object", "work_type", "help_task", "repair_target"].includes(slot.id),
+    .filter(
+      (slot) =>
+        slot.status === "confirmed" &&
+        slot.value &&
+        ["time", "task", "object", "work_type", "help_task", "repair_target"].includes(slot.id),
     )
     .map((slot) => ({
       id: slot.id,
@@ -38,9 +35,14 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
   // Distance is represented by maxDistanceKm, not by a text predicate.
   // Quantity is intentionally withheld until Flash has a typed comparable field.
   const strictFilters = conversation.interpretation.requiredCriteria
-    .filter((value) =>
-      !/\b(?:dans un rayon de|a moins de|moins de|dans|a) [0-9]+(?:[.,][0-9]+)? ?(?:km|kilometres?|m|metres?)\b/i.test(value) &&
-      !/\b[0-9]+ (?:personnes?|meubles?|cartons?|chambres?|pieces?|kilos?|kg|litres?|articles?|colis|bagages?)\b/i.test(value),
+    .filter(
+      (value) =>
+        !/\b(?:dans un rayon de|a moins de|moins de|dans|a) [0-9]+(?:[.,][0-9]+)? ?(?:km|kilometres?|m|metres?)\b/i.test(
+          value,
+        ) &&
+        !/\b[0-9]+ (?:personnes?|meubles?|cartons?|chambres?|pieces?|kilos?|kg|litres?|articles?|colis|bagages?)\b/i.test(
+          value,
+        ),
     )
     .map((value, index) => ({
       id: `required-${index + 1}`,
@@ -50,15 +52,17 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     }));
   const filters = [...strictFilters, ...preferenceFilters];
   const distanceSlot = conversation.slots.distance;
-  const distanceMatch = distanceSlot?.status === "confirmed"
-    ? distanceSlot.value?.match(/([0-9]+(?:[.,][0-9]+)?)\s*(km|kilometres?|m|metres?)/i)
-    : null;
+  const distanceMatch =
+    distanceSlot?.status === "confirmed"
+      ? distanceSlot.value?.match(/([0-9]+(?:[.,][0-9]+)?)\s*(km|kilometres?|m|metres?)/i)
+      : null;
   const distanceValue = distanceMatch ? Number(distanceMatch[1].replace(",", ".")) : null;
-  const maxDistanceKm = distanceValue === null
-    ? null
-    : /^(?:m|metres?)$/i.test(distanceMatch?.[2] ?? "")
-      ? distanceValue / 1000
-      : distanceValue;
+  const maxDistanceKm =
+    distanceValue === null
+      ? null
+      : /^(?:m|metres?)$/i.test(distanceMatch?.[2] ?? "")
+        ? distanceValue / 1000
+        : distanceValue;
 
   return {
     version: 1,

@@ -123,9 +123,17 @@ export function validateCapabilityAttributes(
   return value.map((item, index) => {
     const itemLabel = `${label}[${index}]`;
     const raw = object(item, itemLabel);
-    const kind = enumValue(raw.kind, ["quantity", "spatial", "availability"] as const, `${itemLabel}.kind`);
+    const kind = enumValue(
+      raw.kind,
+      ["quantity", "spatial", "availability"] as const,
+      `${itemLabel}.kind`,
+    );
     const common = ["key", "priority", "confidence", "source", "kind"];
-    const key = string(raw.key, `${itemLabel}.key`, { min: 1, max: 64, pattern: /^[a-z][a-z0-9_]*$/ });
+    const key = string(raw.key, `${itemLabel}.key`, {
+      min: 1,
+      max: 64,
+      pattern: /^[a-z][a-z0-9_]*$/,
+    });
     if (seen.has(key)) fail(`${label} cannot contain duplicate attribute keys.`);
     seen.add(key);
     enumValue(raw.priority, ["required", "preferred"] as const, `${itemLabel}.priority`);
@@ -134,7 +142,11 @@ export function validateCapabilityAttributes(
 
     if (kind === "quantity") {
       exactKeys(raw, [...common, "dimension", "unit", "subject", "capacity"], itemLabel);
-      const dimension = enumValue(raw.dimension, ["count", "mass", "volume", "length", "duration"] as const, `${itemLabel}.dimension`);
+      const dimension = enumValue(
+        raw.dimension,
+        ["count", "mass", "volume", "length", "duration"] as const,
+        `${itemLabel}.dimension`,
+      );
       const units: Record<QuantityDimension, readonly string[]> = {
         count: ["item", "unit", "person", "piece", "box", "carton"],
         mass: ["g", "kg"],
@@ -143,14 +155,19 @@ export function validateCapabilityAttributes(
         duration: ["second", "minute", "hour", "day"],
       };
       const unit = string(raw.unit, `${itemLabel}.unit`, { min: 1, max: 16 });
-      if (!units[dimension].includes(unit)) fail(`${itemLabel}.unit is not canonical for its dimension.`);
+      if (!units[dimension].includes(unit))
+        fail(`${itemLabel}.unit is not canonical for its dimension.`);
       string(raw.subject, `${itemLabel}.subject`, { min: 1, max: 80 });
       finiteNumber(raw.capacity, `${itemLabel}.capacity`, 0, 1_000_000_000);
       return raw as unknown as CapabilityAttribute;
     }
 
     if (kind === "spatial") {
-      const coverage = enumValue(raw.coverage, ["radius", "areas", "route"] as const, `${itemLabel}.coverage`);
+      const coverage = enumValue(
+        raw.coverage,
+        ["radius", "areas", "route"] as const,
+        `${itemLabel}.coverage`,
+      );
       if (coverage === "radius") {
         exactKeys(raw, [...common, "coverage", "center", "radiusMeters"], itemLabel);
         const center = object(raw.center, `${itemLabel}.center`);
@@ -162,13 +179,25 @@ export function validateCapabilityAttributes(
         exactKeys(raw, [...common, "coverage", "areaIds"], itemLabel);
         stringArray(raw.areaIds, `${itemLabel}.areaIds`);
         const ids = raw.areaIds as string[];
-        if (ids.length === 0 || ids.some((id) => !/^[a-z0-9][a-z0-9:_-]{0,119}$/.test(id)) || new Set(ids).size !== ids.length) {
+        if (
+          ids.length === 0 ||
+          ids.some((id) => !/^[a-z0-9][a-z0-9:_-]{0,119}$/.test(id)) ||
+          new Set(ids).size !== ids.length
+        ) {
           fail(`${itemLabel}.areaIds must contain unique normalized area identifiers.`);
         }
       } else {
         exactKeys(raw, [...common, "coverage", "originAreaId", "destinationAreaId"], itemLabel);
-        const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/ });
-        const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/ });
+        const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, {
+          min: 1,
+          max: 120,
+          pattern: /^[a-z0-9][a-z0-9:_-]*$/,
+        });
+        const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, {
+          min: 1,
+          max: 120,
+          pattern: /^[a-z0-9][a-z0-9:_-]*$/,
+        });
         if (origin === destination) fail(`${itemLabel} route origin and destination must differ.`);
       }
       return raw as unknown as CapabilityAttribute;
@@ -507,7 +536,8 @@ export function validateSyncEnvelope(input: unknown, label = "record"): SyncReco
     fail(`${label}.data must be an object.`);
   uuid(data.id, `${label}.data.id`);
   if (raw.table === "flashes" && data.capabilities != null) {
-    if (data.kind !== "offer") fail(`${label}.data.capabilities are only valid on offer Flash records.`);
+    if (data.kind !== "offer")
+      fail(`${label}.data.capabilities are only valid on offer Flash records.`);
     validateCapabilityAttributes(data.capabilities, `${label}.data.capabilities`);
   }
   return {

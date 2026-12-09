@@ -8,9 +8,7 @@ import { getNextScanClarification } from "./scan-policy-registry";
 import { extractScanSlots } from "./scan-slot-extractor";
 
 /** Pure conversation initialization; no IDs, clocks, network or UI dependencies are generated here. */
-export function startScanConversation(
-  input: StartScanConversationInput,
-): ScanConversation {
+export function startScanConversation(input: StartScanConversationInput): ScanConversation {
   const interpretation = interpretScanRequest(input.text);
   const conversation: ScanConversation = {
     id: input.id,
@@ -44,7 +42,7 @@ export function answerScanConversation(
     return conversation;
   }
 
-    const slots = {
+  const slots = {
     ...conversation.slots,
     [input.slotId]: {
       id: input.slotId,
@@ -70,9 +68,7 @@ export function answerScanConversation(
 }
 
 /** Explicit user confirmation is a separate transition from interpretation. */
-export function confirmScanConversation(
-  conversation: ScanConversation,
-): ScanConversation {
+export function confirmScanConversation(conversation: ScanConversation): ScanConversation {
   if (conversation.stage !== "ready" || conversation.pendingQuestion) return conversation;
   const slots = Object.fromEntries(
     Object.entries(conversation.slots).map(([id, slot]) => [

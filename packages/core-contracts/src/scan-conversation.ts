@@ -5,12 +5,7 @@ export type ScanSlotSource = "explicit" | "inferred" | "default" | "unknown";
 export type ScanSlotStatus = "proposed" | "confirmed" | "rejected" | "unknown";
 
 export type ScanConversationStage =
-  | "clarifying"
-  | "ready"
-  | "confirmed"
-  | "searching"
-  | "completed"
-  | "failed";
+  "clarifying" | "ready" | "confirmed" | "searching" | "completed" | "failed";
 
 export interface ScanConversationSlot {
   id: string;

@@ -337,54 +337,60 @@ describe("sync protocol validation", () => {
     ];
     const created = validatePushRequest({
       protocolVersion: SYNC_PROTOCOL_VERSION,
-      entries: [{
-        ...mutation,
-        kind: "create",
-        patch: {
-          title: "Fournitures disponibles",
-          body: "Je peux fournir des fournitures",
-          expiresAt: 1_900_000_000_000,
-          kind: "offer",
-          category: "education",
-          timeSlot: "today",
-          capabilities,
+      entries: [
+        {
+          ...mutation,
+          kind: "create",
+          patch: {
+            title: "Fournitures disponibles",
+            body: "Je peux fournir des fournitures",
+            expiresAt: 1_900_000_000_000,
+            kind: "offer",
+            category: "education",
+            timeSlot: "today",
+            capabilities,
+          },
         },
-      }],
+      ],
     });
     expect(created.entries[0].patch.capabilities).toEqual(capabilities);
 
     expect(() =>
       validatePushRequest({
         protocolVersion: SYNC_PROTOCOL_VERSION,
-        entries: [{
-          ...mutation,
-          kind: "create",
-          patch: {
-            title: "Besoin de fournitures",
-            body: "Je cherche des fournitures",
-            expiresAt: 1_900_000_000_000,
-            kind: "need",
-            category: "education",
-            timeSlot: "today",
-            capabilities,
+        entries: [
+          {
+            ...mutation,
+            kind: "create",
+            patch: {
+              title: "Besoin de fournitures",
+              body: "Je cherche des fournitures",
+              expiresAt: 1_900_000_000_000,
+              kind: "need",
+              category: "education",
+              timeSlot: "today",
+              capabilities,
+            },
           },
-        }],
+        ],
       }),
     ).toThrow(SyncValidationError);
   });
 
   it("accepts capability-only updates and explicit clearing on offer Flash records", () => {
-    const capabilities = [{
-      key: "quantity",
-      kind: "quantity",
-      priority: "required",
-      confidence: "explicit",
-      source: "flash_author",
-      dimension: "count",
-      unit: "item",
-      subject: "school_kit",
-      capacity: 20,
-    }];
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
 
     const updated = validatePushRequest({
       protocolVersion: SYNC_PROTOCOL_VERSION,
@@ -398,44 +404,54 @@ describe("sync protocol validation", () => {
     });
     expect(cleared.entries[0]?.patch.capabilities).toBeNull();
 
-    expect(() => validatePushRequest({
-      protocolVersion: SYNC_PROTOCOL_VERSION,
-      entries: [{ ...mutation, patch: { kind: "need", capabilities } }],
-    })).toThrow(SyncValidationError);
+    expect(() =>
+      validatePushRequest({
+        protocolVersion: SYNC_PROTOCOL_VERSION,
+        entries: [{ ...mutation, patch: { kind: "need", capabilities } }],
+      }),
+    ).toThrow(SyncValidationError);
   });
 
   it("validates capabilities on pulled Flash envelopes while preserving legacy records", () => {
-    const capabilities = [{
-      key: "quantity",
-      kind: "quantity",
-      priority: "required",
-      confidence: "explicit",
-      source: "flash_author",
-      dimension: "count",
-      unit: "item",
-      subject: "school_kit",
-      capacity: 20,
-    }];
-    expect(validateSyncEnvelope({
-      table: "flashes",
-      revision: 1,
-      deleted: false,
-      data: { id: uuid(3), kind: "offer", capabilities },
-    }).data.capabilities).toEqual(capabilities);
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+    expect(
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 1,
+        deleted: false,
+        data: { id: uuid(3), kind: "offer", capabilities },
+      }).data.capabilities,
+    ).toEqual(capabilities);
 
-    expect(validateSyncEnvelope({
-      table: "flashes",
-      revision: 2,
-      deleted: false,
-      data: { id: uuid(4), kind: "offer" },
-    }).data).not.toHaveProperty("capabilities");
+    expect(
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 2,
+        deleted: false,
+        data: { id: uuid(4), kind: "offer" },
+      }).data,
+    ).not.toHaveProperty("capabilities");
 
-    expect(() => validateSyncEnvelope({
-      table: "flashes",
-      revision: 3,
-      deleted: false,
-      data: { id: uuid(5), kind: "need", capabilities },
-    })).toThrow(SyncValidationError);
+    expect(() =>
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 3,
+        deleted: false,
+        data: { id: uuid(5), kind: "need", capabilities },
+      }),
+    ).toThrow(SyncValidationError);
   });
 
   it("preserves validated capabilities through a complete Pull result", () => {
@@ -444,27 +460,34 @@ describe("sync protocol validation", () => {
       cursors,
       limit: 10,
     });
-    const capabilities = [{
-      key: "service_area",
-      kind: "spatial",
-      priority: "required",
-      confidence: "explicit",
-      source: "flash_author",
-      coverage: "areas",
-      areaIds: ["akwa", "bonapriso"],
-    }];
-    const result = validatePullResult({
-      records: [{
-        table: "flashes",
-        revision: 1,
-        deleted: false,
-        data: { id: uuid(30), kind: "offer", capabilities },
-      }],
-      cursors: cursors.map((cursor) =>
-        cursor.table === "flashes" ? { ...cursor, revision: 1 } : cursor,
-      ),
-      hasMore: false,
-    }, request);
+    const capabilities = [
+      {
+        key: "service_area",
+        kind: "spatial",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        coverage: "areas",
+        areaIds: ["akwa", "bonapriso"],
+      },
+    ];
+    const result = validatePullResult(
+      {
+        records: [
+          {
+            table: "flashes",
+            revision: 1,
+            deleted: false,
+            data: { id: uuid(30), kind: "offer", capabilities },
+          },
+        ],
+        cursors: cursors.map((cursor) =>
+          cursor.table === "flashes" ? { ...cursor, revision: 1 } : cursor,
+        ),
+        hasMore: false,
+      },
+      request,
+    );
 
     expect(result.records[0]?.data.capabilities).toEqual(capabilities);
   });

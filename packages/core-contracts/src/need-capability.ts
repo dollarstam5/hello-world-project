@@ -72,9 +72,7 @@ export interface SpatialRouteNeedAttribute extends NeedCapabilityAttributeBase {
 }
 
 export type SpatialNeedAttribute =
-  | SpatialPointNeedAttribute
-  | SpatialAreaNeedAttribute
-  | SpatialRouteNeedAttribute;
+  SpatialPointNeedAttribute | SpatialAreaNeedAttribute | SpatialRouteNeedAttribute;
 
 /** An author's declared service coverage, centered on a point. */
 export interface SpatialCoverageCapabilityAttribute extends NeedCapabilityAttributeBase {
@@ -113,7 +111,8 @@ export interface AvailabilityCapabilityAttribute extends NeedCapabilityAttribute
   until: number;
 }
 
-export type NeedAttribute = QuantityNeedAttribute | SpatialNeedAttribute | AvailabilityNeedAttribute;
+export type NeedAttribute =
+  QuantityNeedAttribute | SpatialNeedAttribute | AvailabilityNeedAttribute;
 export type CapabilityAttribute =
   | QuantityCapabilityAttribute
   | SpatialCoverageCapabilityAttribute
@@ -138,10 +137,7 @@ export interface Capability {
 
 export type AttributeCompatibility = "satisfied" | "partial" | "refuted" | "unknown";
 export type NeedCapabilityMatchLevel =
-  | "compatible"
-  | "partially_compatible"
-  | "needs_confirmation"
-  | "incompatible";
+  "compatible" | "partially_compatible" | "needs_confirmation" | "incompatible";
 
 export interface NeedCapabilityAttributeAssessment {
   key: string;

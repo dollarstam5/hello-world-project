@@ -37,11 +37,7 @@ export interface ScanSearchSourceOutcome {
 }
 
 export type ScanSearchOutcomeStatus =
-  | "complete"
-  | "partial"
-  | "empty"
-  | "source_unavailable"
-  | "recoverable_error";
+  "complete" | "partial" | "empty" | "source_unavailable" | "recoverable_error";
 
 export interface ScanSearchOutcome {
   status: ScanSearchOutcomeStatus;

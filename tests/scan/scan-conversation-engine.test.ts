@@ -68,9 +68,9 @@ describe("Scan conversation engine", () => {
       text: "Je cherche un emploi",
     });
 
-    expect(
-      answerScanConversation(conversation, { slotId: "location", value: "Bonapriso" }),
-    ).toBe(conversation);
+    expect(answerScanConversation(conversation, { slotId: "location", value: "Bonapriso" })).toBe(
+      conversation,
+    );
   });
 
   it("builds a search plan only after explicit conversation confirmation", () => {

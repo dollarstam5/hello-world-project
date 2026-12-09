@@ -40,26 +40,28 @@ describe("Flash capability transport mapping", () => {
   it("keeps capability fields in a validated Push payload", () => {
     const request = validatePushRequest({
       protocolVersion: SYNC_PROTOCOL_VERSION,
-      entries: [{
-        id: "00000000-0000-4000-8000-000000000302",
-        ownerId: "00000000-0000-4000-8000-000000000303",
-        table: "flashes",
-        recordId: uuid,
-        kind: "create",
-        patch: {
-          title: "Fournitures disponibles",
-          body: "Je peux fournir des fournitures",
-          kind: "offer",
-          category: "education",
-          timeSlot: "today",
-          expiresAt: 1_900_000_000_000,
-          capabilities,
+      entries: [
+        {
+          id: "00000000-0000-4000-8000-000000000302",
+          ownerId: "00000000-0000-4000-8000-000000000303",
+          table: "flashes",
+          recordId: uuid,
+          kind: "create",
+          patch: {
+            title: "Fournitures disponibles",
+            body: "Je peux fournir des fournitures",
+            kind: "offer",
+            category: "education",
+            timeSlot: "today",
+            expiresAt: 1_900_000_000_000,
+            capabilities,
+          },
+          mutatedAt: 1_700_000_000_000,
+          attempts: 0,
+          lastAttemptAt: null,
+          lastError: null,
         },
-        mutatedAt: 1_700_000_000_000,
-        attempts: 0,
-        lastAttemptAt: null,
-        lastError: null,
-      }],
+      ],
     });
 
     expect(request.entries[0]?.patch.capabilities).toEqual(capabilities);

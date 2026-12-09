@@ -23,20 +23,32 @@ describe("dedicated Scan vision page", () => {
 
   it("defines a stable section index and matching section anchors", () => {
     const sectionIds = [
-      "what", "needs", "flow", "interpretation", "area", "sources", "qualification",
-      "read", "alternatives", "limits", "privacy", "roadmap", "examples", "engines",
+      "what",
+      "needs",
+      "flow",
+      "interpretation",
+      "area",
+      "sources",
+      "qualification",
+      "read",
+      "alternatives",
+      "limits",
+      "privacy",
+      "roadmap",
+      "examples",
+      "engines",
     ];
     for (const id of sectionIds) {
       expect(page).toContain(`id: "${id}"`);
-      expect(page).toContain('id={`scan-detail-${id}`}');
+      expect(page).toContain("id={`scan-detail-${id}`}");
     }
     expect(page).toContain('id="scan-detail-navigation"');
     expect(page).toContain("scan.detail.backToIndex");
   });
 
   it("provides direct section links and a return-to-index link for each detail section", () => {
-    expect(page).toContain('href={`#scan-detail-${id}`}');
-    expect(page).toContain('id={`scan-detail-${id}`}');
+    expect(page).toContain("href={`#scan-detail-${id}`}");
+    expect(page).toContain("id={`scan-detail-${id}`}");
     expect(page).toContain('href="#scan-detail-navigation"');
     expect(page).toContain("scroll-mt-6");
   });

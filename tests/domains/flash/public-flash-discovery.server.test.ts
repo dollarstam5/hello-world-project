@@ -46,46 +46,44 @@ describe("shared public Flash discovery service", () => {
       "test-publishable-key",
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
-    expect(callAppRpcMock).toHaveBeenCalledWith(
-      expect.anything(),
-      "scan_public_flashes",
-      {
-        p_text: query.text,
-        p_category: null,
-        p_latitude: 4.0511,
-        p_longitude: 9.7679,
-        p_radius_km: 5,
-        p_max_distance_km: 2,
-        p_limit: 20,
-        p_strict_filters: ["disponible maintenant"],
-        p_preference_filters: ["Bonapriso"],
-      },
-    );
+    expect(callAppRpcMock).toHaveBeenCalledWith(expect.anything(), "scan_public_flashes", {
+      p_text: query.text,
+      p_category: null,
+      p_latitude: 4.0511,
+      p_longitude: 9.7679,
+      p_radius_km: 5,
+      p_max_distance_km: 2,
+      p_limit: 20,
+      p_strict_filters: ["disponible maintenant"],
+      p_preference_filters: ["Bonapriso"],
+    });
   });
 
   it("maps public rows to the Scan result contract without exposing private location fields", async () => {
-    callAppRpcMock.mockResolvedValue([{
-      id: "flash-1",
-      kind: "offer",
-      category: "other",
-      title: "Aide au déménagement",
-      time_slot: "today",
-      area_label: "Bonapriso",
-      distance_km: 1.25,
-      created_at: 1_700_000_000,
-      expires_at: 1_700_086_400,
-      matched_strict_filters: ["disponible maintenant"],
-      matched_preference_filters: ["Bonapriso"],
-      author_preview: {
-        public_profile_id: "public-1",
-        display_name: "Auteur public",
-        area_label: "Bonapriso",
-        summary: "Aide locale",
+    callAppRpcMock.mockResolvedValue([
+      {
+        id: "flash-1",
+        kind: "offer",
         category: "other",
+        title: "Aide au déménagement",
+        time_slot: "today",
+        area_label: "Bonapriso",
+        distance_km: 1.25,
+        created_at: 1_700_000_000,
+        expires_at: 1_700_086_400,
+        matched_strict_filters: ["disponible maintenant"],
+        matched_preference_filters: ["Bonapriso"],
+        author_preview: {
+          public_profile_id: "public-1",
+          display_name: "Auteur public",
+          area_label: "Bonapriso",
+          summary: "Aide locale",
+          category: "other",
+        },
+        latitude: 4.05,
+        longitude: 9.76,
       },
-      latitude: 4.05,
-      longitude: 9.76,
-    }]);
+    ]);
 
     const [result] = await discoverPublicFlashes(query);
     expect(result).toEqual({
@@ -119,17 +117,19 @@ describe("shared public Flash discovery service", () => {
   });
 
   it("keeps semantic need matching unknown when the public Flash projection cannot prove it", async () => {
-    callAppRpcMock.mockResolvedValue([{
-      id: "flash-2",
-      kind: "offer",
-      category: "other",
-      title: "Mécanicien",
-      time_slot: "today",
-      area_label: "Douala",
-      distance_km: 0.8,
-      created_at: 1_700_000_000,
-      expires_at: 1_700_086_400,
-    }]);
+    callAppRpcMock.mockResolvedValue([
+      {
+        id: "flash-2",
+        kind: "offer",
+        category: "other",
+        title: "Mécanicien",
+        time_slot: "today",
+        area_label: "Douala",
+        distance_km: 0.8,
+        created_at: 1_700_000_000,
+        expires_at: 1_700_086_400,
+      },
+    ]);
 
     const [result] = await discoverPublicFlashes(query);
     expect(result.evidence).toMatchObject({

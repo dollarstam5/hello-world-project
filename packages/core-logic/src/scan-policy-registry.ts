@@ -32,9 +32,7 @@ const POLICIES: Partial<Record<ScanNeedIntent, ScanClarificationPolicy>> = {
   },
 };
 
-export function getScanClarificationPolicy(
-  intent: ScanNeedIntent,
-): ScanClarificationPolicy | null {
+export function getScanClarificationPolicy(intent: ScanNeedIntent): ScanClarificationPolicy | null {
   return POLICIES[intent] ?? null;
 }
 

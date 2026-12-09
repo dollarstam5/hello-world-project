@@ -130,17 +130,19 @@ describe("offline persistence and reconnect", () => {
   });
   it("allows an offer author to clear a previously declared capability", async () => {
     const flashId = "00000000-0000-4000-8000-000000000112";
-    const capabilities = [{
-      key: "quantity",
-      kind: "quantity" as const,
-      priority: "required" as const,
-      confidence: "explicit" as const,
-      source: "flash_author" as const,
-      dimension: "count" as const,
-      unit: "item",
-      subject: "school_kit",
-      capacity: 20,
-    }];
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity" as const,
+        priority: "required" as const,
+        confidence: "explicit" as const,
+        source: "flash_author" as const,
+        dimension: "count" as const,
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
 
     await flashesRepository.create({
       id: flashId,
@@ -165,17 +167,19 @@ describe("offline persistence and reconnect", () => {
 
   it("persists Flash capabilities locally and keeps them in the durable outbox", async () => {
     const flashId = "00000000-0000-4000-8000-000000000111";
-    const capabilities = [{
-      key: "quantity",
-      kind: "quantity" as const,
-      priority: "required" as const,
-      confidence: "explicit" as const,
-      source: "flash_author" as const,
-      dimension: "count" as const,
-      unit: "item",
-      subject: "school_kit",
-      capacity: 20,
-    }];
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity" as const,
+        priority: "required" as const,
+        confidence: "explicit" as const,
+        source: "flash_author" as const,
+        dimension: "count" as const,
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
 
     await flashesRepository.create({
       id: flashId,
@@ -200,5 +204,4 @@ describe("offline persistence and reconnect", () => {
     expect(await getDb().flashes.get(flashId)).toMatchObject({ capabilities });
     expect((await readPending())[0]?.patch).toMatchObject({ capabilities });
   });
-
 });

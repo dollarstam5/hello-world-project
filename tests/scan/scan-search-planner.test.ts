@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildScanSearchPlan, confirmScanConversation, startScanConversation } from "@eco/core-logic";
+import {
+  buildScanSearchPlan,
+  confirmScanConversation,
+  startScanConversation,
+} from "@eco/core-logic";
 
 describe("Scan search-plan engine", () => {
   it("turns confirmed mandatory criteria into strict filters and keeps distance as a spatial bound", () => {
@@ -15,7 +19,11 @@ describe("Scan search-plan engine", () => {
       location: { mode: "consented_device", latitude: 4.0511, longitude: 9.7679 },
     });
 
-    expect(plan.filters.some((filter) => filter.mode === "strict" && /disponible maintenant/.test(filter.value))).toBe(true);
+    expect(
+      plan.filters.some(
+        (filter) => filter.mode === "strict" && /disponible maintenant/.test(filter.value),
+      ),
+    ).toBe(true);
     expect(plan.maxDistanceKm).toBe(2);
     expect(plan.location).toEqual({
       mode: "consented_device",
@@ -49,11 +57,13 @@ describe("Scan search-plan engine", () => {
       text: "Je cherche un mécanicien",
     });
 
-    expect(() => buildScanSearchPlan({
-      conversation,
-      radiusKm: 2,
-      limit: 20,
-      location: { mode: "none" },
-    })).toThrow("Scan conversation must be confirmed before planning a search.");
+    expect(() =>
+      buildScanSearchPlan({
+        conversation,
+        radiusKm: 2,
+        limit: 20,
+        location: { mode: "none" },
+      }),
+    ).toThrow("Scan conversation must be confirmed before planning a search.");
   });
 });
