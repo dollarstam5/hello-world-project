@@ -127,7 +127,7 @@ describe("Need / Capability deterministic matcher", () => {
         key: "service_area",
         kind: "spatial",
         relation: "within",
-        point: { latitude: 0, longitude: 0.0135 },
+        point: { latitude: 0, longitude: 0.012 },
         maxDistanceMeters: 500,
         priority: "required",
         confidence: "explicit",
