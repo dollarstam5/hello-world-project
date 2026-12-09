@@ -309,6 +309,7 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
   - Le Pull reconstruit le champ depuis la colonne JSONB et le validateur d'enveloppe vérifie à nouveau sa forme avant consommation.
   - La migration `20261210020000_flash_capabilities_contract.sql` ajoute une colonne JSONB nullable, avec une contrainte SQL de structure (tableau de 12 éléments maximum) et l'interdiction sur les Flash `need`. Elle n'a pas été appliquée à une base distante.
   - Les types Supabase sont alignés sur cette colonne et ne déclarent plus les coordonnées privées sur `flashes`. Aucune évolution d'index Dexie n'est requise : le champ n'est pas indexé et Dexie stocke l'objet complet.
+- **Quality pré-Phase C (run 48380392017, commit de fusion PR #158)** : les contrôles foundation/secrets, DB RLS et mobile production route smoke tests sont réussis ; l'étape Release échoue au budget de performance existant : JS initial gzip 276,2 kB pour un seuil de 250 kB. Ce run est antérieur aux commits Phase C et ne valide ni ne rejette leurs changements.
 - **Phase C — en cours sur `feat/flash-author-quantity-capability`** : expérience auteur pour les capacités de quantité.
   - Le compositeur propose une déclaration facultative uniquement pour un Flash de type `offer`.
   - L'auteur doit saisir explicitement le sujet mesuré, choisir une dimension, une unité canonique contrôlée et une capacité maximale strictement positive.
