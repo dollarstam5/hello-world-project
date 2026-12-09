@@ -14,6 +14,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 import { useScanFlow } from "../hooks/useScanFlow";
 import { ScanResults } from "./ScanResults";
 import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
+import { ScanClarification } from "./ScanClarification";
 import { ScanPreferences } from "./ScanPreferences";
 import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
@@ -35,6 +36,10 @@ export function ScanPanel() {
     availableRadii,
     needText,
     interpretation,
+    conversation,
+    clarificationText,
+    setClarificationText,
+    submitClarification,
     setNeedText,
     stage,
     refineReturn,
@@ -54,6 +59,8 @@ export function ScanPanel() {
     );
   });
   const isWorking = busy || locating;
+  const progressSteps = ["need", "clarification", "confirmation", "criteria", "final"] as const;
+  const currentStepIndex = progressSteps.indexOf(stage);
 
   return (
     <div className="stack-4">
@@ -84,10 +91,10 @@ export function ScanPanel() {
           </div>
 
           <div className="flex items-center gap-1.5 rounded-xl bg-background/65 px-3 py-2" aria-label={t("scan.flow.progress")}>
-            {(["need", "confirmation", "criteria", "final"] as const).map((step, index) => (
+            {progressSteps.map((step, index) => (
               <div key={step} className="flex flex-1 items-center gap-1.5">
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${stage === step ? "bg-primary text-primary-foreground" : index < (["need", "confirmation", "criteria", "final"] as const).indexOf(stage) ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${stage === step ? "bg-primary text-primary-foreground" : index < currentStepIndex ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}
                 >
                   {index <
                   (["need", "confirmation", "criteria", "final"] as const).indexOf(stage) ? (
@@ -99,7 +106,7 @@ export function ScanPanel() {
                 <span className="hidden min-w-0 text-xs text-muted-foreground sm:block">
                   {t(`scan.flow.step.${step}`)}
                 </span>
-                {index < 3 ? <span className="h-px flex-1 bg-border" /> : null}
+                {index < progressSteps.length - 1 ? <span className="h-px flex-1 bg-border" /> : null}
               </div>
             ))}
           </div>
@@ -159,6 +166,17 @@ export function ScanPanel() {
                 {t("scan.flow.continueNeed")} <ChevronRight className="h-4 w-4" aria-hidden />
               </button>
             </div>
+          ) : null}
+
+          {stage === "clarification" && conversation?.pendingQuestion ? (
+            <ScanClarification
+              question={conversation.pendingQuestion}
+              value={clarificationText}
+              disabled={isWorking}
+              onChange={setClarificationText}
+              onSubmit={submitClarification}
+              onEdit={backToNeed}
+            />
           ) : null}
 
           {stage === "confirmation" ? (
