@@ -44,7 +44,18 @@ export function useScanFlow() {
   const confirmInterpretation = useCallback(() => setStage("criteria"), []);
 
   const confirmCriteria = useCallback(() => setStage("final"), []);
-  const backToNeed = useCallback(() => setStage("need"), []);
+  const refineSearch = useCallback(() => {
+    clearResults();
+    setStarted(false);
+    setStage("need");
+  }, [clearResults]);
+
+  const newSearch = useCallback(() => {
+    clearResults();
+    setStarted(false);
+    setNeedText("");
+    setStage("need");
+  }, [clearResults]);
   const backToCriteria = useCallback(() => setStage("criteria"), []);
 
   const status = getScanStatus({
@@ -90,8 +101,10 @@ export function useScanFlow() {
     confirmNeed,
     confirmInterpretation,
     confirmCriteria,
-    backToNeed,
+    backToNeed: refineSearch,
     backToCriteria,
+    refineSearch,
+    newSearch,
     status,
     start,
   };
