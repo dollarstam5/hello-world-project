@@ -132,6 +132,7 @@ export function useScanFlow() {
         category: plan.category,
         ...coordinates,
         radiusKm: plan.radiusKm,
+        maxDistanceKm: plan.maxDistanceKm,
         limit: plan.limit,
         filters: plan.filters,
       });
