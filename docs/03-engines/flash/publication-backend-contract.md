@@ -300,6 +300,9 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
   - Le champ est limité aux Flash de type `offer`. Les Flash `need` ne peuvent pas déclarer une capacité d'offre.
   - `validateCapabilityAttributes` valide les discriminants, les clés uniques, les sources auteur, la priorité, le niveau de confiance, les dimensions/unités canoniques, les quantités, les coordonnées bornées, les zones/itinéraires normalisés et les intervalles temporels.
   - La validation s'applique aux mutations Push et aux enveloppes Pull ; un payload historique sans capacités reste valide.
+  - La clé est un identifiant sémantique (par exemple `service_area`) distinct du discriminant `kind`, et plusieurs attributs spatiaux distincts sont permis.
+  - Le dépôt local valide également les capacités déclarées avant écriture Dexie, sans imposer le nouveau schéma aux brouillons historiques qui n'en contiennent pas.
+  - Des tests ciblés couvrent les variantes, les valeurs invalides, les enveloppes Pull, le mapping camelCase/snake_case et la persistance Dexie/Outbox.
 - **Phase B — réalisée dans la branche** :
   - Le dépôt local Flash accepte le champ et le conserve dans le même enregistrement Dexie que le brouillon.
   - L'Outbox l'inclut dans le patch grâce à la policy de champs autorisés ; le mapping générique camelCase/snake_case le transporte sans transformation de contenu.
@@ -310,6 +313,6 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
 - **Phase D — à venir** : projection publique minimale et comparaison Need/Capability dans Scan.
 - **Phase E — à venir** : couverture géographique/itinéraires et disponibilité structurée, après choix d'un vocabulaire de zones et d'une politique de confidentialité.
 
-**Limites de validation de cette livraison :** aucun test n'a été exécuté (conformément à la consigne). Les tests de validation discriminée et de round-trip Push/Pull restent à ajouter/exécuter avant activation fonctionnelle. Le contrat TypeScript et les points de transport sont câblés, mais la colonne SQL n'existe qu'après application de la migration.
+**État de vérification :** les tests ciblés ont été ajoutés, mais le premier contrôle GitHub n'a pas atteint l'étape des tests : le typecheck s'est arrêté sur quatre chaînes Scan non délimitées dans `src/platform/internationalization/vision-messages.ts`, fichier déjà invalide dans la branche de base. Les chaînes ont été corrigées dans cette branche. Le succès du typecheck et des tests ciblés reste à confirmer par un nouveau passage CI. La colonne SQL n'existe qu'après application de la migration.
 
 **Décision d'architecture :** ne pas transformer immédiatement tous les champs de `FlashRecord` en un gros objet JSON libre. Le champ de capacités reste un tableau d'attributs discriminés par le contrat partagé, validé à la frontière Sync. Les coordonnées privées et les commandes de cycle de vie restent hors de ce tableau. Les identifiants de zones/itinéraires sont syntaxiquement normalisés, mais leur appartenance à un vocabulaire métier partagé n'est pas encore vérifiable : ces variantes ne doivent pas encore être proposées dans l'interface auteur.
