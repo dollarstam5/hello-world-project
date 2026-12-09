@@ -26,6 +26,7 @@ RETURNS TABLE (
   distance_km DOUBLE PRECISION,
   created_at BIGINT,
   expires_at BIGINT,
+  matched_strict_filters TEXT[],
   matched_preference_filters TEXT[]
 )
 LANGUAGE plpgsql
@@ -90,6 +91,30 @@ BEGIN
         + cos(radians(p_latitude)) * cos(radians(loc.latitude))
         * power(sin(radians(loc.longitude - p_longitude) / 2.0), 2)
       )))) AS raw_distance_m,
+      ARRAY(
+        SELECT btrim(required.value)
+        FROM unnest(coalesce(p_strict_filters, ARRAY[]::TEXT[])) AS required(value)
+        WHERE position(lower(btrim(required.value)) IN lower(concat_ws(' ', f.title, f.body))) > 0
+          OR (
+            lower(btrim(required.value)) IN (
+              'ouvert maintenant', 'disponible maintenant',
+              'open now', 'available now', 'maintenant', 'tout de suite'
+            )
+            AND f.time_slot = 'now'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('demain', 'demain matin')
+            AND f.time_slot = 'tomorrow'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('aujourd hui', 'ce soir', 'cet apres midi')
+            AND f.time_slot = 'today'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('cette semaine', 'ce week end')
+            AND f.time_slot = 'this_week'
+          )
+      ) AS matched_strict_filters,
       ARRAY(
         SELECT btrim(preference.value)
         FROM unnest(coalesce(p_preference_filters, ARRAY[]::TEXT[])) AS preference(value)
@@ -177,6 +202,7 @@ BEGIN
     round((c.raw_distance_m / 1000.0)::numeric, 1)::double precision,
     c.created_at,
     c.expires_at,
+    c.matched_strict_filters,
     c.matched_preference_filters
   FROM candidates AS c
   WHERE c.author_radius_m IS NOT NULL
