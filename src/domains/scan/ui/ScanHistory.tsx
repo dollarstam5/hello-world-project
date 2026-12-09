@@ -9,6 +9,8 @@ type ScanHistoryProps = {
 export function ScanHistory({ entries, onClear }: ScanHistoryProps) {
   const { t, locale } = useI18n();
 
+  if (entries.length === 0) return null;
+
   return (
     <details
       className="group rounded-2xl border border-border-soft px-4 py-3"
