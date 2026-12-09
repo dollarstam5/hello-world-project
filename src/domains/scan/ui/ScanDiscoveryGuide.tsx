@@ -8,12 +8,12 @@ const EXAMPLES = [
   ["help", "scan.guide.example.help"],
 ] as const;
 
-export function ScanDiscoveryGuide({ onChooseExample }: { onChooseExample: (value: string) => void }) {
+export function ScanDiscoveryGuide({ onChooseExample, showExamples }: { onChooseExample: (value: string) => void; showExamples: boolean }) {
   const { t } = useI18n();
 
   return (
     <div className="stack-4">
-      <section className="stack-3 rounded-3xl border border-border-soft bg-surface p-4 sm:p-5">
+      {showExamples ? <section className="stack-3 rounded-3xl border border-border-soft bg-surface p-4 sm:p-5">
         <div className="stack-1">
           <h3 className="text-sm font-semibold">{t("scan.guide.examples.title")}</h3>
           <p className="text-sm leading-relaxed text-muted-foreground">{t("scan.guide.examples.desc")}</p>
@@ -30,7 +30,7 @@ export function ScanDiscoveryGuide({ onChooseExample }: { onChooseExample: (valu
             </button>
           ))}
         </div>
-      </section>
+      </section> : null}
 
       <section className="stack-3">
         <div className="stack-1">
