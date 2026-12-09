@@ -30,7 +30,7 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
       id: slot.id,
       value: slot.value as string,
       mode: "preference" as const,
-      confirmedByUser: true,
+      confirmedByUser: true as const,
     }));
   // Distance is represented by maxDistanceKm, not by a text predicate.
   // Quantity is intentionally withheld until Flash has a typed comparable field.
