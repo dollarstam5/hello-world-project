@@ -43,10 +43,10 @@ export function ScanResults({
     { exact: 0, close: 0, alternative: 0, unverified: 0 },
   );
   const suggestions = [
-    ...(counts.exact > 0 ? [{ key: "exact", text: "scan.results.suggestion.exact" }] : []),
-    ...(counts.close > 0 ? [{ key: "close", text: "scan.results.suggestion.close" }] : []),
-    ...(counts.alternative > 0 ? [{ key: "alternative", text: "scan.results.suggestion.alternative" }] : []),
-    ...(counts.unverified > 0 ? [{ key: "unverified", text: "scan.results.suggestion.unverified" }] : []),
+    ...(counts.exact > 0 ? (["exact"] as const) : []),
+    ...(counts.close > 0 ? (["close"] as const) : []),
+    ...(counts.alternative > 0 ? (["alternative"] as const) : []),
+    ...(counts.unverified > 0 ? (["unverified"] as const) : []),
   ];
 
   return (
@@ -79,7 +79,7 @@ export function ScanResults({
           <p className="mt-1 text-sm font-semibold leading-relaxed">{query}</p>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Compass className="h-3.5 w-3.5" aria-hidden />
-            {t("scan.results.radius", { radius: radiusKm })}
+            {t("scan.results.radius") + " " + radiusKm + " " + t("scan.radius.unit")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -106,7 +106,7 @@ export function ScanResults({
             {suggestions.map((suggestion) => (
               <li key={suggestion.key} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                {t(suggestion.text)}
+                {t(`scan.results.suggestion.${suggestion}`)}
               </li>
             ))}
           </ul>
