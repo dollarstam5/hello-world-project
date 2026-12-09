@@ -175,7 +175,7 @@ export function ScanVisionPage() {
     <main className="page-shell min-w-0 space-y-7 pb-12 sm:space-y-10">
       <header className="relative isolate min-w-0 overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-primary/15 via-card to-card px-4 py-6 sm:rounded-[2rem] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
         <div aria-hidden className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative min-w-0 max-w-3xl">
+        <div className="relative grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.72fr)] lg:items-center">
           <Link to="/scan" className="mb-7 inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <ArrowLeft className="size-4" />
             {t("scan.vision.back")}
@@ -191,6 +191,24 @@ export function ScanVisionPage() {
             <ShieldCheck className="size-4 text-primary" />
             {t("scan.vision.page.scope")}
           </p>
+        </div>
+        <div aria-label={t("scan.detail.flow.title")} className="relative mx-auto w-full max-w-sm lg:mr-0" role="img">
+          <div aria-hidden className="absolute inset-x-8 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-primary/10 via-primary/40 to-primary/10" />
+          <div className="relative grid grid-cols-2 gap-3">
+            {[
+              { Icon: MessageCircle, label: t("scan.detail.flow.card.express.title"), tone: "bg-primary/10 text-primary" },
+              { Icon: MapPinned, label: t("scan.detail.flow.card.target.title"), tone: "bg-sky-500/10 text-sky-600 dark:text-sky-400" },
+              { Icon: SearchCheck, label: t("scan.detail.flow.card.explore.title"), tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+              { Icon: Layers3, label: t("scan.detail.flow.card.explain.title"), tone: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+            ].map(({ Icon: StepIcon, label, tone }, stepIndex) => (
+              <div key={stepIndex} className={`min-h-28 rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm backdrop-blur transition-transform duration-300 motion-safe:hover:-translate-y-1 motion-reduce:transition-none ${stepIndex % 2 === 0 ? "sm:translate-y-2" : "sm:-translate-y-2"}`}>
+                <span className={`grid size-11 place-items-center rounded-xl ${tone}`}><StepIcon className="size-5" aria-hidden="true" /></span>
+                <p className="mt-3 text-xs font-semibold leading-snug [overflow-wrap:anywhere]">{label}</p>
+                <span className="mt-2 block text-[10px] font-bold tabular-nums text-muted-foreground">{String(stepIndex + 1).padStart(2, "0")} / 04</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">{t("scan.detail.flow.current.body")}</p>
         </div>
       </header>
 
