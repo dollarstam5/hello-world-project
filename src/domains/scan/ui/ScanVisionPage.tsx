@@ -227,15 +227,24 @@ export function ScanVisionPage() {
         </div>
       </nav>
 
-      <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
-        {sections.map(({ Icon, id, title, body, takeaway }, index) => (
-          <article id={`scan-detail-${id}`} key={id} className={`min-w-0 scroll-mt-6 rounded-3xl border p-4 shadow-sm sm:p-6 lg:p-7 ${id === "engines" ? "lg:col-span-2 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-muted/20 sm:p-7 lg:p-8" : "border-border/70 bg-card"}`}>
-            <div className="mb-5 flex items-center justify-between gap-3">
+      <section aria-label={t("scan.detail.index.title")} className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        {sections.map(({ Icon, id, title, body, takeaway }, index) => {
+          const featured = [0, 3, 7, 11, 13].includes(index);
+          const span = featured || id === "engines" ? "lg:col-span-12" : "lg:col-span-6";
+          const chapter = index < 4 ? "01" : index < 8 ? "02" : index < 11 ? "03" : "04";
+          return (
+          <article id={`scan-detail-${id}`} key={id} className={`relative min-w-0 scroll-mt-6 overflow-hidden rounded-[1.75rem] border p-4 sm:p-6 lg:p-7 ${span} ${featured ? "border-primary/20 bg-gradient-to-br from-primary/[0.055] via-card to-muted/20" : "border-border/60 bg-card/75"} ${id === "engines" ? "border-primary/30 bg-gradient-to-br from-primary/10 via-card to-muted/20 sm:p-7 lg:p-8" : ""}`}>
+            {featured && <div aria-hidden className="pointer-events-none absolute -right-12 -top-14 size-44 rounded-full bg-primary/[0.055] blur-3xl" />}
+            <div className="relative mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
-            <h2 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">{t(title)}</h2>
+            <div className="relative flex items-center gap-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/80">PART {chapter}</span>
+              <span aria-hidden className="h-px flex-1 bg-border/70" />
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t("scan.detail.sectionLabel")}</span>
+            </div>
+            <h2 className={`relative mt-2 break-words font-semibold tracking-tight ${featured ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>{t(title)}</h2>
             {id === "engines" ? (
               <div className="mt-5 space-y-6">
                 <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
@@ -700,7 +709,8 @@ export function ScanVisionPage() {
               </>
             ) : null}
           </article>
-        ))}
+          );
+        })}
       </section>
 
 
