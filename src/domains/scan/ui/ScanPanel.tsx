@@ -16,7 +16,6 @@ import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
 import { ScanPreferences } from "./ScanPreferences";
 import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
-import { ScanDiscoveryGuide } from "./ScanDiscoveryGuide";
 import { ScanVisionEntryCard } from "./ScanVisionEntryCard";
 
 export function ScanPanel() {
@@ -280,7 +279,6 @@ export function ScanPanel() {
         </div>
       ) : null}
       {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
-      <ScanDiscoveryGuide showExamples={stage === "need"} onChooseExample={(example) => setNeedText(example)} />
       <ScanVisionEntryCard />
       <ScanHistory entries={history} onClear={clearHistory} />
     </div>
