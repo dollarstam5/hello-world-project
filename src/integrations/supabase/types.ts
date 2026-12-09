@@ -786,6 +786,7 @@ export type Database = {
           p_latitude?: number
           p_limit?: number
           p_longitude?: number
+          p_max_distance_km?: number
           p_radius_km?: number
           p_text?: string
           p_strict_filters?: string[]
