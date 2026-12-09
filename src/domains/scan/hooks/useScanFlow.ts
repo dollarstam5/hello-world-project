@@ -133,6 +133,7 @@ export function useScanFlow() {
         ...coordinates,
         radiusKm: plan.radiusKm,
         limit: plan.limit,
+        filters: plan.filters,
       });
     });
   }, [stage, needText, conversation, busy, locating, locate, execute, radiusKm]);
