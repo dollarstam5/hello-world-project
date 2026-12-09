@@ -14,6 +14,7 @@ vi.mock("@/config/env.server", () => ({
 }));
 vi.mock("@/lib/api/rpc.server", () => ({ callAppRpc: callAppRpcMock }));
 
+import type { ScanQuery } from "@eco/core-contracts";
 import { discoverPublicFlashes } from "@/services/public-flash-discovery.server";
 
 describe("shared public Flash discovery service", () => {
@@ -22,7 +23,7 @@ describe("shared public Flash discovery service", () => {
     createClientMock.mockClear();
   });
 
-  const query = {
+  const query: ScanQuery = {
     text: "aide au déménagement",
     category: null,
     latitude: 4.0511,
@@ -34,7 +35,7 @@ describe("shared public Flash discovery service", () => {
       { id: "required-1", value: "disponible maintenant", mode: "strict", confirmedByUser: true },
       { id: "location", value: "Bonapriso", mode: "preference", confirmedByUser: true },
     ],
-  } as const;
+  };
 
   it("sends validated spatial and filter criteria to the public discovery RPC", async () => {
     callAppRpcMock.mockResolvedValue([]);
