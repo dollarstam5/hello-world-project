@@ -14,6 +14,7 @@ interface ScanRow {
   distance_km: number;
   created_at: number;
   expires_at: number;
+  matched_preference_filters?: string[] | null;
   author_preview?: {
     public_profile_id: string;
     display_name: string;
@@ -37,6 +38,8 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     p_longitude: query.longitude,
     p_radius_km: query.radiusKm,
     p_limit: query.limit,
+    p_strict_filters: (query.filters ?? []).filter((filter) => filter.mode === "strict").map((filter) => filter.value),
+    p_preference_filters: (query.filters ?? []).filter((filter) => filter.mode === "preference").map((filter) => filter.value),
   });
 
   return (rows ?? []).map((row) => ({
@@ -49,6 +52,13 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     distanceKm: row.distance_km,
     createdAt: row.created_at,
     expiresAt: row.expires_at,
+    evidence: {
+      needMatch: "unknown",
+      confirmedRequiredCriteria: [],
+      refutedRequiredCriteria: [],
+      unknownRequiredCriteria: [],
+      matchedPreferences: row.matched_preference_filters ?? [],
+    },
     ...(row.author_preview
       ? {
           authorPreview: {
