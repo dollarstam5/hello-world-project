@@ -321,6 +321,23 @@ describe("sync protocol validation", () => {
     ).toThrow(SyncValidationError);
   });
 
+  it("requires normalized lowercase identifiers for both ends of a declared route", () => {
+    expect(() =>
+      validateCapabilityAttributes([
+        {
+          key: "delivery_route",
+          kind: "spatial",
+          priority: "required",
+          confidence: "explicit",
+          source: "flash_author",
+          coverage: "route",
+          originAreaId: "akwa",
+          destinationAreaId: "Bonaberi",
+        },
+      ]),
+    ).toThrow(SyncValidationError);
+  });
+
   it("transports capability JSON in Flash create patches and rejects it for need Flash records", () => {
     const capabilities = [
       {
