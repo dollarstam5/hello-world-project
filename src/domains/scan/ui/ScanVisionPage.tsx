@@ -53,10 +53,10 @@ export function ScanVisionPage() {
   const { t } = useI18n();
 
   return (
-    <main className="page-shell space-y-7 pb-12 sm:space-y-10">
-      <header className="relative isolate overflow-hidden rounded-[2rem] border border-primary/15 bg-gradient-to-br from-primary/15 via-card to-card px-5 py-8 sm:px-10 sm:py-12">
+    <main className="page-shell min-w-0 space-y-7 pb-12 sm:space-y-10">
+      <header className="relative isolate min-w-0 overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-primary/15 via-card to-card px-4 py-6 sm:rounded-[2rem] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
         <div aria-hidden className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative max-w-3xl">
+        <div className="relative min-w-0 max-w-3xl">
           <Link to="/scan" className="mb-7 inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <ArrowLeft className="size-4" />
             {t("scan.vision.back")}
@@ -65,24 +65,24 @@ export function ScanVisionPage() {
             <Compass className="size-4" />
             {t("scan.detail.eyebrow")}
           </div>
-          <h1 className="text-fluid-display-lg font-semibold tracking-tight">{t("scan.detail.title")}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t("scan.detail.subtitle")}</p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t("scan.detail.introNote")}</p>
-          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-4 py-2 text-xs text-muted-foreground">
+          <h1 className="break-words text-fluid-display-lg font-semibold tracking-tight">{t("scan.detail.title")}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg [overflow-wrap:anywhere]">{t("scan.detail.subtitle")}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t("scan.detail.introNote")}</p>
+          <p className="mt-5 inline-flex max-w-full items-start gap-2 rounded-2xl border border-border/70 bg-background/70 px-3 py-2 text-xs leading-relaxed text-muted-foreground sm:items-center sm:rounded-full sm:px-4">
             <ShieldCheck className="size-4 text-primary" />
             {t("scan.vision.page.scope")}
           </p>
         </div>
       </header>
 
-      <nav id="scan-detail-navigation" aria-label={t("scan.detail.title")} className="rounded-2xl border border-border/70 bg-card/80 p-3 shadow-sm sm:p-4">
+      <nav id="scan-detail-navigation" aria-label={t("scan.detail.title")} className="min-w-0 rounded-2xl border border-border/70 bg-card/80 p-3 shadow-sm sm:p-4">
         <div className="mb-3 flex items-center justify-between gap-3 px-1">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("scan.detail.index.title")}</p>
           <span className="text-xs tabular-nums text-muted-foreground">{t("scan.detail.index.count")}</span>
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="flex gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin] [-webkit-overflow-scrolling:touch]">
           {sections.map(({ id, title }, index) => (
-            <a key={id} href={`#scan-detail-${id}`} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-border/70 bg-background px-3 text-sm font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <a key={id} href={`#scan-detail-${id}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border/70 bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span className="text-xs tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span>
               {t(title)}
             </a>
@@ -90,17 +90,17 @@ export function ScanVisionPage() {
         </div>
       </nav>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
         {sections.map(({ Icon, id, title, body, takeaway }, index) => (
-          <article id={`scan-detail-${id}`} key={id} className="scroll-mt-6 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7">
+          <article id={`scan-detail-${id}`} key={id} className="min-w-0 scroll-mt-6 rounded-3xl border border-border/70 bg-card p-4 shadow-sm sm:p-6 lg:p-7">
             <div className="mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</span>
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
-            <h2 className="mt-2 text-lg font-semibold tracking-tight">{t(title)}</h2>
+            <h2 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">{t(title)}</h2>
             {id === "what" ? (
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
                 {whatCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
                   <div key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
                     <div className="flex items-start gap-3">
@@ -120,7 +120,7 @@ export function ScanVisionPage() {
             ) : id === "needs" ? (
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {needsCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
-                  <div key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                  <div key={cardId} className="group relative min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
                     <div className="flex items-start gap-3">
                       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"><CardIcon className="size-5" /></span>
                       <div className="min-w-0">
@@ -134,35 +134,35 @@ export function ScanVisionPage() {
                 ))}
               </div>
             ) : id === "flow" ? (
-              <div className="mt-5 space-y-5">
+              <div className="mt-5 min-w-0 space-y-4 sm:space-y-5">
                 <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-muted/50 p-5 sm:p-6">
                   <div aria-hidden className="absolute -right-10 -top-12 size-36 rounded-full bg-primary/10 blur-3xl" />
                   <div className="relative">
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.flow.principle.label")}</p>
-                    <h3 className="mt-2 max-w-2xl text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{t("scan.detail.flow.principle.title")}</h3>
-                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t("scan.detail.flow.principle.body")}</p>
+                    <h3 className="mt-2 max-w-2xl text-xl font-semibold leading-snug tracking-tight [overflow-wrap:anywhere] sm:text-2xl">{t("scan.detail.flow.principle.title")}</h3>
+                    <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.flow.principle.body")}</p>
                   </div>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
                   {flowCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
                     <article key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
                       <div className="flex items-start justify-between gap-3">
                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"><CardIcon className="size-5" /></span>
                         <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold tabular-nums text-muted-foreground">{String(cardIndex + 1).padStart(2, "0")} / 07</span>
                       </div>
-                      <h3 className="mt-4 text-sm font-semibold leading-snug">{t(cardTitle)}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(cardBody)}</p>
+                      <h3 className="mt-4 text-base font-semibold leading-snug [overflow-wrap:anywhere]">{t(cardTitle)}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(cardBody)}</p>
                       <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
                     </article>
                   ))}
                 </div>
                 <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.flow.current.label")}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("scan.detail.flow.current.body")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t("scan.detail.flow.current.body")}</p>
                 </aside>
               </div>
             ) : (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
                 {[
                   ...t(body).split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => ({
                     id: `detail-${paragraphIndex}`,
@@ -176,15 +176,15 @@ export function ScanVisionPage() {
                       <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">{String(cardIndex + 1).padStart(2, "0")}</span>
                       <h3 className="text-sm font-semibold leading-snug">{card.label}</h3>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{card.content}</p>
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.content}</p>
                     <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
                   </div>
                 ))}
               </div>
             )}
-            <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-4">
+            <div className="mt-5 min-w-0 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:p-5">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.takeaway.label")}</p>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/85">{t(takeaway)}</p>
+              <p className="mt-2 text-base leading-relaxed text-foreground/85 [overflow-wrap:anywhere]">{t(takeaway)}</p>
             </div>
             <a href="#scan-detail-navigation" className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {t("scan.detail.backToIndex")}
@@ -193,10 +193,10 @@ export function ScanVisionPage() {
         ))}
       </section>
 
-      <footer className="rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+      <footer className="min-w-0 rounded-3xl border border-primary/20 bg-primary/5 p-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6 lg:p-7">
         <div>
           <h2 className="font-semibold">{t("scan.vision.page.footerTitle")}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("scan.vision.page.footerDesc")}</p>
+          <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.vision.page.footerDesc")}</p>
         </div>
         <Link to="/scan" className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground sm:mt-0">{t("scan.vision.backToScan")}</Link>
       </footer>
