@@ -96,6 +96,8 @@ export function rankScanAssessments(
   return [...assessments].sort((a, b) => {
     const levelDifference = priority[a.level] - priority[b.level];
     if (levelDifference !== 0) return levelDifference;
+    const preferenceDifference = b.evidence.matchedPreferences.length - a.evidence.matchedPreferences.length;
+    if (preferenceDifference !== 0) return preferenceDifference;
     const relevanceDifference = scanRelevance(b.result, now) - scanRelevance(a.result, now);
     return relevanceDifference || a.result.id.localeCompare(b.result.id);
   });
@@ -131,7 +133,7 @@ export function buildScanSourceEvidence(
     refutedRequiredCriteria,
     unknownRequiredCriteria,
     // Preferences are not certified by the current public Flash projection.
-    matchedPreferences: [],
+    matchedPreferences: result.evidence?.matchedPreferences ?? [],
   };
 }
 
