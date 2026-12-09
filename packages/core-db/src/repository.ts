@@ -96,7 +96,8 @@ export function createRepository<T extends BaseRecord>(name: SyncedTable): Repos
         if ((current as unknown as { kind?: string }).kind !== "offer") {
           throw new Error("Only offer Flash records can declare capabilities.");
         }
-        validateCapabilityAttributes((next as unknown as { capabilities?: unknown }).capabilities);
+        const capabilities = (next as unknown as { capabilities?: unknown }).capabilities;
+        if (capabilities != null) validateCapabilityAttributes(capabilities);
       }
       const delta: Record<string, unknown> = {};
       for (const field of fields) {
