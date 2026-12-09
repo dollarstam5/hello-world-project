@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network } from "lucide-react";
+import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowSteps = [
@@ -9,6 +9,15 @@ const flowSteps = [
   ["scan.detail.flow.step4.title", "scan.detail.flow.step4.body"],
   ["scan.detail.flow.step5.title", "scan.detail.flow.step5.body"],
   ["scan.detail.flow.step6.title", "scan.detail.flow.step6.body"],
+] as const;
+
+const whatCards = [
+  { Icon: MessageCircle, id: "conversation", title: "scan.detail.what.card.conversation.title", body: "scan.detail.what.card.conversation.body" },
+  { Icon: SearchCheck, id: "intent", title: "scan.detail.what.card.intent.title", body: "scan.detail.what.card.intent.body" },
+  { Icon: Layers3, id: "signal", title: "scan.detail.what.card.signal.title", body: "scan.detail.what.card.signal.body" },
+  { Icon: Scale, id: "catalog", title: "scan.detail.what.card.catalog.title", body: "scan.detail.what.card.catalog.body" },
+  { Icon: Compass, id: "guarantee", title: "scan.detail.what.card.guarantee.title", body: "scan.detail.what.card.guarantee.body" },
+  { Icon: HeartHandshake, id: "trust", title: "scan.detail.what.card.trust.title", body: "scan.detail.what.card.trust.body" },
 ] as const;
 
 const sections = [
@@ -78,7 +87,25 @@ export function ScanVisionPage() {
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
             <h2 className="mt-2 text-lg font-semibold tracking-tight">{t(title)}</h2>
-            {id === "flow" ? (
+            {id === "what" ? (
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {whatCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                  <div key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none motion-reduce:transition-none">
+                        <CardIcon className="size-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.what.card.label")} · {String(cardIndex + 1).padStart(2, "0")}</p>
+                        <h3 className="mt-1 text-sm font-semibold leading-snug">{t(cardTitle)}</h3>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t(cardBody)}</p>
+                    <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none" />
+                  </div>
+                ))}
+              </div>
+            ) : id === "flow" ? (
               <ol className="mt-4 space-y-3">
                 {flowSteps.map(([stepTitle, stepBody], stepIndex) => (
                   <li key={stepTitle} className="flex gap-3 rounded-2xl border border-border/60 bg-muted/35 p-3 sm:p-4">
