@@ -44,8 +44,7 @@ export function answerScanConversation(
     return conversation;
   }
 
-  const current = conversation.slots[input.slotId];
-  const slots = {
+    const slots = {
     ...conversation.slots,
     [input.slotId]: {
       id: input.slotId,
