@@ -77,14 +77,20 @@ BEGIN
   END IF;
 
   RETURN QUERY
-  WITH candidates AS (
+  WITH visitor AS (
+    SELECT extensions.ST_SetSRID(
+      extensions.ST_MakePoint(p_longitude, p_latitude),
+      4326
+    )::extensions.geography AS location
+  ),
+  candidates AS (
     SELECT
       f.id,
       f.kind,
       f.category,
       f.title,
       f.time_slot,
-      f.area_label,
+      coalesce(nullif(btrim(f.area_label), ''), 'Zone non précisée') AS area_label,
       f.created_at,
       f.expires_at,
       CASE f.scope
@@ -94,11 +100,7 @@ BEGIN
         WHEN 'whole_city' THEN 15000.0
         ELSE NULL
       END AS author_radius_m,
-      6371000.0 * 2.0 * asin(sqrt(least(1.0, greatest(0.0,
-        power(sin(radians(loc.latitude - p_latitude) / 2.0), 2)
-        + cos(radians(p_latitude)) * cos(radians(loc.latitude))
-        * power(sin(radians(loc.longitude - p_longitude) / 2.0), 2)
-      )))) AS raw_distance_m,
+      extensions.ST_Distance(loc.location, visitor.location) AS raw_distance_m,
       ARRAY(
         SELECT btrim(required.value)
         FROM unnest(coalesce(p_strict_filters, ARRAY[]::TEXT[])) AS required(value)
@@ -151,7 +153,13 @@ BEGIN
     JOIN public.flash_private_locations AS loc
       ON loc.flash_id = f.id
      AND loc.author_id = f.author_id
-    WHERE f.status = 'live'
+    CROSS JOIN visitor
+    WHERE extensions.ST_DWithin(
+      loc.location,
+      visitor.location,
+      p_radius_km * 1000.0
+    )
+      AND f.status = 'live'
       AND f.deleted_at IS NULL
       AND f.expires_at > (extract(epoch FROM now()) * 1000)::bigint
       AND f.kind IN ('need', 'offer')
@@ -160,7 +168,6 @@ BEGIN
         'food', 'education', 'health', 'events', 'other'
       )
       AND f.time_slot IN ('now', 'today', 'tomorrow', 'this_week')
-      AND nullif(btrim(f.area_label), '') IS NOT NULL
       AND f.scope IN ('current_area', 'expanded_area', 'half_city', 'whole_city')
       AND (p_category IS NULL OR f.category = p_category)
       AND (
