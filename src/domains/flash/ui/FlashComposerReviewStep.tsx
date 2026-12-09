@@ -174,6 +174,79 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
         </fieldset>
       </div>
 
+
+      {state.kind === "offer" ? (
+        <fieldset className="mt-4 grid gap-3 rounded-2xl border border-border p-4">
+          <legend className="px-1 text-sm font-semibold">{t("flash.capability.quantity.title")}</legend>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={state.declareQuantity}
+              onChange={(event) => state.setDeclareQuantity(event.target.checked)}
+              className="mt-0.5 size-4 accent-primary"
+            />
+            <span>
+              <span className="block font-medium">{t("flash.capability.quantity.enable")}</span>
+              <span className="mt-1 block text-xs text-muted-foreground">{t("flash.capability.quantity.description")}</span>
+            </span>
+          </label>
+          {state.declareQuantity ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+                {t("flash.capability.quantity.subject")}
+                <input
+                  value={state.quantitySubject}
+                  onChange={(event) => state.setQuantitySubject(event.target.value)}
+                  maxLength={80}
+                  placeholder={t("flash.capability.quantity.subjectPlaceholder")}
+                  className="min-h-11 rounded-xl border border-input bg-background px-3 font-normal"
+                />
+              </label>
+              <label className="grid gap-1.5 text-sm font-medium">
+                {t("flash.capability.quantity.dimension")}
+                <select
+                  value={state.quantityDimension}
+                  onChange={(event) => state.setQuantityDimension(event.target.value as keyof typeof state.quantityUnits)}
+                  className="min-h-11 rounded-xl border border-input bg-background px-3"
+                >
+                  {(["count", "mass", "volume", "length", "duration"] as const).map((value) => (
+                    <option key={value} value={value}>{t(`flash.capability.dimension.${value}`)}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="grid gap-1.5 text-sm font-medium">
+                {t("flash.capability.quantity.unit")}
+                <select
+                  value={state.quantityUnit}
+                  onChange={(event) => state.setQuantityUnit(event.target.value)}
+                  className="min-h-11 rounded-xl border border-input bg-background px-3"
+                >
+                  {state.quantityUnits[state.quantityDimension].map((value) => (
+                    <option key={value} value={value}>{t(`flash.capability.unit.${value}`)}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="grid gap-1.5 text-sm font-medium sm:col-span-2">
+                {t("flash.capability.quantity.capacity")}
+                <input
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  value={state.quantityCapacity}
+                  onChange={(event) => state.setQuantityCapacity(event.target.value)}
+                  className="min-h-11 rounded-xl border border-input bg-background px-3 font-normal"
+                />
+              </label>
+              {!state.quantityDeclarationValid ? (
+                <p className="text-xs text-destructive sm:col-span-2" role="alert">
+                  {t("flash.capability.quantity.validation")}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+        </fieldset>
+      ) : null}
+
       <div className="mt-4 flex items-start gap-2 rounded-xl border border-border bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <p>{t("flash.location.privateNotice")}</p>
@@ -209,7 +282,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           type="button"
           className="min-h-12 rounded-full"
           onClick={() => void state.saveFlashDraft()}
-          disabled={!user || authLoading || state.publishing || !state.text.trim()}
+          disabled={!user || authLoading || state.publishing || !state.text.trim() || !state.quantityDeclarationValid}
         >
           {state.publishing ? t("app.loading") : t("flash.location.saveDraft")}
         </Button>
