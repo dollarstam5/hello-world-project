@@ -54,7 +54,7 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     createdAt: row.created_at,
     expiresAt: row.expires_at,
     evidence: {
-      needMatch: "unknown",
+      needMatch: "unknown" as const,
       confirmedRequiredCriteria: row.matched_strict_filters ?? [],
       refutedRequiredCriteria: [],
       unknownRequiredCriteria: [],
