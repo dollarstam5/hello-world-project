@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - scan-phase-a-interpreter
+      - feat/scan-vision-page-navigation
     paths:
       - "packages/core-contracts/src/scan.ts"
       - "packages/core-contracts/src/scan-interpretation.ts"
@@ -21,9 +22,25 @@ on:
       - "src/domains/flash/api/**"
       - "src/domains/flash/hooks/useFlashFeed.ts"
       - "src/services/public-flash-discovery.server.ts"
+      - "packages/core-contracts/src/scan-conversation.ts"
+      - "packages/core-contracts/src/scan-search-plan.ts"
+      - "packages/core-contracts/src/sync-validation.ts"
+      - "packages/core-contracts/src/need-capability.ts"
+      - "packages/core-logic/src/scan-conversation-engine.ts"
+      - "packages/core-logic/src/scan-conversation-selectors.ts"
+      - "packages/core-logic/src/scan-policy-registry.ts"
+      - "packages/core-logic/src/scan-search-planner.ts"
+      - "packages/core-logic/src/scan-slot-extractor.ts"
+      - "packages/core-logic/src/need-capability-matcher.ts"
+      - "tests/domains/flash/**"
+      - "tests/sync/**"
+      - "tests/offline-persistence.test.ts"
+      - "supabase/migrations/**"
+      - "supabase/tests/database/**"
   pull_request:
     branches:
       - main
+      - feat/scan-vision-dedicated-page
     paths:
       - "packages/core-contracts/src/scan.ts"
       - "packages/core-contracts/src/scan-interpretation.ts"
@@ -73,15 +90,30 @@ jobs:
           bunx eslint \
             packages/core-contracts/src/scan.ts \
             packages/core-contracts/src/scan-interpretation.ts \
+            packages/core-contracts/src/scan-conversation.ts \
+            packages/core-contracts/src/scan-search-plan.ts \
+            packages/core-contracts/src/sync-validation.ts \
+            packages/core-contracts/src/need-capability.ts \
             packages/core-logic/src/scan.ts \
             packages/core-logic/src/scan-interpreter.ts \
-            tests/scan/
+            packages/core-logic/src/scan-conversation-engine.ts \
+            packages/core-logic/src/scan-conversation-selectors.ts \
+            packages/core-logic/src/scan-policy-registry.ts \
+            packages/core-logic/src/scan-search-planner.ts \
+            packages/core-logic/src/scan-slot-extractor.ts \
+            packages/core-logic/src/need-capability-matcher.ts \
+            tests/scan/ \
+            tests/domains/flash/public-flash-discovery.server.test.ts \
+            tests/sync/protocol.test.ts \
+            tests/sync/capabilities-transport.test.ts \
+            tests/offline-persistence.test.ts
 
       - name: Run targeted Scan tests
         if: always() && steps.install-dependencies.outcome == 'success'
         run: |
           bun run test:run -- \
-            tests/scan/scan-interpreter.test.ts \
-            tests/scan/scan-selection.test.ts \
-            tests/scan/scan-contracts.test.ts \
-            tests/scan/flash-scan-boundary.test.ts
+            tests/scan/ \
+            tests/domains/flash/public-flash-discovery.server.test.ts \
+            tests/sync/protocol.test.ts \
+            tests/sync/capabilities-transport.test.ts \
+            tests/offline-persistence.test.ts
