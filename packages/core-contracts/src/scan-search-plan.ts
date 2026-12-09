@@ -7,7 +7,7 @@ export interface ScanSearchFilter {
   id: string;
   value: string;
   mode: ScanSearchFilterMode;
-  confirmedByUser: boolean;
+  confirmedByUser: true;
 }
 
 export type ScanSearchLocation =
