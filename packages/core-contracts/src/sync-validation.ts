@@ -126,8 +126,7 @@ export function validateCapabilityAttributes(
     const kind = enumValue(raw.kind, ["quantity", "spatial", "availability"] as const, `${itemLabel}.kind`);
     const common = ["key", "priority", "confidence", "source", "kind"];
     const key = string(raw.key, `${itemLabel}.key`, { min: 1, max: 64, pattern: /^[a-z][a-z0-9_]*$/ });
-    if (key !== kind) fail(`${itemLabel}.key must match its attribute kind.`);
-    if (seen.has(key)) fail(`${label} cannot contain duplicate attribute kinds.`);
+    if (seen.has(key)) fail(`${label} cannot contain duplicate attribute keys.`);
     seen.add(key);
     enumValue(raw.priority, ["required", "preferred"] as const, `${itemLabel}.priority`);
     enumValue(raw.confidence, ["explicit", "confirmed"] as const, `${itemLabel}.confidence`);
@@ -163,12 +162,12 @@ export function validateCapabilityAttributes(
         exactKeys(raw, [...common, "coverage", "areaIds"], itemLabel);
         stringArray(raw.areaIds, `${itemLabel}.areaIds`);
         const ids = raw.areaIds as string[];
-        if (ids.length === 0 || ids.some((id) => !/^[a-z0-9][a-z0-9:_-]{0,119}$/i.test(id)) || new Set(ids).size !== ids.length) {
+        if (ids.length === 0 || ids.some((id) => !/^[a-z0-9][a-z0-9:_-]{0,119}$/.test(id)) || new Set(ids).size !== ids.length) {
           fail(`${itemLabel}.areaIds must contain unique normalized area identifiers.`);
         }
       } else {
         exactKeys(raw, [...common, "coverage", "originAreaId", "destinationAreaId"], itemLabel);
-        const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/i });
+        const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/ });
         const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/i });
         if (origin === destination) fail(`${itemLabel} route origin and destination must differ.`);
       }
@@ -176,8 +175,8 @@ export function validateCapabilityAttributes(
     }
 
     exactKeys(raw, [...common, "from", "until"], itemLabel);
-    const from = integer(raw.from, `${itemLabel}.from`, 1);
-    const until = integer(raw.until, `${itemLabel}.until`, 1);
+    const from = integer(raw.from, `${itemLabel}.from`);
+    const until = integer(raw.until, `${itemLabel}.until`);
     if (until <= from) fail(`${itemLabel}.until must be after from.`);
     return raw as unknown as CapabilityAttribute;
   });
