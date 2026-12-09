@@ -34,13 +34,12 @@ const needsCards = [
 
 
 const interpretationCards = [
-  { Icon: Brain, id: "intent", title: "scan.detail.interpretation.card.intent.title", body: "scan.detail.interpretation.card.intent.body" },
+  { Icon: MessageSquareText, id: "source", title: "scan.detail.interpretation.card.source.title", body: "scan.detail.interpretation.card.source.body" },
+  { Icon: Brain, id: "extraction", title: "scan.detail.interpretation.card.extraction.title", body: "scan.detail.interpretation.card.extraction.body" },
   { Icon: Target, id: "explicit", title: "scan.detail.interpretation.card.explicit.title", body: "scan.detail.interpretation.card.explicit.body" },
-  { Icon: Eye, id: "implicit", title: "scan.detail.interpretation.card.implicit.title", body: "scan.detail.interpretation.card.implicit.body" },
-  { Icon: MessageCircle, id: "ambiguous", title: "scan.detail.interpretation.card.ambiguous.title", body: "scan.detail.interpretation.card.ambiguous.body" },
-  { Icon: MessageSquareText, id: "clarify", title: "scan.detail.interpretation.card.clarify.title", body: "scan.detail.interpretation.card.clarify.body" },
-  { Icon: ListChecks, id: "structure", title: "scan.detail.interpretation.card.structure.title", body: "scan.detail.interpretation.card.structure.body" },
-  { Icon: ShieldCheck, id: "limits", title: "scan.detail.interpretation.card.limits.title", body: "scan.detail.interpretation.card.limits.body" },
+  { Icon: Layers3, id: "context", title: "scan.detail.interpretation.card.context.title", body: "scan.detail.interpretation.card.context.body" },
+  { Icon: Eye, id: "uncertainty", title: "scan.detail.interpretation.card.uncertainty.title", body: "scan.detail.interpretation.card.uncertainty.body" },
+  { Icon: ListChecks, id: "correction", title: "scan.detail.interpretation.card.correction.title", body: "scan.detail.interpretation.card.correction.body" },
 ] as const;
 
 const sections = [
@@ -192,6 +191,10 @@ export function ScanVisionPage() {
                     </article>
                   ))}
                 </div>
+                <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.interpretation.guardrail.label")}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.interpretation.guardrail.body")}</p>
+                </aside>
                 <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.interpretation.current.label")}</p>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.interpretation.current.body")}</p>
