@@ -9,16 +9,16 @@ SELECT ok(
 );
 SELECT ok(
   position('raw_distance_m <= LEAST' IN pg_get_functiondef(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) > 0,
   'Scan filters on raw metric distance before presentation rounding'
 );
 SELECT ok(
   position('latitude' IN pg_get_function_result(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) = 0
   AND position('longitude' IN pg_get_function_result(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) = 0,
   'Scan never returns precise coordinates'
 );
