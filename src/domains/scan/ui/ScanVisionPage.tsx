@@ -1,30 +1,107 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
+
 const sections = [
- [Compass,"scan.detail.what.title","scan.detail.what.body"],
- [BookOpen,"scan.detail.flow.title","scan.detail.flow.body"],
- [Eye,"scan.detail.read.title","scan.detail.read.body"],
- [MapPin,"scan.detail.area.title","scan.detail.area.body"],
- [ShieldCheck,"scan.detail.privacy.title","scan.detail.privacy.body"],
- [Sparkles,"scan.detail.limits.title","scan.detail.limits.body"],
+  { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body" },
+  { Icon: BookOpen, id: "flow", title: "scan.detail.flow.title", body: "scan.detail.flow.body" },
+  { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body" },
+  { Icon: MapPin, id: "area", title: "scan.detail.area.title", body: "scan.detail.area.body" },
+  { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body" },
+  { Icon: Sparkles, id: "limits", title: "scan.detail.limits.title", body: "scan.detail.limits.body" },
 ] as const;
+
 export function ScanVisionPage() {
- const { t } = useI18n();
- return <main className="page-shell space-y-8 pb-12 sm:space-y-12">
-  <header className="relative isolate overflow-hidden rounded-[2rem] border border-primary/15 bg-gradient-to-br from-primary/15 via-card to-card px-5 py-8 sm:px-10 sm:py-12">
-   <div aria-hidden className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/10 blur-3xl"/>
-   <div className="relative max-w-3xl">
-    <Link to="/scan" className="mb-7 inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft className="size-4"/>{t("scan.vision.back")}</Link>
-    <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary"><Compass className="size-4"/>{t("scan.detail.eyebrow")}</div>
-    <h1 className="text-fluid-display-lg font-semibold tracking-tight">{t("scan.detail.title")}</h1>
-    <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t("scan.detail.subtitle")}</p>
-    <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-4 py-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 text-primary"/>{t("scan.vision.page.scope")}</p>
-   </div>
-  </header>
-  <section className="grid gap-4 sm:grid-cols-2">
-   {sections.map(([Icon,title,body],i)=><article key={title} className="rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7"><div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5"/></span><span className="text-xs font-bold tabular-nums text-muted-foreground">{String(i+1).padStart(2,"0")}</span></div><h2 className="text-lg font-semibold tracking-tight">{t(title)}</h2><p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(body)}</p></article>)}
-  </section>
-  <footer className="rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7"><div><h2 className="font-semibold">{t("scan.vision.page.footerTitle")}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("scan.vision.page.footerDesc")}</p></div><Link to="/scan" className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground sm:mt-0">{t("scan.vision.backToScan")}</Link></footer>
- </main>;
+  const { t } = useI18n();
+
+  return (
+    <main className="page-shell space-y-7 pb-12 sm:space-y-10">
+      <header className="relative isolate overflow-hidden rounded-[2rem] border border-primary/15 bg-gradient-to-br from-primary/15 via-card to-card px-5 py-8 sm:px-10 sm:py-12">
+        <div aria-hidden className="absolute -right-16 -top-20 size-64 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative max-w-3xl">
+          <Link
+            to="/scan"
+            className="mb-7 inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ArrowLeft className="size-4" />
+            {t("scan.vision.back")}
+          </Link>
+          <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+            <Compass className="size-4" />
+            {t("scan.detail.eyebrow")}
+          </div>
+          <h1 className="text-fluid-display-lg font-semibold tracking-tight">{t("scan.detail.title")}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {t("scan.detail.subtitle")}
+          </p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-4 py-2 text-xs text-muted-foreground">
+            <ShieldCheck className="size-4 text-primary" />
+            {t("scan.vision.page.scope")}
+          </p>
+        </div>
+      </header>
+
+      <nav
+        aria-label={t("scan.detail.title")}
+        className="rounded-2xl border border-border/70 bg-card/80 p-3 shadow-sm sm:p-4"
+      >
+        <p className="mb-3 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          {t("scan.detail.eyebrow")}
+        </p>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {sections.map(({ id, title }, index) => (
+            <a
+              key={id}
+              href={`#scan-detail-${id}`}
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-border/70 bg-background px-3 text-sm font-medium text-muted-foreground transition hover:border-primary/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="text-xs tabular-nums text-primary">{String(index + 1).padStart(2, "0")}</span>
+              {t(title)}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section className="grid gap-4 sm:grid-cols-2">
+        {sections.map(({ Icon, id, title, body }, index) => (
+          <article
+            id={`scan-detail-${id}`}
+            key={id}
+            className="scroll-mt-6 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7"
+          >
+            <div className="mb-4 flex items-center gap-3">
+              <span className="grid size-10 place-items-center rounded-2xl bg-primary/10 text-primary">
+                <Icon className="size-5" />
+              </span>
+              <span className="text-xs font-bold tabular-nums text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+            <h2 className="text-lg font-semibold tracking-tight">{t(title)}</h2>
+            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
+            <a
+              href="#scan-detail-navigation"
+              className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t("scan.detail.eyebrow")}
+              <span className="sr-only"> — {t("scan.detail.title")}</span>
+            </a>
+          </article>
+        ))}
+      </section>
+
+      <footer className="rounded-3xl border border-primary/20 bg-primary/5 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+        <div>
+          <h2 className="font-semibold">{t("scan.vision.page.footerTitle")}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("scan.vision.page.footerDesc")}</p>
+        </div>
+        <Link
+          to="/scan"
+          className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground sm:mt-0"
+        >
+          {t("scan.vision.backToScan")}
+        </Link>
+      </footer>
+    </main>
+  );
 }
