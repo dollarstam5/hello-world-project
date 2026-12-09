@@ -260,13 +260,13 @@ export function ScanPanel() {
       {status === "location-error" && locationError && (
         <div className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4" role="alert">
           <p className="text-sm text-destructive">{formatCommunicationMessage(t, `scan.location.${locationError}`)}</p>
-          <button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.recovery.retry")}</button>
+          <div className="flex flex-wrap gap-2"><button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/95 disabled:opacity-50">{t("scan.recovery.retry")}</button><button type="button" onClick={backToCriteria} disabled={isWorking} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.flow.editCriteria")}</button></div>
         </div>
       )}
       {status === "scan-error" && (
         <div className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4" role="alert">
           <p className="text-sm text-destructive">{formatCommunicationMessage(t, "scan.error")}</p>
-          <button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.recovery.retry")}</button>
+          <div className="flex flex-wrap gap-2"><button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/95 disabled:opacity-50">{t("scan.recovery.retry")}</button><button type="button" onClick={backToCriteria} disabled={isWorking} className="inline-flex min-h-11 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.flow.editCriteria")}</button></div>
         </div>
       )}
       {status === "empty" ? (
