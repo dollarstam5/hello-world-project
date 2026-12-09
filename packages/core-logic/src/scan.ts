@@ -112,11 +112,13 @@ export function buildScanSourceEvidence(
   result: ScanResult,
   interpretation: ScanInterpretation,
 ): ScanCandidateEvidence {
-  const confirmedRequiredCriteria: string[] = [];
+  const confirmedRequiredCriteria = [...(result.evidence?.confirmedRequiredCriteria ?? [])];
+  const confirmedSet = new Set(confirmedRequiredCriteria);
   const refutedRequiredCriteria: string[] = [];
   const unknownRequiredCriteria: string[] = [];
 
   for (const criterion of interpretation.requiredCriteria) {
+    if (confirmedSet.has(criterion)) continue;
     if (/^(?:ouvert|disponible) maintenant$/.test(criterion)) {
       (result.timeSlot === "now" ? confirmedRequiredCriteria : refutedRequiredCriteria).push(
         criterion,
@@ -130,7 +132,7 @@ export function buildScanSourceEvidence(
     // A title/category match is not sufficient proof of the underlying human need.
     needMatch: "unknown",
     confirmedRequiredCriteria,
-    refutedRequiredCriteria,
+    refutedRequiredCriteria: result.evidence?.refutedRequiredCriteria ?? refutedRequiredCriteria,
     unknownRequiredCriteria,
     // Preferences are not certified by the current public Flash projection.
     matchedPreferences: result.evidence?.matchedPreferences ?? [],
