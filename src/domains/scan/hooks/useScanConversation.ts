@@ -18,10 +18,11 @@ export function useScanConversation() {
   }, [hookId]);
 
   const answer = useCallback((slotId: string, value: string) => {
-    setConversation((current) =>
-      current ? answerScanConversation(current, { slotId, value }) : current,
-    );
-  }, []);
+    if (!conversation) return null;
+    const next = answerScanConversation(conversation, { slotId, value });
+    if (next !== conversation) setConversation(next);
+    return next;
+  }, [conversation]);
 
   const confirm = useCallback(() => {
     setConversation((current) =>
