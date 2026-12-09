@@ -1,5 +1,6 @@
 import type { FlashCategory, FlashKind, FlashTimeSlot } from "./flash";
 import type { PublicProfilePreview } from "./profile-preview";
+import type { ScanSearchFilter } from "./scan-search-plan";
 
 /** What someone is looking for around them, right now. */
 export interface ScanQuery {
@@ -9,6 +10,8 @@ export interface ScanQuery {
   longitude: number;
   radiusKm: number;
   limit: number;
+  /** User-confirmed criteria; strict filters exclude, preferences only rank. */
+  filters?: ScanSearchFilter[];
 }
 
 /** One public match returned by a scan, already stripped of private data. */
