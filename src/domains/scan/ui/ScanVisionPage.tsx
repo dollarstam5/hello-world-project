@@ -52,6 +52,15 @@ const areaCards = [
   { Icon: Scale, id: "relevance", title: "scan.detail.area.card.relevance.title", body: "scan.detail.area.card.relevance.body" },
 ] as const;
 
+const sourceCards = [
+  { Icon: Database, id: "origin", title: "scan.detail.sources.card.origin.title", body: "scan.detail.sources.card.origin.body" },
+  { Icon: SearchCheck, id: "scope", title: "scan.detail.sources.card.scope.title", body: "scan.detail.sources.card.scope.body" },
+  { Icon: Layers3, id: "fields", title: "scan.detail.sources.card.fields.title", body: "scan.detail.sources.card.fields.body" },
+  { Icon: ShieldCheck, id: "location", title: "scan.detail.sources.card.location.title", body: "scan.detail.sources.card.location.body" },
+  { Icon: ListChecks, id: "filters", title: "scan.detail.sources.card.filters.title", body: "scan.detail.sources.card.filters.body" },
+  { Icon: Eye, id: "excluded", title: "scan.detail.sources.card.excluded.title", body: "scan.detail.sources.card.excluded.body" },
+] as const;
+
 const sections = [
   { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body", takeaway: "scan.detail.what.takeaway" },
   { Icon: Target, id: "needs", title: "scan.detail.needs.title", body: "scan.detail.needs.body", takeaway: "scan.detail.needs.takeaway" },
@@ -239,6 +248,37 @@ export function ScanVisionPage() {
                 <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.area.vision.label")}</p>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.area.vision.body")}</p>
+                </aside>
+              </div>
+            ) : id === "sources" ? (
+              <div className="mt-5 min-w-0 space-y-4 sm:space-y-5">
+                <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-muted/50 p-5 sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.sources.principle.label")}</p>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{t("scan.detail.sources.principle.title")}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(body)}</p>
+                </div>
+                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+                  {sourceCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                    <article key={cardId} className="group relative min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                      <div className="flex items-start gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><CardIcon className="size-5" /></span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.sources.card.label")} · {String(cardIndex + 1).padStart(2, "0")}</p>
+                          <h3 className="mt-1 text-base font-semibold leading-snug [overflow-wrap:anywhere]">{t(cardTitle)}</h3>
+                        </div>
+                      </div>
+                      <p className="mt-3 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(cardBody)}</p>
+                      <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
+                    </article>
+                  ))}
+                </div>
+                <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.sources.current.label")}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.sources.current.body")}</p>
+                </aside>
+                <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.sources.vision.label")}</p>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.sources.vision.body")}</p>
                 </aside>
               </div>
             ) : (
