@@ -1,0 +1,91 @@
+name: Phase C targeted validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch ref to validate
+        required: true
+        default: feat/flash-author-quantity-capability
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-c-validation-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Targeted tests, typecheck, build and bundle report
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.2.23"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Targeted quantity capability and offline persistence tests
+        run: bun run test:run -- tests/flash/flash-quantity-capability.test.ts tests/offline-persistence.test.ts
+
+      - name: TypeScript typecheck
+        run: bun run typecheck
+
+      - name: Production build
+        run: bun run build
+
+      - name: Enforce project performance budgets
+        run: bun run check:performance-budget
+
+      - name: Create gzip and chunk graph report
+        if: always()
+        run: |
+          mkdir -p phase-c-report
+          node --input-type=module <<'NODE'
+          import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+          import { join, relative } from 'node:path';
+          import { gzipSync } from 'node:zlib';
+
+          const roots = ['dist/client', 'dist', '.output/public'];
+          const root = roots.find(p => existsSync(p) && statSync(p).isDirectory());
+          if (!root) {
+            writeFileSync('phase-c-report/bundle-report.json', JSON.stringify({ error: 'No build output found', searched: roots }, null, 2));
+            process.exit(0);
+          }
+          const files = [];
+          const walk = dir => readdirSync(dir, { withFileTypes: true }).forEach(entry => {
+            const path = join(dir, entry.name);
+            if (entry.isDirectory()) walk(path);
+            else if (/\.(?:m?js|css)$/.test(path)) {
+              const bytes = readFileSync(path);
+              files.push({ file: relative(root, path), type: path.endsWith('.css') ? 'css' : 'javascript', rawBytes: bytes.length, gzipBytes: gzipSync(bytes, { level: 9 }).length });
+            }
+          });
+          walk(root);
+          files.sort((a,b) => b.gzipBytes - a.gzipBytes);
+          const manifests = [join(root, '.vite/manifest.json'), join(root, 'manifest.json')].filter(existsSync);
+          const graphs = manifests.map(path => ({ manifest: relative(root, path), entries: Object.entries(JSON.parse(readFileSync(path, 'utf8'))).filter(([,v]) => v.isEntry).map(([key,v]) => ({ key, file: v.file, imports: v.imports ?? [], dynamicImports: v.dynamicImports ?? [], css: v.css ?? [] })) }));
+          writeFileSync('phase-c-report/bundle-report.json', JSON.stringify({ outputRoot: root, gzipLevel: 9, files, manifests: graphs }, null, 2));
+          console.log('Largest gzip assets:');
+          for (const file of files.slice(0, 25)) console.log(file.gzipBytes + ' B gzip\t' + file.file);
+          NODE
+
+      - name: Upload validation and bundle artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: phase-c-validation-${{ github.run_id }}
+          path: phase-c-report/
+          if-no-files-found: warn
+          retention-days: 14
