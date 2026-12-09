@@ -267,7 +267,6 @@ export function ScanPanel() {
             </span>
             <div className="min-w-0 stack-1">
               <p className="text-sm font-semibold">{locating ? t("scan.locating") : t("scan.busy")}</p>
-              <p className="text-xs leading-relaxed text-muted-foreground">{locating ? t("scan.busy") : t("scan.locating")}</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2" aria-hidden="true">
@@ -279,7 +278,7 @@ export function ScanPanel() {
             </div>
             <div className="stack-1">
               <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (busy ? "w-2/3 animate-pulse" : "w-0")} />
+                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (busy ? "w-1/3 animate-pulse" : "w-0")} />
               </div>
               <span className={"text-[11px] " + (busy ? "font-semibold text-primary" : "text-muted-foreground")}>{t("scan.busy")}</span>
             </div>
