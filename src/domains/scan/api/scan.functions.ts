@@ -12,7 +12,7 @@ const scanQuerySchema = z
     radiusKm: z.number().finite().min(1).max(50),
     limit: z.number().int().min(1).max(50),
     filters: z.array(z.object({
-      id: z.string().regex(/^(?:location|time|distance|quantity|task|object|work_type|help_task|repair_target|required-[1-9]\\d*)$/),
+      id: z.string().regex(/^(?:location|time|distance|quantity|task|object|work_type|help_task|repair_target|required-[1-9]\d*)$/),
       value: z.string().trim().min(1).max(120),
       mode: z.enum(["strict", "preference"]),
       confirmedByUser: z.literal(true),
