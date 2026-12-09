@@ -2,10 +2,10 @@ BEGIN;
 
 -- The confirmed user distance is a separate upper bound from the UI radius
 -- and the author's publication scope. All three are enforced in raw meters.
--- Replace the existing six-argument RPC with a backward-compatible signature:
--- the two new arrays default to empty, so old named-argument callers still work.
+-- Replace the previous eight-argument RPC with a backward-compatible signature:
+-- the new maximum-distance argument defaults to NULL for existing named callers.
 DROP FUNCTION IF EXISTS public.scan_public_flashes(
-  TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER
+  TEXT, TEXT, DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION, INTEGER, TEXT[], TEXT[]
 );
 
 CREATE FUNCTION public.scan_public_flashes(
