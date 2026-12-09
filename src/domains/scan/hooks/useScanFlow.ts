@@ -3,6 +3,8 @@ import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
+import { useMemo } from "react";
+import { interpretScanRequest } from "@eco/core-logic";
 
 const SCAN_LIMIT = 20;
 export type ScanPreparationStage = "need" | "confirmation" | "criteria" | "final";
@@ -65,6 +67,8 @@ export function useScanFlow() {
   }, [clearResults]);
   const backToCriteria = useCallback(() => setStage("criteria"), []);
 
+  const interpretation = useMemo(() => interpretScanRequest(needText), [needText]);
+
   const status = getScanStatus({
     started,
     locating,
@@ -103,6 +107,7 @@ export function useScanFlow() {
     setRadiusKm: updateRadiusKm,
     availableRadii,
     needText,
+    interpretation,
     setNeedText: updateNeedText,
     stage,
     refineReturn,
