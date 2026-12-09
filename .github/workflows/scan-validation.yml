@@ -128,7 +128,7 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts \\
+            tests/offline-persistence.test.ts \
             tests/need-capability-matcher.test.ts
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
@@ -152,7 +152,7 @@ jobs:
               tests/domains/flash/public-flash-discovery.server.test.ts \
               tests/sync/protocol.test.ts \
               tests/sync/capabilities-transport.test.ts \
-              tests/offline-persistence.test.ts \\
+              tests/offline-persistence.test.ts \
             tests/need-capability-matcher.test.ts
             git commit -m "style: format Scan and Flash validation files"
             git push origin "HEAD:${GITHUB_REF_NAME}"
@@ -179,7 +179,7 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts \\
+            tests/offline-persistence.test.ts \
             tests/need-capability-matcher.test.ts
 
       - name: TypeScript validation
@@ -194,7 +194,7 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts \\
+            tests/offline-persistence.test.ts \
             tests/need-capability-matcher.test.ts
 
   scan-db-contract:
