@@ -22,7 +22,11 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
   }
 
   const preferenceFilters = Object.values(conversation.slots)
-    .filter((slot) => slot.status === "confirmed" && slot.value)
+    .filter((slot) =>
+      slot.status === "confirmed" &&
+      slot.value &&
+      ["time", "task", "object", "work_type", "help_task", "repair_target"].includes(slot.id),
+    )
     .map((slot) => ({
       id: slot.id,
       value: slot.value as string,
