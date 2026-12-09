@@ -800,6 +800,7 @@ export type Database = {
           id: string
           kind: string
           matched_preference_filters: string[]
+          matched_strict_filters: string[]
           time_slot: string
           title: string
         }[]
