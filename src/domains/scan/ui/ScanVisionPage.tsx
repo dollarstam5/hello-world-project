@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Clock, ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
+import { Baby, Accessibility, CookingPot, Sparkles, House, BriefcaseBusiness, HardHat, ShoppingBasket, Wrench, Scissors, Utensils, Trees, Truck, GraduationCap, Store, CalendarDays, ChefHat, Car, HandHelping, Clock, ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowCards = [
@@ -135,6 +135,20 @@ const roadmapFutureCards = [
   { Icon: HeartHandshake, id: "actions", title: "scan.detail.roadmap.future.card.actions.title", body: "scan.detail.roadmap.future.card.actions.body" },
   { Icon: Users, id: "personalization", title: "scan.detail.roadmap.future.card.personalization.title", body: "scan.detail.roadmap.future.card.personalization.body" },
   { Icon: Network, id: "orchestration", title: "scan.detail.roadmap.future.card.orchestration.title", body: "scan.detail.roadmap.future.card.orchestration.body" },
+] as const;
+
+
+const examplesCards = [
+  { Icon: Baby, id: "childcare" }, { Icon: Accessibility, id: "eldercare" },
+  { Icon: HeartHandshake, id: "surrogacy" }, { Icon: CookingPot, id: "cooking" },
+  { Icon: Sparkles, id: "cleanup" }, { Icon: House, id: "household" },
+  { Icon: BriefcaseBusiness, id: "office" }, { Icon: HardHat, id: "construction" },
+  { Icon: ShoppingBasket, id: "errands" }, { Icon: Wrench, id: "repair" },
+  { Icon: Scissors, id: "sewing" }, { Icon: Utensils, id: "serving" },
+  { Icon: Trees, id: "garden" }, { Icon: Truck, id: "moving" },
+  { Icon: GraduationCap, id: "tutoring" }, { Icon: Store, id: "shop" },
+  { Icon: CalendarDays, id: "event" }, { Icon: ChefHat, id: "family-meals" },
+  { Icon: Car, id: "accompaniment" }, { Icon: HandHelping, id: "neighbour-help" },
 ] as const;
 
 const sections = [
@@ -539,6 +553,39 @@ export function ScanVisionPage() {
                 <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.roadmap.guardrail.label")}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.roadmap.guardrail.body")}</p>
+                </aside>
+              </div>
+            ) : id === "examples" ? (
+              <div className="mt-5 min-w-0 space-y-5 sm:space-y-6">
+                <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-muted/50 p-5 sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.examples.principle.label")}</p>
+                  <h3 className="mt-2 max-w-3xl text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{t("scan.detail.examples.principle.title")}</h3>
+                  <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(body)}</p>
+                </div>
+                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {examplesCards.map(({ Icon: CardIcon, id: cardId }, cardIndex) => (
+                    <article key={cardId} className="group min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-card transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                      <div className="relative grid min-h-36 place-items-center overflow-hidden bg-gradient-to-br from-primary/10 via-muted/40 to-background p-5">
+                        <div aria-hidden className="absolute -right-7 -top-8 size-28 rounded-full bg-primary/10 blur-2xl" />
+                        <div className="relative grid size-20 place-items-center rounded-[1.6rem] border border-primary/15 bg-background/85 text-primary shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none">
+                          <CardIcon className="size-10 stroke-[1.5]" aria-hidden="true" />
+                        </div>
+                        <span className="absolute bottom-3 right-3 rounded-full border border-border/60 bg-background/85 px-2.5 py-1 text-[10px] font-bold tabular-nums text-muted-foreground">{String(cardIndex + 1).padStart(2, "0")} / 20</span>
+                      </div>
+                      <div className="p-4 sm:p-5">
+                        <h3 className="text-base font-semibold leading-snug [overflow-wrap:anywhere]">{t(`scan.detail.examples.card.${cardId}.title`)}</h3>
+                        <p className="mt-3 text-sm leading-relaxed text-foreground/85 [overflow-wrap:anywhere]">{t(`scan.detail.examples.card.${cardId}.quote`)}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+                <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.examples.current.label")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.examples.current.body")}</p>
+                </aside>
+                <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.examples.future.label")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.examples.future.body")}</p>
                 </aside>
               </div>
             ) : id === "privacy" ? (
