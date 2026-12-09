@@ -20,4 +20,5 @@ export * from "./scan";
 export * from "./scan-interpretation";
 export * from "./scan-conversation";
 export * from "./scan-search-plan";
+export * from "./need-capability";
 export * from "./radar";
