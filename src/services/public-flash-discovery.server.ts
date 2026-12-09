@@ -14,6 +14,7 @@ interface ScanRow {
   distance_km: number;
   created_at: number;
   expires_at: number;
+  matched_strict_filters?: string[] | null;
   matched_preference_filters?: string[] | null;
   author_preview?: {
     public_profile_id: string;
@@ -54,7 +55,7 @@ export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResul
     expiresAt: row.expires_at,
     evidence: {
       needMatch: "unknown",
-      confirmedRequiredCriteria: [],
+      confirmedRequiredCriteria: row.matched_strict_filters ?? [],
       refutedRequiredCriteria: [],
       unknownRequiredCriteria: [],
       matchedPreferences: row.matched_preference_filters ?? [],
