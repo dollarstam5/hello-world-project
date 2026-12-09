@@ -3,7 +3,7 @@ import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
-import { buildScanSearchPlan, interpretScanRequest } from "@eco/core-logic";
+import { buildScanSearchPlan, interpretScanRequest, selectConfirmedScanConversationSlots } from "@eco/core-logic";
 import { useScanConversation } from "./useScanConversation";
 
 const SCAN_LIMIT = 20;
@@ -94,6 +94,10 @@ export function useScanFlow() {
   const backToCriteria = useCallback(() => setStage("criteria"), []);
 
   const interpretation = useMemo(() => interpretScanRequest(needText), [needText]);
+  const confirmedSlots = useMemo(
+    () => selectConfirmedScanConversationSlots(conversation),
+    [conversation],
+  );
 
   const status = getScanStatus({
     started,
@@ -148,6 +152,7 @@ export function useScanFlow() {
     needText,
     interpretation,
     conversation,
+    confirmedSlots,
     clarificationText,
     setClarificationText: updateClarificationText,
     submitClarification,
