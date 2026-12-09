@@ -9,6 +9,8 @@ export interface ScanQuery {
   latitude: number;
   longitude: number;
   radiusKm: number;
+  /** Optional user-confirmed maximum distance, independent of the UI search radius. */
+  maxDistanceKm?: number | null;
   limit: number;
   /** User-confirmed criteria; strict filters exclude, preferences only rank. */
   filters?: ScanSearchFilter[];
