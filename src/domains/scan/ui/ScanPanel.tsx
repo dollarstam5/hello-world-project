@@ -34,6 +34,7 @@ export function ScanPanel() {
     setRadiusKm,
     availableRadii,
     needText,
+    interpretation,
     setNeedText,
     stage,
     refineReturn,
@@ -162,7 +163,7 @@ export function ScanPanel() {
 
           {stage === "confirmation" ? (
             <div className="stack-3">
-              <ScanNeedInterpretation text={needText} />
+              <ScanNeedInterpretation parsed={interpretation} />
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <button
                   type="button"
