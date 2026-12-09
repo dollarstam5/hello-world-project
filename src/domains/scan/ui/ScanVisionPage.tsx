@@ -42,6 +42,7 @@ export function ScanVisionPage() {
       </header>
 
       <nav
+        id="scan-detail-navigation"
         aria-label={t("scan.detail.title")}
         className="rounded-2xl border border-border/70 bg-card/80 p-3 shadow-sm sm:p-4"
       >
