@@ -12,20 +12,20 @@ const flowSteps = [
 ] as const;
 
 const sections = [
-  { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body", takeaway: "scan.detail.what.takeaway", eyebrow: "scan.detail.what.eyebrow" },
-  { Icon: Target, id: "needs", title: "scan.detail.needs.title", body: "scan.detail.needs.body", takeaway: "scan.detail.needs.takeaway", eyebrow: "scan.detail.needs.eyebrow" },
-  { Icon: BookOpen, id: "flow", title: "scan.detail.flow.title", body: "scan.detail.flow.body", takeaway: "scan.detail.flow.takeaway", eyebrow: "scan.detail.flow.eyebrow" },
-  { Icon: Brain, id: "interpretation", title: "scan.detail.interpretation.title", body: "scan.detail.interpretation.body", takeaway: "scan.detail.interpretation.takeaway", eyebrow: "scan.detail.interpretation.eyebrow" },
-  { Icon: MapPin, id: "area", title: "scan.detail.area.title", body: "scan.detail.area.body", takeaway: "scan.detail.area.takeaway", eyebrow: "scan.detail.area.eyebrow" },
-  { Icon: Database, id: "sources", title: "scan.detail.sources.title", body: "scan.detail.sources.body", takeaway: "scan.detail.sources.takeaway", eyebrow: "scan.detail.sources.eyebrow" },
-  { Icon: ListChecks, id: "qualification", title: "scan.detail.qualification.title", body: "scan.detail.qualification.body", takeaway: "scan.detail.qualification.takeaway", eyebrow: "scan.detail.qualification.eyebrow" },
-  { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body", takeaway: "scan.detail.read.takeaway", eyebrow: "scan.detail.read.eyebrow" },
-  { Icon: Lightbulb, id: "alternatives", title: "scan.detail.alternatives.title", body: "scan.detail.alternatives.body", takeaway: "scan.detail.alternatives.takeaway", eyebrow: "scan.detail.alternatives.eyebrow" },
-  { Icon: Sparkles, id: "limits", title: "scan.detail.limits.title", body: "scan.detail.limits.body", takeaway: "scan.detail.limits.takeaway", eyebrow: "scan.detail.limits.eyebrow" },
-  { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway", eyebrow: "scan.detail.privacy.eyebrow" },
-  { Icon: Rocket, id: "roadmap", title: "scan.detail.roadmap.title", body: "scan.detail.roadmap.body", takeaway: "scan.detail.roadmap.takeaway", eyebrow: "scan.detail.roadmap.eyebrow" },
-  { Icon: MessageSquareText, id: "examples", title: "scan.detail.examples.title", body: "scan.detail.examples.body", takeaway: "scan.detail.examples.takeaway", eyebrow: "scan.detail.examples.eyebrow" },
-  { Icon: Network, id: "engines", title: "scan.detail.engines.title", body: "scan.detail.engines.body", takeaway: "scan.detail.engines.takeaway", eyebrow: "scan.detail.engines.eyebrow" },
+  { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body", takeaway: "scan.detail.what.takeaway" },
+  { Icon: Target, id: "needs", title: "scan.detail.needs.title", body: "scan.detail.needs.body", takeaway: "scan.detail.needs.takeaway" },
+  { Icon: BookOpen, id: "flow", title: "scan.detail.flow.title", body: "scan.detail.flow.body", takeaway: "scan.detail.flow.takeaway" },
+  { Icon: Brain, id: "interpretation", title: "scan.detail.interpretation.title", body: "scan.detail.interpretation.body", takeaway: "scan.detail.interpretation.takeaway" },
+  { Icon: MapPin, id: "area", title: "scan.detail.area.title", body: "scan.detail.area.body", takeaway: "scan.detail.area.takeaway" },
+  { Icon: Database, id: "sources", title: "scan.detail.sources.title", body: "scan.detail.sources.body", takeaway: "scan.detail.sources.takeaway" },
+  { Icon: ListChecks, id: "qualification", title: "scan.detail.qualification.title", body: "scan.detail.qualification.body", takeaway: "scan.detail.qualification.takeaway" },
+  { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body", takeaway: "scan.detail.read.takeaway" },
+  { Icon: Lightbulb, id: "alternatives", title: "scan.detail.alternatives.title", body: "scan.detail.alternatives.body", takeaway: "scan.detail.alternatives.takeaway" },
+  { Icon: Sparkles, id: "limits", title: "scan.detail.limits.title", body: "scan.detail.limits.body", takeaway: "scan.detail.limits.takeaway" },
+  { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway" },
+  { Icon: Rocket, id: "roadmap", title: "scan.detail.roadmap.title", body: "scan.detail.roadmap.body", takeaway: "scan.detail.roadmap.takeaway" },
+  { Icon: MessageSquareText, id: "examples", title: "scan.detail.examples.title", body: "scan.detail.examples.body", takeaway: "scan.detail.examples.takeaway" },
+  { Icon: Network, id: "engines", title: "scan.detail.engines.title", body: "scan.detail.engines.body", takeaway: "scan.detail.engines.takeaway" },
 ] as const;
 
 export function ScanVisionPage() {
@@ -70,7 +70,7 @@ export function ScanVisionPage() {
       </nav>
 
       <section className="grid gap-4 sm:grid-cols-2">
-        {sections.map(({ Icon, id, title, body, takeaway, eyebrow }, index) => (
+        {sections.map(({ Icon, id, title, body, takeaway }, index) => (
           <article id={`scan-detail-${id}`} key={id} className="scroll-mt-6 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7">
             <div className="mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
