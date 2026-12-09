@@ -1,6 +1,5 @@
-# Corrections ciblées Vitalis
+# Installation des données En direct
 
-- [ ] Rétablir `/index` → `/` sans modifier les parcours métier.
-- [ ] Aligner reproductibilité et smoke CI sur `dist/client` et `dist/server`.
-- [ ] Compléter les métadonnées manquantes des pages inspectées.
-- [ ] Exécuter les tests concernés, lint, frontières et vérifier les pages sur mobile/desktop.
+- [ ] Appliquer dans l’ordre les migrations Réel déjà versionnées, sans modifier le code applicatif.
+- [ ] Vérifier les tables, fonctions, règles d’accès et canaux privés des présences, bips et mises en relation.
+- [ ] Contrôler que l’application publiée peut utiliser ces données, sans simulation de comptes supplémentaire.

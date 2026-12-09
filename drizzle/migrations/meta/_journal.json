@@ -29,6 +29,13 @@
       "when": 1794860526823,
       "tag": "0003_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796775359398,
+      "tag": "0004_reel_presence_and_bips",
+      "breakpoints": true
     }
   ]
 }

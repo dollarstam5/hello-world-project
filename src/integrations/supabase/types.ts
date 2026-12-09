@@ -427,6 +427,129 @@ export type Database = {
         }
         Relationships: []
       }
+      reel_bips: {
+        Row: {
+          client_request_id: string
+          created_at: number
+          expires_at: number
+          id: string
+          recipient_id: string
+          recipient_presence_id: string
+          resolved_at: number | null
+          sender_id: string
+          sender_presence_id: string
+          status: string
+          updated_at: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_request_id: string
+          created_at: number
+          expires_at: number
+          id?: string
+          recipient_id: string
+          recipient_presence_id: string
+          resolved_at?: number | null
+          sender_id: string
+          sender_presence_id: string
+          status?: string
+          updated_at: number
+        }
+        Update: {
+          client_request_id?: string
+          created_at?: number
+          expires_at?: number
+          id?: string
+          recipient_id?: string
+          recipient_presence_id?: string
+          resolved_at?: number | null
+          sender_id?: string
+          sender_presence_id?: string
+          status?: string
+          updated_at?: number
+        }
+        Relationships: []
+      }
+      reel_connections: {
+        Row: {
+          closed_at: string | null
+          closed_by: string | null
+          created_at: string
+          id: string
+          participant_high: string
+          participant_low: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          closed_by?: string | null
+          created_at?: string
+          id?: string
+          participant_high: string
+          participant_low: string
+          status?: string
+        }
+        Update: {
+          closed_at?: string | null
+          closed_by?: string | null
+          created_at?: string
+          id?: string
+          participant_high?: string
+          participant_low?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      reel_presences: {
+        Row: {
+          area_label: string
+          consented_at: number
+          created_at: string
+          description: string
+          ended_at: number | null
+          expires_at: number
+          id: string
+          owner_id: string
+          radius_m: number
+          started_at: number
+          status: string
+          updated_at: string
+          zone_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          area_label: string
+          consented_at: number
+          created_at?: string
+          description: string
+          ended_at?: number | null
+          expires_at: number
+          id?: string
+          owner_id: string
+          radius_m: number
+          started_at: number
+          status?: string
+          updated_at?: string
+          zone_key: string
+        }
+        Update: {
+          area_label?: string
+          consented_at?: number
+          created_at?: string
+          description?: string
+          ended_at?: number | null
+          expires_at?: number
+          id?: string
+          owner_id?: string
+          radius_m?: number
+          started_at?: number
+          status?: string
+          updated_at?: string
+          zone_key?: string
+        }
+        Relationships: []
+      }
       sync_mutation_receipts: {
         Row: {
           accepted_at: string
@@ -550,6 +673,52 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      command_reel_bip: {
+        Args: { p_action: string; p_bip_id: string }
+        Returns: {
+          client_request_id: string
+          created_at: number
+          expires_at: number
+          id: string
+          recipient_id: string
+          recipient_presence_id: string
+          resolved_at: number | null
+          sender_id: string
+          sender_presence_id: string
+          status: string
+          updated_at: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reel_bips"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      end_reel_presence: {
+        Args: { p_presence_id: string }
+        Returns: {
+          area_label: string
+          consented_at: number
+          created_at: string
+          description: string
+          ended_at: number | null
+          expires_at: number
+          id: string
+          owner_id: string
+          radius_m: number
+          started_at: number
+          status: string
+          updated_at: string
+          zone_key: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reel_presences"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -570,6 +739,47 @@ export type Database = {
           title: string
         }[]
       }
+      list_reel_bips: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          client_request_id: string
+          created_at: number
+          expires_at: number
+          id: string
+          recipient_id: string
+          recipient_presence_id: string
+          resolved_at: number | null
+          sender_id: string
+          sender_presence_id: string
+          status: string
+          updated_at: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "reel_bips"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      list_reel_presence: {
+        Args: { p_limit?: number; p_zone_key: string }
+        Returns: {
+          area_label: string
+          avatar_media_id: string
+          description: string
+          display_name: string
+          expires_at: number
+          presence_id: string
+          radius_m: number
+          started_at: number
+          user_id: string
+        }[]
+      }
+      purge_expired_reel_bips: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      reel_can_read_zone: { Args: { p_zone_key: string }; Returns: boolean }
       scan_public_flashes: {
         Args: {
           p_category?: string
@@ -591,6 +801,28 @@ export type Database = {
           title: string
         }[]
       }
+      send_reel_bip: {
+        Args: { p_client_request_id: string; p_recipient_presence_id: string }
+        Returns: {
+          client_request_id: string
+          created_at: number
+          expires_at: number
+          id: string
+          recipient_id: string
+          recipient_presence_id: string
+          resolved_at: number | null
+          sender_id: string
+          sender_presence_id: string
+          status: string
+          updated_at: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reel_bips"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       set_flash_location: {
         Args: {
           p_accuracy_meters: number
@@ -599,6 +831,37 @@ export type Database = {
           p_longitude: number
         }
         Returns: boolean
+      }
+      start_reel_presence: {
+        Args: {
+          p_area_label: string
+          p_consent: boolean
+          p_description: string
+          p_duration_minutes: number
+          p_radius_m: number
+          p_zone_key: string
+        }
+        Returns: {
+          area_label: string
+          consented_at: number
+          created_at: string
+          description: string
+          ended_at: number | null
+          expires_at: number
+          id: string
+          owner_id: string
+          radius_m: number
+          started_at: number
+          status: string
+          updated_at: string
+          zone_key: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "reel_presences"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       transition_flash: {
         Args: { p_flash_id: string; p_status: string }
