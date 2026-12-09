@@ -134,7 +134,7 @@ export function buildScanSourceEvidence(
     confirmedRequiredCriteria,
     refutedRequiredCriteria: result.evidence?.refutedRequiredCriteria ?? refutedRequiredCriteria,
     unknownRequiredCriteria,
-    // Preferences are not certified by the current public Flash projection.
+    // Preference matches are source-backed title/body or structured time-slot matches.
     matchedPreferences: result.evidence?.matchedPreferences ?? [],
   };
 }
