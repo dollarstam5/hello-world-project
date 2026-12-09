@@ -239,15 +239,15 @@ export const visionMessages = {
     "vision.deep.scan.quick.3": "Review the returned Flash posts and their cues; rephrase or adjust the radius if needed.",
     "vision.deep.scan.quickBoundary": "Scan performs a one-time search among accessible active public Flash posts. Results guarantee neither an exact match nor availability.",
     "vision.deep.scan.why":
-      Scan runs a one-time search among accessible active public Flash posts within the chosen area. It returns what that source exposes; it cannot confirm semantic relevance that the public data does not establish.",
+      "Scan runs a one-time search among accessible active public Flash posts within the chosen area. It returns what that source exposes; it cannot confirm semantic relevance that the public data does not establish."",
     "vision.deep.scan.use":
-      Describe your need, review the proposed interpretation, adjust the radius, then run the search. Examine each Flash’s visible information and relevance level: shared terms or geographic proximity do not prove that an offer exactly meets your need. You control when it starts; no continuous monitoring begins.",
+      "Describe your need, review the proposed interpretation, adjust the radius, then run the search. Examine each Flash’s visible information and relevance level: shared terms or geographic proximity do not prove that an offer exactly meets your need. You control when it starts; no continuous monitoring begins."",
     "vision.deep.scan.flow":
-      1. Describe your need. 2. Review and correct the interpretation. 3. Choose the available radius. 4. Confirm and launch Scan with the requested location. 5. Review results, relevance cues, and the limits of visible information. 6. If nothing appears, rephrase or adjust the radius.",
+      "1. Describe your need. 2. Review and correct the interpretation. 3. Choose the available radius. 4. Confirm and launch Scan with the requested location. 5. Review results, relevance cues, and the limits of visible information. 6. If nothing appears, rephrase or adjust the radius."",
     "vision.deep.scan.example":
       "Example: look for an active Flash offering moving help in your area. If no relevant publication is available or the source is not connected, Scan must say so rather than inventing a result.",
     "vision.deep.scan.difference":
-      Scan answers a one-time question using active public Flash posts. The source exposes limited information: the interface must distinguish data-supported results from unverified items and never treat simple textual or geographic proximity as certainty. Scan does not publish, make your presence visible, or keep searching after the search ends.",
+      "Scan answers a one-time question using active public Flash posts. The source exposes limited information: the interface must distinguish data-supported results from unverified items and never treat simple textual or geographic proximity as certainty. Scan does not publish, make your presence visible, or keep searching after the search ends."",
     "vision.deep.reel.why":
       "Live is about people who are genuinely in the same place or nearby at the same time: an event, neighbourhood, room, or public space. Presence is voluntary and temporary.",
     "vision.deep.reel.use":
