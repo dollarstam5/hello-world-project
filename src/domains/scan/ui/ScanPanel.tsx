@@ -49,7 +49,7 @@ export function ScanPanel() {
   } = useScanFlow();
   const voice = useScanVoiceInput(locale, (transcript) => {
     setNeedText((current) =>
-      (current.trim() ? `${current.trim()} ${transcript}` : transcript).slice(0, 160),
+      (current.trim() ? `${current.trim()} ${transcript}` : transcript).slice(0, 120),
     );
   });
   const isWorking = busy || locating;
@@ -109,14 +109,14 @@ export function ScanPanel() {
                 <span className="flex items-center justify-between gap-3 text-sm font-medium">
                   <span>{t("scan.need.label")}</span>
                   <span className="shrink-0 text-xs font-normal tabular-nums text-muted-foreground">
-                    {needText.length}/160
+                    {needText.length}/120
                   </span>
                 </span>
                 <textarea
                   id="scan-need"
                   value={needText}
-                  onChange={(event) => setNeedText(event.target.value.slice(0, 160))}
-                  maxLength={160}
+                  onChange={(event) => setNeedText(event.target.value.slice(0, 120))}
+                  maxLength={120}
                   placeholder={t("scan.need.placeholder")}
                   disabled={isWorking}
                   rows={3}
