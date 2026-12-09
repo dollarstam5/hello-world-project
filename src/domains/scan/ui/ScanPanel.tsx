@@ -16,6 +16,7 @@ import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
 import { ScanPreferences } from "./ScanPreferences";
 import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
+import { ScanDiscoveryGuide } from "./ScanDiscoveryGuide";
 
 export function ScanPanel() {
   const { t, locale } = useI18n();
@@ -272,6 +273,7 @@ export function ScanPanel() {
         </p>
       ) : null}
       {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
+      <ScanDiscoveryGuide onChooseExample={(example) => setNeedText(example)} />
       <ScanHistory entries={history} onClear={clearHistory} />
     </div>
   );
