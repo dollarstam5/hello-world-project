@@ -37,6 +37,7 @@ on:
       - "tests/domains/flash/**"
       - "tests/sync/**"
       - "tests/offline-persistence.test.ts"
+      - "tests/need-capability-matcher.test.ts"
       - "supabase/migrations/**"
       - "supabase/tests/database/**"
   pull_request:
@@ -72,6 +73,7 @@ on:
       - "tests/domains/flash/**"
       - "tests/sync/**"
       - "tests/offline-persistence.test.ts"
+      - "tests/need-capability-matcher.test.ts"
       - "supabase/migrations/**"
       - "supabase/tests/database/**"
 
@@ -124,7 +126,8 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts
+            tests/offline-persistence.test.ts \\
+            tests/need-capability-matcher.test.ts
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -147,7 +150,8 @@ jobs:
               tests/domains/flash/public-flash-discovery.server.test.ts \
               tests/sync/protocol.test.ts \
               tests/sync/capabilities-transport.test.ts \
-              tests/offline-persistence.test.ts
+              tests/offline-persistence.test.ts \\
+            tests/need-capability-matcher.test.ts
             git commit -m "style: format Scan and Flash validation files"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
@@ -173,7 +177,8 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts
+            tests/offline-persistence.test.ts \\
+            tests/need-capability-matcher.test.ts
 
       - name: TypeScript validation
         if: always() && steps.install-dependencies.outcome == 'success'
@@ -187,7 +192,8 @@ jobs:
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
             tests/sync/capabilities-transport.test.ts \
-            tests/offline-persistence.test.ts
+            tests/offline-persistence.test.ts \\
+            tests/need-capability-matcher.test.ts
 
   scan-db-contract:
     name: Scan and Flash database contract tests
