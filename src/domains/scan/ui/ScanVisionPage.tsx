@@ -165,7 +165,7 @@ const sections = [
   { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway" },
   { Icon: Rocket, id: "roadmap", title: "scan.detail.roadmap.title", body: "scan.detail.roadmap.body", takeaway: "scan.detail.roadmap.takeaway" },
   { Icon: MessageSquareText, id: "examples", title: "scan.detail.examples.title", body: "scan.detail.examples.body", takeaway: "scan.detail.examples.takeaway" },
-  { Icon: Network, id: "engines", title: "scan.detail.engines.title", body: "scan.detail.engines.body", takeaway: "scan.detail.engines.takeaway" },
+  { Icon: MessageCircle, id: "closing", title: "scan.vision.cta.title", body: "scan.vision.cta.description", takeaway: "scan.detail.examples.takeaway" },
 ] as const;
 
 export function ScanVisionPage() {
@@ -211,14 +211,29 @@ export function ScanVisionPage() {
 
       <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
         {sections.map(({ Icon, id, title, body, takeaway }, index) => (
-          <article id={`scan-detail-${id}`} key={id} className="min-w-0 scroll-mt-6 rounded-3xl border border-border/70 bg-card p-4 shadow-sm sm:p-6 lg:p-7">
+          <article id={`scan-detail-${id}`} key={id} className={`min-w-0 scroll-mt-6 rounded-3xl border p-4 shadow-sm sm:p-6 lg:p-7 ${id === "closing" ? "lg:col-span-2 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/15 via-card to-primary/5 sm:p-8 lg:p-10" : "border-border/70 bg-card"}`}>
             <div className="mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</span>
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
             <h2 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">{t(title)}</h2>
-            {id === "what" ? (
+            {id === "closing" ? (
+              <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+                <span className="grid size-16 place-items-center rounded-2xl border border-primary/20 bg-background/80 text-primary shadow-sm sm:size-20">
+                  <MessageCircle className="size-8 sm:size-10" aria-hidden="true" />
+                </span>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t(body)}</p>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("vitalis:open-assistant"))}
+                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[transform,background-color,box-shadow] hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98] sm:w-auto sm:min-w-64"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  {t("scan.vision.cta.button")}
+                </button>
+              </div>
+            ) : id === "what" ? (
               <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
                 {whatCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
                   <div key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
@@ -639,43 +654,22 @@ export function ScanVisionPage() {
                 ))}
               </div>
             )}
-            <div className="mt-5 min-w-0 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.takeaway.label")}</p>
-              <p className="mt-2 text-base leading-relaxed text-foreground/85 [overflow-wrap:anywhere]">{t(takeaway)}</p>
-            </div>
-            <a href="#scan-detail-navigation" className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              {t("scan.detail.backToIndex")}
-            </a>
+            {id !== "closing" ? (
+              <>
+                <div className="mt-5 min-w-0 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.takeaway.label")}</p>
+                  <p className="mt-2 text-base leading-relaxed text-foreground/85 [overflow-wrap:anywhere]">{t(takeaway)}</p>
+                </div>
+                <a href="#scan-detail-navigation" className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  {t("scan.detail.backToIndex")}
+                </a>
+              </>
+            ) : null}
           </article>
         ))}
       </section>
 
-      <footer className="min-w-0 rounded-3xl border border-primary/20 bg-primary/5 p-4 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6 lg:p-7">
-        <div>
-          <h2 className="font-semibold">{t("scan.vision.page.footerTitle")}</h2>
-          <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.vision.page.footerDesc")}</p>
-        </div>
-        <Link to="/scan" className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground sm:mt-0">{t("scan.vision.backToScan")}</Link>
-      </footer>
 
-      <section aria-labelledby="scan-vitalis-cta-title" className="relative isolate min-w-0 overflow-hidden rounded-[1.75rem] border border-primary/25 bg-gradient-to-br from-primary/15 via-card to-primary/5 p-5 shadow-sm sm:rounded-[2rem] sm:p-8 lg:p-10">
-        <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-primary/15 blur-3xl" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <span className="grid size-16 place-items-center rounded-2xl border border-primary/20 bg-background/80 text-primary shadow-sm sm:size-20">
-            <MessageCircle className="size-8 sm:size-10" aria-hidden="true" />
-          </span>
-          <h2 id="scan-vitalis-cta-title" className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{t("scan.vision.cta.title")}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t("scan.vision.cta.description")}</p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event("vitalis:open-assistant"))}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[transform,background-color,box-shadow] hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98] sm:w-auto sm:min-w-64"
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            {t("scan.vision.cta.button")}
-          </button>
-        </div>
-      </section>
     </main>
   );
 }
