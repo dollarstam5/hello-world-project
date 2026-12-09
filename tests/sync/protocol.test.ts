@@ -407,6 +407,37 @@ describe("sync protocol validation", () => {
     })).toThrow(SyncValidationError);
   });
 
+  it("preserves validated capabilities through a complete Pull result", () => {
+    const request = validatePullRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      cursors,
+      limit: 10,
+    });
+    const capabilities = [{
+      key: "service_area",
+      kind: "spatial",
+      priority: "required",
+      confidence: "explicit",
+      source: "flash_author",
+      coverage: "areas",
+      areaIds: ["akwa", "bonapriso"],
+    }];
+    const result = validatePullResult({
+      records: [{
+        table: "flashes",
+        revision: 1,
+        deleted: false,
+        data: { id: uuid(30), kind: "offer", capabilities },
+      }],
+      cursors: cursors.map((cursor) =>
+        cursor.table === "flashes" ? { ...cursor, revision: 1 } : cursor,
+      ),
+      hasMore: false,
+    }, request);
+
+    expect(result.records[0]?.data.capabilities).toEqual(capabilities);
+  });
+
   it("rejects an unsupported protocol version", () => {
     expect(() => validatePushRequest({ protocolVersion: 1, entries: [mutation] })).toThrow(
       SyncValidationError,
