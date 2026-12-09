@@ -788,6 +788,8 @@ export type Database = {
           p_longitude?: number
           p_radius_km?: number
           p_text?: string
+          p_strict_filters?: string[]
+          p_preference_filters?: string[]
         }
         Returns: {
           area_label: string
@@ -797,6 +799,7 @@ export type Database = {
           expires_at: number
           id: string
           kind: string
+          matched_preference_filters: string[]
           time_slot: string
           title: string
         }[]
