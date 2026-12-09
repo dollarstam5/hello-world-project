@@ -15,3 +15,4 @@ export * from "./scan-policy-registry";
 export * from "./scan-conversation-engine";
 export * from "./scan-search-planner";
 export * from "./radar";
+export * from "./scan-conversation-selectors";
