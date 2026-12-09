@@ -53,7 +53,7 @@ export function ScanPanel() {
 
   return (
     <div className="stack-4">
-      <section className="relative overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-surface via-surface to-primary/[0.035] p-4 shadow-sm sm:rounded-[2rem] sm:p-6">
+      {rows.length === 0 ? <section className="relative overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-surface via-surface to-primary/[0.035] p-4 shadow-sm sm:rounded-[2rem] sm:p-6">
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-3xl"
           aria-hidden
@@ -251,9 +251,9 @@ export function ScanPanel() {
             </div>
           ) : null}
         </div>
-      </section>
+      </section> : null}
 
-      {isWorking ? (
+      {isWorking && rows.length === 0 ? (
         <section
           className="stack-3 rounded-2xl border border-primary/15 bg-surface p-4 shadow-sm sm:p-5"
           role="status"
@@ -312,7 +312,7 @@ export function ScanPanel() {
           </div>
         </div>
       ) : null}
-      {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
+      {rows.length > 0 ? <ScanResults assessments={assessments} query={needText} radiusKm={radiusKm} onNewSearch={backToNeed} /> : null}
       <ScanHistory entries={history} onClear={clearHistory} />
       <ScanVisionEntryCard />
     </div>
