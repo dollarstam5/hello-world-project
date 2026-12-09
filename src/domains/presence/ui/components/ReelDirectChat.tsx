@@ -44,7 +44,9 @@ export function ReelDirectChat({ connectionId, selfId, partnerName, onClose }: P
         {messages.map((message) => (
           <li
             key={message.id}
-            className={message.senderId === selfId ? "reel-chat__bubble is-self" : "reel-chat__bubble"}
+            className={
+              message.senderId === selfId ? "reel-chat__bubble is-self" : "reel-chat__bubble"
+            }
           >
             {message.text}
           </li>
@@ -69,7 +71,11 @@ export function ReelDirectChat({ connectionId, selfId, partnerName, onClose }: P
           aria-label={t("reel.chat.placeholder")}
           disabled={status !== "open"}
         />
-        <button type="submit" aria-label={t("reel.chat.send")} disabled={status !== "open" || !draft.trim()}>
+        <button
+          type="submit"
+          aria-label={t("reel.chat.send")}
+          disabled={status !== "open" || !draft.trim()}
+        >
           <Send aria-hidden="true" />
         </button>
       </form>
