@@ -48,7 +48,7 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
       id: `required-${index + 1}`,
       value,
       mode: "strict" as const,
-      confirmedByUser: true,
+      confirmedByUser: true as const,
     }));
   const filters = [...strictFilters, ...preferenceFilters];
   const distanceSlot = conversation.slots.distance;
