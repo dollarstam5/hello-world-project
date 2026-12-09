@@ -5,9 +5,19 @@ import type {
   FlashScope,
   FlashTimeSlot,
   FlashUrgency,
+  QuantityDimension,
+  CapabilityAttribute,
   UserId,
 } from "@eco/core-contracts";
 import { parseFlashIntent } from "@eco/core-logic";
+
+export const FLASH_QUANTITY_UNITS: Readonly<Record<QuantityDimension, readonly string[]>> = {
+  count: ["item", "unit", "person", "piece", "box", "carton"],
+  mass: ["g", "kg"],
+  volume: ["ml", "l"],
+  length: ["mm", "cm", "m", "km"],
+  duration: ["second", "minute", "hour", "day"],
+};
 import { reverseGeocodeFlashLocation } from "../api/flash-geocoding.functions";
 import { createFlash } from "../data";
 import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
@@ -25,6 +35,11 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
   const [timeSlot, setTimeSlot] = useState<FlashTimeSlot>("today");
   const [scope, setScope] = useState<FlashScope | null>(null);
   const [urgency, setUrgency] = useState<FlashUrgency | null>(null);
+  const [declareQuantity, setDeclareQuantity] = useState(false);
+  const [quantityDimension, setQuantityDimension] = useState<QuantityDimension>("count");
+  const [quantityUnit, setQuantityUnit] = useState("item");
+  const [quantitySubject, setQuantitySubject] = useState("");
+  const [quantityCapacity, setQuantityCapacity] = useState("1");
   const [recording, setRecording] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
   const [publishing, setPublishing] = useState(false);
@@ -57,6 +72,11 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     setText("");
     setScope(null);
     setUrgency(null);
+    setDeclareQuantity(false);
+    setQuantityDimension("count");
+    setQuantityUnit("item");
+    setQuantitySubject("");
+    setQuantityCapacity("1");
     setKind("need");
     setCategory("other");
     setTimeSlot("today");
@@ -175,8 +195,22 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     }
   }
 
+  const quantityAmount = Number(quantityCapacity);
+  const quantityDeclarationValid =
+    !declareQuantity ||
+    kind !== "offer" ||
+    (quantitySubject.trim().length > 0 &&
+      Number.isFinite(quantityAmount) &&
+      quantityAmount > 0 &&
+      FLASH_QUANTITY_UNITS[quantityDimension].includes(quantityUnit));
+
+  function setQuantityDimensionAndUnit(value: QuantityDimension) {
+    setQuantityDimension(value);
+    setQuantityUnit(FLASH_QUANTITY_UNITS[value][0]);
+  }
+
   async function saveFlashDraft() {
-    if (!user || !text.trim()) return;
+    if (!user || !text.trim() || !quantityDeclarationValid) return;
     setPublishing(true);
     setPublishError(false);
     try {
@@ -191,6 +225,22 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
         scope: scope ?? undefined,
         urgency: urgency ?? undefined,
         areaLabel: areaLabel.trim() || undefined,
+        capabilities:
+          kind === "offer" && declareQuantity
+            ? ([
+                {
+                  kind: "quantity",
+                  key: "quantity",
+                  dimension: quantityDimension,
+                  unit: quantityUnit,
+                  subject: quantitySubject.trim(),
+                  capacity: quantityAmount,
+                  priority: "required",
+                  confidence: "explicit",
+                  source: "flash_author",
+                },
+              ] satisfies CapabilityAttribute[])
+            : undefined,
         expiresAt: expiryFor(timeSlot),
       });
       publishFlashCommunicationEvent(communication, savedFlash, "draft-saved");
@@ -220,6 +270,18 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     setScope,
     urgency,
     setUrgency,
+    declareQuantity,
+    setDeclareQuantity,
+    quantityDimension,
+    setQuantityDimension: setQuantityDimensionAndUnit,
+    quantityUnit,
+    setQuantityUnit,
+    quantitySubject,
+    setQuantitySubject,
+    quantityCapacity,
+    setQuantityCapacity,
+    quantityUnits: FLASH_QUANTITY_UNITS,
+    quantityDeclarationValid,
     recording,
     setRecording,
     voiceMessage,
