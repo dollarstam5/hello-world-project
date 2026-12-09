@@ -59,21 +59,21 @@ export type Database = {
       }
       flashes: {
         Row: {
-          accuracy_meters: number | null
           area_label: string | null
           author_id: string
           body: string
           category: string | null
+          capabilities: Json | null
           created_at: number
           deleted_at: number | null
           expires_at: number | null
           id: string
           kind: string | null
-          latitude: number | null
-          longitude: number | null
           media_ids: string[]
           revision: number
           server_updated_at: string
+          scope: string | null
+          urgency: string | null
           status: string
           time_slot: string | null
           title: string
@@ -81,21 +81,21 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          accuracy_meters?: number | null
           area_label?: string | null
           author_id: string
           body?: string
           category?: string | null
+          capabilities?: Json | null
           created_at?: number
           deleted_at?: number | null
           expires_at?: number | null
           id?: string
           kind?: string | null
-          latitude?: number | null
-          longitude?: number | null
           media_ids?: string[]
           revision?: number
           server_updated_at?: string
+          scope?: string | null
+          urgency?: string | null
           status?: string
           time_slot?: string | null
           title?: string
