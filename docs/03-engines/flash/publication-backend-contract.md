@@ -309,7 +309,15 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
   - Le Pull reconstruit le champ depuis la colonne JSONB et le validateur d'enveloppe vérifie à nouveau sa forme avant consommation.
   - La migration `20261210020000_flash_capabilities_contract.sql` ajoute une colonne JSONB nullable, avec une contrainte SQL de structure (tableau de 12 éléments maximum) et l'interdiction sur les Flash `need`. Elle n'a pas été appliquée à une base distante.
   - Les types Supabase sont alignés sur cette colonne et ne déclarent plus les coordonnées privées sur `flashes`. Aucune évolution d'index Dexie n'est requise : le champ n'est pas indexé et Dexie stocke l'objet complet.
-- **Phase C — à venir** : expérience auteur pour les capacités de quantité, avec unités contrôlées et sujet mesuré explicite.
+- **Phase C — en cours sur `feat/flash-author-quantity-capability`** : expérience auteur pour les capacités de quantité.
+  - Le compositeur propose une déclaration facultative uniquement pour un Flash de type `offer`.
+  - L'auteur doit saisir explicitement le sujet mesuré, choisir une dimension, une unité canonique contrôlée et une capacité maximale strictement positive.
+  - Les unités sont limitées au contrat existant : nombre (`item`, `unit`, `person`, `piece`, `box`, `carton`), masse (`g`, `kg`), volume (`ml`, `l`), longueur (`mm`, `cm`, `m`, `km`) et durée (`second`, `minute`, `hour`, `day`).
+  - La déclaration est construite par un helper pur, avec `source: flash_author` et `confidence: explicit`; aucun attribut n'est inféré depuis le texte libre.
+  - Les libellés sont disponibles en français et en anglais. L'absence de déclaration reste distincte d'un tableau vide explicite.
+  - Un test unitaire cible les unités, le sujet, les capacités positives/finies et le rejet des combinaisons invalides.
+  - La publication distante reste désactivée : cette phase ne modifie ni les permissions SQL ni le cycle de vie `draft → live`.
+
 - **Phase D — à venir** : projection publique minimale et comparaison Need/Capability dans Scan.
 - **Phase E — à venir** : couverture géographique/itinéraires et disponibilité structurée, après choix d'un vocabulaire de zones et d'une politique de confidentialité.
 
