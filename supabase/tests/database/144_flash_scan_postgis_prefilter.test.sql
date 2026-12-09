@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(9);
+SELECT plan(10);
 
 SELECT ok(
   position('st_dwithin' IN lower(pg_get_functiondef(
@@ -120,6 +120,16 @@ SELECT is(
     'f7500000-0000-4000-8000-000000000002'::uuid
   ],
   'accepted results are returned in increasing distance order'
+);
+
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.scan_public_flashes(
+     'B4 geospatial', NULL, 0, 0, 2, 50,
+     ARRAY[]::text[], ARRAY[]::text[], 1
+   )),
+  1,
+  'the confirmed maximum distance further caps the visitor radius'
 );
 
 SELECT * FROM finish();
