@@ -21,8 +21,8 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     throw new Error("Scan conversation must be confirmed before planning a search.");
   }
 
-  // Location, distance and quantity need dedicated source fields or geocoding;
-  // do not pretend that a text match applies them. They remain outside this RPC.
+  // Location and quantity remain unapplied. A confirmed distance slot is
+  // converted to a numeric maximum and enforced by the spatial query.
   const preferenceFilters = Object.values(conversation.slots)
     .filter((slot) =>
       slot.status === "confirmed" &&
@@ -42,6 +42,16 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     confirmedByUser: true,
   }));
   const filters = [...strictFilters, ...preferenceFilters];
+  const distanceSlot = conversation.slots.distance;
+  const distanceMatch = distanceSlot?.status === "confirmed"
+    ? distanceSlot.value?.match(/([0-9]+(?:[.,][0-9]+)?)\s*(km|kilometres?|m|metres?)/i)
+    : null;
+  const distanceValue = distanceMatch ? Number(distanceMatch[1].replace(",", ".")) : null;
+  const maxDistanceKm = distanceValue === null
+    ? null
+    : /^(?:m|metres?)$/i.test(distanceMatch?.[2] ?? "")
+      ? distanceValue / 1000
+      : distanceValue;
 
   return {
     version: 1,
@@ -52,6 +62,7 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     filters,
     location,
     radiusKm,
+    maxDistanceKm,
     limit,
   };
 }
