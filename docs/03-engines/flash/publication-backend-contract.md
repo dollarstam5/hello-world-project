@@ -316,7 +316,7 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
   - Les unités sont limitées au contrat existant : nombre (`item`, `unit`, `person`, `piece`, `box`, `carton`), masse (`g`, `kg`), volume (`ml`, `l`), longueur (`mm`, `cm`, `m`, `km`) et durée (`second`, `minute`, `hour`, `day`).
   - La déclaration est construite par un helper pur, avec `source: flash_author` et `confidence: explicit`; aucun attribut n'est inféré depuis le texte libre.
   - Les libellés sont disponibles en français et en anglais. L'absence de déclaration reste distincte d'un tableau vide explicite.
-  - Un test unitaire cible les unités, le sujet, les capacités positives/finies et le rejet des combinaisons invalides.
+  - Les tests unitaires couvrent unités, sujet, capacité positive/finie et combinaisons invalides ; le test offline/reconnect couvre désormais la persistance et le transport Outbox de la capacité. Leur exécution CI reste à obtenir.
   - La publication distante reste désactivée : cette phase ne modifie ni les permissions SQL ni le cycle de vie `draft → live`.
 
 - **Phase D — à venir** : projection publique minimale et comparaison Need/Capability dans Scan.
