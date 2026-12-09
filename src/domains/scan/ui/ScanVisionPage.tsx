@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowSteps = [
@@ -13,11 +13,19 @@ const flowSteps = [
 
 const sections = [
   { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body", takeaway: "scan.detail.what.takeaway", eyebrow: "scan.detail.what.eyebrow" },
+  { Icon: Target, id: "needs", title: "scan.detail.needs.title", body: "scan.detail.needs.body", takeaway: "scan.detail.needs.takeaway", eyebrow: "scan.detail.needs.eyebrow" },
   { Icon: BookOpen, id: "flow", title: "scan.detail.flow.title", body: "scan.detail.flow.body", takeaway: "scan.detail.flow.takeaway", eyebrow: "scan.detail.flow.eyebrow" },
-  { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body", takeaway: "scan.detail.read.takeaway", eyebrow: "scan.detail.read.eyebrow" },
+  { Icon: Brain, id: "interpretation", title: "scan.detail.interpretation.title", body: "scan.detail.interpretation.body", takeaway: "scan.detail.interpretation.takeaway", eyebrow: "scan.detail.interpretation.eyebrow" },
   { Icon: MapPin, id: "area", title: "scan.detail.area.title", body: "scan.detail.area.body", takeaway: "scan.detail.area.takeaway", eyebrow: "scan.detail.area.eyebrow" },
-  { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway", eyebrow: "scan.detail.privacy.eyebrow" },
+  { Icon: Database, id: "sources", title: "scan.detail.sources.title", body: "scan.detail.sources.body", takeaway: "scan.detail.sources.takeaway", eyebrow: "scan.detail.sources.eyebrow" },
+  { Icon: ListChecks, id: "qualification", title: "scan.detail.qualification.title", body: "scan.detail.qualification.body", takeaway: "scan.detail.qualification.takeaway", eyebrow: "scan.detail.qualification.eyebrow" },
+  { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body", takeaway: "scan.detail.read.takeaway", eyebrow: "scan.detail.read.eyebrow" },
+  { Icon: Lightbulb, id: "alternatives", title: "scan.detail.alternatives.title", body: "scan.detail.alternatives.body", takeaway: "scan.detail.alternatives.takeaway", eyebrow: "scan.detail.alternatives.eyebrow" },
   { Icon: Sparkles, id: "limits", title: "scan.detail.limits.title", body: "scan.detail.limits.body", takeaway: "scan.detail.limits.takeaway", eyebrow: "scan.detail.limits.eyebrow" },
+  { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway", eyebrow: "scan.detail.privacy.eyebrow" },
+  { Icon: Rocket, id: "roadmap", title: "scan.detail.roadmap.title", body: "scan.detail.roadmap.body", takeaway: "scan.detail.roadmap.takeaway", eyebrow: "scan.detail.roadmap.eyebrow" },
+  { Icon: MessageSquareText, id: "examples", title: "scan.detail.examples.title", body: "scan.detail.examples.body", takeaway: "scan.detail.examples.takeaway", eyebrow: "scan.detail.examples.eyebrow" },
+  { Icon: Network, id: "engines", title: "scan.detail.engines.title", body: "scan.detail.engines.body", takeaway: "scan.detail.engines.takeaway", eyebrow: "scan.detail.engines.eyebrow" },
 ] as const;
 
 export function ScanVisionPage() {
@@ -38,6 +46,7 @@ export function ScanVisionPage() {
           </div>
           <h1 className="text-fluid-display-lg font-semibold tracking-tight">{t("scan.detail.title")}</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{t("scan.detail.subtitle")}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t("scan.detail.introNote")}</p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 px-4 py-2 text-xs text-muted-foreground">
             <ShieldCheck className="size-4 text-primary" />
             {t("scan.vision.page.scope")}
