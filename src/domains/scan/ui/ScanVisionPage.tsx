@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Baby, Accessibility, CookingPot, Sparkles, House, BriefcaseBusiness, HardHat, ShoppingBasket, Wrench, Scissors, Utensils, Trees, Truck, GraduationCap, Store, CalendarDays, ChefHat, Car, HandHelping, Clock, ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
+import { Baby, Accessibility, CookingPot, House, BriefcaseBusiness, HardHat, ShoppingBasket, Wrench, Scissors, Utensils, Trees, Truck, GraduationCap, CalendarDays, ChefHat, Car, HandHelping, Clock, ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowCards = [
@@ -657,6 +657,25 @@ export function ScanVisionPage() {
         </div>
         <Link to="/scan" className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground sm:mt-0">{t("scan.vision.backToScan")}</Link>
       </footer>
+
+      <section aria-labelledby="scan-vitalis-cta-title" className="relative isolate min-w-0 overflow-hidden rounded-[1.75rem] border border-primary/25 bg-gradient-to-br from-primary/15 via-card to-primary/5 p-5 shadow-sm sm:rounded-[2rem] sm:p-8 lg:p-10">
+        <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-primary/15 blur-3xl" />
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+          <span className="grid size-16 place-items-center rounded-2xl border border-primary/20 bg-background/80 text-primary shadow-sm sm:size-20">
+            <MessageCircle className="size-8 sm:size-10" aria-hidden="true" />
+          </span>
+          <h2 id="scan-vitalis-cta-title" className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{t("scan.vision.cta.title")}</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t("scan.vision.cta.description")}</p>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("vitalis:open-assistant"))}
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[transform,background-color,box-shadow] hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98] sm:w-auto sm:min-w-64"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            {t("scan.vision.cta.button")}
+          </button>
+        </div>
+      </section>
     </main>
   );
 }
