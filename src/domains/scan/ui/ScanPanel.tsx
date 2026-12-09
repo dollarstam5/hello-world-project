@@ -279,8 +279,8 @@ export function ScanPanel() {
         </div>
       ) : null}
       {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
-      <ScanVisionEntryCard />
       <ScanHistory entries={history} onClear={clearHistory} />
+      <ScanVisionEntryCard />
     </div>
   );
 }
