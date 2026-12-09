@@ -468,7 +468,8 @@ export const messages = {
     "scan.flow.editCriteria": "Revoir les critères",
     "scan.results.unverified": "Correspondance non vérifiée",
     "scan.results.unverified.description":
-      "La publication est proche ou pertinente par son contexte, mais son contenu ne confirme pas votre besoin.",
+      "La publication peut être utile, mais les informations publiques disponibles ne permettent pas de confirmer qu’elle répond à votre besoin.",
+    "scan.results.rankingNote": "Les groupes distinguent le niveau de preuve disponible. Dans chaque groupe, l’ordre privilégie la proximité et la fraîcheur ; il ne constitue pas une garantie de réponse.",
     "scan.results.group.unverified": "Résultats à vérifier",
     "scan.results.group.close": "Résultats proches",
     "scan.results.group.alternative": "Autres pistes",
