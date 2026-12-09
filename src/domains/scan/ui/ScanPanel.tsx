@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
+  LoaderCircle,
 } from "lucide-react";
 import { formatCommunicationMessage } from "@/features/communication/model/format";
 import { useI18n } from "@/lib/i18n/useI18n";
@@ -252,6 +253,39 @@ export function ScanPanel() {
         </div>
       </section>
 
+      {isWorking ? (
+        <section
+          className="stack-3 rounded-2xl border border-primary/20 bg-primary/[0.035] p-4 sm:p-5"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          aria-label={locating ? t("scan.locating") : t("scan.busy")}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden />
+            </span>
+            <div className="min-w-0 stack-1">
+              <p className="text-sm font-semibold">{locating ? t("scan.locating") : t("scan.busy")}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{locating ? t("scan.busy") : t("scan.locating")}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2" aria-hidden="true">
+            <div className="stack-1">
+              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (locating ? "w-1/2 animate-pulse" : "w-full")} />
+              </div>
+              <span className={"text-[11px] " + (locating ? "font-semibold text-primary" : "text-muted-foreground")}>{t("scan.locating")}</span>
+            </div>
+            <div className="stack-1">
+              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (busy ? "w-2/3 animate-pulse" : "w-0")} />
+              </div>
+              <span className={"text-[11px] " + (busy ? "font-semibold text-primary" : "text-muted-foreground")}>{t("scan.busy")}</span>
+            </div>
+          </div>
+        </section>
+      ) : null}
       {status === "unsupported" && (
         <p className="text-sm text-destructive" role="alert">
           {formatCommunicationMessage(t, "scan.unsupported")}
