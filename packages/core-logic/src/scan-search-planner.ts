@@ -39,8 +39,8 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
   // Quantity is intentionally withheld until Flash has a typed comparable field.
   const strictFilters = conversation.interpretation.requiredCriteria
     .filter((value) =>
-      !/\\b(?:dans un rayon de|a moins de|moins de|dans|a) [0-9]+(?:[.,][0-9]+)? ?(?:km|kilometres?|m|metres?)\\b/i.test(value) &&
-      !/\\b[0-9]+ (?:personnes?|meubles?|cartons?|chambres?|pieces?|kilos?|kg|litres?|articles?|colis|bagages?)\\b/i.test(value),
+      !/\b(?:dans un rayon de|a moins de|moins de|dans|a) [0-9]+(?:[.,][0-9]+)? ?(?:km|kilometres?|m|metres?)\b/i.test(value) &&
+      !/\b[0-9]+ (?:personnes?|meubles?|cartons?|chambres?|pieces?|kilos?|kg|litres?|articles?|colis|bagages?)\b/i.test(value),
     )
     .map((value, index) => ({
       id: `required-${index + 1}`,
