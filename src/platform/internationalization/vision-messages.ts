@@ -93,15 +93,15 @@ export const visionMessages = {
     "vision.deep.scan.quick.3": "Parcourez les Flash retournés et leurs indications ; reformulez ou ajustez le rayon si nécessaire.",
     "vision.deep.scan.quickBoundary": "Scan effectue une recherche ponctuelle dans les Flash publics actifs accessibles. Les résultats ne garantissent ni correspondance exacte ni disponibilité.",
     "vision.deep.scan.why":
-      "Scan lance une recherche ponctuelle parmi les Flash publics actifs accessibles dans le périmètre choisi. Il restitue les éléments renvoyés par cette source ; il ne peut pas confirmer une pertinence sémantique que les données publiques ne permettent pas d'établir.",",
+      "Scan lance une recherche ponctuelle parmi les Flash publics actifs accessibles dans le périmètre choisi. Il restitue les éléments renvoyés par cette source ; il ne peut pas confirmer une pertinence sémantique que les données publiques ne permettent pas d'établir.",
     "vision.deep.scan.use":
-      "Formulez votre besoin, relisez l’interprétation proposée, ajustez le rayon, puis lancez la recherche. Examinez les informations visibles de chaque Flash et son niveau de pertinence : une proximité de termes ou de zone ne constitue pas une preuve que l’offre répond exactement à votre besoin. Vous gardez la maîtrise du lancement ; aucune surveillance continue ne démarre.",",
+      "Formulez votre besoin, relisez l’interprétation proposée, ajustez le rayon, puis lancez la recherche. Examinez les informations visibles de chaque Flash et son niveau de pertinence : une proximité de termes ou de zone ne constitue pas une preuve que l’offre répond exactement à votre besoin. Vous gardez la maîtrise du lancement ; aucune surveillance continue ne démarre.",
     "vision.deep.scan.flow":
-      "1. Décrire le besoin. 2. Vérifier et corriger l’interprétation. 3. Choisir le rayon proposé. 4. Confirmer puis lancer Scan avec la localisation demandée. 5. Lire les résultats, leurs indications de pertinence et les limites des informations visibles. 6. En l’absence de résultat, reformuler ou ajuster le rayon.",",
+      "1. Décrire le besoin. 2. Vérifier et corriger l’interprétation. 3. Choisir le rayon proposé. 4. Confirmer puis lancer Scan avec la localisation demandée. 5. Lire les résultats, leurs indications de pertinence et les limites des informations visibles. 6. En l’absence de résultat, reformuler ou ajuster le rayon.",
     "vision.deep.scan.example":
       "Exemple : rechercher un Flash actif proposant une aide au déménagement dans votre secteur. Si aucune publication pertinente n’est disponible ou si la source n’est pas connectée, Scan doit le dire clairement plutôt que d’inventer un résultat.",
     "vision.deep.scan.difference":
-      "Scan répond à une question à un instant donné à partir des Flash publics actifs. Les informations exposées par la source sont limitées : l’interface doit distinguer les résultats confirmés par les données disponibles des éléments non vérifiés, sans présenter une simple proximité comme une correspondance certaine. Scan ne crée pas de publication, ne rend pas votre présence visible et ne continue pas à chercher après la recherche.",",
+      "Scan répond à une question à un instant donné à partir des Flash publics actifs. Les informations exposées par la source sont limitées : l’interface doit distinguer les résultats confirmés par les données disponibles des éléments non vérifiés, sans présenter une simple proximité comme une correspondance certaine. Scan ne crée pas de publication, ne rend pas votre présence visible et ne continue pas à chercher après la recherche.",
     "vision.deep.reel.why":
       "En direct concerne les personnes qui se trouvent réellement dans un même lieu ou à proximité au même moment : un événement, un quartier, une salle ou un espace public. La présence est volontaire et temporaire.",
     "vision.deep.reel.use":
