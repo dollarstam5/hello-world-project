@@ -464,3 +464,52 @@ Transitions de sortie :
 - **P5 — Release :** instrumentation, tests permissions, réseau/GPS refusé, source partielle, régression UX et contrôle coûts.
 
 **Conclusion de relecture :** l'architecture est cohérente comme cible, à condition que la clarification adaptative n'annule jamais le principe « accompagner plutôt que bloquer », que la confirmation finale et le déclenchement explicite Scan soient conservés, et que les familles de sources restent limitées aux intégrations réellement opérationnelles. Les phases P1/P2 sont les premières réalisations techniquement raisonnables; l'IA et le vectoriel restent des optimisations conditionnelles.
+
+
+## 17. Schéma canonique du pipeline Scan
+
+Le diagramme suivant est la représentation de référence du flux logique cible. Il complète le parcours utilisateur détaillé de la section 16.
+
+```mermaid
+flowchart TD
+    U[Utilisateur] --> UI[Interface Scan]
+    UI --> CE[Scan Conversation Engine]
+    CE --> I[1. Interprétation de la demande]
+    I --> S[2. Extraction des informations / slots]
+    S --> A[3. Détection des ambiguïtés]
+    A --> Q[4. Sélection de la question suivante]
+    Q --> V[5. Validation et confirmation de la demande]
+    V --> SP[Search Plan - contrat structuré]
+    SP --> O[Backend Search Orchestrator]
+    O --> G[Géolocalisation / zone autorisée]
+    O --> F[Filtres métier validés]
+    O --> SQL[Recherche SQL / retrieval]
+    O --> SRC[Sources réellement disponibles]
+    O --> PG[Pagination / complétude / budgets]
+    G --> C[Normalisation des candidats]
+    F --> C
+    SQL --> C
+    SRC --> C
+    PG --> C
+    C --> CA[Candidate Assessment]
+    CA --> M[Correspondance étayée]
+    CA --> CF[Critères confirmés]
+    CA --> CU[Critères inconnus]
+    CA --> R[Classement]
+    M --> OUT[Résultats et explications honnêtes]
+    CF --> OUT
+    CU --> OUT
+    R --> OUT
+```
+
+### Invariants associés au diagramme
+
+- Le Conversation Engine est une logique de décision et de dialogue; il ne lance pas lui-même les requêtes SQL ni les adaptateurs.
+- La Validation/confirmation dans le Conversation Engine porte sur la compréhension et la préparation de la demande. Le Search Plan est ensuite revalidé côté serveur pour les schémas, droits, plafonds et paramètres de sécurité.
+- La géolocalisation n'est utilisée qu'avec le mode choisi et l'autorisation appropriée. La résolution d'une zone manuelle est une option uniquement si l'interface et le service la prennent effectivement en charge.
+- Le Search Plan distingue contraintes strictes confirmées, préférences et contexte; le backend n'applique que les capacités réellement prises en charge.
+- Les sources ne sont pas des destinations abstraites : l'orchestrateur exécute uniquement les adaptateurs connectés, autorisés et disponibles. Les pannes et absences sont enregistrées dans la complétude de la réponse.
+- Candidate Assessment évalue les candidats retournés et leurs preuves. Il ne peut pas transformer un champ inconnu en confirmation, ni réintroduire un candidat éliminé par permission, expiration ou contrainte stricte.
+- Le classement intervient après les exclusions de sécurité et de critères stricts; pertinence métier précède proximité, fraîcheur et fiabilité conformément aux règles Scan.
+- Le résultat final distingue recherche complète, partielle, vide, source indisponible et erreur récupérable.
+- Le diagramme représente la cible d'architecture; il ne signifie pas que l'orchestration multi-sources ou le Search Plan sont déjà implémentés dans le runtime.
