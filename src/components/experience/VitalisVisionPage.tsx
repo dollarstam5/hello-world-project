@@ -115,6 +115,26 @@ export function VitalisVisionPage() {
             id={engine.id}
             className="scroll-mt-8 space-y-8 border-t border-border/70 pt-10 sm:pt-14"
           >
+            {engine.id === "scan" ? (
+              <div className="grid gap-4 rounded-3xl border border-border/70 bg-card p-5 sm:grid-cols-3 sm:p-6">
+                <div className="sm:col-span-3">
+                  <p className="text-base leading-relaxed text-foreground/90">{t("vision.deep.scan.why")}</p>
+                </div>
+                <article className="rounded-2xl bg-muted/45 p-4">
+                  <h3 className="text-sm font-semibold">{t("vision.engine.actionTitle")}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("vision.deep.scan.use")}</p>
+                </article>
+                <article className="rounded-2xl bg-muted/45 p-4">
+                  <h3 className="text-sm font-semibold">{t("vision.engine.stepsTitle")}</h3>
+                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t("vision.deep.scan.flow")}</p>
+                </article>
+                <article className="rounded-2xl border border-primary/15 bg-primary/5 p-4">
+                  <h3 className="text-sm font-semibold">{t("vision.deep.realLife")}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("vision.deep.scan.example")}</p>
+                </article>
+              </div>
+            ) : (
+            <>
             <div
               className={`grid gap-7 lg:grid-cols-2 lg:items-center ${index % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}
             >
@@ -211,6 +231,8 @@ export function VitalisVisionPage() {
                 </p>
               </div>
             </div>
+            </>
+            )}
           </section>
         );
       })}
