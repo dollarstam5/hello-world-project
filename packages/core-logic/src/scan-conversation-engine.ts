@@ -75,9 +75,18 @@ export function confirmScanConversation(
   conversation: ScanConversation,
 ): ScanConversation {
   if (conversation.stage !== "ready" || conversation.pendingQuestion) return conversation;
+  const slots = Object.fromEntries(
+    Object.entries(conversation.slots).map(([id, slot]) => [
+      id,
+      slot.status === "proposed" && slot.source === "explicit"
+        ? { ...slot, status: "confirmed" as const }
+        : slot,
+    ]),
+  );
   return {
     ...conversation,
     revision: conversation.revision + 1,
+    slots,
     stage: "confirmed",
   };
 }
