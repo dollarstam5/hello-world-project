@@ -124,6 +124,19 @@ jobs:
             packages/core-logic/src/scan-search-planner.ts \
             packages/core-logic/src/scan-slot-extractor.ts \
             packages/core-logic/src/need-capability-matcher.ts \
+            packages/core-db/src/repository.ts \
+            src/components/app/AppShell.tsx \
+            src/components/experience/CommunicationSheet.tsx \
+            src/components/experience/VitalisVisionPage.tsx \
+            src/domains/scan/ \
+            src/domains/presence/model/reel-chat/useReelEphemeralChat.ts \
+            src/domains/presence/ui/components/ReelDirectChat.tsx \
+            src/domains/flash/data.ts \
+            src/integrations/supabase/types.ts \
+            src/platform/internationalization/messages.ts \
+            src/platform/internationalization/vision-messages.ts \
+            src/routes/scan.vision.tsx \
+            src/services/public-flash-discovery.server.ts \
             tests/scan/ \
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
@@ -175,6 +188,19 @@ jobs:
             packages/core-logic/src/scan-search-planner.ts \
             packages/core-logic/src/scan-slot-extractor.ts \
             packages/core-logic/src/need-capability-matcher.ts \
+            packages/core-db/src/repository.ts \
+            src/components/app/AppShell.tsx \
+            src/components/experience/CommunicationSheet.tsx \
+            src/components/experience/VitalisVisionPage.tsx \
+            src/domains/scan/ \
+            src/domains/presence/model/reel-chat/useReelEphemeralChat.ts \
+            src/domains/presence/ui/components/ReelDirectChat.tsx \
+            src/domains/flash/data.ts \
+            src/integrations/supabase/types.ts \
+            src/platform/internationalization/messages.ts \
+            src/platform/internationalization/vision-messages.ts \
+            src/routes/scan.vision.tsx \
+            src/services/public-flash-discovery.server.ts \
             tests/scan/ \
             tests/domains/flash/public-flash-discovery.server.test.ts \
             tests/sync/protocol.test.ts \
