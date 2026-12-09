@@ -76,7 +76,7 @@ export function ScanVisionPage() {
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / 06</span>
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{t(eyebrow)}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
             <h2 className="mt-2 text-lg font-semibold tracking-tight">{t(title)}</h2>
             {id === "flow" ? (
               <ol className="mt-4 space-y-3">
