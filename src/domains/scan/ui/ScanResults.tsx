@@ -106,7 +106,7 @@ export function ScanResults({
           </div>
           <ul className="stack-2">
             {suggestions.map((suggestion) => (
-              <li key={suggestion.key} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+              <li key={suggestion} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 {t(`scan.results.suggestion.${suggestion}`)}
               </li>
