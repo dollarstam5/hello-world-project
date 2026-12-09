@@ -185,7 +185,7 @@ export function ScanPanel() {
 
           {stage === "criteria" ? (
             <div className="stack-3">
-              <ScanNeedInterpretation text={needText} />
+              <ScanNeedInterpretation parsed={interpretation} />
               <ScanPreferences
                 radiusKm={radiusKm}
                 availableRadii={availableRadii}
