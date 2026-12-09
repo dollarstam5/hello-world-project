@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake } from "lucide-react";
+import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, HandHelping, ShoppingBag, Clock3, MapPinned, Users, ClipboardCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowSteps = [
@@ -18,6 +18,15 @@ const whatCards = [
   { Icon: Scale, id: "catalog", title: "scan.detail.what.card.catalog.title", body: "scan.detail.what.card.catalog.body" },
   { Icon: Compass, id: "guarantee", title: "scan.detail.what.card.guarantee.title", body: "scan.detail.what.card.guarantee.body" },
   { Icon: HeartHandshake, id: "trust", title: "scan.detail.what.card.trust.title", body: "scan.detail.what.card.trust.body" },
+] as const;
+
+const needsCards = [
+  { Icon: HandHelping, id: "help", title: "scan.detail.needs.card.help.title", body: "scan.detail.needs.card.help.body" },
+  { Icon: ShoppingBag, id: "goods", title: "scan.detail.needs.card.goods.title", body: "scan.detail.needs.card.goods.body" },
+  { Icon: Users, id: "services", title: "scan.detail.needs.card.services.title", body: "scan.detail.needs.card.services.body" },
+  { Icon: Clock3, id: "timing", title: "scan.detail.needs.card.timing.title", body: "scan.detail.needs.card.timing.body" },
+  { Icon: MapPinned, id: "place", title: "scan.detail.needs.card.place.title", body: "scan.detail.needs.card.place.body" },
+  { Icon: ClipboardCheck, id: "clarity", title: "scan.detail.needs.card.clarity.title", body: "scan.detail.needs.card.clarity.body" },
 ] as const;
 
 const sections = [
@@ -102,6 +111,22 @@ export function ScanVisionPage() {
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t(cardBody)}</p>
                     <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none" />
+                  </div>
+                ))}
+              </div>
+            ) : id === "needs" ? (
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {needsCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                  <div key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"><CardIcon className="size-5" /></span>
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.needs.card.label")} · {String(cardIndex + 1).padStart(2, "0")}</p>
+                        <h3 className="mt-1 text-sm font-semibold leading-snug">{t(cardTitle)}</h3>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t(cardBody)}</p>
+                    <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
                   </div>
                 ))}
               </div>
