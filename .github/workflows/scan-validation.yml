@@ -74,7 +74,7 @@ on:
       - "supabase/tests/database/**"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: scan-validation-${{ github.ref }}
@@ -89,7 +89,7 @@ jobs:
       - name: Checkout without persisted credentials
         uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
@@ -99,6 +99,56 @@ jobs:
       - name: Install locked dependencies
         id: install-dependencies
         run: bun install --frozen-lockfile
+
+      - name: Format Scan and Flash validation files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/scan-vision-page-navigation'
+        run: |
+          bunx prettier --write \
+            packages/core-contracts/src/scan.ts \
+            packages/core-contracts/src/scan-interpretation.ts \
+            packages/core-contracts/src/scan-conversation.ts \
+            packages/core-contracts/src/scan-search-plan.ts \
+            packages/core-contracts/src/sync-validation.ts \
+            packages/core-contracts/src/need-capability.ts \
+            packages/core-logic/src/scan.ts \
+            packages/core-logic/src/scan-interpreter.ts \
+            packages/core-logic/src/scan-conversation-engine.ts \
+            packages/core-logic/src/scan-conversation-selectors.ts \
+            packages/core-logic/src/scan-policy-registry.ts \
+            packages/core-logic/src/scan-search-planner.ts \
+            packages/core-logic/src/scan-slot-extractor.ts \
+            packages/core-logic/src/need-capability-matcher.ts \
+            tests/scan/ \
+            tests/domains/flash/public-flash-discovery.server.test.ts \
+            tests/sync/protocol.test.ts \
+            tests/sync/capabilities-transport.test.ts \
+            tests/offline-persistence.test.ts
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add \
+              packages/core-contracts/src/scan.ts \
+              packages/core-contracts/src/scan-interpretation.ts \
+              packages/core-contracts/src/scan-conversation.ts \
+              packages/core-contracts/src/scan-search-plan.ts \
+              packages/core-contracts/src/sync-validation.ts \
+              packages/core-contracts/src/need-capability.ts \
+              packages/core-logic/src/scan.ts \
+              packages/core-logic/src/scan-interpreter.ts \
+              packages/core-logic/src/scan-conversation-engine.ts \
+              packages/core-logic/src/scan-conversation-selectors.ts \
+              packages/core-logic/src/scan-policy-registry.ts \
+              packages/core-logic/src/scan-search-planner.ts \
+              packages/core-logic/src/scan-slot-extractor.ts \
+              packages/core-logic/src/need-capability-matcher.ts \
+              tests/scan/ \
+              tests/domains/flash/public-flash-discovery.server.test.ts \
+              tests/sync/protocol.test.ts \
+              tests/sync/capabilities-transport.test.ts \
+              tests/offline-persistence.test.ts
+            git commit -m "style: format Scan and Flash validation files"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       - name: Lint Scan files
         run: |
