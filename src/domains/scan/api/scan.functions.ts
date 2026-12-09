@@ -10,6 +10,7 @@ const scanQuerySchema = z
     latitude: z.number().finite().min(-90).max(90),
     longitude: z.number().finite().min(-180).max(180),
     radiusKm: z.number().finite().min(1).max(50),
+    maxDistanceKm: z.number().finite().positive().max(50).nullable().optional(),
     limit: z.number().int().min(1).max(50),
     filters: z.array(z.object({
       id: z.string().regex(/^(?:location|time|distance|quantity|task|object|work_type|help_task|repair_target|required-[1-9]\d*)$/),
