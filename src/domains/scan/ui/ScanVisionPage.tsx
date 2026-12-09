@@ -108,6 +108,35 @@ const privacyCards = [
   { Icon: HeartHandshake, id: "control", title: "scan.detail.privacy.card.control.title", body: "scan.detail.privacy.card.control.body" },
 ] as const;
 
+const roadmapV1Cards = [
+  { Icon: MessageCircle, id: "text", title: "scan.detail.roadmap.v1.card.text.title", body: "scan.detail.roadmap.v1.card.text.body" },
+  { Icon: MessageSquareText, id: "voice", title: "scan.detail.roadmap.v1.card.voice.title", body: "scan.detail.roadmap.v1.card.voice.body" },
+  { Icon: ListChecks, id: "flow", title: "scan.detail.roadmap.v1.card.flow.title", body: "scan.detail.roadmap.v1.card.flow.body" },
+  { Icon: Brain, id: "interpretation", title: "scan.detail.roadmap.v1.card.interpretation.title", body: "scan.detail.roadmap.v1.card.interpretation.body" },
+  { Icon: MapPin, id: "location", title: "scan.detail.roadmap.v1.card.location.title", body: "scan.detail.roadmap.v1.card.location.body" },
+  { Icon: SearchCheck, id: "search", title: "scan.detail.roadmap.v1.card.search.title", body: "scan.detail.roadmap.v1.card.search.body" },
+  { Icon: Layers3, id: "results", title: "scan.detail.roadmap.v1.card.results.title", body: "scan.detail.roadmap.v1.card.results.body" },
+  { Icon: Scale, id: "ranking", title: "scan.detail.roadmap.v1.card.ranking.title", body: "scan.detail.roadmap.v1.card.ranking.body" },
+  { Icon: SlidersHorizontal, id: "actions", title: "scan.detail.roadmap.v1.card.actions.title", body: "scan.detail.roadmap.v1.card.actions.body" },
+  { Icon: Clock, id: "refresh", title: "scan.detail.roadmap.v1.card.refresh.title", body: "scan.detail.roadmap.v1.card.refresh.body" },
+  { Icon: Database, id: "history", title: "scan.detail.roadmap.v1.card.history.title", body: "scan.detail.roadmap.v1.card.history.body" },
+] as const;
+
+const roadmapFutureCards = [
+  { Icon: WandSparkles, id: "understanding", title: "scan.detail.roadmap.future.card.understanding.title", body: "scan.detail.roadmap.future.card.understanding.body" },
+  { Icon: MessageCircle, id: "dialogue", title: "scan.detail.roadmap.future.card.dialogue.title", body: "scan.detail.roadmap.future.card.dialogue.body" },
+  { Icon: Target, id: "criteria", title: "scan.detail.roadmap.future.card.criteria.title", body: "scan.detail.roadmap.future.card.criteria.body" },
+  { Icon: MapPinned, id: "geography", title: "scan.detail.roadmap.future.card.geography.title", body: "scan.detail.roadmap.future.card.geography.body" },
+  { Icon: Network, id: "sources", title: "scan.detail.roadmap.future.card.sources.title", body: "scan.detail.roadmap.future.card.sources.body" },
+  { Icon: SearchCheck, id: "matching", title: "scan.detail.roadmap.future.card.matching.title", body: "scan.detail.roadmap.future.card.matching.body" },
+  { Icon: ShieldCheck, id: "evidence", title: "scan.detail.roadmap.future.card.evidence.title", body: "scan.detail.roadmap.future.card.evidence.body" },
+  { Icon: Sparkles, id: "opportunities", title: "scan.detail.roadmap.future.card.opportunities.title", body: "scan.detail.roadmap.future.card.opportunities.body" },
+  { Icon: Clock, id: "alerts", title: "scan.detail.roadmap.future.card.alerts.title", body: "scan.detail.roadmap.future.card.alerts.body" },
+  { Icon: HeartHandshake, id: "actions", title: "scan.detail.roadmap.future.card.actions.title", body: "scan.detail.roadmap.future.card.actions.body" },
+  { Icon: Users, id: "personalization", title: "scan.detail.roadmap.future.card.personalization.title", body: "scan.detail.roadmap.future.card.personalization.body" },
+  { Icon: Network, id: "orchestration", title: "scan.detail.roadmap.future.card.orchestration.title", body: "scan.detail.roadmap.future.card.orchestration.body" },
+] as const;
+
 const sections = [
   { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body", takeaway: "scan.detail.what.takeaway" },
   { Icon: Target, id: "needs", title: "scan.detail.needs.title", body: "scan.detail.needs.body", takeaway: "scan.detail.needs.takeaway" },
@@ -450,6 +479,66 @@ export function ScanVisionPage() {
                 <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.limits.vision.label")}</p>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.limits.vision.body")}</p>
+                </aside>
+              </div>
+            ) : id === "roadmap" ? (
+              <div className="mt-5 min-w-0 space-y-5 sm:space-y-6">
+                <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-muted/50 p-5 sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.roadmap.intro.label")}</p>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{t("scan.detail.roadmap.intro.title")}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(body)}</p>
+                </div>
+                <section className="min-w-0 space-y-3">
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">{t("scan.detail.roadmap.v1.label")}</p>
+                      <h3 className="mt-1 text-lg font-semibold tracking-tight">{t("scan.detail.roadmap.v1.title")}</h3>
+                    </div>
+                    <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">{t("scan.detail.roadmap.v1.status")}</span>
+                  </div>
+                  <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+                    {roadmapV1Cards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                      <article key={cardId} className="group relative min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                        <div className="flex items-start gap-3">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><CardIcon className="size-5" /></span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.roadmap.v1.card.label")} · {String(cardIndex + 1).padStart(2, "0")}</p>
+                            <h4 className="mt-1 text-base font-semibold leading-snug [overflow-wrap:anywhere]">{t(cardTitle)}</h4>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(cardBody)}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4 sm:p-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.roadmap.v1.boundary.label")}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.roadmap.v1.boundary.body")}</p>
+                  </aside>
+                </section>
+                <section className="min-w-0 space-y-3">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">{t("scan.detail.roadmap.future.label")}</p>
+                    <h3 className="mt-1 text-lg font-semibold tracking-tight">{t("scan.detail.roadmap.future.title")}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.roadmap.future.intro")}</p>
+                  </div>
+                  <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+                    {roadmapFutureCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                      <article key={cardId} className="group relative min-w-0 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                        <div className="flex items-start gap-3">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><CardIcon className="size-5" /></span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.roadmap.future.card.label")} · {String(cardIndex + 1).padStart(2, "0")}</p>
+                            <h4 className="mt-1 text-base font-semibold leading-snug [overflow-wrap:anywhere]">{t(cardTitle)}</h4>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t(cardBody)}</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+                <aside className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.roadmap.guardrail.label")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.roadmap.guardrail.body")}</p>
                 </aside>
               </div>
             ) : id === "privacy" ? (
