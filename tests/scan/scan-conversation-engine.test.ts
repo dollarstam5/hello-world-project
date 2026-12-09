@@ -76,7 +76,7 @@ describe("Scan conversation engine", () => {
   it("builds a search plan only after explicit conversation confirmation", () => {
     const started = startScanConversation({
       id: "conversation-6",
-      text: "Je veux impérativement un mécanicien disponible maintenant",
+      text: "Je veux impérativement un mécanicien disponible maintenant pour ma moto",
     });
     const confirmed = confirmScanConversation(started);
 
