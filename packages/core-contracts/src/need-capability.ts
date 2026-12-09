@@ -48,13 +48,33 @@ export interface Coordinate {
 }
 
 /** A point where the seeker needs the service or delivery. */
-export interface SpatialNeedAttribute extends NeedCapabilityAttributeBase {
+export interface SpatialPointNeedAttribute extends NeedCapabilityAttributeBase {
   kind: "spatial";
   relation: "at" | "within";
   point: Coordinate;
   /** Optional maximum distance from the requested point, in meters. */
   maxDistanceMeters?: number;
 }
+
+/** A need expressed against a stable identifier in the shared place vocabulary. */
+export interface SpatialAreaNeedAttribute extends NeedCapabilityAttributeBase {
+  kind: "spatial";
+  relation: "in_area";
+  areaId: string;
+}
+
+/** Route needs are directional: origin and destination are not interchangeable. */
+export interface SpatialRouteNeedAttribute extends NeedCapabilityAttributeBase {
+  kind: "spatial";
+  relation: "route";
+  originAreaId: string;
+  destinationAreaId: string;
+}
+
+export type SpatialNeedAttribute =
+  | SpatialPointNeedAttribute
+  | SpatialAreaNeedAttribute
+  | SpatialRouteNeedAttribute;
 
 /** An author's declared service coverage, centered on a point. */
 export interface SpatialCoverageCapabilityAttribute extends NeedCapabilityAttributeBase {
