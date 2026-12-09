@@ -1,5 +1,5 @@
 import type { ScanCandidateAssessment, ScanMatchLevel } from "@eco/core-contracts";
-import { Check, Compass, Lightbulb, Sparkles } from "lucide-react";
+import { Check, Compass, Lightbulb, Sparkles, SlidersHorizontal, Plus } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { PublicProfilePreview } from "@/components/app/PublicProfilePreview";
 
@@ -30,11 +30,13 @@ export function ScanResults({
   assessments,
   query,
   radiusKm,
+  onRefine,
   onNewSearch,
 }: {
   assessments: ScanCandidateAssessment[];
   query: string;
   radiusKm: number;
+  onRefine: () => void;
   onNewSearch: () => void;
 }) {
   const { t } = useI18n();
@@ -165,13 +167,28 @@ export function ScanResults({
           </section>
         );
       })}
-      <button
-        type="button"
-        onClick={onNewSearch}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-background px-4 text-sm font-semibold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {t("scan.results.newSearch")}
-      </button>
+      <section className="stack-3 rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.045] to-surface p-4 sm:p-5" aria-label={t("scan.results.nextActions")}>
+        <div className="stack-1">
+          <h3 className="text-sm font-semibold">{t("scan.results.refineTitle")}</h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("scan.results.refineDescription")}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onRefine}
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <SlidersHorizontal className="h-4 w-4" aria-hidden />
+          {t("scan.results.refineAction")}
+        </button>
+        <button
+          type="button"
+          onClick={onNewSearch}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          {t("scan.results.newSearch")}
+        </button>
+      </section>
     </div>
   );
 }
