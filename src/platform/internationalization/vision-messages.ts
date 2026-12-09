@@ -89,15 +89,15 @@ export const visionMessages = {
     "vision.deep.flash.difference":
       "Flash est une publication courte qui informe les autres. Il ne suit pas automatiquement votre recherche et ne signale pas votre présence physique.",
     "vision.deep.scan.why":
-      "Scan sert à chercher maintenant. Il interroge les publications Flash actives qui correspondent aux critères et à la zone autorisée, puis présente les résultats réellement disponibles à cet instant.",
+      Scan lance une recherche ponctuelle parmi les Flash publics actifs accessibles dans le périmètre choisi. Il restitue les éléments renvoyés par cette source ; il ne peut pas confirmer une pertinence sémantique que les données publiques ne permettent pas d'établir.",
     "vision.deep.scan.use":
-      "Indiquez ce que vous cherchez, choisissez les critères et la zone proposés, lancez la recherche puis examinez chaque résultat, son contexte et sa date. Vous gardez la maîtrise du lancement : une recherche ponctuelle ne devient pas une surveillance continue.",
+      Formulez votre besoin, relisez l’interprétation proposée, ajustez le rayon, puis lancez la recherche. Examinez les informations visibles de chaque Flash et son niveau de pertinence : une proximité de termes ou de zone ne constitue pas une preuve que l’offre répond exactement à votre besoin. Vous gardez la maîtrise du lancement ; aucune surveillance continue ne démarre.",
     "vision.deep.scan.flow":
-      "1. Formuler une recherche. 2. Définir les critères disponibles. 3. Choisir la zone. 4. Lancer Scan. 5. Lire les résultats et ouvrir les détails utiles.",
+      1. Décrire le besoin. 2. Vérifier et corriger l’interprétation. 3. Choisir le rayon proposé. 4. Confirmer puis lancer Scan avec la localisation demandée. 5. Lire les résultats, leurs indications de pertinence et les limites des informations visibles. 6. En l’absence de résultat, reformuler ou ajuster le rayon.",
     "vision.deep.scan.example":
       "Exemple : rechercher un Flash actif proposant une aide au déménagement dans votre secteur. Si aucune publication pertinente n’est disponible ou si la source n’est pas connectée, Scan doit le dire clairement plutôt que d’inventer un résultat.",
     "vision.deep.scan.difference":
-      "Scan répond à une question à un instant donné. Il ne crée pas de publication, ne rend pas votre présence visible et ne continue pas à chercher après la fin de la recherche.",
+      Scan répond à une question à un instant donné à partir des Flash publics actifs. Les informations exposées par la source sont limitées : l’interface doit distinguer les résultats confirmés par les données disponibles des éléments non vérifiés, sans présenter une simple proximité comme une correspondance certaine. Scan ne crée pas de publication, ne rend pas votre présence visible et ne continue pas à chercher après la recherche.",
     "vision.deep.reel.why":
       "En direct concerne les personnes qui se trouvent réellement dans un même lieu ou à proximité au même moment : un événement, un quartier, une salle ou un espace public. La présence est volontaire et temporaire.",
     "vision.deep.reel.use":
@@ -231,15 +231,15 @@ export const visionMessages = {
     "vision.deep.flash.difference":
       "Flash is a short-lived publication that informs others. It does not automatically track your search or announce your physical presence.",
     "vision.deep.scan.why":
-      "Scan is for searching right now. It checks active Flash publications that match the available criteria and permitted area, then presents the results genuinely available at that moment.",
+      Scan runs a one-time search among accessible active public Flash posts within the chosen area. It returns what that source exposes; it cannot confirm semantic relevance that the public data does not establish.",
     "vision.deep.scan.use":
-      "Say what you are looking for, choose the available criteria and area, run the search, then review each result, its context, and its date. You control when it starts: a one-off search does not become continuous monitoring.",
+      Describe your need, review the proposed interpretation, adjust the radius, then run the search. Examine each Flash’s visible information and relevance level: shared terms or geographic proximity do not prove that an offer exactly meets your need. You control when it starts; no continuous monitoring begins.",
     "vision.deep.scan.flow":
-      "1. Describe a search. 2. Set the available criteria. 3. Choose an area. 4. Run Scan. 5. Review results and open useful details.",
+      1. Describe your need. 2. Review and correct the interpretation. 3. Choose the available radius. 4. Confirm and launch Scan with the requested location. 5. Review results, relevance cues, and the limits of visible information. 6. If nothing appears, rephrase or adjust the radius.",
     "vision.deep.scan.example":
       "Example: look for an active Flash offering moving help in your area. If no relevant publication is available or the source is not connected, Scan must say so rather than inventing a result.",
     "vision.deep.scan.difference":
-      "Scan answers a question at a specific moment. It does not create a publication, make your presence visible, or keep searching after the search ends.",
+      Scan answers a one-time question using active public Flash posts. The source exposes limited information: the interface must distinguish data-supported results from unverified items and never treat simple textual or geographic proximity as certainty. Scan does not publish, make your presence visible, or keep searching after the search ends.",
     "vision.deep.reel.why":
       "Live is about people who are genuinely in the same place or nearby at the same time: an event, neighbourhood, room, or public space. Presence is voluntary and temporary.",
     "vision.deep.reel.use":
