@@ -22,6 +22,8 @@ on:
       - "src/domains/flash/api/**"
       - "src/domains/flash/hooks/useFlashFeed.ts"
       - "src/services/public-flash-discovery.server.ts"
+      - "src/platform/internationalization/messages.ts"
+      - "src/platform/internationalization/vision-messages.ts"
       - "packages/core-contracts/src/scan-conversation.ts"
       - "packages/core-contracts/src/scan-search-plan.ts"
       - "packages/core-contracts/src/sync-validation.ts"
