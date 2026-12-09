@@ -21,6 +21,8 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
     throw new Error("Scan conversation must be confirmed before planning a search.");
   }
 
+  // Location, distance and quantity need dedicated source fields or geocoding;
+  // do not pretend that a text match applies them. They remain outside this RPC.
   const preferenceFilters = Object.values(conversation.slots)
     .filter((slot) =>
       slot.status === "confirmed" &&
