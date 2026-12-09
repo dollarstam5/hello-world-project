@@ -373,6 +373,37 @@ describe("sync protocol validation", () => {
     ).toThrow(SyncValidationError);
   });
 
+  it("accepts capability-only updates and explicit clearing on offer Flash records", () => {
+    const capabilities = [{
+      key: "quantity",
+      kind: "quantity",
+      priority: "required",
+      confidence: "explicit",
+      source: "flash_author",
+      dimension: "count",
+      unit: "item",
+      subject: "school_kit",
+      capacity: 20,
+    }];
+
+    const updated = validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [{ ...mutation, patch: { capabilities } }],
+    });
+    expect(updated.entries[0]?.patch.capabilities).toEqual(capabilities);
+
+    const cleared = validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [{ ...mutation, patch: { capabilities: null } }],
+    });
+    expect(cleared.entries[0]?.patch.capabilities).toBeNull();
+
+    expect(() => validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [{ ...mutation, patch: { kind: "need", capabilities } }],
+    })).toThrow(SyncValidationError);
+  });
+
   it("validates capabilities on pulled Flash envelopes while preserving legacy records", () => {
     const capabilities = [{
       key: "quantity",
