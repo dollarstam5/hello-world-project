@@ -261,42 +261,70 @@ Inspection de la branche `feat/scan-vision-page-navigation` :
 
 Les éléments ci-dessus sont une inspection de code à un instant donné, non une certification par test de bout en bout.
 
-## 11. Arborescence cible proposée
+## 11. Architecture cible des fichiers Scan
+
+Cette arborescence répartit explicitement les contrats, la logique pure, les services serveur, les hooks UI et les migrations SQL. Elle constitue la structure cible à mettre en place progressivement, pas l'inventaire garanti des fichiers déjà présents dans le runtime.
 
 ```text
-packages/core-contracts/src/
-  scan.ts
-  scan-conversation.ts       # à créer / consolider
-  scan-search-plan.ts        # à créer
+packages/
+  core-contracts/src/
+    scan.ts
+    scan-conversation.ts
+    scan-search-plan.ts
 
-packages/core-logic/src/
-  scan-interpreter.ts        # faire évoluer, conserver fallback
-  scan-slot-extractor.ts     # extraction normalisée
-  scan-conversation-engine.ts
-  scan-policy-registry.ts
-  scan-search-planner.ts
-  scan.ts                    # assessment/ranking
+  core-logic/src/
+    scan-interpreter.ts
+    scan-slot-extractor.ts
+    scan-conversation-engine.ts
+    scan-policy-registry.ts
+    scan-search-planner.ts
+    scan-assessment.ts
 
 src/domains/scan/
-  api/scan.functions.ts
-  api/scan.server.ts
+  api/
+    scan.functions.ts
+    scan.server.ts
+
   services/
     scan-ai-provider.server.ts
     scan-ai-provider-factory.server.ts
     scan-search-orchestrator.server.ts
     scan-response-composer.server.ts
-    adapters/flash-scan-adapter.server.ts
+
   hooks/
     useScanConversation.ts
     useScan.ts
     useScanFlow.ts
+
   ui/
     ScanClarification.tsx
     ScanConversationSummary.tsx
     ScanSearchResults.tsx
+
+supabase/migrations/
+  <migration>_scan_search_improvements.sql
 ```
 
-Les noms sont indicatifs : réutiliser les modules et conventions déjà présents, éviter les doublons et garder les packages core purs (pas d'import React, Supabase, SDK IA ou secrets).
+### Responsabilités par groupe
+
+- **`core-contracts/src`** — types partagés et indépendants du runtime : modèle Scan existant, état et messages de conversation, provenance des slots, questions, Search Plan et Search Outcome.
+- **`core-logic/src`** — logique pure et déterministe : interprétation, extraction des slots, transitions conversationnelles, politiques de clarification, construction du plan et évaluation/classement des candidats. Aucun accès React, Supabase, réseau ou SDK fournisseur.
+- **`domains/scan/api`** — frontière d'entrée : validation des entrées et délégation sécurisée au serveur.
+- **`domains/scan/services`** — orchestration côté serveur : adaptateur IA facultatif et sa factory, exécution des sources autorisées, composition d'une réponse fondée sur les résultats réellement obtenus. Les secrets et appels externes restent ici.
+- **`domains/scan/hooks`** — coordination du cycle UI et exposition des états/actions aux composants; pas de règles métier dupliquées.
+- **`domains/scan/ui`** — composants de clarification, récapitulatif corrigeable et présentation des résultats/états partiels.
+- **`supabase/migrations`** — évolutions SQL nécessaires au Search Plan et au retrieval, avec validation des paramètres, respect des permissions/RLS et migration réversible lorsque possible.
+
+### Règles d'organisation et de migration
+
+1. Conserver `scan.ts` dans les contrats comme contrat Scan partagé; le nouveau `scan-assessment.ts` dans core-logic porte les règles pures d'évaluation. Éviter de déplacer ou dupliquer les types et fonctions existants sans migration explicite.
+2. Le fichier actuel `packages/core-logic/src/scan.ts` contient déjà des fonctions d'assessment/ranking. Lors de l'introduction de `scan-assessment.ts`, déplacer ou réexporter ces responsabilités de façon contrôlée, préserver les imports existants et supprimer les doublons seulement après migration des consommateurs.
+3. `scan-ai-provider.server.ts` et `scan-ai-provider-factory.server.ts` restent facultatifs : le moteur déterministe doit fonctionner sans provider configuré.
+4. L'orchestrateur n'invente pas de sources. Il appelle uniquement les adapters effectivement implémentés, autorisés et disponibles; les détails d'adaptation d'une source peuvent être isolés dans des modules dédiés sans modifier les contrats publics.
+5. `scan-response-composer.server.ts` formule les résultats à partir du Search Outcome structuré; il ne fabrique ni correspondances, ni disponibilité, ni preuve.
+6. La migration SQL est créée seulement si les filtres ou capacités du Search Plan nécessitent une évolution du schéma ou des fonctions SQL. Elle ne doit pas servir à prétendre que des sources non intégrées sont disponibles.
+7. Réutiliser les conventions et fichiers existants lorsque leur responsabilité correspond déjà à cette architecture; cette arborescence décrit les frontières souhaitées, pas une obligation de créer des doublons portant exactement ces noms.
+
 
 ## 12. Séquencement d'implémentation
 
