@@ -368,3 +368,99 @@ Ces décisions ne bloquent pas la Phase 1 déterministe ; elles bloquent seuleme
 - [Documentation des moteurs](../README.md)
 
 **Maintenance :** toute évolution doit distinguer proposition, décision validée, code présent et capacité vérifiée. Ne jamais transformer une cible architecturale en affirmation runtime sans preuve.
+
+
+## 16. Relecture consolidée — parcours complet et règles de décision
+
+Cette section consolide la relecture de l'architecture avec la référence Scan V1, les décisions produit Scan et les principes fondamentaux Vitalis. En cas de tension, les règles produit validées et les garde-fous fondamentaux priment sur une proposition technique.
+
+### 16.1 Parcours utilisateur de bout en bout
+
+1. **Entrée dans Scan** — Scan présente sa portée réelle et les sources disponibles. L'utilisateur reste à l'initiative.
+2. **Expression du besoin** — texte libre ou dictée/transcription facultative prise en charge par l'environnement.
+3. **Interprétation** — déterministe en socle : intention, éléments explicitement mentionnés, contexte, critères stricts potentiels, préférences et inconnues.
+4. **Gestion de l'ambiguïté** — si plusieurs interprétations changent substantiellement la recherche, proposer des choix simples ou une question ciblée. Si une exploration générale est déjà utile, ne pas la bloquer pour des détails facultatifs.
+5. **Correction / confirmation** — afficher un résumé compréhensible et permettre de corriger l'intention et les critères. Cette confirmation de compréhension fait partie du parcours Scan validé.
+6. **Critères et localisation** — exposer les critères réellement disponibles et le rayon; obtenir le mode de localisation autorisé (GPS avec consentement ou lieu manuel si cette fonctionnalité est disponible). Refus GPS non contourné.
+7. **Récapitulatif final** — montrer ce qui sera recherché, le périmètre et les sources réellement activées. Les préférences manquantes ne deviennent pas des exigences.
+8. **Déclenchement explicite** — l'utilisateur lance le scan. Scan ne démarre pas la recherche avant la confirmation finale et l'action explicite, conformément à la décision produit.
+9. **Validation serveur** — schéma, limites, permissions, visibilité source, rayon, coordonnées, quota et paramètres; toute valeur client est considérée non fiable.
+10. **Planification et exécution** — Search Plan validé, adaptateurs autorisés seulement, filtres appliqués réellement, timeout et pagination bornés.
+11. **Normalisation / évaluation** — déduplication, provenance conservée, exclusions strictes, assessment fondé sur preuves, classement pertinent puis proximité/fraîcheur/fiabilité selon règles produit.
+12. **Présentation des résultats** — exact/proche/alternative/non vérifié séparés; explications sourcées; résultats partiels et sources indisponibles clairement indiqués.
+13. **Aucun résultat ou limites** — expliquer le périmètre réellement interrogé; proposer à l'utilisateur de modifier et confirmer un critère ou d'élargir le périmètre, sans relâcher silencieusement les contraintes.
+14. **Actions de suite** — toute publication, contact, mise en relation ou création Radar est un acte distinct, avec son propre consentement et récapitulatif.
+15. **Historique / nouvelle recherche** — enregistrer seulement les données autorisées et nécessaires; ne pas conserver la position exacte; une nouvelle zone ou modification substantielle donne lieu à une nouvelle exploration identifiable.
+
+### 16.2 Règles d'arbitrage obligatoires
+
+- **Ne pas confondre confirmation utilisateur et clarification bloquante.** Le résumé/consentement au lancement est obligatoire dans le parcours Scan; toutes les informations facultatives ne le sont pas.
+- **Information facultative absente :** continuer avec le minimum exploitable, présenter les limites et proposer l'amélioration sans imposer un questionnaire.
+- **Information véritablement indispensable absente ou intention dangereusement ambiguë :** demander uniquement cette information; conserver les données déjà saisies.
+- **Strict vs préférence :** seuls les critères déclarés indispensables et confirmés sont éliminatoires. Une préférence classe les résultats; elle ne les exclut pas.
+- **Élargissement :** jamais automatique pour un filtre strict, rayon, période ou source. Proposer, expliquer et demander confirmation.
+- **Source :** le plan ne prouve pas l'exécution. Seules les sources effectivement interrogées peuvent être citées dans le résultat.
+- **Évidence :** inconnue ne signifie ni correspondance ni incompatibilité.
+- **Localisation :** consentement et mode explicite; pas de déduction silencieuse, de suivi continu ni de GPS dans l'historique.
+- **IA :** facultative et non autoritaire; elle n'établit ni disponibilité, ni confiance, ni preuve et ne contourne aucun contrôle serveur.
+- **Périmètre V1 :** les cinq familles de découverte sont une vision validée, mais la famille est activable en runtime uniquement avec une source réelle, autorisée et testée. Flash reste la première source observée.
+
+### 16.3 Machine d'état fonctionnelle proposée
+
+`idle → input → interpreted → (clarificationNeeded ↔ interpreted) → userConfirmed → criteriaReady → finalReview → userLaunched → validating → searching → assessing → results | partial | empty | sourceUnavailable | recoverableError`
+
+Transitions de sortie :
+- `clarificationNeeded` uniquement si l'ambiguïté ou le champ manquant empêche une recherche sûre/utile;
+- `finalReview` permet correction et retour aux étapes précédentes;
+- `userLaunched` n'est accessible qu'après confirmation explicite;
+- `partial` n'est jamais assimilé à `empty`;
+- `sourceUnavailable` ne doit pas être présenté comme une recherche exhaustive;
+- toute modification du besoin après lancement invalide le plan courant et requiert une nouvelle confirmation.
+
+### 16.4 Exigences de livraison — DoD
+
+**Produit / UX**
+- parcours en langage naturel sans formulaire rigide;
+- résumé corrigeable;
+- une question ciblée au maximum à la fois;
+- informations facultatives non bloquantes;
+- lancement explicitement déclenché par l'utilisateur;
+- erreurs, absence et partialité formulées honnêtement.
+
+**Logique / contrats**
+- slots typés, provenance et statut de confirmation;
+- policies versionnées par intention;
+- transitions pures et déterministes;
+- Search Plan strictement typé et validé côté serveur;
+- outcome avec complétude, sources interrogées, filtres appliqués et raisons de limitation.
+
+**Backend / données**
+- permissions/RLS et règles de visibilité préservées;
+- filtres stricts appliqués par la source, non seulement par le ranking;
+- géographie, rayon, temporalité et limites bornés;
+- adaptateurs isolés, timeout, quotas, déduplication et pagination;
+- aucun champ privé ni coordonnées exactes dans la projection publique/logs.
+
+**IA / résilience**
+- provider derrière interface serveur;
+- schéma strict, timeout, coût maximal, rate limit et fallback;
+- traitement du texte tiers explicité selon politique confidentialité;
+- tests de prompt injection et sortie malformée; le texte utilisateur et la sortie modèle sont des données non fiables;
+- aucune invocation IA systématique sur événements Realtime.
+
+**Qualité / observabilité**
+- corpus d'évaluation en français, formulations familières, fautes, paraphrases, besoins incomplets et ambiguïtés;
+- mesures de précision/rappel, faux positifs, taux de clarification, abandon, latence, coût et fallback;
+- distinguer métriques anonymisées des données textuelles;
+- critères de release et seuils décidés avant activation du provider.
+
+### 16.5 Phasage confirmé par dépendances
+
+- **P0 — Alignement et contrats :** décider slots prioritaires, état, source Flash, privacy/consent et critères d'acceptation; aucune IA obligatoire.
+- **P1 — Conversation déterministe :** contracts, policy registry, moteur pur, transitions, tests unitaires et intégration UX sans casser le parcours actuel.
+- **P2 — Search Plan backend :** validation serveur, transport des critères réellement supportés, outcome et source Flash adapter.
+- **P3 — Retrieval :** benchmark lexical, synonymes et full-text; embeddings seulement sur démonstration comparative.
+- **P4 — Provider IA optionnel :** sélection sur confidentialité, qualité, latence, coût, disponibilité et fallback; activation progressive.
+- **P5 — Release :** instrumentation, tests permissions, réseau/GPS refusé, source partielle, régression UX et contrôle coûts.
+
+**Conclusion de relecture :** l'architecture est cohérente comme cible, à condition que la clarification adaptative n'annule jamais le principe « accompagner plutôt que bloquer », que la confirmation finale et le déclenchement explicite Scan soient conservés, et que les familles de sources restent limitées aux intégrations réellement opérationnelles. Les phases P1/P2 sont les premières réalisations techniquement raisonnables; l'IA et le vectoriel restent des optimisations conditionnelles.
