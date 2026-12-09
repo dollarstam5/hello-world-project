@@ -28,7 +28,7 @@ describe("dedicated Scan vision page", () => {
     ];
     for (const id of sectionIds) {
       expect(page).toContain(`id: "${id}"`);
-      expect(page).toContain(`id: "${id}"`);
+      expect(page).toContain('id={`scan-detail-${id}`}');
     }
     expect(page).toContain('id="scan-detail-navigation"');
     expect(page).toContain("scan.detail.backToIndex");
