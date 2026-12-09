@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
+import { Clock, ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowCards = [
