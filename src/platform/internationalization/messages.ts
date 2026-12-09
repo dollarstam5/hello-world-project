@@ -419,30 +419,606 @@ export const messages = {
     "flash.category.other": "Autre",
     "scan.vision.card.eyebrow": "Explorer Scan",
     "scan.vision.card.title": "La vision et le fonctionnement de Scan",
-    "scan.vision.card.desc": "Une page dédiée pour comprendre le parcours, les résultats, la localisation, la confidentialité et les limites de Scan, en détail.",
+    "scan.vision.card.desc":
+      "Une page dédiée pour comprendre le parcours, les résultats, la localisation, la confidentialité et les limites de Scan, en détail.",
     "scan.vision.card.action": "Découvrir Scan en détail",
     "scan.vision.back": "Retour à Scan",
     "scan.vision.page.scope": "Cette page est consacrée exclusivement à Scan",
     "scan.vision.page.footerTitle": "Prêt à faire une recherche ?",
-    "scan.vision.page.footerDesc": "Revenez à Scan pour décrire votre besoin et lancer une recherche ponctuelle lorsque vous le souhaitez.",
+    "scan.vision.page.footerDesc":
+      "Revenez à Scan pour décrire votre besoin et lancer une recherche ponctuelle lorsque vous le souhaitez.",
     "scan.vision.backToScan": "Revenir à Scan",
     "scan.detail.eyebrow": "Guide complet",
     "scan.detail.title": "Comprendre Scan, du besoin aux résultats",
-    "scan.detail.subtitle": "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
+    "scan.detail.subtitle":
+      "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
     "scan.detail.open": "Lire le guide",
-    "scan.detail.what.title": "Ce que Scan fait",
-    "scan.detail.what.body": "Scan effectue une recherche ponctuelle parmi les Flash publics actifs accessibles dans la zone demandée. Il ne recherche pas dans tous les profils ni dans des sources non raccordées. Le résultat dépend des publications réellement disponibles au moment du lancement.",
-    "scan.detail.flow.title": "Votre parcours, étape par étape",
-    "scan.detail.flow.body": "1) Décrivez votre besoin en texte ou par dictée. 2) Examinez les éléments interprétés et confirmez ou revenez modifier la demande. 3) Choisissez le rayon disponible. 4) Vérifiez le récapitulatif puis lancez volontairement la recherche. 5) Lisez les groupes et les informations visibles. 6) Si le résultat ne convient pas, reformulez ou ajustez le rayon et relancez.",
-    "scan.detail.read.title": "Lire les résultats sans surinterpréter",
-    "scan.detail.read.body": "Les groupes distinguent le niveau de preuve disponible (confirmé, proche, alternative ou non vérifié). Les données publiques actuelles ne permettent généralement pas de confirmer que le besoin exprimé et le Flash correspondent exactement. À l’intérieur des groupes, l’ordre privilégie proximité et fraîcheur : ce n’est ni une note de qualité ni une promesse.",
-    "scan.detail.area.title": "Rayon et position",
-    "scan.detail.area.body": "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
+    "scan.detail.what.title": "Scan part de la vie réelle, pas d’un catalogue",
+    "scan.detail.what.body":
+      "Scan part d’une idée simple : avant de chercher dans des catégories, il faut écouter ce que la personne essaie de faire. Trouver de l’aide aujourd’hui, répondre à un besoin personnel, réaliser une envie, rencontrer quelqu’un ou vendre quelque chose près de chez soi… chacun devrait pouvoir le dire avec ses mots.\\n\\nL’objectif est de faire ressortir des pistes concrètes et proches, sans obliger la personne à maîtriser les codes d’un moteur de recherche. C’est la direction que nous voulons donner à Scan. Aujourd’hui, la recherche porte sur les Flash publics actifs accessibles et s’appuie sur le texte et des critères structurés : elle ne comprend pas encore toutes les demandes ni leurs sous-entendus.",
+    "scan.detail.introNote":
+      "Ce guide distingue le fonctionnement actuel de Scan, ses limites et les évolutions qui ne sont pas encore actives.",
+    "scan.detail.sectionLabel": "Repère",
+    "scan.detail.needs.card.label": "Les intentions humaines",
+    "scan.detail.needs.card.help.title": "Un besoin immédiat",
+    "scan.detail.needs.card.help.body":
+      "« J’aurais besoin d’un coup de main aujourd’hui » ou « je cherche ça pour maintenant ». Scan veut aider à repérer les pistes qui correspondent au moment présent. Mais une annonce ne confirme pas, à elle seule, que la personne est encore disponible.",
+    "scan.detail.needs.card.goods.title": "Un besoin personnel",
+    "scan.detail.needs.card.goods.body":
+      "Un souci à régler, quelque chose qui manque ou une difficulté du quotidien : chacun devrait pouvoir l’expliquer simplement, sans devoir raconter toute sa vie pour être compris.",
+    "scan.detail.needs.card.services.title": "Une envie à satisfaire",
+    "scan.detail.needs.card.services.body":
+      "Envie de découvrir un endroit, de faire une activité ou de concrétiser une idée ? La recherche doit aussi laisser une place aux envies, pas seulement aux urgences et aux besoins pratiques.",
+    "scan.detail.needs.card.timing.title": "Trouver de la compagnie",
+    "scan.detail.needs.card.timing.body":
+      "Parfois, on aimerait simplement discuter, sortir ou partager une activité avec quelqu’un. Toute mise en relation doit se faire dans le respect, avec un consentement clair et des intentions honnêtes.",
+    "scan.detail.needs.card.place.title": "Vendre rapidement à proximité",
+    "scan.detail.needs.card.place.body":
+      "Quelqu’un peut vouloir vendre un produit près de chez lui, et assez vite. Scan vise à rendre cette offre visible dans une zone ciblée auprès de personnes qui pourraient être intéressées — sans promettre qu’il y aura un acheteur.",
+    "scan.detail.needs.card.clarity.title": "Proximité et ciblage",
+    "scan.detail.needs.card.clarity.body":
+      "Le quartier, la distance, le moment et les critères qui comptent aident à chercher au bon endroit. Le but est de faire ressortir des pistes accessibles, plutôt que d’afficher indistinctement tout ce qui existe.",
+    "scan.detail.needs.card.unusual.title": "Même les demandes les plus inattendues",
+    "scan.detail.needs.card.unusual.body":
+      "Une idée un peu différente ou difficile à classer mérite aussi d’être formulée. Scan veut pouvoir chercher des pistes, tout en disant franchement lorsqu’aucun résultat fiable ne semble correspondre.",
+    "scan.detail.needs.card.details.title": "Les détails qui affinent la recherche",
+    "scan.detail.needs.card.details.body":
+      "Si c’est important, indiquez le moment, la quantité, le budget, le type de produit ou de service, le lieu et les conditions souhaitées. Les détails manquants ne doivent pas être devinés ni inventés.",
+    "scan.detail.needs.title": "Des besoins humains, des envies et des opportunités",
+    "scan.detail.needs.body":
+      "On ne cherche pas tous la même chose : un coup de main, une réponse à un besoin personnel, une envie à réaliser, de la compagnie ou une occasion de vendre près de chez soi. Scan veut permettre à chacun de décrire sa situation avec ses propres mots, sans devoir choisir une catégorie qui ne lui ressemble pas.\\n\\nLa proximité compte aussi : chercher dans une zone adaptée, au bon moment et selon les critères exprimés. C’est l’ambition de Scan, pas encore une capacité acquise. Aujourd’hui, la recherche connectée porte uniquement sur les Flash publics actifs accessibles et s’appuie sur le texte et des critères structurés.",
+    "scan.detail.needs.takeaway":
+      "Une demande ne devrait pas être mise de côté simplement parce qu’elle sort des habitudes. Scan veut aider à trouver des pistes proches et utiles, avec respect et transparence, sans faire de promesses en l’air.",
+    "scan.detail.interpretation.title": "Comprendre et interpréter le besoin",
+    "scan.detail.interpretation.body":
+      "Ici, on regarde comment Scan lit une demande, sans refaire le parcours déjà expliqué. Le texte d’origine reste intact ; Scan en relève quelques indices avec des règles précises et les affiche à part. Vous pouvez ainsi voir ce qu’il a repéré et vérifier si cela correspond à votre intention.",
+    "scan.detail.interpretation.card.label": "Élément de lecture",
+    "scan.detail.interpretation.card.source.title": "Conserver la demande d’origine",
+    "scan.detail.interpretation.card.source.body":
+      "Vos mots restent la référence. Les repères affichés ne remplacent pas votre demande : ils en donnent seulement une lecture partielle, à comparer avec ce que vous vouliez dire.",
+    "scan.detail.interpretation.card.extraction.title": "Extraire des repères déterministes",
+    "scan.detail.interpretation.card.extraction.body":
+      "Scan applique des règles locales pour reconnaître certaines intentions et relever des informations écrites dans votre demande. Il ne comprend pas librement toutes les façons de s’exprimer et peut passer à côté de nuances.",
+    "scan.detail.interpretation.card.context.title": "Distinguer les repères de contexte",
+    "scan.detail.interpretation.card.context.body":
+      "Selon les règles prévues, Scan peut repérer une date ou un moment, un lieu, une distance ou une quantité. Ce qu’il extrait de vos mots n’est pas pour autant vérifié auprès d’une source extérieure.",
+    "scan.detail.interpretation.card.uncertainty.title": "Identifier ce qui reste incertain",
+    "scan.detail.interpretation.card.uncertainty.body":
+      "Si une information manque, reste vague ou n’est pas reconnue, Scan ne doit pas la deviner. Et s’il ne repère pas un critère, cela ne veut pas dire que ce critère ne compte pas pour vous.",
+    "scan.detail.interpretation.card.correction.title":
+      "Permettre la vérification et la correction",
+    "scan.detail.interpretation.card.correction.body":
+      "Avant de chercher, vous devez pouvoir relire votre texte, vérifier les indices relevés et rectifier ce qui ne traduit pas votre intention.",
+    "scan.detail.interpretation.card.explicit.title": "Séparer les critères explicitement fournis",
+    "scan.detail.interpretation.card.explicit.body":
+      "Un service demandé, une quantité ou une préférence doit rester fidèle à ce que vous avez écrit. Scan ne doit pas y ajouter une valeur qu’il aurait imaginée.",
+    "scan.detail.interpretation.card.limits.title": "Ne pas inventer ce qui manque",
+    "scan.detail.interpretation.card.limits.body":
+      "Vous devez pouvoir corriger ou compléter ce que Scan a relevé. Il ne prétend pas tout comprendre et ne déduit pas des informations personnelles ou des critères que vous n’avez pas donnés.",
+    "scan.detail.interpretation.guardrail.label": "Limite à garder en tête",
+    "scan.detail.interpretation.guardrail.body":
+      "Un indice repéré ne signifie pas que Scan a saisi toutes les nuances. Il ne transforme pas une supposition en certitude et n’invente ni budget, ni préférence, ni disponibilité, ni donnée personnelle.",
+    "scan.detail.interpretation.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.interpretation.current.body":
+      "Aujourd’hui, Scan utilise une interprétation locale et déterministe. Le composant affiche le texte d’origine, une intention choisie parmi les catégories reconnues et les repères détectés : contexte temporel, lieu, distance, quantité, critères requis et préférences. Cette extraction dépend des règles existantes ; elle ne garantit pas la détection de toutes les formulations ni la compréhension de leurs nuances.",
+    "scan.detail.interpretation.takeaway":
+      "Scan vous montre quelques indices qu’il a repérés. À vous de vérifier qu’ils reflètent bien ce que vous vouliez dire.",
+    "scan.detail.sources.principle.label": "La source actuelle",
+    "scan.detail.sources.principle.title": "Une source publique précise, pas une recherche partout",
+    "scan.detail.sources.card.label": "Périmètre de la source",
+    "scan.detail.sources.card.origin.title": "Les Flash publics actifs",
+    "scan.detail.sources.card.origin.body":
+      "Scan passe par son API serveur et le service partagé de découverte des Flash publics. La requête appelle la fonction de base de données scan_public_flashes ; elle ne lit pas directement un flux général de tables depuis le navigateur.",
+    "scan.detail.sources.card.scope.title": "Des publications accessibles et encore valides",
+    "scan.detail.sources.card.scope.body":
+      "La fonction retient les Flash publiés et actifs, non supprimés et non expirés, avec un type, une catégorie, un créneau temporel et une portée de publication reconnus.",
+    "scan.detail.sources.card.fields.title": "Les informations renvoyées",
+    "scan.detail.sources.card.fields.body":
+      "Les résultats exposent l’identifiant de publication, le type, la catégorie, le titre, le créneau temporel, la zone déclarée, une distance arrondie, ainsi que les dates de création et d’expiration. Le corps complet de la publication n’est pas renvoyé par cette projection.",
+    "scan.detail.sources.card.location.title": "Les coordonnées restent protégées",
+    "scan.detail.sources.card.location.body":
+      "La fonction utilise les coordonnées précises conservées dans la table privée des localisations pour calculer la distance. Elles ne sont pas renvoyées au client : seul un repère de distance arrondi est retourné.",
+    "scan.detail.sources.card.filters.title": "Une recherche géographique encadrée",
+    "scan.detail.sources.card.filters.body":
+      "Le texte est comparé au titre et au contenu de la publication, la catégorie peut être filtrée et la distance doit respecter à la fois le rayon demandé et la portée choisie par l’auteur. Les résultats sont ordonnés par distance, puis par date de création.",
+    "scan.detail.sources.card.excluded.title": "Ce que Scan ne consulte pas",
+    "scan.detail.sources.card.excluded.body":
+      "Cette source ne donne pas accès aux messages privés, aux brouillons, aux profils complets ni aux contenus externes non raccordés. Le flux public général historique n’est pas le point d’entrée utilisé par cette recherche.",
+    "scan.detail.sources.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.sources.current.body":
+      "Le code relie l’API Scan au service serveur partagé, qui appelle la RPC scan_public_flashes. Le contrat limite le rayon demandé à 1–50 km et le nombre de résultats à 50 au maximum. Les aperçus publics d’auteur ne figurent pas dans la projection SQL actuelle. La présence de ces migrations dans le dépôt ne prouve toutefois pas, à elle seule, leur déploiement sur chaque environnement.",
+    "scan.detail.sources.vision.label": "Vision cible",
+    "scan.detail.sources.vision.body":
+      "De nouvelles sources ne pourront enrichir Scan que si elles sont réellement intégrées, autorisées et capables de fournir des données exploitables. Chaque source devra être identifiable, ses limites explicites et ses informations distinguées des résultats issus des Flash publics.",
+    "scan.detail.sources.title": "Les sources effectivement consultées",
+    "scan.detail.sources.body":
+      "Scan s’appuie aujourd’hui sur une source précise : les Flash publics actifs accessibles par le service serveur de découverte. La recherche passe par une fonction dédiée qui applique les critères textuels, catégoriels et géographiques avant de renvoyer une projection publique limitée.\n\nCette section distingue les données retournées, les informations utilisées uniquement pour le calcul et les sources qui ne sont pas consultées.",
+    "scan.detail.sources.takeaway":
+      "Aujourd’hui, Scan interroge les Flash publics actifs via une RPC dédiée ; les coordonnées précises restent internes et les sources externes non raccordées ne sont pas consultées.",
+    "scan.detail.qualification.principle.label": "La règle de sélection",
+    "scan.detail.qualification.principle.title":
+      "Un résultat admissible n’est pas automatiquement une réponse pertinente",
+    "scan.detail.qualification.card.label": "Étape de qualification",
+    "scan.detail.qualification.card.eligibility.title": "Écarter les publications non admissibles",
+    "scan.detail.qualification.card.eligibility.body":
+      "La recherche retient les Flash publiés et actifs, non supprimés et non expirés, avec un type, une catégorie, un créneau temporel et une portée reconnus. Une publication qui ne respecte pas ces conditions n’entre pas dans les candidats.",
+    "scan.detail.qualification.card.criteria.title": "Vérifier les critères fournis",
+    "scan.detail.qualification.card.criteria.body":
+      "Le texte saisi est recherché par comparaison de sous-chaîne dans le titre ou le contenu. Si une catégorie est précisée, elle doit correspondre exactement à celle du Flash. Ces filtres ne comprennent pas à eux seuls toutes les nuances d’une intention.",
+    "scan.detail.qualification.card.distance.title": "Respecter les deux limites géographiques",
+    "scan.detail.qualification.card.distance.body":
+      "La distance réelle doit rester dans le rayon demandé par la personne et dans la portée de publication choisie par l’auteur. La limite la plus restrictive s’applique avant l’arrondi de la distance affichée.",
+    "scan.detail.qualification.card.ordering.title": "Classer selon des critères mesurables",
+    "scan.detail.qualification.card.ordering.body":
+      "Les candidats sont ordonnés par distance croissante, puis par date de création décroissante. Un identifiant sert ensuite de dernier critère stable. La réponse est plafonnée à 50 résultats.",
+    "scan.detail.qualification.card.relevance.title":
+      "Ne pas confondre correspondance et pertinence",
+    "scan.detail.qualification.card.relevance.body":
+      "Un Flash peut respecter les filtres textuels et géographiques sans répondre parfaitement au besoin. La proximité et la présence de mots communs ne prouvent ni la disponibilité réelle ni l’adéquation complète.",
+    "scan.detail.qualification.card.limits.title": "Rendre les limites visibles",
+    "scan.detail.qualification.card.limits.body":
+      "Quand les informations disponibles ne permettent pas de confirmer un critère, Scan ne doit pas transformer cette absence de preuve en certitude ni inventer une correspondance. La personne doit pouvoir examiner le résultat et juger s’il lui convient.",
+    "scan.detail.qualification.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.qualification.current.body":
+      "La RPC filtre les Flash publics admissibles et peut trier les candidats initiaux par distance puis date de création, avec un plafond serveur de 50 lignes. Ensuite, le hook Scan applique la qualification et réordonne les résultats par niveau, puis par un score combinant proximité, fraîcheur et temps restant. L’écran présente au plus 20 résultats. Les filtres initiaux ne constituent donc pas à eux seuls l’ordre final affiché.",
+    "scan.detail.qualification.vision.label": "Vision cible",
+    "scan.detail.qualification.vision.body":
+      "La qualification pourra croiser plus finement l’intention, les critères explicites, le contexte et la fraîcheur des publications. Chaque proposition devra expliquer pourquoi elle apparaît, quels critères sont satisfaits et quels points restent incertains, sans présenter une hypothèse comme un fait.",
+    "scan.detail.qualification.title": "Sélection et qualification des résultats",
+    "scan.detail.qualification.body":
+      "Après avoir identifié les sources consultées, Scan doit appliquer des règles explicites pour déterminer quelles publications peuvent être présentées. Cette étape sépare l’admissibilité technique d’une véritable réponse au besoin : un résultat peut respecter les filtres sans être parfaitement pertinent.",
+    "scan.detail.qualification.takeaway":
+      "La recherche serveur filtre les candidats ; Scan les qualifie ensuite et les reclasse par niveau puis par un score explicable de proximité, fraîcheur et temps restant.",
+    "scan.detail.alternatives.title":
+      "Suggestions et alternatives : élargir sans déformer la demande",
+    "scan.detail.alternatives.body":
+      "Quand aucune correspondance exacte n’est établie, Scan doit aider à examiner d’autres pistes sans les faire passer pour une réponse équivalente. Les correspondances proches, les alternatives et les résultats non vérifiés ont des statuts différents : chacun doit être présenté séparément, avec la raison connue et les limites de preuve. L’élargissement reste une décision de la personne, jamais une modification silencieuse de sa demande.",
+    "scan.detail.alternatives.principle.label": "Élargir avec transparence",
+    "scan.detail.alternatives.principle.title":
+      "Proposer une autre piste sans prétendre qu’elle répond exactement au besoin",
+    "scan.detail.alternatives.card.label": "Les différentes pistes",
+    "scan.detail.alternatives.card.exact.title": "Mettre les correspondances exactes en premier",
+    "scan.detail.alternatives.card.exact.body":
+      "Une correspondance exacte exige que le besoin principal et tous les critères obligatoires soient confirmés par des données de source fiables. Une ressemblance de titre ou de catégorie ne suffit pas.",
+    "scan.detail.alternatives.card.close.title": "Présenter les correspondances proches à part",
+    "scan.detail.alternatives.card.close.body":
+      "Une piste proche répond au besoin principal mais présente une différence établie. Cette différence doit être nommée clairement, sans la masquer dans le classement.",
+    "scan.detail.alternatives.card.alternative.title":
+      "Garder les alternatives dans un groupe distinct",
+    "scan.detail.alternatives.card.alternative.body":
+      "Une alternative ne satisfait pas suffisamment la demande initiale, mais peut être utile pour une autre voie. Elle doit rester secondaire et expliquer en quoi elle diffère.",
+    "scan.detail.alternatives.card.unverified.title":
+      "Ne pas transformer l’inconnu en suggestion confirmée",
+    "scan.detail.alternatives.card.unverified.body":
+      "Si les données ne permettent pas de savoir si le résultat répond au besoin, il doit rester non vérifié. L’absence de preuve n’est ni une correspondance exacte ni la preuve d’une alternative.",
+    "scan.detail.alternatives.card.explain.title": "Expliquer pourquoi la piste apparaît",
+    "scan.detail.alternatives.card.explain.body":
+      "Chaque explication doit s’appuyer sur les champs réellement retournés : critère satisfait, différence constatée, donnée manquante et source. Aucune raison ne doit être inventée.",
+    "scan.detail.alternatives.card.refine.title": "Laisser la personne décider d’élargir",
+    "scan.detail.alternatives.card.refine.body":
+      "Reformuler la demande ou modifier le rayon lance une nouvelle recherche. Scan ne doit ni assouplir un critère strict, ni étendre la zone, ni démarrer une veille sans accord explicite.",
+    "scan.detail.alternatives.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.alternatives.current.body":
+      "L’interface Scan sait afficher séparément les groupes exact, proche, alternative et non vérifié, et masque les groupes vides. Mais la source Flash publique ne fournit pas la preuve sémantique du besoin principal : `needMatch` reste inconnu. Le moteur ne peut donc pas établir une correspondance exacte ni une alternative sur cette seule source ; certains critères obligatoires explicitement contredits peuvent conduire au niveau proche, sinon le résultat reste non vérifié. L’écran n’invente pas de suggestion et la personne doit reformuler ou ajuster le rayon puis relancer.",
+    "scan.detail.alternatives.vision.label": "Vision cible",
+    "scan.detail.alternatives.vision.body":
+      "La cible produit prévoit une présentation hybride : correspondances exactes en premier, proches visibles dans un groupe distinct, alternatives moins proches séparées et secondaires. Si aucune correspondance exacte n’existe, Scan le dit clairement, explique chaque différence et propose seulement des pistes fondées sur des sources réelles. Tout assouplissement des critères ou du périmètre exige l’accord de la personne.",
+    "scan.detail.alternatives.takeaway":
+      "Une suggestion ouvre une piste ; elle ne remplace pas la demande initiale et ne devient jamais une correspondance sans preuve.",
+    "scan.detail.roadmap.title": "Scan V1 et vision du moteur complet d’opportunités",
+    "scan.detail.roadmap.body":
+      "Cette feuille de route sépare le périmètre opérationnel de la V1 de l’ambition du moteur complet. La V1 doit offrir un parcours simple, fiable et compréhensible pour rechercher des Flash publics proches, relire sa demande et examiner les pistes retournées. Le moteur complet doit aller plus loin : comprendre des intentions variées, croiser plusieurs sources autorisées, détecter des opportunités et accompagner la personne vers une action choisie.",
+    "scan.detail.roadmap.intro.label": "Deux horizons, deux niveaux de capacité",
+    "scan.detail.roadmap.intro.title":
+      "Une V1 de recherche utile, puis un moteur de découverte beaucoup plus large",
+    "scan.detail.roadmap.v1.label": "Périmètre V1",
+    "scan.detail.roadmap.v1.title": "Fonctionnalités et actions du parcours Scan",
+    "scan.detail.roadmap.v1.status": "Fonctions vérifiées dans le code actuel",
+    "scan.detail.roadmap.v1.card.label": "Fonction V1",
+    "scan.detail.roadmap.v1.card.text.title": "Décrire le besoin par écrit",
+    "scan.detail.roadmap.v1.card.text.body":
+      "Saisir une demande libre dans un champ limité à 160 caractères, la relire et la corriger. La demande est conservée telle qu’écrite pour lancer la recherche ; Scan ne demande pas de choisir une catégorie dans le parcours actuel.",
+    "scan.detail.roadmap.v1.card.voice.title": "Dicter la demande",
+    "scan.detail.roadmap.v1.card.voice.body":
+      "Utiliser la reconnaissance vocale du navigateur lorsqu’elle est disponible, arrêter l’écoute et ajouter la transcription au texte saisi. Si le navigateur ne la prend pas en charge ou refuse le microphone, la saisie écrite reste possible.",
+    "scan.detail.roadmap.v1.card.flow.title": "Suivre un parcours guidé en quatre étapes",
+    "scan.detail.roadmap.v1.card.flow.body":
+      "Décrire le besoin, relire les repères détectés, régler le rayon, puis vérifier le récapitulatif et lancer soi-même la recherche. Il est possible de revenir modifier la demande ou les paramètres avant le lancement.",
+    "scan.detail.roadmap.v1.card.interpretation.title": "Relire une interprétation déterministe",
+    "scan.detail.roadmap.v1.card.interpretation.body":
+      "Voir le texte d’origine, une intention reconnue parmi un ensemble limité de catégories, ainsi que certains repères temporels, géographiques, de distance, de quantité, critères obligatoires ou préférences extraits par règles. Cette lecture n’est ni une conversation IA ni une compréhension exhaustive.",
+    "scan.detail.roadmap.v1.card.location.title": "Autoriser la position et choisir un rayon",
+    "scan.detail.roadmap.v1.card.location.body":
+      "Lancer la géolocalisation du navigateur au moment de la recherche et choisir l’un des deux rayons actuellement proposés : 1 km ou 2 km. Si la position est refusée, indisponible ou non prise en charge, Scan affiche un état d’erreur ; aucun lieu manuel n’est encore proposé dans ce parcours.",
+    "scan.detail.roadmap.v1.card.search.title": "Lancer une recherche ponctuelle de Flash publics",
+    "scan.detail.roadmap.v1.card.search.body":
+      "Envoyer au serveur le texte, les coordonnées, le rayon et les paramètres de recherche. La recherche connectée ne requiert pas de compte et interroge les Flash publics actifs accessibles au moteur ; le parcours actuel utilise la recherche sans filtre de catégorie et demande au plus 20 résultats.",
+    "scan.detail.roadmap.v1.card.results.title": "Examiner les informations renvoyées",
+    "scan.detail.roadmap.v1.card.results.body":
+      "Consulter le titre, la distance, le type offre/besoin, la catégorie, le créneau temporel et la zone déclarée. Un aperçu de profil public peut apparaître lorsqu’il est fourni par la source. Le parcours ne présente pas encore une fiche complète ni un bouton universel pour contacter ou réserver.",
+    "scan.detail.roadmap.v1.card.ranking.title":
+      "Lire les groupes de qualification et le classement",
+    "scan.detail.roadmap.v1.card.ranking.body":
+      "Les résultats sont répartis entre exact, proche, alternative et non vérifié, puis ordonnés dans chaque groupe par un score déterministe combinant proximité (50 %), fraîcheur depuis la création (30 %) et temps restant avant expiration (20 %). Ce score n’est pas une mesure sémantique du besoin : la projection Flash actuelle ne prouve pas l’adéquation du besoin principal.",
+    "scan.detail.roadmap.v1.card.actions.title":
+      "Agir sur la recherche et récupérer après un problème",
+    "scan.detail.roadmap.v1.card.actions.body":
+      "Avant le lancement, revenir modifier le texte ou le rayon. Après un résultat vide, reformuler ou ajuster le rayon ; après une erreur de localisation ou de recherche, réessayer. Un navigateur sans géolocalisation prise en charge est signalé. Il n’existe pas encore d’état hors connexion dédié pour Scan.",
+    "scan.detail.roadmap.v1.card.refresh.title":
+      "Actualiser les résultats pendant que Scan est ouvert",
+    "scan.detail.roadmap.v1.card.refresh.body":
+      "L’écran s’abonne aux changements de la table des Flash publics. Lorsqu’un changement est reçu, la dernière recherche peut être exécutée à nouveau sans ajouter une entrée à l’historique. Ce mécanisme n’est pas une veille persistante après fermeture de l’écran.",
+    "scan.detail.roadmap.v1.card.history.title": "Consulter et effacer un historique local minimal",
+    "scan.detail.roadmap.v1.card.history.body":
+      "Afficher jusqu’à dix entrées contenant uniquement la date et le nombre de résultats, puis effacer cet historique stocké sur l’appareil. Le texte recherché, les coordonnées et les détails des résultats ne sont pas conservés dans ces entrées.",
+    "scan.detail.roadmap.v1.boundary.label":
+      "Ce qui ne fait pas encore partie du parcours V1 actuel",
+    "scan.detail.roadmap.v1.boundary.body":
+      "Pas de saisie manuelle d’adresse ou de point sur carte, pas de rayon au-delà de 2 km dans l’interface, pas de filtres utilisateur avancés (budget, quantité, catégorie, disponibilité ou préférences), pas de recherche multi-sources, pas de pagination complète dans l’écran, pas d’alertes persistantes ni de surveillance après fermeture. Scan ne contacte pas un auteur, ne réserve pas, n’achète pas et ne publie pas de Flash à la place de la personne.",
+    "scan.detail.roadmap.future.label": "Vision du moteur complet",
+    "scan.detail.roadmap.future.title":
+      "Les capacités futures pour découvrir de nouvelles opportunités",
+    "scan.detail.roadmap.future.intro":
+      "L’objectif est de passer d’une recherche dans un flux défini à un moteur d’opportunités qui rapproche des besoins, des offres, des personnes, des services et des situations utiles, à partir de sources réellement connectées et autorisées.",
+    "scan.detail.roadmap.future.card.label": "Capacité cible",
+    "scan.detail.roadmap.future.card.understanding.title":
+      "Comprendre les intentions en langage naturel",
+    "scan.detail.roadmap.future.card.understanding.body":
+      "Interpréter des formulations variées, implicites ou atypiques, reconnaître le but réel derrière les mots et tenir compte du contexte, sans forcer la demande dans une catégorie rigide.",
+    "scan.detail.roadmap.future.card.dialogue.title": "Clarifier par un dialogue court et utile",
+    "scan.detail.roadmap.future.card.dialogue.body":
+      "Poser uniquement les questions nécessaires lorsqu’un point essentiel manque ou reste ambigu, proposer une reformulation et laisser la personne confirmer ou corriger ce que le moteur a compris.",
+    "scan.detail.roadmap.future.card.criteria.title":
+      "Structurer les critères sans perdre la demande initiale",
+    "scan.detail.roadmap.future.card.criteria.body":
+      "Distinguer exigences indispensables et préférences, puis exploiter selon le besoin le budget, la quantité, le type, la qualité, le moment, la durée, les conditions et les contraintes. Ne jamais transformer une préférence en obligation sans confirmation.",
+    "scan.detail.roadmap.future.card.geography.title":
+      "Adapter la recherche à la géographie réelle",
+    "scan.detail.roadmap.future.card.geography.body":
+      "Permettre un lieu manuel, plusieurs zones, un rayon souple et des repères de temps de trajet ou d’accessibilité lorsque les données le permettent. Expliquer l’effet d’un élargissement et respecter les autorisations de localisation.",
+    "scan.detail.roadmap.future.card.sources.title": "Croiser plusieurs sources et moteurs Vitalis",
+    "scan.detail.roadmap.future.card.sources.body":
+      "Rassembler, sous des droits d’accès explicites, les Flash, les offres et demandes de services, les opportunités commerciales, les activités et événements, les besoins d’entraide, les possibilités professionnelles et les autres sources Vitalis ou partenaires réellement raccordées.",
+    "scan.detail.roadmap.future.card.matching.title":
+      "Faire correspondre besoins, offres et contextes",
+    "scan.detail.roadmap.future.card.matching.body":
+      "Comparer le sens de la demande aux informations des sources, rapprocher des formulations différentes qui décrivent la même opportunité, dédupliquer les pistes et détecter les relations entre une demande, une offre et les conditions nécessaires.",
+    "scan.detail.roadmap.future.card.evidence.title":
+      "Évaluer la fiabilité et expliquer chaque piste",
+    "scan.detail.roadmap.future.card.evidence.body":
+      "Présenter la source, la fraîcheur, les critères confirmés, les informations manquantes, la disponibilité réellement vérifiée et le niveau de confiance. Séparer clairement fait, estimation, hypothèse et information à confirmer.",
+    "scan.detail.roadmap.future.card.opportunities.title":
+      "Détecter des opportunités nouvelles ou émergentes",
+    "scan.detail.roadmap.future.card.opportunities.body":
+      "Faire ressortir des possibilités qui ne correspondent pas seulement à une annonce exacte : besoins locaux non couverts, offres complémentaires, occasions limitées dans le temps, rapprochements utiles et alternatives pertinentes, sans inventer de disponibilité.",
+    "scan.detail.roadmap.future.card.alerts.title": "Créer une veille et des alertes choisies",
+    "scan.detail.roadmap.future.card.alerts.body":
+      "Permettre d’enregistrer une recherche ou un besoin, de surveiller les nouvelles correspondances et de recevoir des alertes selon une fréquence, une zone et des critères définis. La veille doit être activée volontairement, réglable et désactivable.",
+    "scan.detail.roadmap.future.card.actions.title":
+      "Accompagner jusqu’à l’action, avec confirmation",
+    "scan.detail.roadmap.future.card.actions.body":
+      "Selon la source et les intégrations disponibles, proposer d’ouvrir une fiche, poser une question, contacter une personne, demander un devis, réserver, acheter ou publier une offre. Toute action engageante doit rester visible et confirmée par l’utilisateur.",
+    "scan.detail.roadmap.future.card.personalization.title":
+      "Personnaliser sans enfermer la recherche",
+    "scan.detail.roadmap.future.card.personalization.body":
+      "Tenir compte des préférences et retours explicitement autorisés, de l’accessibilité et des habitudes utiles, avec des réglages transparents. La personnalisation doit rester modifiable et ne pas réduire silencieusement les possibilités.",
+    "scan.detail.roadmap.future.card.orchestration.title":
+      "Orchestrer les moteurs et les parcours Vitalis",
+    "scan.detail.roadmap.future.card.orchestration.body":
+      "Faire de Scan un point d’entrée capable d’orienter vers le moteur Vitalis le plus adapté, de transmettre le contexte nécessaire avec consentement et de poursuivre le parcours sans perdre la demande initiale.",
+    "scan.detail.roadmap.guardrail.label": "Principe de livraison",
+    "scan.detail.roadmap.guardrail.body":
+      "Cette vision décrit la direction du moteur complet, pas des fonctionnalités déjà disponibles ni un engagement de calendrier. Chaque source, chaque automatisation et chaque action devra être intégrée, autorisée, vérifiable et présentée avec ses limites. La V1 doit rester utile sans faire croire que ces capacités futures sont déjà actives. Les moteurs restent distincts : Scan consulte les Flash publics, mais ne publie pas à la place de Flash, n’active pas En direct, ne rend pas le profil visible et ne crée pas de veille Radar. Autoriser la localisation dans Scan ne vaut pas consentement à la visibilité dans un autre espace.",
+    "scan.detail.roadmap.takeaway":
+      "La V1 doit rendre la recherche locale de Flash publics simple et transparente. Le moteur complet de Scan ira plus loin : comprendre, croiser, qualifier et révéler des opportunités, puis aider à agir sans jamais décider à la place de la personne.",
+    "scan.detail.examples.title": "Exemples concrets de demandes",
+    "scan.detail.examples.principle.label": "Des situations humaines",
+    "scan.detail.examples.principle.title":
+      "20 besoins du quotidien, exprimés avec des mots simples",
+    "scan.detail.examples.body":
+      "Ces exemples viennent de situations ordinaires : une famille, une maison, un bureau, un chantier, un commerce ou une cérémonie. Ce ne sont pas des annonces copiées d’un catalogue ni des recherches de produits. Ce sont des personnes qui décrivent avec leurs propres mots le coup de main, le service, la présence ou l’échange dont elles ont besoin. Ces situations peuvent se présenter dans toutes les régions et toutes les villes du pays.",
+    "scan.detail.examples.card.childcare.title": "Garde d’enfants",
+    "scan.detail.examples.card.childcare.quote":
+      "“Je cherche une personne sérieuse pour garder mes deux enfants à la maison pendant mes heures de travail.”",
+    "scan.detail.examples.card.eldercare.title": "Accompagnement d’une personne âgée",
+    "scan.detail.examples.card.eldercare.quote":
+      "“J’ai besoin de quelqu’un pour tenir compagnie à ma mère, l’aider à se déplacer et l’accompagner pendant la journée.”",
+    "scan.detail.examples.card.surrogacy.title": "Projet de gestation pour autrui",
+    "scan.detail.examples.card.surrogacy.quote":
+      "“Nous souhaitons échanger avec une personne intéressée par un projet de gestation pour autrui, dans un cadre légal, médical et accompagné.”",
+    "scan.detail.examples.card.cooking.title": "Aide à la cuisine pour une réunion",
+    "scan.detail.examples.card.cooking.quote":
+      "“Nous organisons une réunion familiale samedi et cherchons deux personnes pour nous aider à préparer les repas.”",
+    "scan.detail.examples.card.cleanup.title": "Nettoyage après une cérémonie",
+    "scan.detail.examples.card.cleanup.quote":
+      "“Après notre cérémonie de dimanche, nous aurons besoin de trois personnes pour nettoyer la salle et remettre les lieux en ordre.”",
+    "scan.detail.examples.card.household.title": "Aide à domicile ponctuelle",
+    "scan.detail.examples.card.household.quote":
+      "“Je cherche quelqu’un pour faire le ménage, laver et repasser à la maison deux fois cette semaine.”",
+    "scan.detail.examples.card.office.title": "Renfort dans un bureau",
+    "scan.detail.examples.card.office.quote":
+      "“Nous avons besoin d’une personne pour classer des dossiers et remettre notre petit bureau en ordre pendant deux jours.”",
+    "scan.detail.examples.card.construction.title": "Renfort sur un chantier",
+    "scan.detail.examples.card.construction.quote":
+      "“Il me faut deux ou trois personnes pour aider sur un chantier pendant une semaine.”",
+    "scan.detail.examples.card.errands.title": "Courses et petites commissions",
+    "scan.detail.examples.card.errands.quote":
+      "“Je cherche quelqu’un dans le quartier pour faire quelques courses et m’aider à transporter des provisions.”",
+    "scan.detail.examples.card.repair.title": "Petit dépannage à domicile",
+    "scan.detail.examples.card.repair.quote":
+      "“Mon robinet fuit et je cherche quelqu’un qui puisse passer aujourd’hui pour le réparer.”",
+    "scan.detail.examples.card.sewing.title": "Travail de couture ponctuel",
+    "scan.detail.examples.card.sewing.quote":
+      "“J’ai plusieurs tenues à terminer avant vendredi. Je cherche une couturière disponible pour un travail ponctuel.”",
+    "scan.detail.examples.card.serving.title": "Service pendant une réception",
+    "scan.detail.examples.card.serving.quote":
+      "“Nous avons une réception familiale et cherchons quatre personnes pour servir les invités pendant la soirée.”",
+    "scan.detail.examples.card.garden.title": "Entretien d’une cour ou d’un jardin",
+    "scan.detail.examples.card.garden.quote":
+      "“J’ai besoin de deux personnes pour nettoyer la cour, couper les herbes et ranger les alentours de la maison.”",
+    "scan.detail.examples.card.moving.title": "Aide pour un déménagement",
+    "scan.detail.examples.card.moving.quote":
+      "“Je déménage samedi et il me faudrait trois personnes pour porter les meubles et les cartons.”",
+    "scan.detail.examples.card.tutoring.title": "Accompagnement scolaire",
+    "scan.detail.examples.card.tutoring.quote":
+      "“Je cherche quelqu’un pour aider mon fils à faire ses devoirs après l’école, trois soirs par semaine.”",
+    "scan.detail.examples.card.shop.title": "Renfort dans une petite boutique",
+    "scan.detail.examples.card.shop.quote":
+      "“J’ai besoin d’une personne pour accueillir les clients et ranger les marchandises pendant trois jours.”",
+    "scan.detail.examples.card.event.title": "Installation avant un événement",
+    "scan.detail.examples.card.event.quote":
+      "“Nous préparons une rencontre dans notre quartier. Il nous faut quelques personnes pour installer les chaises, les tables et les bâches la veille.”",
+    "scan.detail.examples.card.family-meals.title": "Préparation des repas à la maison",
+    "scan.detail.examples.card.family-meals.quote":
+      "“Nous recevons de la famille pendant plusieurs jours et cherchons quelqu’un qui puisse venir cuisiner à la maison.”",
+    "scan.detail.examples.card.accompaniment.title": "Accompagnement pour des déplacements",
+    "scan.detail.examples.card.accompaniment.quote":
+      "“J’ai besoin d’une personne pour m’accompagner à plusieurs rendez-vous cette semaine et m’aider dans mes déplacements.”",
+    "scan.detail.examples.card.neighbour-help.title": "Coup de main entre particuliers",
+    "scan.detail.examples.card.neighbour-help.quote":
+      "“Je dois déplacer quelques affaires lourdes chez moi. Est-ce que deux personnes du quartier seraient disponibles pour m’aider demain ?”",
+    "scan.detail.examples.current.label": "Ce que Scan V1 peut faire aujourd’hui",
+    "scan.detail.examples.current.body":
+      "Dans la V1, Scan peut rechercher parmi les Flash publics actifs accessibles. Le texte peut aider à extraire certains repères simples, mais l’interpréteur actuel ne comprend pas nécessairement ces demandes complexes. Un résultat ne prouve ni la compétence, ni le consentement, ni la disponibilité d’une personne. Beaucoup de ces situations ne seront donc pas reconnues ou résolues automatiquement aujourd’hui.",
+    "scan.detail.examples.future.label": "Ce que le moteur complet devra permettre",
+    "scan.detail.examples.future.body":
+      "Le moteur complet devra comprendre le contexte humain, demander les précisions utiles (lieu, dates, horaires, durée, nombre de personnes, rémunération ou échange, compétences et conditions), puis rapprocher la demande de propositions réelles et autorisées. Il devra distinguer les services rémunérés, l’entraide et les échanges, vérifier les informations disponibles et laisser les personnes accepter ou refuser librement. Pour les situations sensibles, notamment la garde d’enfants, l’accompagnement de personnes vulnérables ou la gestation pour autrui, le consentement, la sécurité, le cadre légal et l’accompagnement approprié sont indispensables.",
+    "scan.detail.examples.takeaway":
+      "Derrière chaque demande, il y a une situation de vie réelle. Scan doit comprendre la personne avant de chercher une catégorie.",
+    "scan.vision.cta.title": "Une question, un besoin ou une idée à explorer ?",
+    "scan.vision.cta.description":
+      "Parle librement à Vitalis de ta situation. Tu peux expliquer ce que tu cherches avec tes propres mots et découvrir comment Vitalis peut t’accompagner. L’assistant s’ouvrira dans l’espace de conversation.",
+    "scan.vision.cta.button": "1. Discute avec Vitalis ?",
+    "scan.detail.engines.title": "Interactions avec les autres moteurs Vitalis",
+    "scan.detail.engines.body":
+      "Scan consulte des Flash publics : Flash est la source de publications, mais Scan ne crée, ne modifie ni ne diffuse ces publications. Une recherche Scan n’active pas En direct, ne rend pas votre profil visible et n’envoie pas de signal de présence. Elle ne crée pas non plus une veille Radar ni des alertes suivies dans le temps.\n\nLes autorisations et les actions restent séparées entre les moteurs. Utiliser la localisation dans Scan ne vaut pas consentement à la visibilité dans un autre espace. Cette page reste consacrée exclusivement à Scan.",
+    "scan.detail.engines.takeaway":
+      "Scan consulte des Flash publics ; il ne se substitue à aucun autre moteur et ne déclenche pas leurs actions.",
+    "scan.detail.subcard.context": "Le contexte",
+    "scan.detail.subcard.detail": "À comprendre",
+    "scan.detail.subcard.keepInMind": "À garder en tête",
+    "scan.detail.backToIndex": "Revenir au sommaire",
+    "scan.detail.index.title": "Les repères de cette page",
+    "scan.detail.index.count": "14 sections",
+    "scan.detail.takeaway.label": "À retenir",
+    "scan.detail.what.eyebrow": "01 · L’esprit de Scan",
+    "scan.detail.what.card.label": "Le principe",
+    "scan.detail.what.card.conversation.title": "Parlez comme dans la vraie vie",
+    "scan.detail.what.card.conversation.body":
+      "« J’en aurais besoin aujourd’hui », « je cherche quelqu’un pour m’accompagner », « ça me ferait plaisir de trouver… » : la personne devrait pouvoir expliquer simplement ce qu’elle vit ou ce qu’elle souhaite, sans jargon.",
+    "scan.detail.what.card.intent.title": "L’intention avant la catégorie",
+    "scan.detail.what.card.intent.body":
+      "Parfois, on cherche une solution à un problème ; parfois, on a une envie, une proposition ou simplement besoin de compagnie. Scan doit partir de cette intention, plutôt que demander à la personne de choisir une case qui ne lui correspond pas.",
+    "scan.detail.what.card.signal.title": "Des possibilités proches et pertinentes",
+    "scan.detail.what.card.signal.body":
+      "Le lieu, la distance souhaitée et les critères qui comptent aident à repérer les pistes vraiment accessibles. L’idée n’est pas de tout montrer, mais d’aider à voir ce qui mérite un regard.",
+    "scan.detail.what.card.catalog.title": "De la découverte, pas une avalanche",
+    "scan.detail.what.card.catalog.body":
+      "Une bonne recherche ne se mesure pas au nombre de résultats. Scan veut faire émerger quelques possibilités utiles, même inattendues, et expliquer clairement pourquoi elles apparaissent.",
+    "scan.detail.what.card.guarantee.title": "Une piste n’est pas une garantie",
+    "scan.detail.what.card.guarantee.body":
+      "Voir une annonce ne veut pas dire que la personne est encore disponible, que l’article est toujours à vendre ou que l’offre répond exactement au besoin. Scan doit dire ce qu’il sait — et ce qu’il reste à vérifier.",
+    "scan.detail.what.card.trust.title": "La liberté d’expression, avec transparence",
+    "scan.detail.what.card.trust.body":
+      "Une demande personnelle ou inhabituelle mérite d’être accueillie avec respect, pas jugée. La recherche doit aussi protéger la vie privée, respecter le consentement et rester honnête sur ce qu’elle peut réellement établir.",
+    "scan.detail.what.takeaway":
+      "Derrière chaque recherche, il y a une personne et une situation. Scan veut l’aider à découvrir des pistes proches et utiles, sans inventer de réponse ni promettre ce qui n’est pas vérifié.",
+    "scan.detail.flow.eyebrow": "02 · De la demande à la recherche",
+    "scan.detail.flow.takeaway":
+      "Pas besoin de trouver la bonne catégorie ni de savoir comment chercher : dites ce que vous avez en tête, explorez les pistes et décidez vous-même de la suite.",
+    "scan.detail.flow.principle.label": "Le principe de Scan",
+    "scan.detail.flow.principle.title":
+      "Vous n’avez pas besoin d’avoir les mots parfaits pour commencer.",
+    "scan.detail.flow.principle.body":
+      "Dites simplement ce que vous cherchez, à votre façon. Scan veut vous aider à regarder les possibilités, sans vous imposer une catégorie toute faite.",
+    "scan.detail.flow.current.label": "Ce qui existe aujourd’hui",
+    "scan.detail.flow.current.body":
+      "Aujourd’hui, la recherche porte sur les Flash publics actifs accessibles, à partir du texte et de critères comme la position ou le rayon. Scan ne comprend pas encore toutes les formulations ni ne propose automatiquement toutes les alternatives envisagées. Un résultat ne garantit pas que l’offre soit toujours disponible.",
+    "scan.detail.flow.card.express.title": "Exprimer librement son intention",
+    "scan.detail.flow.card.express.body":
+      "Un coup de main, une envie, une demande personnelle ou un produit à vendre : chacun devrait pouvoir le dire simplement, sans choisir d’abord une catégorie ni connaître les habitudes d’un moteur de recherche.",
+    "scan.detail.flow.card.intent.title": "Comprendre ce qui se cache derrière les mots",
+    "scan.detail.flow.card.intent.body":
+      "À terme, Scan cherchera à comprendre ce que la personne veut vraiment, ce qu’elle propose et les critères qui comptent — pas seulement à repérer quelques mots identiques.",
+    "scan.detail.flow.card.clarify.title": "Clarifier sans compliquer",
+    "scan.detail.flow.card.clarify.body":
+      "Si un détail peut changer les résultats — la quantité, le moment ou une contrainte importante — Scan pourra demander une précision. Quelques questions utiles, pas un long formulaire.",
+    "scan.detail.flow.card.target.title": "Cibler la bonne proximité",
+    "scan.detail.flow.card.target.body":
+      "Le lieu, le rayon et vos critères aident à chercher dans la zone qui vous intéresse. Scan ne devrait pas élargir la recherche en douce ni faire passer une piste éloignée pour une option toute proche.",
+    "scan.detail.flow.card.explore.title": "Explorer les possibilités accessibles",
+    "scan.detail.flow.card.explore.body":
+      "La recherche actuelle consulte les Flash publics actifs accessibles. À terme, Scan voudrait différencier ce qui répond directement à la demande de ce qui pourrait s’en rapprocher, sans inventer d’annonce ni de disponibilité.",
+    "scan.detail.flow.card.explain.title": "Expliquer les pistes et les alternatives",
+    "scan.detail.flow.card.explain.body":
+      "Pour chaque piste, il faudrait comprendre ce qui correspond, ce qui est différent et ce qu’il reste à vérifier. Si rien ne colle vraiment, Scan pourrait aider à reformuler ou présenter une alternative en la nommant clairement.",
+    "scan.detail.flow.card.choose.title": "Garder la liberté de décision",
+    "scan.detail.flow.card.choose.body":
+      "Scan aide à explorer, mais ne contacte personne et ne conclut aucune vente à votre place. Vous choisissez ce que vous ouvrez et ce que vous souhaitez faire ensuite.",
+
+    "scan.detail.read.eyebrow": "08 · Proximité et pertinence",
+    "scan.detail.read.takeaway":
+      "La proximité est un facteur du classement, pas une preuve de pertinence. Aujourd’hui, Scan classe d’abord par niveau de qualification, puis combine distance, fraîcheur de publication et temps restant ; il ne prouve pas l’adéquation sémantique au besoin.",
+    "scan.detail.area.eyebrow": "05 · Position géographique et rayon",
+    "scan.detail.area.takeaway":
+      "La localisation doit aider à trouver des possibilités accessibles, sans imposer une proximité non demandée, masquer les limites de la position ni donner une fausse impression de précision.",
+    "scan.detail.privacy.eyebrow": "05 · Vos choix et vos données",
+    "scan.detail.privacy.takeaway":
+      "La recherche démarre à votre initiative. Votre position sert au calcul de proximité et n'est pas affichée aux autres dans les résultats.",
+    "scan.detail.limits.eyebrow": "06 · Lire avec discernement",
+    "scan.detail.limits.takeaway":
+      "Un résultat peut être une piste utile, pas une disponibilité confirmée ni une garantie de réponse.",
+    "scan.detail.flow.step1.title": "Décrire votre besoin",
+    "scan.detail.flow.step1.body":
+      "Saisissez quelques mots qui expliquent ce que vous recherchez. La dictée peut aussi être utilisée si elle est proposée sur votre appareil.",
+    "scan.detail.flow.step2.title": "Relire la demande comprise",
+    "scan.detail.flow.step2.body":
+      "Prenez le temps de vérifier les éléments interprétés. Corrigez-les si nécessaire avant de continuer.",
+    "scan.detail.flow.step3.title": "Définir la zone",
+    "scan.detail.flow.step3.body":
+      "Choisissez le rayon proposé pour limiter la recherche à la zone qui vous intéresse.",
+    "scan.detail.flow.step4.title": "Confirmer et lancer",
+    "scan.detail.flow.step4.body":
+      "Vérifiez le récapitulatif puis déclenchez vous-même la recherche. Elle n'est pas lancée en continu en arrière-plan.",
+    "scan.detail.flow.step5.title": "Examiner les résultats",
+    "scan.detail.flow.step5.body":
+      "Parcourez les groupes et les informations affichées. Distinguez les éléments étayés de ceux qui restent à vérifier.",
+    "scan.detail.flow.step6.title": "Ajuster si besoin",
+    "scan.detail.flow.step6.body":
+      "Si la liste ne répond pas à votre besoin, reformulez la demande ou modifiez le rayon, puis lancez une nouvelle recherche.",
+    "scan.detail.flow.title": "De l’intention à la découverte",
+    "scan.detail.flow.body":
+      "Scan accompagne le cheminement qui mène d’une intention exprimée librement à des possibilités concrètes à explorer. La personne garde la maîtrise de sa recherche et de ses décisions.",
+    "scan.detail.read.title": "Proximité et pertinence : deux repères différents",
+    "scan.detail.read.body":
+      "La proximité indique où se trouve une publication par rapport au point de recherche. La pertinence concerne son adéquation réelle avec le besoin exprimé. Un résultat proche peut être peu utile ; une piste un peu plus éloignée peut mieux répondre aux critères importants. Ces deux dimensions doivent être lues séparément, sans laisser la distance décider seule de la valeur d’un résultat.",
+    "scan.detail.read.principle.label": "Deux notions à ne pas confondre",
+    "scan.detail.read.principle.title":
+      "Le résultat le plus proche n’est pas nécessairement le meilleur",
+    "scan.detail.read.card.label": "Lire un résultat",
+    "scan.detail.read.card.proximity.title": "La distance mesure l’accès géographique",
+    "scan.detail.read.card.proximity.body":
+      "La distance aide à savoir si une possibilité se trouve dans le périmètre choisi. Elle ne dit rien, à elle seule, sur la qualité, la disponibilité ou l’adéquation de la proposition.",
+    "scan.detail.read.card.fit.title": "L’adéquation dépend du besoin",
+    "scan.detail.read.card.fit.body":
+      "La pertinence se juge à partir de ce que la personne cherche réellement : type de réponse, usage, conditions et contexte. Une simple proximité géographique ne suffit pas.",
+    "scan.detail.read.card.constraints.title": "Distinguer l’indispensable du souhaitable",
+    "scan.detail.read.card.constraints.body":
+      "Un critère obligatoire doit être traité comme une condition à respecter. Une préférence peut orienter le choix sans éliminer automatiquement les autres possibilités. Scan ne doit pas inventer cette distinction si elle n’a pas été établie.",
+    "scan.detail.read.card.freshness.title":
+      "Tenir compte du moment, sans supposer la disponibilité",
+    "scan.detail.read.card.freshness.body":
+      "Une publication récente ou un créneau proche peut être plus utile dans certains cas. Sa date ne confirme toutefois pas que l’offre est encore disponible ni que l’auteur peut répondre.",
+    "scan.detail.read.card.tradeoffs.title": "Assumer les compromis plutôt qu’un score opaque",
+    "scan.detail.read.card.tradeoffs.body":
+      "Plusieurs critères peuvent tirer dans des directions différentes : distance, moment, type de proposition ou conditions. La vision cible doit rendre ces compromis compréhensibles, plutôt que produire un classement présenté comme une vérité.",
+    "scan.detail.read.card.evidence.title": "Montrer les éléments connus et ceux qui manquent",
+    "scan.detail.read.card.evidence.body":
+      "Chaque résultat devrait préciser les critères qu’il semble satisfaire et les informations qui restent à vérifier. Une hypothèse, un mot commun ou une distance courte ne constitue pas une preuve de correspondance.",
+    "scan.detail.read.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.read.current.body":
+      "Aujourd’hui, après la recherche initiale côté serveur, Scan qualifie les candidats en quatre niveaux (exact, proche, alternative, non vérifié), puis les ordonne par niveau. À l’intérieur de chaque niveau, un score déterministe combine trois facteurs : proximité (50 %), fraîcheur calculée depuis la date de création (30 %) et temps restant avant expiration (20 %). Ce score ne mesure pas la compréhension sémantique du besoin et ne confirme pas la disponibilité. La source Flash actuelle fournit une preuve de besoin inconnue ; une correspondance exacte ou une alternative ne peut donc pas être déduite d’un titre seul.",
+    "scan.detail.read.vision.label": "Vision cible",
+    "scan.detail.read.vision.body":
+      "À terme, Scan devra distinguer les critères indispensables des préférences, évaluer l’adéquation à partir d’informations réellement disponibles et expliquer les compromis entre proximité, contexte temporel et réponse attendue. La personne devra pouvoir comprendre pourquoi une piste est proposée, ce qui la rend intéressante et ce qui reste incertain. Aucun score ne devra masquer l’absence de preuve.",
+    "scan.detail.area.principle.label": "Le principe",
+    "scan.detail.area.principle.title": "La proximité doit servir le besoin, pas le limiter",
+    "scan.detail.area.card.label": "Repère géographique",
+    "scan.detail.area.card.reference.title": "La position comme point de référence",
+    "scan.detail.area.card.reference.body":
+      "La recherche peut s’appuyer sur la position de l’appareil lorsqu’elle est autorisée et disponible, ou sur un lieu indiqué manuellement. Le point de départ doit rester compréhensible et modifiable.",
+    "scan.detail.area.card.radius.title": "Le choix du rayon",
+    "scan.detail.area.card.radius.body":
+      "Le rayon définit l’étendue géographique autour du point de référence. Il doit pouvoir être choisi ou ajusté selon la portée réellement utile à la demande.",
+    "scan.detail.area.card.adaptation.title": "Une proximité adaptée à la demande",
+    "scan.detail.area.card.adaptation.body":
+      "Un dépannage urgent peut demander une zone très proche, tandis qu’une recherche de produit, de service ou d’opportunité peut justifier un périmètre plus large. La zone doit accompagner le besoin.",
+    "scan.detail.area.card.distance.title": "Comprendre les distances",
+    "scan.detail.area.card.distance.body":
+      "Une distance affichée donne un repère pratique. Elle ne garantit ni la durée réelle du trajet, ni l’accessibilité du lieu, ni la disponibilité de ce qui est proposé.",
+    "scan.detail.area.card.adjustment.title": "Modifier facilement la zone",
+    "scan.detail.area.card.adjustment.body":
+      "La personne doit pouvoir réduire ou élargir le rayon, changer le lieu de référence et relancer la recherche sans devoir reformuler toute sa demande.",
+    "scan.detail.area.card.limits.title": "Respecter les limites de localisation",
+    "scan.detail.area.card.limits.body":
+      "Si la position est refusée, indisponible ou imprécise, Scan doit le signaler clairement. Lorsque le parcours le permet, un lieu saisi manuellement doit rester une solution de remplacement.",
+    "scan.detail.area.card.relevance.title": "Ne pas confondre proximité et pertinence",
+    "scan.detail.area.card.relevance.body":
+      "Un résultat proche n’est pas nécessairement le plus adapté. La distance est un critère parmi d’autres et ne doit pas être présentée comme une preuve de qualité ou de correspondance.",
+    "scan.detail.area.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.area.current.body":
+      "Le moteur Scan dispose de critères structurés de lieu et de distance qu’il peut utiliser pour cadrer une recherche. Cela ne signifie pas que chaque parcours bénéficie déjà d’une position GPS disponible, autorisée et précise, ni que toutes les distances affichées correspondent à un trajet réel.",
+    "scan.detail.area.vision.label": "Vision cible",
+    "scan.detail.area.vision.body":
+      "La vision prévoit une gestion plus souple du point de référence et du rayon, une adaptation plus fine de la zone aux différents besoins et des explications claires sur les conséquences d’un élargissement ou d’une réduction du périmètre.",
+    "scan.detail.area.title": "Position géographique et rayon",
+    "scan.detail.area.body":
+      "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
     "scan.detail.privacy.title": "Confidentialité et contrôle",
-    "scan.detail.privacy.body": "Vous décidez quand lancer Scan. Il s’agit d’une recherche à la demande, pas d’une présence visible ni d’une surveillance continue en arrière-plan. Scan ne publie pas de Flash à votre place. Les autorisations de localisation sont liées à l’usage demandé et peuvent être gérées dans les réglages du navigateur.",
-    "scan.detail.limits.title": "Ce que Scan ne promet pas",
-    "scan.detail.limits.body": "Un résultat n’est pas une disponibilité confirmée, une recommandation vérifiée ou une garantie de réponse. Une recherche vide signifie qu’aucun Flash actif n’a été retourné dans ce périmètre à cet instant, pas qu’aucune aide n’existe. Les filtres sémantiques avancés, la veille continue et les alertes ne sont pas présentés comme actifs ici.",
-    "scan.detail.engines": "Flash publie une information ; Scan lance une recherche ponctuelle ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
+    "scan.detail.privacy.body":
+      "Vous décidez quand lancer Scan. Il s’agit d’une recherche à la demande, pas d’une présence visible ni d’une surveillance continue en arrière-plan. Scan ne publie pas de Flash à votre place. Les autorisations de localisation sont liées à l’usage demandé et peuvent être gérées dans les réglages du navigateur.",
+    "scan.detail.privacy.principle.label": "Vos données, dans le cadre de la recherche",
+    "scan.detail.privacy.principle.title":
+      "La confidentialité dépend aussi de ce qui est transmis et conservé",
+    "scan.detail.privacy.card.label": "Repère de confidentialité",
+    "scan.detail.privacy.card.position.title": "La position sert au calcul de proximité",
+    "scan.detail.privacy.card.position.body":
+      "Lorsque vous lancez Scan, le navigateur fournit les coordonnées nécessaires à la recherche. Elles sont transmises au serveur pour calculer la distance ; les coordonnées précises ne sont pas renvoyées dans les résultats affichés.",
+    "scan.detail.privacy.card.request.title": "La demande est envoyée au service de recherche",
+    "scan.detail.privacy.card.request.body":
+      "Le texte saisi, les coordonnées, le rayon et les paramètres de recherche sont transmis au serveur pour interroger les Flash publics. Cette recherche n’équivaut pas à publier un Flash.",
+    "scan.detail.privacy.card.sources.title": "Les sources consultées restent encadrées",
+    "scan.detail.privacy.card.sources.body":
+      "La recherche actuelle porte sur les Flash publics actifs accessibles au moteur. Elle ne consulte pas les messages privés ni les brouillons privés.",
+    "scan.detail.privacy.card.history.title": "L’historique local conserve peu d’informations",
+    "scan.detail.privacy.card.history.body":
+      "Sur cet appareil, Scan conserve au maximum dix entrées contenant la date de recherche et le nombre de résultats. Le texte recherché, les coordonnées et le détail des résultats n’y sont pas enregistrés ; vous pouvez effacer cet historique.",
+    "scan.detail.privacy.card.permission.title": "L’autorisation de localisation reste révocable",
+    "scan.detail.privacy.card.permission.body":
+      "La géolocalisation est demandée par le navigateur au moment de l’usage. Vous pouvez refuser l’autorisation ou la modifier dans les réglages du navigateur ; Scan ne remplace pas une position refusée par une position supposée.",
+    "scan.detail.privacy.card.control.title": "Une actualisation liée aux Flash publics",
+    "scan.detail.privacy.card.control.body":
+      "Tant que l’écran Scan reste ouvert, les changements des Flash publics peuvent déclencher une nouvelle exécution de la dernière recherche. Il s’agit d’une actualisation des résultats liés aux publications, pas d’un suivi continu de votre position ou de votre présence.",
+    "scan.detail.privacy.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.privacy.current.body":
+      "La recherche transmet au serveur le texte et les paramètres nécessaires, dont les coordonnées et le rayon. Le serveur utilise les coordonnées précises pour calculer la proximité ; la projection des résultats ne les renvoie pas au navigateur. L’historique conservé localement est limité à dix dates et nombres de résultats et peut être effacé. L’écran ouvert est abonné aux changements des Flash publics, qui peuvent relancer la dernière requête. Le code audité ne permet pas d’affirmer une durée de conservation serveur, une politique d’effacement distant ou l’absence de journaux techniques.",
+    "scan.detail.privacy.vision.label": "Vision cible",
+    "scan.detail.privacy.vision.body":
+      "Présenter clairement les données transmises, leur finalité, les sources consultées, les durées de conservation et les mécanismes d’effacement. Donner un contrôle explicite sur l’actualisation en temps réel et permettre de comprendre quelles données restent sur l’appareil ou sont traitées côté serveur.",
+    "scan.detail.limits.title": "Sans résultat, erreur et hors connexion",
+    "scan.detail.limits.body":
+      "Un état sans résultat, une erreur ou une connexion interrompue ne racontent pas la même chose. Scan doit rendre la situation compréhensible, indiquer ce qui peut être tenté et ne jamais laisser croire qu’une recherche a abouti lorsqu’elle n’a pas été menée à terme.",
+    "scan.detail.limits.principle.label": "Lire correctement la situation",
+    "scan.detail.limits.principle.title":
+      "Une absence de résultat n’est pas une absence de solution",
+    "scan.detail.limits.card.label": "État à reconnaître",
+    "scan.detail.limits.card.empty.title": "Aucun résultat dans le périmètre",
+    "scan.detail.limits.card.empty.body":
+      "Aucun Flash public actif n’a été retourné pour cette recherche et ce rayon à cet instant. Cela ne prouve pas qu’aucune aide n’existe ailleurs ou sous une autre forme.",
+    "scan.detail.limits.card.location.title": "Quand la position ne peut pas être obtenue",
+    "scan.detail.limits.card.location.body":
+      "L’autorisation peut être refusée, la position indisponible ou le délai dépassé. Scan indique l’erreur de localisation et permet de relancer après avoir vérifié les réglages ou la disponibilité du service.",
+    "scan.detail.limits.card.unsupported.title":
+      "Un navigateur sans géolocalisation prise en charge",
+    "scan.detail.limits.card.unsupported.body":
+      "Si la géolocalisation n’est pas disponible dans l’environnement utilisé, Scan signale cette limite. Il ne remplace pas silencieusement la position par une localisation supposée.",
+    "scan.detail.limits.card.query.title": "Une recherche qui échoue",
+    "scan.detail.limits.card.query.body":
+      "Une erreur pendant l’appel de recherche est présentée comme une erreur, pas comme une liste vide. Les résultats ne sont pas inventés pour masquer l’échec.",
+    "scan.detail.limits.card.retry.title": "Réessayer ou ajuster la demande",
+    "scan.detail.limits.card.retry.body":
+      "Lorsque l’action est proposée, la personne peut relancer la recherche, reformuler son besoin ou revenir au choix du rayon. La reprise reste déclenchée par elle.",
+    "scan.detail.limits.card.offline.title": "Une connexion interrompue",
+    "scan.detail.limits.card.offline.body":
+      "Une recherche distante ne peut pas être confirmée hors connexion. L’interface actuelle ne détecte pas un état hors ligne distinct : l’échec éventuel remonte comme une erreur de recherche générique.",
+    "scan.detail.limits.current.label": "Capacités disponibles aujourd’hui",
+    "scan.detail.limits.current.body":
+      "Le statut Scan distingue l’attente, la recherche en cours, l’absence de résultat, l’erreur de recherche, l’erreur de localisation et la géolocalisation non prise en charge. En cas d’erreur de recherche ou de localisation, l’interface propose de réessayer ; sans résultat, elle propose de reformuler ou d’ajuster le rayon. Il n’existe pas de statut hors connexion dédié ni de cache de résultats présenté comme actualisé.",
+    "scan.detail.limits.vision.label": "Vision cible",
+    "scan.detail.limits.vision.body":
+      "Distinguer clairement absence de résultat, critères non vérifiables, refus ou indisponibilité de localisation, erreur serveur et perte de connexion. Expliquer les conséquences de chaque état, préserver la demande et les paramètres utiles, proposer une reprise explicite lorsque la connexion revient et indiquer la date de fraîcheur de toute donnée conservée. Aucun résultat ancien ne doit être présenté comme actuel.",
+    "scan.detail.engines":
+      "Flash publie une information ; Scan lance une recherche ponctuelle ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
     "scan.detail.visionLink": "Explorer la Vision Vitalis",
     "scan.title": "Scanner les Flash",
     "scan.door.eyebrow": "Une porte vers la découverte",
@@ -451,27 +1027,58 @@ export const messages = {
       "Exprimez votre besoin avec vos mots. Scan explore les possibilités et vous rapproche de ce qui peut vous être utile.",
     "scan.door.privacy":
       "Votre position est utilisée pour cette exploration et n’est pas affichée aux autres.",
-        "scan.guide.examples.title": "Pour vous lancer, voici quelques idées",
-    "scan.guide.examples.desc": "Choisissez un exemple pour le reprendre, ou écrivez simplement ce qui vous vient à l’esprit.",
+    "scan.guide.examples.title": "Pour vous lancer, voici quelques idées",
+    "scan.guide.examples.desc":
+      "Choisissez un exemple pour le reprendre, ou écrivez simplement ce qui vous vient à l’esprit.",
     "scan.guide.example.repair": "Je cherche un plombier pour une fuite",
     "scan.guide.example.food": "Où trouver un repas près de moi ?",
     "scan.guide.example.help": "J’aurais besoin d’un coup de main pour déménager",
     "scan.guide.how.title": "Comment ça se passe ?",
-    "scan.guide.how.desc": "Vous gardez la main à chaque étape : Scan vous accompagne, sans décider à votre place.",
+    "scan.guide.how.desc":
+      "Vous gardez la main à chaque étape : Scan vous accompagne, sans décider à votre place.",
     "scan.guide.how.step1.title": "Dites ce qu’il vous faut",
-    "scan.guide.how.step1.desc": "Écrivez votre besoin ou dictez-le. Pas besoin de mots-clés particuliers.",
+    "scan.guide.how.step1.desc":
+      "Écrivez votre besoin ou dictez-le. Pas besoin de mots-clés particuliers.",
     "scan.guide.how.step2.title": "Vérifiez ce que Scan a compris",
-    "scan.guide.how.step2.desc": "Relisez l’interprétation proposée et corrigez votre demande si nécessaire.",
+    "scan.guide.how.step2.desc":
+      "Relisez l’interprétation proposée et corrigez votre demande si nécessaire.",
     "scan.guide.how.step3.title": "Choisissez la proximité et lancez",
-    "scan.guide.how.step3.desc": "Ajustez le rayon, puis consultez les Flash publics actifs trouvés autour de vous.",
+    "scan.guide.how.step3.desc":
+      "Ajustez le rayon, puis consultez les Flash publics actifs trouvés autour de vous.",
     "scan.guide.privacy.title": "Une recherche ponctuelle, à votre initiative",
-    "scan.guide.privacy.desc": "Scan utilise votre position pour cette recherche de proximité. Elle n’est pas affichée aux autres et aucun suivi en arrière-plan n’est effectué.",
-"scan.preferences.title": "Ajuster ma recherche",
+    "scan.guide.privacy.desc":
+      "Scan utilise votre position pour cette recherche de proximité. Elle n’est pas affichée aux autres et aucun suivi en arrière-plan n’est effectué.",
+    "scan.preferences.title": "Ajuster ma recherche",
     "scan.preferences.optional": "Facultatif",
     "scan.preferences.radiusNote":
       "Scan reste dans le rayon choisi et ne l’élargit pas sans votre accord.",
     "scan.need.label": "Quel est votre besoin ?",
     "scan.need.placeholder": "Décrivez ce que vous cherchez…",
+    "scan.clarification.title": "Précisons votre demande",
+    "scan.clarification.helper": "Une seule précision peut aider Scan à mieux cibler la recherche.",
+    "scan.clarification.work_type.prompt": "Quel type de travail ou de mission recherchez-vous ?",
+    "scan.clarification.work_type.reason":
+      "La nature du travail détermine les résultats pertinents.",
+    "scan.clarification.help_task.prompt": "Pour quelle tâche avez-vous besoin d'aide ?",
+    "scan.clarification.help_task.reason": "La tâche permet d'identifier l'aide adaptée.",
+    "scan.clarification.repair_target.prompt":
+      "Quel objet ou équipement souhaitez-vous faire réparer ?",
+    "scan.clarification.repair_target.reason":
+      "L'objet à réparer détermine le type de prestataire à rechercher.",
+    "scan.clarification.answerLabel": "Votre précision",
+    "scan.clarification.answerPlaceholder": "Ajoutez une précision…",
+    "scan.clarification.continue": "Continuer",
+    "scan.clarification.edit": "Modifier ma demande",
+    "scan.conversation.summaryTitle": "Précisions confirmées",
+    "scan.conversation.slot.location": "Lieu",
+    "scan.conversation.slot.time": "Moment",
+    "scan.conversation.slot.distance": "Distance",
+    "scan.conversation.slot.quantity": "Quantité",
+    "scan.conversation.slot.task": "Tâche",
+    "scan.conversation.slot.object": "Objet",
+    "scan.conversation.slot.work_type": "Type de travail",
+    "scan.conversation.slot.help_task": "Aide recherchée",
+    "scan.conversation.slot.repair_target": "Objet à réparer",
     "scan.interpretation.title": "Scan a compris",
     "scan.interpretation.originalLabel": "Vous recherchez",
     "scan.interpretation.detected": "Les éléments repérés dans votre demande",
@@ -480,6 +1087,7 @@ export const messages = {
       "Cette lecture aide à préparer la recherche. Elle ne reformule pas encore votre demande et ne transforme pas les éléments repérés en filtres actifs.",
     "scan.flow.progress": "Progression de la préparation",
     "scan.flow.step.need": "Votre demande",
+    "scan.flow.step.clarification": "Précision",
     "scan.flow.step.confirmation": "Confirmation",
     "scan.flow.step.criteria": "Critères",
     "scan.flow.step.final": "Avant de lancer",
@@ -496,11 +1104,34 @@ export const messages = {
     "scan.results.unverified": "Correspondance non vérifiée",
     "scan.results.unverified.description":
       "La publication peut être utile, mais les informations publiques disponibles ne permettent pas de confirmer qu’elle répond à votre besoin.",
-    "scan.results.rankingNote": "Les groupes distinguent le niveau de preuve disponible. Dans chaque groupe, l’ordre privilégie la proximité et la fraîcheur ; il ne constitue pas une garantie de réponse.",
+    "scan.results.rankingNote":
+      "Les groupes distinguent le niveau de preuve disponible. Dans chaque groupe, l’ordre privilégie la proximité et la fraîcheur ; il ne constitue pas une garantie de réponse.",
     "scan.results.group.unverified": "Résultats à vérifier",
     "scan.results.group.close": "Résultats proches",
     "scan.results.group.alternative": "Autres pistes",
     "scan.results.group.exact": "Correspondances confirmées",
+    "scan.results.eyebrow": "Votre recherche",
+    "scan.results.title": "Voici ce que Scan a trouvé",
+    "scan.results.intro":
+      "Les publications sont regroupées selon les éléments réellement confirmés. Voici les pistes qui peuvent vous aider à avancer.",
+    "scan.results.requestLabel": "Votre demande",
+    "scan.results.radius": "Recherche dans un rayon de {radius} km",
+    "scan.results.found": "résultat(s) repéré(s)",
+    "scan.results.suggestionsTitle": "Quelques pistes pour avancer",
+    "scan.results.suggestion.exact":
+      "Commencez par les correspondances confirmées, puis vérifiez les détails de la publication avant de contacter son auteur.",
+    "scan.results.suggestion.close":
+      "Comparez la distance, la catégorie et le créneau indiqué pour choisir les résultats les plus adaptés.",
+    "scan.results.suggestion.alternative":
+      "Les autres pistes peuvent ouvrir une possibilité différente : consultez leur contenu avant d’écarter une option.",
+    "scan.results.suggestion.unverified":
+      "Certaines informations restent à confirmer. Vérifiez directement auprès de l’auteur que la publication répond bien à votre besoin.",
+    "scan.results.nextActions": "Et maintenant ?",
+    "scan.results.refineTitle": "Les résultats ne sont pas tout à fait ce que vous cherchez ?",
+    "scan.results.refineDescription":
+      "Ajoutez une précision, changez un critère dans votre demande ou élargissez votre recherche. Vous pourrez relancer Scan avec vos nouvelles indications.",
+    "scan.results.refineAction": "Modifier ou élargir ma demande",
+    "scan.results.newSearch": "Effectuer un nouveau scan",
     "scan.interpretation.intentLabel": "Votre besoin semble concerner :",
     "scan.interpretation.intent.repair": "une réparation ou un dépannage",
     "scan.interpretation.intent.transport": "un déplacement ou un transport",
@@ -532,6 +1163,11 @@ export const messages = {
     "scan.start": "Explorer avec Scan",
     "scan.locating": "Je vous situe…",
     "scan.busy": "Je cherche les Flashs autour de vous…",
+    "scan.progress.title": "Scan est en route",
+    "scan.progress.helper": "Encore un instant, nous préparons les résultats à proximité.",
+    "scan.progress.locating": "Localisation de votre position",
+    "scan.progress.searching": "Recherche des Flashs à proximité",
+    "scan.progress.done": "Terminé",
     "scan.empty": "Aucun Flash actif dans cette zone pour le moment.",
     "scan.recovery.retry": "Relancer la recherche",
     "scan.recovery.rephrase": "Reformuler ma demande",
@@ -1632,30 +2268,586 @@ export const messages = {
     "flash.category.other": "Other",
     "scan.vision.card.eyebrow": "Explore Scan",
     "scan.vision.card.title": "The vision and workings of Scan",
-    "scan.vision.card.desc": "A dedicated page to understand the flow, results, location, privacy and Scan's current boundaries in detail.",
+    "scan.vision.card.desc":
+      "A dedicated page to understand the flow, results, location, privacy and Scan's current boundaries in detail.",
     "scan.vision.card.action": "Explore Scan in detail",
     "scan.vision.back": "Back to Scan",
     "scan.vision.page.scope": "This page is exclusively about Scan",
     "scan.vision.page.footerTitle": "Ready to search?",
-    "scan.vision.page.footerDesc": "Return to Scan to describe your need and launch a one-time search whenever you choose.",
+    "scan.vision.page.footerDesc":
+      "Return to Scan to describe your need and launch a one-time search whenever you choose.",
     "scan.vision.backToScan": "Return to Scan",
     "scan.detail.eyebrow": "Complete guide",
     "scan.detail.title": "Understand Scan, from your need to results",
-    "scan.detail.subtitle": "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
+    "scan.detail.subtitle":
+      "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
     "scan.detail.open": "Read the guide",
-    "scan.detail.what.title": "What Scan does",
-    "scan.detail.what.body": "Scan performs a one-time search among accessible active public Flash posts in the requested area. It does not search every profile or disconnected source. Results depend on publications actually available when you launch.",
-    "scan.detail.flow.title": "Your journey, step by step",
-    "scan.detail.flow.body": "1) Describe your need by typing or dictating. 2) Review the interpreted elements and confirm or edit your request. 3) Choose an available radius. 4) Review the summary and deliberately launch the search. 5) Read the groups and visible details. 6) If it is not useful, rephrase or adjust the radius and run again.",
-    "scan.detail.read.title": "Read results without overclaiming",
-    "scan.detail.read.body": "Groups distinguish the evidence available (confirmed, close, alternative or unverified). Current public data generally cannot confirm that your expressed need and a Flash are an exact match. Within groups, order favors proximity and freshness: it is not a quality score or a promise.",
-    "scan.detail.area.title": "Radius and location",
-    "scan.detail.area.body": "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
+    "scan.detail.what.title": "Scan starts with real life, not a catalogue",
+    "scan.detail.what.body":
+      "Scan starts with a simple idea: before sorting someone into categories, listen to what they are trying to do. Find help today, meet a personal need, fulfil a wish, meet someone, or sell something nearby… people should be able to say it in their own words.\\n\\nThe goal is to surface practical, nearby leads without asking people to master the conventions of a search engine. That is the direction we want for Scan. Today, search covers accessible active public Flash posts and relies on text and structured criteria; it does not yet understand every request or its unspoken nuances.",
+    "scan.detail.introNote":
+      "This guide separates how Scan works today from its limits and improvements that are not active yet.",
+    "scan.detail.sectionLabel": "Guide point",
+    "scan.detail.needs.card.label": "Human intentions",
+    "scan.detail.needs.card.help.title": "An immediate need",
+    "scan.detail.needs.card.help.body":
+      "“I could use a hand today” or “I’m looking for this right now”. Scan aims to help surface possibilities that fit the moment. But a post alone does not confirm that someone is still available.",
+    "scan.detail.needs.card.goods.title": "A personal need",
+    "scan.detail.needs.card.goods.body":
+      "A problem to solve, something missing or an everyday difficulty: people should be able to explain it plainly without having to share their whole story to be understood.",
+    "scan.detail.needs.card.services.title": "A desire to fulfil",
+    "scan.detail.needs.card.services.body":
+      "Want to discover a place, try an activity or make an idea happen? Search should leave room for aspirations, not just urgent or practical needs.",
+    "scan.detail.needs.card.timing.title": "Find company",
+    "scan.detail.needs.card.timing.body":
+      "Sometimes, you simply want someone to talk to, go out with or share an activity. Any connection should be respectful, consensual and based on honest intentions.",
+    "scan.detail.needs.card.place.title": "Sell quickly nearby",
+    "scan.detail.needs.card.place.body":
+      "Someone may want to sell a product nearby, and soon. Scan aims to show that offer in a focused area to people who might be interested — without promising a buyer.",
+    "scan.detail.needs.card.clarity.title": "Proximity and targeting",
+    "scan.detail.needs.card.clarity.body":
+      "Neighbourhood, distance, timing and the criteria that matter help search in the right place. The goal is to surface accessible possibilities, not indiscriminately show everything.",
+    "scan.detail.needs.card.unusual.title": "Even the most unexpected requests",
+    "scan.detail.needs.card.unusual.body":
+      "An unusual idea or a request that is hard to categorise still deserves to be expressed. Scan aims to explore possible leads while being honest when no reliable match appears.",
+    "scan.detail.needs.card.details.title": "Details that refine the search",
+    "scan.detail.needs.card.details.body":
+      "If they matter, include timing, quantity, budget, product or service type, location and conditions. Missing details should never be guessed or made up.",
+    "scan.detail.needs.title": "Human needs, desires and opportunities",
+    "scan.detail.needs.body":
+      "People look for all kinds of things: a helping hand, a personal need, something they would love to do, company, or a chance to sell nearby. Scan aims to let everyone describe their situation in their own words, without forcing them into a category that does not fit.\\n\\nLocation matters too: search in a suitable area, at the right time and using the criteria people give. That is Scan’s ambition, not a capability it has fully reached yet. Today, connected search is limited to accessible active public Flash posts and uses text and structured criteria.",
+    "scan.detail.needs.takeaway":
+      "A request shouldn’t be dismissed just because it doesn’t fit familiar categories. Scan aims to help find nearby, useful leads with respect and transparency — without making empty promises.",
+    "scan.detail.interpretation.title": "Understanding and interpreting the request",
+    "scan.detail.interpretation.body":
+      "Here we look at how Scan reads a request, without repeating the journey described earlier. The original wording stays untouched; Scan picks out a few cues using specific rules and shows them separately, so you can review what it found.",
+    "scan.detail.interpretation.card.label": "Reading element",
+    "scan.detail.interpretation.card.source.title": "Keep the original request",
+    "scan.detail.interpretation.card.source.body":
+      "Your own words remain the reference. The cues shown do not replace your request; they offer only a partial reading for you to compare with what you meant.",
+    "scan.detail.interpretation.card.extraction.title": "Extract deterministic cues",
+    "scan.detail.interpretation.card.extraction.body":
+      "Scan applies local rules to recognize some intents and pick out information written in your request. It does not freely understand every way of phrasing something and may miss nuances.",
+    "scan.detail.interpretation.card.context.title": "Separate contextual cues",
+    "scan.detail.interpretation.card.context.body":
+      "Depending on its rules, Scan may spot a time, place, distance, or quantity. Extracting something from your words does not mean it has been checked against an external source.",
+    "scan.detail.interpretation.card.uncertainty.title": "Identify what remains uncertain",
+    "scan.detail.interpretation.card.uncertainty.body":
+      "If information is missing, vague, or not recognized, Scan must not guess. And if it misses a cue, that does not mean the criterion is unimportant to you.",
+    "scan.detail.interpretation.card.correction.title": "Allow review and correction",
+    "scan.detail.interpretation.card.correction.body":
+      "Before searching, you should be able to reread your text, check the cues found, and correct anything that does not reflect what you meant.",
+    "scan.detail.interpretation.card.explicit.title": "Keep stated criteria distinct",
+    "scan.detail.interpretation.card.explicit.body":
+      "A requested service, quantity, or preference must stay true to what you wrote. Scan must not add a value it has made up.",
+    "scan.detail.interpretation.card.limits.title": "Never invent missing information",
+    "scan.detail.interpretation.card.limits.body":
+      "You should be able to correct or add to what Scan picked up. It does not claim to understand everything or infer personal details or criteria you never supplied.",
+    "scan.detail.interpretation.guardrail.label": "Important limitation",
+    "scan.detail.interpretation.guardrail.body":
+      "A cue it spots does not mean Scan caught every nuance. It must not turn a guess into fact or invent a budget, preference, availability, or personal detail.",
+    "scan.detail.interpretation.current.label": "What is available today",
+    "scan.detail.interpretation.current.body":
+      "Today, Scan uses local, deterministic interpretation. The component displays the original text, an intent selected from recognized categories, and detected cues: time context, place, distance, quantity, required criteria, and preferences. This extraction depends on existing rules; it does not guarantee detection of every phrasing or understanding of every nuance.",
+    "scan.detail.interpretation.takeaway":
+      "Scan shows you a few cues it picked up. You remain the one to check that they reflect what you meant.",
+    "scan.detail.sources.principle.label": "The current source",
+    "scan.detail.sources.principle.title": "One defined public source, not a search everywhere",
+    "scan.detail.sources.card.label": "Source scope",
+    "scan.detail.sources.card.origin.title": "Active public Flash posts",
+    "scan.detail.sources.card.origin.body":
+      "Scan goes through its server API and the shared public Flash discovery service. The request calls the scan_public_flashes database function; the browser does not directly read a general table feed.",
+    "scan.detail.sources.card.scope.title": "Accessible and still-valid publications",
+    "scan.detail.sources.card.scope.body":
+      "The function selects published and active Flash posts that have not been deleted or expired, with a recognized type, category, time slot, and publication scope.",
+    "scan.detail.sources.card.fields.title": "Information returned",
+    "scan.detail.sources.card.fields.body":
+      "Results expose the publication ID, type, category, title, time slot, declared area, rounded distance, and creation and expiry dates. The full publication body is not returned by this projection.",
+    "scan.detail.sources.card.location.title": "Coordinates remain protected",
+    "scan.detail.sources.card.location.body":
+      "The function uses precise coordinates stored in the private location table to calculate distance. They are not returned to the client; only a rounded distance reference is provided.",
+    "scan.detail.sources.card.filters.title": "A bounded geographic search",
+    "scan.detail.sources.card.filters.body":
+      "Text is matched against the publication title and body, category can be filtered, and distance must satisfy both the requested radius and the scope selected by the author. Results are ordered by distance, then creation date.",
+    "scan.detail.sources.card.excluded.title": "What Scan does not consult",
+    "scan.detail.sources.card.excluded.body":
+      "This source does not provide access to private messages, drafts, full profiles, or unconnected external content. The historical general public feed is not the entry point used by this search.",
+    "scan.detail.sources.current.label": "Available today",
+    "scan.detail.sources.current.body":
+      "The code connects the Scan API to the shared server service, which calls the scan_public_flashes RPC. The contract limits the requested radius to 1–50 km and the result count to at most 50. Public author previews are not part of the current SQL projection. However, the presence of these migrations in the repository does not by itself prove that they are deployed in every environment.",
+    "scan.detail.sources.vision.label": "Target vision",
+    "scan.detail.sources.vision.body":
+      "New sources can enrich Scan only when they are genuinely integrated, authorized, and able to provide usable data. Each source must be identifiable, its limitations explicit, and its information distinguished from results coming from public Flash posts.",
+    "scan.detail.sources.title": "The sources actually consulted",
+    "scan.detail.sources.body":
+      "Today, Scan relies on one defined source: accessible active public Flash posts through the server-side discovery service. The search calls a dedicated function that applies text, category, and geographic criteria before returning a limited public projection.\n\nThis section distinguishes returned data, information used only for calculation, and sources that are not consulted.",
+    "scan.detail.sources.takeaway":
+      "Today, Scan queries active public Flash posts through a dedicated RPC; precise coordinates remain internal and unconnected external sources are not consulted.",
+    "scan.detail.qualification.principle.label": "The selection rule",
+    "scan.detail.qualification.principle.title":
+      "An eligible result is not automatically a relevant answer",
+    "scan.detail.qualification.card.label": "Qualification step",
+    "scan.detail.qualification.card.eligibility.title": "Exclude ineligible publications",
+    "scan.detail.qualification.card.eligibility.body":
+      "The search keeps published and active Flash posts that are not deleted or expired and have a recognized type, category, time slot, and publication scope. A post that fails these conditions does not become a candidate.",
+    "scan.detail.qualification.card.criteria.title": "Check the supplied criteria",
+    "scan.detail.qualification.card.criteria.body":
+      "The entered text is searched as a substring in the title or body. If a category is specified, it must exactly match the Flash category. These filters alone do not understand every nuance of a person's intent.",
+    "scan.detail.qualification.card.distance.title": "Apply both geographic limits",
+    "scan.detail.qualification.card.distance.body":
+      "The actual distance must fit both the radius requested by the person and the publication scope chosen by the author. The stricter limit applies before the displayed distance is rounded.",
+    "scan.detail.qualification.card.ordering.title": "Sort by measurable criteria",
+    "scan.detail.qualification.card.ordering.body":
+      "Candidates are ordered by increasing distance, then by descending creation date. An identifier provides a final stable tie-breaker. The response is capped at 50 results.",
+    "scan.detail.qualification.card.relevance.title": "Do not confuse a match with relevance",
+    "scan.detail.qualification.card.relevance.body":
+      "A Flash post can pass the text and geographic filters without fully meeting the person's need. Proximity and shared words do not prove actual availability or complete suitability.",
+    "scan.detail.qualification.card.limits.title": "Make qualification limits visible",
+    "scan.detail.qualification.card.limits.body":
+      "When the available information cannot confirm a criterion, Scan should not turn missing evidence into certainty or invent a match. The person must be able to review the result and decide whether it fits.",
+    "scan.detail.qualification.current.label": "Available today",
+    "scan.detail.qualification.current.body":
+      "The RPC filters eligible public Flash posts and may initially order candidates by distance then creation date, with a server limit of 50 rows. The Scan hook then applies qualification and reorders results by level, followed by a score combining proximity, freshness, and remaining time. The screen displays at most 20 results. The initial filters therefore do not, by themselves, define the final displayed order.",
+    "scan.detail.qualification.vision.label": "Target vision",
+    "scan.detail.qualification.vision.body":
+      "Qualification could more finely combine intent, explicit criteria, context, and publication freshness. Each suggestion should explain why it appears, which criteria are met, and what remains uncertain, without presenting a hypothesis as fact.",
+    "scan.detail.qualification.title": "Result selection and qualification",
+    "scan.detail.qualification.body":
+      "After identifying the sources it consults, Scan must apply explicit rules to determine which publications can be shown. This step separates technical eligibility from a genuine answer to the need: a result may pass the filters without being fully relevant.",
+    "scan.detail.qualification.takeaway":
+      "The server search filters candidates; Scan then qualifies and reorders them by level and an explainable score combining proximity, freshness, and remaining time.",
+    "scan.detail.alternatives.title":
+      "Suggestions and alternatives: broaden without distorting the request",
+    "scan.detail.alternatives.body":
+      "When no exact match is established, Scan should help people consider other leads without presenting them as equivalent answers. Close matches, alternatives, and unverified results have different statuses: each must be shown separately, with the known reason and evidence limitations. Broadening the search remains the person's decision, never a silent change to the request.",
+    "scan.detail.alternatives.principle.label": "Broaden transparently",
+    "scan.detail.alternatives.principle.title":
+      "Offer another lead without claiming it exactly meets the need",
+    "scan.detail.alternatives.card.label": "Different kinds of leads",
+    "scan.detail.alternatives.card.exact.title": "Put exact matches first",
+    "scan.detail.alternatives.card.exact.body":
+      "An exact match requires the primary need and every required criterion to be confirmed by reliable source data. A similar title or category is not enough.",
+    "scan.detail.alternatives.card.close.title": "Keep close matches separate",
+    "scan.detail.alternatives.card.close.body":
+      "A close lead addresses the primary need but has an established difference. That difference must be clearly named, not hidden in the ranking.",
+    "scan.detail.alternatives.card.alternative.title": "Keep alternatives in their own group",
+    "scan.detail.alternatives.card.alternative.body":
+      "An alternative does not sufficiently meet the original request, but may be useful as another path. It should remain secondary and explain how it differs.",
+    "scan.detail.alternatives.card.unverified.title":
+      "Do not turn unknown into confirmed suggestion",
+    "scan.detail.alternatives.card.unverified.body":
+      "If the data cannot establish whether a result meets the need, it must remain unverified. Missing evidence is neither an exact match nor proof of an alternative.",
+    "scan.detail.alternatives.card.explain.title": "Explain why the lead appears",
+    "scan.detail.alternatives.card.explain.body":
+      "Every explanation must rely on fields actually returned: a satisfied criterion, an established difference, missing information, and the source. Do not invent a reason.",
+    "scan.detail.alternatives.card.refine.title": "Let the person choose whether to broaden",
+    "scan.detail.alternatives.card.refine.body":
+      "Rephrasing the request or changing the radius starts a new search. Scan must not relax a strict criterion, expand the area, or start a watch without explicit agreement.",
+    "scan.detail.alternatives.current.label": "Available capabilities today",
+    "scan.detail.alternatives.current.body":
+      "The Scan interface can display exact, close, alternative, and unverified groups separately, and hides empty groups. However, the public Flash source does not provide semantic evidence for the primary need: `needMatch` remains unknown. This source alone therefore cannot establish an exact match or an alternative; some explicitly contradicted required criteria can lead to the close level, otherwise the result remains unverified. The screen does not invent suggestions; the person must rephrase or adjust the radius and search again.",
+    "scan.detail.alternatives.vision.label": "Target vision",
+    "scan.detail.alternatives.vision.body":
+      "The product target is a hybrid presentation: exact matches first, close matches visible in a separate group, and less-close alternatives separated and secondary. If no exact match exists, Scan says so clearly, explains each difference, and offers only leads grounded in real sources. Any relaxation of criteria or scope requires the person's agreement.",
+    "scan.detail.alternatives.takeaway":
+      "A suggestion opens another path; it does not replace the original request or become a match without evidence.",
+    "scan.detail.roadmap.title": "Scan V1 and the vision for a complete opportunity engine",
+    "scan.detail.roadmap.body":
+      "This roadmap separates the V1 operational scope from the ambition for the complete engine. V1 should provide a simple, reliable, understandable way to search nearby public Flash posts, review the request and examine returned leads. The complete engine should go further: understand varied intentions, combine multiple authorized sources, detect opportunities and help people take an action they choose.",
+    "scan.detail.roadmap.intro.label": "Two horizons, two levels of capability",
+    "scan.detail.roadmap.intro.title":
+      "A useful search V1, followed by a much broader discovery engine",
+    "scan.detail.roadmap.v1.label": "V1 scope",
+    "scan.detail.roadmap.v1.title": "Scan journey features and user actions",
+    "scan.detail.roadmap.v1.status": "Features verified in the current code",
+    "scan.detail.roadmap.v1.card.label": "V1 feature",
+    "scan.detail.roadmap.v1.card.text.title": "Describe a need in writing",
+    "scan.detail.roadmap.v1.card.text.body":
+      "Enter a free-form request in a field limited to 160 characters, review it and edit it. The request is kept as written for the search; the current journey does not ask the user to choose a category.",
+    "scan.detail.roadmap.v1.card.voice.title": "Dictate the request",
+    "scan.detail.roadmap.v1.card.voice.body":
+      "Use browser speech recognition where supported, stop listening and append the transcript to the entered text. If the browser does not support it or microphone access is denied, written input remains available.",
+    "scan.detail.roadmap.v1.card.flow.title": "Follow a guided four-step journey",
+    "scan.detail.roadmap.v1.card.flow.body":
+      "Describe the need, review detected cues, set the radius, then review the summary and launch the search yourself. You can go back and edit the request or settings before launching.",
+    "scan.detail.roadmap.v1.card.interpretation.title": "Review a deterministic interpretation",
+    "scan.detail.roadmap.v1.card.interpretation.body":
+      "See the original text, an intent recognized from a limited set of categories, and selected time, location, distance, quantity, required-criteria or preference cues extracted by rules. This is neither an AI conversation nor exhaustive understanding.",
+    "scan.detail.roadmap.v1.card.location.title": "Grant location access and choose a radius",
+    "scan.detail.roadmap.v1.card.location.body":
+      "Request browser geolocation when the search is launched and choose one of the two currently offered radii: 1 km or 2 km. If location is denied, unavailable or unsupported, Scan displays an error state; manual place entry is not yet offered in this journey.",
+    "scan.detail.roadmap.v1.card.search.title": "Run a one-time search of public Flash posts",
+    "scan.detail.roadmap.v1.card.search.body":
+      "Send the text, coordinates, radius and search parameters to the server. The connected search does not require an account and queries accessible active public Flash posts; the current journey uses no category filter and requests up to 20 results.",
+    "scan.detail.roadmap.v1.card.results.title": "Review the returned information",
+    "scan.detail.roadmap.v1.card.results.body":
+      "See the title, distance, offer/need type, category, time slot and declared area. A public profile preview may appear when supplied by the source. The journey does not yet provide a full detail page or a universal contact or booking button.",
+    "scan.detail.roadmap.v1.card.ranking.title": "Read qualification groups and ranking",
+    "scan.detail.roadmap.v1.card.ranking.body":
+      "Results are separated into exact, close, alternative and unverified groups, then ordered within each group by a deterministic score combining proximity (50%), freshness since creation (30%) and time remaining before expiry (20%). This score is not semantic need matching: the current public Flash projection does not prove that the primary need is fulfilled.",
+    "scan.detail.roadmap.v1.card.actions.title": "Adjust the search and recover from problems",
+    "scan.detail.roadmap.v1.card.actions.body":
+      "Before launch, go back to edit the text or radius. After an empty result, rephrase or adjust the radius; after a location or search error, retry. A browser without geolocation support is identified. Scan does not yet have a dedicated offline state.",
+    "scan.detail.roadmap.v1.card.refresh.title": "Refresh results while Scan is open",
+    "scan.detail.roadmap.v1.card.refresh.body":
+      "The screen subscribes to changes in the public Flash table. When a change is received, the last search can run again without adding a history entry. This is not persistent monitoring after the screen is closed.",
+    "scan.detail.roadmap.v1.card.history.title": "Review and clear a minimal local history",
+    "scan.detail.roadmap.v1.card.history.body":
+      "Display up to ten entries containing only the date and result count, then clear the history stored on the device. Search text, coordinates and result details are not retained in these entries.",
+    "scan.detail.roadmap.v1.boundary.label": "Not yet part of the current V1 journey",
+    "scan.detail.roadmap.v1.boundary.body":
+      "No manual address or map pin, no radius above 2 km in the interface, no advanced user filters (budget, quantity, category, availability or preferences), no multi-source search, no complete pagination in the screen, no persistent alerts or monitoring after closing the page. Scan does not contact an author, make a booking, purchase or publish a Flash on the user's behalf.",
+    "scan.detail.roadmap.future.label": "Complete-engine vision",
+    "scan.detail.roadmap.future.title": "Future capabilities to discover new opportunities",
+    "scan.detail.roadmap.future.intro":
+      "The goal is to move from searching a defined feed to an opportunity engine that connects needs, offers, people, services and useful situations through genuinely connected and authorized sources.",
+    "scan.detail.roadmap.future.card.label": "Target capability",
+    "scan.detail.roadmap.future.card.understanding.title":
+      "Understand intentions in natural language",
+    "scan.detail.roadmap.future.card.understanding.body":
+      "Interpret varied, implicit or unusual phrasing, recognize the real goal behind the words and account for context without forcing the request into a rigid category.",
+    "scan.detail.roadmap.future.card.dialogue.title": "Clarify through short, useful dialogue",
+    "scan.detail.roadmap.future.card.dialogue.body":
+      "Ask only the questions needed when an essential point is missing or ambiguous, suggest a reformulation and let the person confirm or correct what the engine understood.",
+    "scan.detail.roadmap.future.card.criteria.title":
+      "Structure criteria without losing the original request",
+    "scan.detail.roadmap.future.card.criteria.body":
+      "Separate must-haves from preferences, then use budget, quantity, type, quality, timing, duration, conditions and constraints as relevant. Never turn a preference into a requirement without confirmation.",
+    "scan.detail.roadmap.future.card.geography.title": "Adapt discovery to real-world geography",
+    "scan.detail.roadmap.future.card.geography.body":
+      "Support manual places, multiple areas, flexible radii and travel-time or accessibility cues when data allows. Explain the effect of widening a search and respect location permissions.",
+    "scan.detail.roadmap.future.card.sources.title": "Combine multiple sources and Vitalis engines",
+    "scan.detail.roadmap.future.card.sources.body":
+      "Bring together, with explicit access rights, Flash posts, service offers and requests, commercial opportunities, activities and events, mutual-help needs, professional opportunities and other genuinely connected Vitalis or partner sources.",
+    "scan.detail.roadmap.future.card.matching.title": "Match needs, offers and context",
+    "scan.detail.roadmap.future.card.matching.body":
+      "Compare the meaning of a request with source information, connect different phrasings that describe the same opportunity, deduplicate leads and detect relationships between a request, an offer and its conditions.",
+    "scan.detail.roadmap.future.card.evidence.title": "Assess reliability and explain every lead",
+    "scan.detail.roadmap.future.card.evidence.body":
+      "Show the source, freshness, confirmed criteria, missing information, genuinely verified availability and confidence level. Clearly separate facts, estimates, assumptions and information still to confirm.",
+    "scan.detail.roadmap.future.card.opportunities.title": "Detect new and emerging opportunities",
+    "scan.detail.roadmap.future.card.opportunities.body":
+      "Surface possibilities beyond an exact listing: unmet local needs, complementary offers, time-limited opportunities, useful connections and relevant alternatives, without inventing availability.",
+    "scan.detail.roadmap.future.card.alerts.title": "Create opt-in monitoring and alerts",
+    "scan.detail.roadmap.future.card.alerts.body":
+      "Let people save a search or need, monitor new matches and receive alerts based on chosen frequency, area and criteria. Monitoring must be explicitly enabled, configurable and easy to turn off.",
+    "scan.detail.roadmap.future.card.actions.title": "Support the next action, with confirmation",
+    "scan.detail.roadmap.future.card.actions.body":
+      "Depending on the source and available integrations, offer to open a detail page, ask a question, contact someone, request a quote, book, buy or publish an offer. Any consequential action must be visible and confirmed by the user.",
+    "scan.detail.roadmap.future.card.personalization.title":
+      "Personalize without narrowing discovery",
+    "scan.detail.roadmap.future.card.personalization.body":
+      "Use explicitly authorized preferences and feedback, accessibility needs and useful habits, with transparent settings. Personalization must remain editable and must not silently reduce the available possibilities.",
+    "scan.detail.roadmap.future.card.orchestration.title":
+      "Orchestrate Vitalis engines and journeys",
+    "scan.detail.roadmap.future.card.orchestration.body":
+      "Make Scan an entry point that can route people to the most suitable Vitalis engine, pass along necessary context with consent and continue the journey without losing the original request.",
+    "scan.detail.roadmap.guardrail.label": "Delivery principle",
+    "scan.detail.roadmap.guardrail.body":
+      "This describes the direction of the complete engine, not features already available or a delivery commitment. Every source, automation and action must be integrated, authorized, verifiable and presented with its limitations. V1 must remain useful without implying that future capabilities are already active. The engines remain separate: Scan consults public Flash posts but does not publish on Flash’s behalf, activate Live, make a profile visible or create a Radar watch. Granting location access in Scan is not consent to visibility in another space.",
+    "scan.detail.roadmap.takeaway":
+      "V1 should make local discovery of public Flash posts simple and transparent. The complete Scan engine will go further: understand, combine, qualify and reveal opportunities, then help people act without deciding on their behalf.",
+    "scan.detail.examples.title": "Concrete request examples",
+    "scan.detail.examples.principle.label": "Human situations",
+    "scan.detail.examples.principle.title": "20 everyday needs, expressed in ordinary language",
+    "scan.detail.examples.body":
+      "These examples come from everyday situations: a family, home, office, building site, shop or ceremony. They are not catalogue listings or product searches. They are people describing, in their own words, the help, service, presence or exchange they need. These situations can arise in every region and city across the country.",
+    "scan.detail.examples.card.childcare.title": "Childcare",
+    "scan.detail.examples.card.childcare.quote":
+      "“I’m looking for a reliable person to look after my two children at home while I’m at work.”",
+    "scan.detail.examples.card.eldercare.title": "Support for an older person",
+    "scan.detail.examples.card.eldercare.quote":
+      "“I need someone to keep my mother company, help her get around and accompany her during the day.”",
+    "scan.detail.examples.card.surrogacy.title": "Surrogacy arrangement",
+    "scan.detail.examples.card.surrogacy.quote":
+      "“We would like to speak with someone interested in a surrogacy arrangement, with appropriate legal, medical and professional support.”",
+    "scan.detail.examples.card.cooking.title": "Cooking help for a gathering",
+    "scan.detail.examples.card.cooking.quote":
+      "“We’re hosting a family gathering on Saturday and need two people to help prepare the food.”",
+    "scan.detail.examples.card.cleanup.title": "Cleaning after a ceremony",
+    "scan.detail.examples.card.cleanup.quote":
+      "“After our ceremony on Sunday, we’ll need three people to clean the hall and put everything back in order.”",
+    "scan.detail.examples.card.household.title": "Occasional household help",
+    "scan.detail.examples.card.household.quote":
+      "“I’m looking for someone to clean, do laundry and iron at my home twice this week.”",
+    "scan.detail.examples.card.office.title": "Temporary office assistance",
+    "scan.detail.examples.card.office.quote":
+      "“We need someone to sort documents and help organize our small office for two days.”",
+    "scan.detail.examples.card.construction.title": "Extra help on a building site",
+    "scan.detail.examples.card.construction.quote":
+      "“I need two or three people to help on a building site for one week.”",
+    "scan.detail.examples.card.errands.title": "Shopping and small errands",
+    "scan.detail.examples.card.errands.quote":
+      "“I’m looking for someone nearby to run a few errands and help carry groceries.”",
+    "scan.detail.examples.card.repair.title": "Small home repair",
+    "scan.detail.examples.card.repair.quote":
+      "“My tap is leaking and I’m looking for someone who can come and fix it today.”",
+    "scan.detail.examples.card.sewing.title": "Short-term sewing work",
+    "scan.detail.examples.card.sewing.quote":
+      "“I have several outfits to finish before Friday and need a seamstress for a one-off job.”",
+    "scan.detail.examples.card.serving.title": "Serving at a reception",
+    "scan.detail.examples.card.serving.quote":
+      "“We’re hosting a family reception and need four people to serve guests during the evening.”",
+    "scan.detail.examples.card.garden.title": "Yard or garden maintenance",
+    "scan.detail.examples.card.garden.quote":
+      "“I need two people to clear the yard, cut the grass and tidy up around the house.”",
+    "scan.detail.examples.card.moving.title": "Moving assistance",
+    "scan.detail.examples.card.moving.quote":
+      "“I’m moving on Saturday and need three people to carry furniture and boxes.”",
+    "scan.detail.examples.card.tutoring.title": "Help with schoolwork",
+    "scan.detail.examples.card.tutoring.quote":
+      "“I’m looking for someone to help my son with homework after school, three evenings a week.”",
+    "scan.detail.examples.card.shop.title": "Extra help in a small shop",
+    "scan.detail.examples.card.shop.quote":
+      "“I need someone to welcome customers and organize stock for three days.”",
+    "scan.detail.examples.card.event.title": "Setting up before an event",
+    "scan.detail.examples.card.event.quote":
+      "“We’re preparing a neighbourhood gathering and need a few people to set up chairs, tables and tents the day before.”",
+    "scan.detail.examples.card.family-meals.title": "Cooking for a family at home",
+    "scan.detail.examples.card.family-meals.quote":
+      "“We’re hosting family for several days and need someone who can come and cook at our home.”",
+    "scan.detail.examples.card.accompaniment.title": "Help getting to appointments",
+    "scan.detail.examples.card.accompaniment.quote":
+      "“I need someone to accompany me to several appointments this week and help me get around.”",
+    "scan.detail.examples.card.neighbour-help.title": "A hand from people nearby",
+    "scan.detail.examples.card.neighbour-help.quote":
+      "“I need to move a few heavy things at home. Would two people nearby be available to help me tomorrow?”",
+    "scan.detail.examples.current.label": "What Scan V1 can do today",
+    "scan.detail.examples.current.body":
+      "In V1, Scan can search accessible active public Flash posts. Text may help extract simple cues, but the current interpreter does not necessarily understand these complex requests. A result does not prove a person’s skills, consent or availability. Many of these situations therefore cannot be recognized or resolved automatically today.",
+    "scan.detail.examples.future.label": "What the complete engine should enable",
+    "scan.detail.examples.future.body":
+      "The complete engine should understand the human context, ask useful follow-up questions (location, dates, hours, duration, number of people, payment or exchange, skills and conditions), then connect the request with real, authorized offers. It should distinguish paid services, mutual help and exchanges, verify available information, and let people freely accept or decline. For sensitive situations, including childcare, support for vulnerable people or surrogacy, consent, safety, legal requirements and appropriate professional support are essential.",
+    "scan.detail.examples.takeaway":
+      "Behind every request is a real-life situation. Scan should understand the person before looking for a category.",
+    "scan.vision.cta.title": "A question, a need or an idea to explore?",
+    "scan.vision.cta.description":
+      "Talk to Vitalis about your situation in your own words. Explain what you are looking for and discover how Vitalis may help. The assistant will open in the conversation space.",
+    "scan.vision.cta.button": "1. Talk to Vitalis?",
+    "scan.detail.engines.title": "Interactions with the other Vitalis engines",
+    "scan.detail.engines.body":
+      "Scan consults public Flash posts: Flash is the publication source, but Scan does not create, edit, or distribute those posts. A Scan search does not activate Live, make your profile visible, or send a presence signal. It does not create a Radar watch or ongoing alerts either.\n\nPermissions and actions remain separate across engines. Using location in Scan is not consent to visibility in another space. This page remains exclusively about Scan.",
+    "scan.detail.engines.takeaway":
+      "Scan consults public Flash posts; it does not replace another engine or trigger its actions.",
+    "scan.detail.subcard.context": "The context",
+    "scan.detail.subcard.detail": "What to understand",
+    "scan.detail.subcard.keepInMind": "Keep in mind",
+    "scan.detail.backToIndex": "Back to the contents",
+    "scan.detail.index.title": "Your guide at a glance",
+    "scan.detail.index.count": "14 sections",
+    "scan.detail.takeaway.label": "Key point",
+    "scan.detail.what.eyebrow": "01 · The Scan mindset",
+    "scan.detail.what.card.label": "The principle",
+    "scan.detail.what.card.conversation.title": "Speak as you do in real life",
+    "scan.detail.what.card.conversation.body":
+      "“I could really use this today”, “I’m looking for someone to go with me”, “I’d love to find…”: people should be able to explain what is happening or what they want in plain language, without jargon.",
+    "scan.detail.what.card.intent.title": "Intent before category",
+    "scan.detail.what.card.intent.body":
+      "Sometimes we need a solution to a problem; sometimes we have a wish, something to offer, or simply want company. Scan should start from that intention instead of asking people to choose a box that does not fit.",
+    "scan.detail.what.card.signal.title": "Relevant possibilities nearby",
+    "scan.detail.what.card.signal.body":
+      "Place, preferred distance and the criteria that matter help bring genuinely accessible leads into view. The point is not to show everything, but to help people notice what is worth exploring.",
+    "scan.detail.what.card.catalog.title": "Discovery, not an avalanche",
+    "scan.detail.what.card.catalog.body":
+      "A good search is not measured by how many results it returns. Scan aims to surface useful possibilities, including unexpected ones, and clearly explain why they appear.",
+    "scan.detail.what.card.guarantee.title": "A lead is not a guarantee",
+    "scan.detail.what.card.guarantee.body":
+      "Seeing a post does not mean the person is still available, the item is still for sale, or the offer exactly meets the need. Scan should say what it knows—and what still needs checking.",
+    "scan.detail.what.card.trust.title": "Freedom to express, with transparency",
+    "scan.detail.what.card.trust.body":
+      "A personal or unusual request deserves respect, not judgement. Search must also protect privacy, respect consent, and be honest about what it can actually establish.",
+    "scan.detail.what.takeaway":
+      "Every search comes from a person and a real situation. Scan aims to help them discover useful nearby leads without inventing answers or promising what has not been verified.",
+    "scan.detail.flow.eyebrow": "02 · From request to search",
+    "scan.detail.flow.takeaway":
+      "You don’t need the right category or search know-how: say what’s on your mind, explore possible leads, and decide what to do next.",
+    "scan.detail.flow.principle.label": "The Scan principle",
+    "scan.detail.flow.principle.title": "You don’t need the perfect words to get started.",
+    "scan.detail.flow.principle.body":
+      "Simply say what you’re looking for, in your own words. Scan aims to help you explore possibilities without forcing you into a preset category.",
+    "scan.detail.flow.current.label": "What exists today",
+    "scan.detail.flow.current.body":
+      "Today, search covers accessible active public Flash posts, using text and criteria such as location and radius. Scan doesn’t yet understand every phrasing or automatically offer all the alternatives envisioned here. A result also doesn’t guarantee that an offer is still available.",
+    "scan.detail.flow.card.express.title": "Express your intention freely",
+    "scan.detail.flow.card.express.body":
+      "A helping hand, a wish, a personal request or something to sell: people should be able to say it plainly, without picking a category first or learning search-engine habits.",
+    "scan.detail.flow.card.intent.title": "Understand the intention behind the words",
+    "scan.detail.flow.card.intent.body":
+      "Over time, Scan aims to understand what someone really wants, what they’re offering and which criteria matter — not just spot a few matching words.",
+    "scan.detail.flow.card.clarify.title": "Clarify without making it complicated",
+    "scan.detail.flow.card.clarify.body":
+      "If a detail could change the results — quantity, timing or an important constraint — Scan may ask for clarification. A few useful questions, not a lengthy form.",
+    "scan.detail.flow.card.target.title": "Target the right nearby area",
+    "scan.detail.flow.card.target.body":
+      "Your location, radius and criteria help search the area you care about. Scan shouldn’t quietly widen the search or make a distant lead look local.",
+    "scan.detail.flow.card.explore.title": "Explore accessible possibilities",
+    "scan.detail.flow.card.explore.body":
+      "Current search checks accessible active public Flash posts. The longer-term vision is to separate direct matches from related leads, without making up posts or availability.",
+    "scan.detail.flow.card.explain.title": "Explain leads and alternatives",
+    "scan.detail.flow.card.explain.body":
+      "Each lead should show what fits, what differs and what needs checking. If nothing is quite right, Scan could help rephrase the request or show a clearly labelled alternative.",
+    "scan.detail.flow.card.choose.title": "Keep the freedom to decide",
+    "scan.detail.flow.card.choose.body":
+      "Scan helps you explore; it doesn’t contact anyone or complete a sale for you. You choose what to open and what to do next.",
+
+    "scan.detail.read.eyebrow": "08 · Proximity and relevance",
+    "scan.detail.read.takeaway":
+      "Proximity is one ranking factor, not proof of relevance. Today, Scan ranks by qualification level first, then combines distance, post freshness, and remaining time; it does not prove semantic fit with the need.",
+    "scan.detail.area.eyebrow": "05 · Location and search radius",
+    "scan.detail.area.takeaway":
+      "Location should help people find accessible possibilities without imposing unwanted proximity, hiding location limitations, or creating a false impression of precision.",
+    "scan.detail.privacy.eyebrow": "05 · Your choices and data",
+    "scan.detail.privacy.takeaway":
+      "The search starts at your initiative. Your location is used to calculate proximity and is not shown to others in the results.",
+    "scan.detail.limits.eyebrow": "06 · Read with care",
+    "scan.detail.limits.takeaway":
+      "A result can be a useful lead, not confirmed availability or a guarantee of response.",
+    "scan.detail.flow.step1.title": "Describe what you need",
+    "scan.detail.flow.step1.body":
+      "Enter a few words explaining what you are looking for. Voice input may also be available on your device.",
+    "scan.detail.flow.step2.title": "Review the interpreted request",
+    "scan.detail.flow.step2.body":
+      "Take a moment to check the interpreted details. Correct them if needed before continuing.",
+    "scan.detail.flow.step3.title": "Set the search area",
+    "scan.detail.flow.step3.body":
+      "Choose the available radius to keep the search within the area that matters to you.",
+    "scan.detail.flow.step4.title": "Confirm and launch",
+    "scan.detail.flow.step4.body":
+      "Review the summary, then deliberately start the search yourself. It does not run continuously in the background.",
+    "scan.detail.flow.step5.title": "Review the results",
+    "scan.detail.flow.step5.body":
+      "Explore the groups and visible details. Distinguish information supported by available evidence from what still needs checking.",
+    "scan.detail.flow.step6.title": "Refine if needed",
+    "scan.detail.flow.step6.body":
+      "If the list does not meet your need, rephrase the request or change the radius, then launch a new search.",
+    "scan.detail.flow.title": "From intention to discovery",
+    "scan.detail.flow.body":
+      "Scan guides the journey from a freely expressed intention to concrete possibilities worth exploring. The person remains in control of the search and every decision.",
+    "scan.detail.read.title": "Proximity and relevance are different signals",
+    "scan.detail.read.body":
+      "Proximity describes where a post is in relation to the search point. Relevance describes how well it actually fits the stated need. A nearby result may be of little use; a slightly farther option may better meet the important criteria. These dimensions should be read separately, rather than letting distance alone determine a result’s value.",
+    "scan.detail.read.principle.label": "Two concepts to keep separate",
+    "scan.detail.read.principle.title": "The closest result is not necessarily the best one",
+    "scan.detail.read.card.label": "How to read a result",
+    "scan.detail.read.card.proximity.title": "Distance measures geographic access",
+    "scan.detail.read.card.proximity.body":
+      "Distance helps show whether an option falls within the selected area. By itself, it says nothing about quality, availability, or how well the offer fits.",
+    "scan.detail.read.card.fit.title": "Fit depends on the need",
+    "scan.detail.read.card.fit.body":
+      "Relevance should be judged against what the person is actually looking for: the type of response, intended use, conditions, and context. Geographic proximity alone is not enough.",
+    "scan.detail.read.card.constraints.title": "Separate must-haves from preferences",
+    "scan.detail.read.card.constraints.body":
+      "A required criterion should be treated as a condition to meet. A preference can guide a choice without automatically excluding other options. Scan must not invent this distinction when it has not been established.",
+    "scan.detail.read.card.freshness.title": "Consider timing without assuming availability",
+    "scan.detail.read.card.freshness.body":
+      "A recent post or a suitable time slot may be more useful in some situations. Its date does not confirm that the offer is still available or that its author can respond.",
+    "scan.detail.read.card.tradeoffs.title": "Explain trade-offs instead of hiding them in a score",
+    "scan.detail.read.card.tradeoffs.body":
+      "Criteria can point in different directions: distance, timing, type of offer, or conditions. The target experience should make these trade-offs understandable instead of presenting a ranking as objective truth.",
+    "scan.detail.read.card.evidence.title": "Show what is known and what is missing",
+    "scan.detail.read.card.evidence.body":
+      "Each result should explain which criteria it appears to meet and what still needs checking. A hypothesis, shared keyword, or short distance is not proof of a match.",
+    "scan.detail.read.current.label": "Available capabilities today",
+    "scan.detail.read.current.body":
+      "Today, after the initial server-side search, Scan qualifies candidates into four levels (exact, close, alternative, unverified), then orders them by level. Within each level, a deterministic score combines three factors: proximity (50%), freshness calculated from creation time (30%), and time remaining before expiry (20%). This score does not measure semantic understanding of the need or confirm availability. The current public Flash source provides unknown evidence for the primary need, so an exact match or an alternative cannot be inferred from a title alone.",
+    "scan.detail.read.vision.label": "Target vision",
+    "scan.detail.read.vision.body":
+      "Over time, Scan should distinguish must-have criteria from preferences, assess fit using information that is genuinely available, and explain trade-offs between proximity, timing, and the expected response. People should be able to understand why an option appears, what makes it useful, and what remains uncertain. No score should conceal missing evidence.",
+    "scan.detail.area.principle.label": "The principle",
+    "scan.detail.area.principle.title": "Proximity should serve the need, not restrict it",
+    "scan.detail.area.card.label": "Geographic reference",
+    "scan.detail.area.card.reference.title": "Location as a reference point",
+    "scan.detail.area.card.reference.body":
+      "Search can use the device location when permission is granted and it is available, or a place entered manually. The starting point should remain understandable and editable.",
+    "scan.detail.area.card.radius.title": "Choosing the radius",
+    "scan.detail.area.card.radius.body":
+      "The radius defines the geographic reach around the reference point. It should be selectable or adjustable according to the range that is genuinely useful for the request.",
+    "scan.detail.area.card.adaptation.title": "Proximity suited to the request",
+    "scan.detail.area.card.adaptation.body":
+      "An urgent repair may call for a very nearby area, while a search for a product, service, or opportunity may justify a wider range. The area should follow the need.",
+    "scan.detail.area.card.distance.title": "Understanding distances",
+    "scan.detail.area.card.distance.body":
+      "A displayed distance is a practical reference. It does not guarantee actual travel time, accessibility of the place, or availability of what is offered.",
+    "scan.detail.area.card.adjustment.title": "Adjusting the area easily",
+    "scan.detail.area.card.adjustment.body":
+      "People should be able to narrow or widen the radius, change the reference place, and run the search again without rewriting their entire request.",
+    "scan.detail.area.card.limits.title": "Respecting location limitations",
+    "scan.detail.area.card.limits.body":
+      "If location is denied, unavailable, or imprecise, Scan should explain this clearly. Where the flow allows it, a manually entered place should remain an alternative.",
+    "scan.detail.area.card.relevance.title": "Do not confuse proximity with relevance",
+    "scan.detail.area.card.relevance.body":
+      "A nearby result is not necessarily the most suitable one. Distance is one criterion among others and should not be presented as proof of quality or a match.",
+    "scan.detail.area.current.label": "Available today",
+    "scan.detail.area.current.body":
+      "The Scan engine has structured place and distance criteria that it can use to scope a search. This does not mean every flow already has an available, authorized, and precise GPS position, or that every displayed distance reflects a real journey.",
+    "scan.detail.area.vision.label": "Target vision",
+    "scan.detail.area.vision.body":
+      "The vision calls for more flexible management of the reference point and radius, finer adaptation of the geographic area to different needs, and clear explanations of what widening or narrowing the area changes.",
+    "scan.detail.area.title": "Location and search radius",
+    "scan.detail.area.body":
+      "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
     "scan.detail.privacy.title": "Privacy and control",
-    "scan.detail.privacy.body": "You decide when to launch Scan. It is an on-demand search, not visible presence or continuous background monitoring. Scan does not publish a Flash on your behalf. Location permission is tied to the requested use and can be managed in browser settings.",
-    "scan.detail.limits.title": "What Scan does not promise",
-    "scan.detail.limits.body": "A result is not confirmed availability, a verified recommendation or a guarantee of response. An empty search means no active Flash was returned in that area at that moment, not that no help exists. Advanced semantic filters, continuous monitoring and alerts are not presented as active here.",
-    "scan.detail.engines": "Flash publishes information; Scan runs a one-time search; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
+    "scan.detail.privacy.body":
+      "You decide when to launch Scan. It is an on-demand search, not visible presence or continuous background monitoring. Scan does not publish a Flash on your behalf. Location permission is tied to the requested use and can be managed in browser settings.",
+    "scan.detail.privacy.principle.label": "Your data, within the search",
+    "scan.detail.privacy.principle.title": "Privacy also depends on what is sent and retained",
+    "scan.detail.privacy.card.label": "Privacy checkpoint",
+    "scan.detail.privacy.card.position.title": "Location is used to calculate proximity",
+    "scan.detail.privacy.card.position.body":
+      "When you launch Scan, the browser provides the coordinates needed for the search. They are sent to the server to calculate distance; precise coordinates are not returned in the displayed results.",
+    "scan.detail.privacy.card.request.title": "Your request is sent to the search service",
+    "scan.detail.privacy.card.request.body":
+      "The text you enter, coordinates, radius, and search parameters are sent to the server to query public Flash posts. This search is not the same as publishing a Flash.",
+    "scan.detail.privacy.card.sources.title": "The consulted sources are limited",
+    "scan.detail.privacy.card.sources.body":
+      "The current search covers active public Flash posts accessible to the engine. It does not consult private messages or private drafts.",
+    "scan.detail.privacy.card.history.title": "Local history stores limited information",
+    "scan.detail.privacy.card.history.body":
+      "On this device, Scan stores up to ten entries containing the search date and result count. The search text, coordinates, and result details are not stored there; you can clear this history.",
+    "scan.detail.privacy.card.permission.title": "Location permission can be revoked",
+    "scan.detail.privacy.card.permission.body":
+      "The browser requests geolocation when the feature is used. You can deny permission or change it in browser settings; Scan does not replace a denied position with an assumed one.",
+    "scan.detail.privacy.card.control.title": "Updates are tied to public Flash changes",
+    "scan.detail.privacy.card.control.body":
+      "While the Scan screen remains open, changes to public Flash posts can trigger another execution of the last search. This refreshes results related to publications; it is not continuous tracking of your location or presence.",
+    "scan.detail.privacy.current.label": "Available today",
+    "scan.detail.privacy.current.body":
+      "The search sends the text and required parameters, including coordinates and radius, to the server. The server uses precise coordinates to calculate proximity; the result projection does not return them to the browser. Local history is limited to ten dates and result counts and can be cleared. The open screen subscribes to public Flash changes, which can rerun the last request. The audited code does not establish a server-side retention period, remote deletion policy, or absence of technical logs.",
+    "scan.detail.privacy.vision.label": "Target vision",
+    "scan.detail.privacy.vision.body":
+      "Clearly explain the data sent, its purpose, the sources consulted, retention periods, and deletion mechanisms. Provide explicit control over real-time refresh and make it understandable which data stays on the device or is processed on the server.",
+    "scan.detail.limits.title": "No results, errors, and offline",
+    "scan.detail.limits.body":
+      "No results, an error, and an interrupted connection are not the same situation. Scan should make the state understandable, explain what can be tried, and never imply that a search completed when it did not.",
+    "scan.detail.limits.principle.label": "Read the state correctly",
+    "scan.detail.limits.principle.title": "No results does not mean no solution exists",
+    "scan.detail.limits.card.label": "State to recognize",
+    "scan.detail.limits.card.empty.title": "No results in the selected area",
+    "scan.detail.limits.card.empty.body":
+      "No active public Flash was returned for this search and radius at that moment. This does not prove that no help exists elsewhere or in another form.",
+    "scan.detail.limits.card.location.title": "When location cannot be obtained",
+    "scan.detail.limits.card.location.body":
+      "Permission may be denied, the position may be unavailable, or the request may time out. Scan reports the location error and lets the person retry after checking settings or service availability.",
+    "scan.detail.limits.card.unsupported.title": "A browser without supported geolocation",
+    "scan.detail.limits.card.unsupported.body":
+      "If geolocation is unavailable in the current environment, Scan reports that limitation. It does not silently substitute an assumed location.",
+    "scan.detail.limits.card.query.title": "A search that fails",
+    "scan.detail.limits.card.query.body":
+      "An error during the search request is presented as an error, not as an empty list. Results are never invented to conceal a failure.",
+    "scan.detail.limits.card.retry.title": "Retry or revise the request",
+    "scan.detail.limits.card.retry.body":
+      "Where the action is offered, the person can retry, rephrase the need, or return to the radius choice. Recovery remains user-initiated.",
+    "scan.detail.limits.card.offline.title": "An interrupted connection",
+    "scan.detail.limits.card.offline.body":
+      "A remote search cannot be confirmed offline. The current interface has no distinct offline state: a resulting failure is surfaced as a generic search error.",
+    "scan.detail.limits.current.label": "Available today",
+    "scan.detail.limits.current.body":
+      "Scan status distinguishes idle, locating, searching, no results, search error, location error, and unsupported geolocation. For search or location errors, the interface offers retry; when there are no results, it offers rephrasing or radius adjustment. There is no dedicated offline status or cached result list presented as current.",
+    "scan.detail.limits.vision.label": "Target vision",
+    "scan.detail.limits.vision.body":
+      "Clearly distinguish no results, unverifiable criteria, denied or unavailable location, server errors, and lost connectivity. Explain the consequences of each state, preserve the request and useful settings, offer an explicit recovery when connectivity returns, and show the freshness of any retained data. Old results must never be presented as current.",
+    "scan.detail.engines":
+      "Flash publishes information; Scan runs a one-time search; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
     "scan.detail.visionLink": "Explore the Vitalis vision",
     "scan.title": "Scan Flash",
     "scan.door.eyebrow": "A doorway to discovery",
@@ -1663,27 +2855,55 @@ export const messages = {
     "scan.door.desc":
       "Describe what you need in your own words. Scan explores what's available and helps you find what may be useful.",
     "scan.door.privacy": "Your location is used for this search and isn't shown to others.",
-        "scan.guide.examples.title": "A few ideas to get you started",
+    "scan.guide.examples.title": "A few ideas to get you started",
     "scan.guide.examples.desc": "Choose an example to reuse, or simply write what comes to mind.",
     "scan.guide.example.repair": "I’m looking for a plumber for a leak",
     "scan.guide.example.food": "Where can I find a meal nearby?",
     "scan.guide.example.help": "I could use a hand moving house",
     "scan.guide.how.title": "How does it work?",
-    "scan.guide.how.desc": "You stay in control at every step: Scan helps you along without deciding for you.",
+    "scan.guide.how.desc":
+      "You stay in control at every step: Scan helps you along without deciding for you.",
     "scan.guide.how.step1.title": "Tell us what you need",
     "scan.guide.how.step1.desc": "Type your need or speak it. No special keywords are required.",
     "scan.guide.how.step2.title": "Check what Scan understood",
-    "scan.guide.how.step2.desc": "Review the suggested interpretation and edit your request if needed.",
+    "scan.guide.how.step2.desc":
+      "Review the suggested interpretation and edit your request if needed.",
     "scan.guide.how.step3.title": "Set the distance and search",
-    "scan.guide.how.step3.desc": "Adjust the radius, then review active public Flash posts found nearby.",
+    "scan.guide.how.step3.desc":
+      "Adjust the radius, then review active public Flash posts found nearby.",
     "scan.guide.privacy.title": "A one-time search, started by you",
-    "scan.guide.privacy.desc": "Scan uses your location for this nearby search. It is not shown to others, and no background tracking takes place.",
-"scan.preferences.title": "Adjust my search",
+    "scan.guide.privacy.desc":
+      "Scan uses your location for this nearby search. It is not shown to others, and no background tracking takes place.",
+    "scan.preferences.title": "Adjust my search",
     "scan.preferences.optional": "Optional",
     "scan.preferences.radiusNote":
       "Scan stays within the chosen radius and won't expand it without your permission.",
     "scan.need.label": "What do you need?",
     "scan.need.placeholder": "Describe what you are looking for…",
+    "scan.clarification.title": "Let's clarify your request",
+    "scan.clarification.helper": "One detail can help Scan target the search more accurately.",
+    "scan.clarification.work_type.prompt": "What kind of job or work are you looking for?",
+    "scan.clarification.work_type.reason":
+      "The type of work determines which results are relevant.",
+    "scan.clarification.help_task.prompt": "What task do you need help with?",
+    "scan.clarification.help_task.reason": "The task helps identify the right kind of assistance.",
+    "scan.clarification.repair_target.prompt": "What item or equipment needs repair?",
+    "scan.clarification.repair_target.reason":
+      "The item being repaired determines the type of provider to look for.",
+    "scan.clarification.answerLabel": "Your detail",
+    "scan.clarification.answerPlaceholder": "Add a detail…",
+    "scan.clarification.continue": "Continue",
+    "scan.clarification.edit": "Edit my request",
+    "scan.conversation.summaryTitle": "Confirmed details",
+    "scan.conversation.slot.location": "Location",
+    "scan.conversation.slot.time": "When",
+    "scan.conversation.slot.distance": "Distance",
+    "scan.conversation.slot.quantity": "Quantity",
+    "scan.conversation.slot.task": "Task",
+    "scan.conversation.slot.object": "Item",
+    "scan.conversation.slot.work_type": "Type of work",
+    "scan.conversation.slot.help_task": "Help needed",
+    "scan.conversation.slot.repair_target": "Item to repair",
     "scan.interpretation.title": "Scan understood",
     "scan.interpretation.originalLabel": "You're looking for",
     "scan.interpretation.detected": "Details recognized in your request",
@@ -1692,6 +2912,7 @@ export const messages = {
       "This helps prepare your search. It does not yet rewrite your request or turn the detected details into active filters.",
     "scan.flow.progress": "Preparation progress",
     "scan.flow.step.need": "Your request",
+    "scan.flow.step.clarification": "Clarify",
     "scan.flow.step.confirmation": "Confirm",
     "scan.flow.step.criteria": "Criteria",
     "scan.flow.step.final": "Before searching",
@@ -1708,11 +2929,34 @@ export const messages = {
     "scan.results.unverified": "Unverified result",
     "scan.results.unverified.description":
       "The post may be useful, but the available public information cannot confirm that it meets your need.",
-    "scan.results.rankingNote": "Groups distinguish the available evidence level. Within each group, ordering favors proximity and freshness; it does not guarantee that a post meets your need.",
+    "scan.results.rankingNote":
+      "Groups distinguish the available evidence level. Within each group, ordering favors proximity and freshness; it does not guarantee that a post meets your need.",
     "scan.results.group.unverified": "Results to verify",
     "scan.results.group.close": "Close matches",
     "scan.results.group.alternative": "Other options",
     "scan.results.group.exact": "Confirmed matches",
+    "scan.results.eyebrow": "Your search",
+    "scan.results.title": "Here is what Scan found",
+    "scan.results.intro":
+      "Posts are grouped by the evidence actually confirmed. Here are some leads that may help you move forward.",
+    "scan.results.requestLabel": "Your request",
+    "scan.results.radius": "Search within {radius} km",
+    "scan.results.found": "result(s) found",
+    "scan.results.suggestionsTitle": "A few ideas for next steps",
+    "scan.results.suggestion.exact":
+      "Start with confirmed matches, then review each post's details before contacting its author.",
+    "scan.results.suggestion.close":
+      "Compare distance, category and the stated time slot to find the most suitable results.",
+    "scan.results.suggestion.alternative":
+      "Other leads may reveal a different possibility. Review their details before ruling them out.",
+    "scan.results.suggestion.unverified":
+      "Some details remain unconfirmed. Check directly with the author that the post meets your need.",
+    "scan.results.nextActions": "What would you like to do next?",
+    "scan.results.refineTitle": "Not quite what you were looking for?",
+    "scan.results.refineDescription":
+      "Add a detail, change a requirement in your request, or broaden your search. Then run Scan again with your updated instructions.",
+    "scan.results.refineAction": "Edit or broaden my request",
+    "scan.results.newSearch": "Start a new scan",
     "scan.interpretation.intentLabel": "Your need seems to be about:",
     "scan.interpretation.intent.repair": "a repair",
     "scan.interpretation.intent.transport": "transport or a trip",
@@ -1744,6 +2988,11 @@ export const messages = {
     "scan.start": "Explore with Scan",
     "scan.locating": "Finding your location…",
     "scan.busy": "Looking for Flash posts nearby…",
+    "scan.progress.title": "Scan is on its way",
+    "scan.progress.helper": "Just a moment while we prepare nearby results.",
+    "scan.progress.locating": "Finding your location",
+    "scan.progress.searching": "Looking for nearby Flash posts",
+    "scan.progress.done": "Done",
     "scan.empty": "No active Flash in this area yet.",
     "scan.recovery.retry": "Try the search again",
     "scan.recovery.rephrase": "Rephrase my request",

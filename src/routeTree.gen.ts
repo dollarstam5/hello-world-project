@@ -19,6 +19,7 @@ import { Route as RadarRouteImport } from './routes/radar'
 import { Route as ReelRouteImport } from './routes/reel'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScanRouteImport } from './routes/scan'
+import { Route as ScanVisionRouteImport } from './routes/scan.vision'
 import { Route as TalentsRouteImport } from './routes/talents'
 import { Route as VisionRouteImport } from './routes/vision'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -84,6 +85,11 @@ const ScanRoute = ScanRouteImport.update({
   path: '/scan',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/scan.lazy').then((d) => d.Route))
+const ScanVisionRoute = ScanVisionRouteImport.update({
+  id: '/scan/vision',
+  path: '/scan/vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentsRoute = TalentsRouteImport.update({
   id: '/talents',
   path: '/talents',
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
+  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
+  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/api/health': typeof ApiHealthRoute
@@ -231,6 +239,7 @@ export interface FileRoutesById {
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
+  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -259,6 +268,7 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
+    | '/scan/vision'
     | '/talents'
     | '/vision'
     | '/admin'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
+    | '/scan/vision'
     | '/talents'
     | '/vision'
     | '/api/health'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
+    | '/scan/vision'
     | '/talents'
     | '/vision'
     | '/_authenticated/admin'
@@ -339,6 +351,7 @@ export interface RootRouteChildren {
   ReelRoute: typeof ReelRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ScanRoute: typeof ScanRoute
+  ScanVisionRoute: typeof ScanVisionRoute
   TalentsRoute: typeof TalentsRoute
   VisionRoute: typeof VisionRoute
   ApiHealthRoute: typeof ApiHealthRoute
@@ -418,6 +431,13 @@ declare module '@tanstack/react-router' {
       path: '/scan'
       fullPath: '/scan'
       preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/vision': {
+      id: '/scan/vision'
+      path: '/scan/vision'
+      fullPath: '/scan/vision'
+      preLoaderRoute: typeof ScanVisionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/talents': {
@@ -582,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReelRoute: ReelRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ScanRoute: ScanRoute,
+  ScanVisionRoute: ScanVisionRoute,
   TalentsRoute: TalentsRoute,
   VisionRoute: VisionRoute,
   ApiHealthRoute: ApiHealthRoute,

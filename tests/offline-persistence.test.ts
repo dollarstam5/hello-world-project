@@ -128,4 +128,80 @@ describe("offline persistence and reconnect", () => {
     });
     expect(engine.getState().phase).toBe("idle");
   });
+  it("allows an offer author to clear a previously declared capability", async () => {
+    const flashId = "00000000-0000-4000-8000-000000000112";
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity" as const,
+        priority: "required" as const,
+        confidence: "explicit" as const,
+        source: "flash_author" as const,
+        dimension: "count" as const,
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+
+    await flashesRepository.create({
+      id: flashId,
+      authorId: asId<"UserId">(scope.ownerId),
+      title: "Fournitures disponibles",
+      body: "Je peux fournir des fournitures",
+      status: "draft",
+      kind: "offer",
+      category: "education",
+      timeSlot: "today",
+      expiresAt: Date.now() + 60 * 60 * 1000,
+      capabilities,
+    });
+
+    await expect(flashesRepository.update(flashId, { capabilities: null })).resolves.toMatchObject({
+      id: flashId,
+      capabilities: null,
+    });
+    expect(await getDb().flashes.get(flashId)).toMatchObject({ capabilities: null });
+    expect((await readPending()).some((entry) => entry.patch.capabilities === null)).toBe(true);
+  });
+
+  it("persists Flash capabilities locally and keeps them in the durable outbox", async () => {
+    const flashId = "00000000-0000-4000-8000-000000000111";
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity" as const,
+        priority: "required" as const,
+        confidence: "explicit" as const,
+        source: "flash_author" as const,
+        dimension: "count" as const,
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+
+    await flashesRepository.create({
+      id: flashId,
+      authorId: asId<"UserId">(scope.ownerId),
+      title: "Fournitures disponibles",
+      body: "Je peux fournir des fournitures",
+      status: "draft",
+      kind: "offer",
+      category: "education",
+      timeSlot: "today",
+      expiresAt: Date.now() + 60 * 60 * 1000,
+      capabilities,
+    });
+
+    expect(await getDb().flashes.get(flashId)).toMatchObject({ capabilities });
+    const pending = await readPending();
+    expect(pending).toHaveLength(1);
+    expect(pending[0]?.patch).toMatchObject({ capabilities });
+
+    closeLocalDatabase();
+    configureLocalDatabase(scope);
+    expect(await getDb().flashes.get(flashId)).toMatchObject({ capabilities });
+    expect((await readPending())[0]?.patch).toMatchObject({ capabilities });
+  });
 });

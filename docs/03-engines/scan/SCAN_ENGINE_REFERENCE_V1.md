@@ -516,3 +516,8 @@ Ces règles définissent la cible produit, pas l'état runtime. Les valeurs, seu
 ## Alignement produit — besoin humain et diversité intelligente V1 (2026-11-18)
 
 Scan est un scanner de besoins humains et d'environnement, pas une recherche limitée à une catégorie commerciale. Le besoin exprimé et la position/zone de l'utilisateur (lorsque pertinente et autorisée) cadrent la recherche ; les critères reçus gouvernent les résultats principaux. Propositions, suggestions et similaires restent complémentaires et distincts. À pertinence comparable, une diversité intelligente peut réduire les répétitions sans quotas rigides ni promotion artificielle d'options moins pertinentes. Cette règle est détaillée dans la section 32 de `SCAN_PRODUCT_DECISIONS_V1.md`. Elle constitue une cible produit et ne prouve pas son implémentation runtime.
+
+
+## Architecture conversationnelle et recherche
+
+La cible technique détaillée (conversation adaptative, slots avec provenance, Search Plan, orchestrateur, adaptateur IA optionnel, retrieval, sécurité, écarts runtime et phases de livraison) est décrite dans [SCAN_CONVERSATIONAL_ENGINE_ARCHITECTURE_V1.md](./SCAN_CONVERSATIONAL_ENGINE_ARCHITECTURE_V1.md). Ce document est une proposition d'architecture à valider ; il ne certifie pas que ces capacités sont implémentées.
