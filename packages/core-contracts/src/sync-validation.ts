@@ -168,7 +168,7 @@ export function validateCapabilityAttributes(
       } else {
         exactKeys(raw, [...common, "coverage", "originAreaId", "destinationAreaId"], itemLabel);
         const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/ });
-        const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/i });
+        const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/ });
         if (origin === destination) fail(`${itemLabel} route origin and destination must differ.`);
       }
       return raw as unknown as CapabilityAttribute;
