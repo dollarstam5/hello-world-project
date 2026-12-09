@@ -99,7 +99,7 @@ export function ScanPanel() {
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${stage === step ? "bg-primary text-primary-foreground" : index < currentStepIndex ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}
                 >
                   {index <
-                  (["need", "confirmation", "criteria", "final"] as const).indexOf(stage) ? (
+                  progressSteps.indexOf(stage) ? (
                     <Check className="h-3.5 w-3.5" aria-hidden />
                   ) : (
                     index + 1
@@ -207,7 +207,7 @@ export function ScanPanel() {
           {stage === "criteria" ? (
             <div className="stack-3">
               <ScanNeedInterpretation parsed={interpretation} />
-              {conversation ? <ScanConversationSummary conversation={conversation} /> : null}
+              {conversation ? <ScanConversationSummary slots={confirmedSlots} /> : null}
               <ScanPreferences
                 radiusKm={radiusKm}
                 availableRadii={availableRadii}
