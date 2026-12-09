@@ -5,7 +5,7 @@ import {
   filterClientWritablePatch,
   newId,
   protectedClientFields,
-  validateMutationPatch,
+  validateCapabilityAttributes,
 } from "@eco/core-contracts";
 import { changedFields, stampCreate, stampDelete, stampUpdate } from "@eco/core-logic";
 import { enqueueMutation } from "./outbox";
@@ -55,7 +55,10 @@ export function createRepository<T extends BaseRecord>(name: SyncedTable): Repos
       // Only client-writable fields travel in the generic create mutation; server
       // defaults/ownership and protected lifecycle state must not be client-supplied.
       const patch = filterClientWritablePatch(name, record as unknown as Record<string, unknown>);
-      if (name === "flashes") validateMutationPatch("flashes", "create", patch);
+      if (name === "flashes" && patch.capabilities != null) {
+        if (patch.kind !== "offer") throw new Error("Only offer Flash records can declare capabilities.");
+        validateCapabilityAttributes(patch.capabilities);
+      }
       await db.transaction("rw", dexieTable(), db.outbox, async () => {
         await dexieTable().put(record);
         await enqueueMutation({
@@ -93,7 +96,7 @@ export function createRepository<T extends BaseRecord>(name: SyncedTable): Repos
         if ((current as unknown as { kind?: string }).kind !== "offer") {
           throw new Error("Only offer Flash records can declare capabilities.");
         }
-        validateMutationPatch("flashes", "update", { capabilities: (next as unknown as { capabilities?: unknown }).capabilities });
+        validateCapabilityAttributes((next as unknown as { capabilities?: unknown }).capabilities);
       }
       const delta: Record<string, unknown> = {};
       for (const field of fields) {
