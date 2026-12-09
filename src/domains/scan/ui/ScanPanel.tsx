@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- This component coordinates the ordered Scan journey; clarification, preferences, history and result presentation are delegated to focused child components. */
 import {
   Compass,
   Mic,
