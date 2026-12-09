@@ -23,7 +23,7 @@ describe("Scan user flow contract", () => {
     expect(flow).toContain('stage !== "final"');
     expect(flow).toContain('conversation.stage !== "confirmed"');
     expect(flow).toContain('void locate().then((coordinates) =>');
-    expect(flow.indexOf('if (stage !== "final"')).toBeLessThan(flow.indexOf("void locate().then"));
+    expect(flow.indexOf('stage !== "final"')).toBeLessThan(flow.indexOf("void locate().then"));
     expect(location).toContain("navigator.geolocation.getCurrentPosition");
   });
 
