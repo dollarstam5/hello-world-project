@@ -18,4 +18,6 @@ export * from "./flash";
 export * from "./profile-preview";
 export * from "./scan";
 export * from "./scan-interpretation";
+export * from "./scan-conversation";
+export * from "./scan-search-plan";
 export * from "./radar";
