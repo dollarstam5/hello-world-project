@@ -4,7 +4,6 @@ import type {
   Capability,
   CapabilityAttribute,
   Need,
-  NeedAttribute,
   NeedCapabilityAssessment,
   NeedCapabilityAttributeAssessment,
   QuantityCapabilityAttribute,
