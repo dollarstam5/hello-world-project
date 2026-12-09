@@ -52,7 +52,7 @@ export function ScanPanel() {
 
   return (
     <div className="stack-4">
-      <section className="relative overflow-hidden rounded-[1.5rem] border border-border-soft bg-gradient-to-br from-surface via-surface to-primary/5 p-4 sm:rounded-[2rem] sm:p-7">
+      <section className="relative overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-surface via-surface to-primary/[0.035] p-4 shadow-sm sm:rounded-[2rem] sm:p-6">
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-3xl"
           aria-hidden
@@ -61,7 +61,7 @@ export function ScanPanel() {
           className="pointer-events-none absolute -bottom-16 -left-12 h-36 w-36 rounded-full bg-primary/5 blur-3xl"
           aria-hidden
         />
-        <div className="relative stack-4">
+        <div className="relative stack-3">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary sm:h-10 sm:w-10 sm:rounded-2xl">
               <Compass className="h-5 w-5" aria-hidden />
@@ -77,7 +77,7 @@ export function ScanPanel() {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5" aria-label={t("scan.flow.progress")}>
+          <div className="flex items-center gap-1.5 rounded-xl bg-background/65 px-3 py-2" aria-label={t("scan.flow.progress")}>
             {(["need", "confirmation", "criteria", "final"] as const).map((step, index) => (
               <div key={step} className="flex flex-1 items-center gap-1.5">
                 <span
@@ -148,7 +148,7 @@ export function ScanPanel() {
                 type="button"
                 onClick={confirmNeed}
                 disabled={!needText.trim() || isWorking}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3.5 text-base font-semibold text-primary-foreground shadow-md shadow-primary/15 transition-[background,box-shadow] hover:bg-primary/95 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
               >
                 {t("scan.flow.continueNeed")} <ChevronRight className="h-4 w-4" aria-hidden />
               </button>
@@ -162,7 +162,7 @@ export function ScanPanel() {
                 <button
                   type="button"
                   onClick={confirmInterpretation}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-semibold text-primary-foreground shadow-sm shadow-primary/15 transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Check className="h-4 w-4" aria-hidden /> {t("scan.flow.confirmNeed")}
                 </button>
@@ -194,7 +194,7 @@ export function ScanPanel() {
                 <button
                   type="button"
                   onClick={confirmCriteria}
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-base font-semibold text-primary-foreground shadow-sm shadow-primary/15 transition-colors hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {t("scan.flow.continueCriteria")} <ChevronRight className="h-4 w-4" aria-hidden />
                 </button>
