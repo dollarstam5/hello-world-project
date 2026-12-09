@@ -74,7 +74,7 @@ export function ScanVisionPage() {
           <article id={`scan-detail-${id}`} key={id} className="scroll-mt-6 rounded-3xl border border-border/70 bg-card p-5 shadow-sm sm:p-7">
             <div className="mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
-              <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / 06</span>
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</span>
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
             <h2 className="mt-2 text-lg font-semibold tracking-tight">{t(title)}</h2>
