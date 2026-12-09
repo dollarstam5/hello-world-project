@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
-const sections = [
+const flowSteps = [\n  ["scan.detail.flow.step1.title", "scan.detail.flow.step1.body"],\n  ["scan.detail.flow.step2.title", "scan.detail.flow.step2.body"],\n  ["scan.detail.flow.step3.title", "scan.detail.flow.step3.body"],\n  ["scan.detail.flow.step4.title", "scan.detail.flow.step4.body"],\n  ["scan.detail.flow.step5.title", "scan.detail.flow.step5.body"],\n  ["scan.detail.flow.step6.title", "scan.detail.flow.step6.body"],\n] as const;\n\nconst sections = [
   { Icon: Compass, id: "what", title: "scan.detail.what.title", body: "scan.detail.what.body" },
   { Icon: BookOpen, id: "flow", title: "scan.detail.flow.title", body: "scan.detail.flow.body" },
   { Icon: Eye, id: "read", title: "scan.detail.read.title", body: "scan.detail.read.body" },
@@ -79,7 +79,7 @@ export function ScanVisionPage() {
               </span>
             </div>
             <h2 className="text-lg font-semibold tracking-tight">{t(title)}</h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
+            {id === "flow" ? (\n              <ol className="mt-4 space-y-3">\n                {flowSteps.map(([stepTitle, stepBody], stepIndex) => (\n                  <li key={stepTitle} className="flex gap-3 rounded-2xl bg-muted/40 p-3 sm:p-4">\n                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">\n                      {stepIndex + 1}\n                    </span>\n                    <div className="min-w-0">\n                      <h3 className="text-sm font-semibold">{t(stepTitle)}</h3>\n                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(stepBody)}</p>\n                    </div>\n                  </li>\n                ))}\n              </ol>\n            ) : (\n              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(body)}</p>\n            )}
             <a
               href="#scan-detail-navigation"
               className="mt-5 inline-flex min-h-9 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
