@@ -295,10 +295,21 @@ L'intégration doit rester additive et être livrée en étapes réversibles :
 
 ### 11.4 Découpage technique proposé
 
-- Phase A : `FlashRecord.capabilities?`, validateur pur et contrat JSON de sync.
-- Phase B : stockage/synchronisation et tests de round-trip (à écrire ; exécution uniquement sur demande).
-- Phase C : expérience auteur pour les capacités de quantité, avec unités contrôlées et sujet mesuré explicite.
-- Phase D : projection publique minimale et comparaison Need/Capability dans Scan.
-- Phase E : couverture géographique/itinéraires et disponibilité structurée, après choix d'un vocabulaire de zones et d'une politique de confidentialité.
+- **Phase A — réalisée dans la branche** :
+  - `FlashRecord.capabilities?` est optionnel et accepte `null` pour représenter une information inconnue/non renseignée ; un tableau vide reste une déclaration explicite sans capacité.
+  - Le champ est limité aux Flash de type `offer`. Les Flash `need` ne peuvent pas déclarer une capacité d'offre.
+  - `validateCapabilityAttributes` valide les discriminants, les clés uniques, les sources auteur, la priorité, le niveau de confiance, les dimensions/unités canoniques, les quantités, les coordonnées bornées, les zones/itinéraires normalisés et les intervalles temporels.
+  - La validation s'applique aux mutations Push et aux enveloppes Pull ; un payload historique sans capacités reste valide.
+- **Phase B — réalisée dans la branche** :
+  - Le dépôt local Flash accepte le champ et le conserve dans le même enregistrement Dexie que le brouillon.
+  - L'Outbox l'inclut dans le patch grâce à la policy de champs autorisés ; le mapping générique camelCase/snake_case le transporte sans transformation de contenu.
+  - Le Pull reconstruit le champ depuis la colonne JSONB et le validateur d'enveloppe vérifie à nouveau sa forme avant consommation.
+  - La migration `20261210020000_flash_capabilities_contract.sql` ajoute une colonne JSONB nullable, avec une contrainte SQL de structure (tableau de 12 éléments maximum) et l'interdiction sur les Flash `need`. Elle n'a pas été appliquée à une base distante.
+  - Les types Supabase sont alignés sur cette colonne et ne déclarent plus les coordonnées privées sur `flashes`. Aucune évolution d'index Dexie n'est requise : le champ n'est pas indexé et Dexie stocke l'objet complet.
+- **Phase C — à venir** : expérience auteur pour les capacités de quantité, avec unités contrôlées et sujet mesuré explicite.
+- **Phase D — à venir** : projection publique minimale et comparaison Need/Capability dans Scan.
+- **Phase E — à venir** : couverture géographique/itinéraires et disponibilité structurée, après choix d'un vocabulaire de zones et d'une politique de confidentialité.
 
-**Décision d'architecture :** ne pas transformer immédiatement tous les champs de `FlashRecord` en un gros objet JSON libre. Le champ de capacités doit rester un tableau d'attributs discriminés par le contrat partagé, validé à la frontière Sync. Les coordonnées privées et les commandes de cycle de vie restent hors de ce tableau.
+**Limites de validation de cette livraison :** aucun test n'a été exécuté (conformément à la consigne). Les tests de validation discriminée et de round-trip Push/Pull restent à ajouter/exécuter avant activation fonctionnelle. Le contrat TypeScript et les points de transport sont câblés, mais la colonne SQL n'existe qu'après application de la migration.
+
+**Décision d'architecture :** ne pas transformer immédiatement tous les champs de `FlashRecord` en un gros objet JSON libre. Le champ de capacités reste un tableau d'attributs discriminés par le contrat partagé, validé à la frontière Sync. Les coordonnées privées et les commandes de cycle de vie restent hors de ce tableau. Les identifiants de zones/itinéraires sont syntaxiquement normalisés, mais leur appartenance à un vocabulaire métier partagé n'est pas encore vérifiable : ces variantes ne doivent pas encore être proposées dans l'interface auteur.
