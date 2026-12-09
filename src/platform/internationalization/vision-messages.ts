@@ -88,6 +88,10 @@ export const visionMessages = {
       "Exemples : chercher une personne pour garder des enfants ce week-end, proposer un repas pour une réunion, demander un coup de main pour un déménagement dans deux heures. Chaque exemple affiché dans la démonstration reste clairement marqué « Exemple ».",
     "vision.deep.flash.difference":
       "Flash est une publication courte qui informe les autres. Il ne suit pas automatiquement votre recherche et ne signale pas votre présence physique.",
+    "vision.deep.scan.quick.1": "Décrivez votre besoin avec quelques mots, puis vérifiez la demande comprise.",
+    "vision.deep.scan.quick.2": "Choisissez le rayon et la localisation demandés, puis lancez la recherche quand vous êtes prêt.",
+    "vision.deep.scan.quick.3": "Parcourez les Flash retournés et leurs indications ; reformulez ou ajustez le rayon si nécessaire.",
+    "vision.deep.scan.quickBoundary": "Scan effectue une recherche ponctuelle dans les Flash publics actifs accessibles. Les résultats ne garantissent ni correspondance exacte ni disponibilité.",
     "vision.deep.scan.why":
       Scan lance une recherche ponctuelle parmi les Flash publics actifs accessibles dans le périmètre choisi. Il restitue les éléments renvoyés par cette source ; il ne peut pas confirmer une pertinence sémantique que les données publiques ne permettent pas d'établir.",
     "vision.deep.scan.use":
@@ -230,6 +234,10 @@ export const visionMessages = {
       "Examples: find someone to look after children this weekend, offer to prepare food for a gathering, or ask for moving help in two hours. Every demonstration example remains clearly labelled “Example”.",
     "vision.deep.flash.difference":
       "Flash is a short-lived publication that informs others. It does not automatically track your search or announce your physical presence.",
+    "vision.deep.scan.quick.1": "Describe what you need in a few words, then review the interpreted request.",
+    "vision.deep.scan.quick.2": "Choose the radius and requested location, then launch the search when you're ready.",
+    "vision.deep.scan.quick.3": "Review the returned Flash posts and their cues; rephrase or adjust the radius if needed.",
+    "vision.deep.scan.quickBoundary": "Scan performs a one-time search among accessible active public Flash posts. Results guarantee neither an exact match nor availability.",
     "vision.deep.scan.why":
       Scan runs a one-time search among accessible active public Flash posts within the chosen area. It returns what that source exposes; it cannot confirm semantic relevance that the public data does not establish.",
     "vision.deep.scan.use":
