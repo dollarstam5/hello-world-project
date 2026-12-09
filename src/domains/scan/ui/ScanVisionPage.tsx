@@ -118,7 +118,25 @@ export function ScanVisionPage() {
                 ))}
               </ol>
             ) : (
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(body)}</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  ...t(body).split("\\n\\n").filter(Boolean).map((paragraph, paragraphIndex) => ({
+                    id: `detail-${paragraphIndex}`,
+                    label: paragraphIndex === 0 ? t("scan.detail.subcard.context") : t("scan.detail.subcard.detail"),
+                    content: paragraph,
+                  })),
+                  { id: "takeaway", label: t("scan.detail.subcard.keepInMind"), content: t(takeaway) },
+                ].map((card, cardIndex) => (
+                  <div key={card.id} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                    <div className="flex items-center gap-2">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">{String(cardIndex + 1).padStart(2, "0")}</span>
+                      <h3 className="text-sm font-semibold leading-snug">{card.label}</h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{card.content}</p>
+                    <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
+                  </div>
+                ))}
+              </div>
             )}
             <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-4">
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.takeaway.label")}</p>
