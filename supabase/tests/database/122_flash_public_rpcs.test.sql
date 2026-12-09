@@ -8,7 +8,7 @@ SELECT has_function(
 );
 SELECT has_function(
   'public', 'scan_public_flashes',
-  ARRAY['text', 'text', 'double precision', 'double precision', 'double precision', 'integer'],
+  ARRAY['text', 'text', 'double precision', 'double precision', 'double precision', 'integer', 'text[]', 'text[]', 'double precision'],
   'The public Scan RPC exists'
 );
 SELECT has_function(
@@ -23,7 +23,7 @@ SELECT has_function(
 
 SELECT ok(
   NOT has_function_privilege('anon', 'public.list_public_flashes(integer)', 'EXECUTE')
-  AND has_function_privilege('anon', 'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)', 'EXECUTE'),
+  AND has_function_privilege('anon', 'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)', 'EXECUTE'),
   'anonymous clients can call proximity search but not the global feed'
 );
 SELECT ok(
@@ -34,13 +34,13 @@ SELECT ok(
   'archiving is authenticated and standalone precise-location writes are disabled'
 );
 SELECT ok(
-  position('flash_private_locations' IN pg_get_functiondef('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure)) > 0
+  position('flash_private_locations' IN pg_get_functiondef('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure)) > 0
   AND position('flash_private_locations' IN pg_get_functiondef('public.set_flash_location(uuid,double precision,double precision,double precision)'::regprocedure)) > 0,
   'Scan reads and location writes use the private coordinate table'
 );
 SELECT ok(
-  position('latitude' IN pg_get_function_result('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure)) = 0
-  AND position('longitude' IN pg_get_function_result('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure)) = 0,
+  position('latitude' IN pg_get_function_result('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure)) = 0
+  AND position('longitude' IN pg_get_function_result('public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure)) = 0,
   'Scan RPC result contains no precise coordinate columns'
 );
 SELECT ok(
