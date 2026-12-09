@@ -20,6 +20,7 @@ export function useScanFlow() {
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
   const [started, setStarted] = useState(false);
   const [needText, setNeedText] = useState("");
+  const [clarificationText, setClarificationText] = useState("");
   const [stage, setStage] = useState<ScanPreparationStage>("need");
   const [refineReturn, setRefineReturn] = useState(false);
 
@@ -27,6 +28,7 @@ export function useScanFlow() {
     (value: SetStateAction<string>) => {
       setNeedText((current) => (typeof value === "function" ? value(current) : value).slice(0, 120));
       resetConversation();
+      setClarificationText("");
       setStage("need");
       setRefineReturn(false);
       setStarted(false);
@@ -47,15 +49,23 @@ export function useScanFlow() {
   const confirmNeed = useCallback(() => {
     if (!needText.trim()) return;
     const next = startConversation(needText.trim());
+    setClarificationText("");
     setRefineReturn(false);
     setStage(next.pendingQuestion ? "clarification" : "confirmation");
   }, [needText, startConversation]);
 
-  const answerClarification = useCallback((slotId: string, value: string) => {
-    const next = answerConversation(slotId, value);
+  const updateClarificationText = useCallback((value: string) => {
+    setClarificationText(value.slice(0, 120));
+  }, []);
+
+  const submitClarification = useCallback(() => {
+    const question = conversation?.pendingQuestion;
+    if (!question || !clarificationText.trim()) return;
+    const next = answerConversation(question.slotId, clarificationText.trim());
     if (!next) return;
+    setClarificationText("");
     setStage(next.pendingQuestion ? "clarification" : "confirmation");
-  }, [answerConversation]);
+  }, [conversation, clarificationText, answerConversation]);
 
   const confirmInterpretation = useCallback(() => {
     confirmConversation();
@@ -64,14 +74,17 @@ export function useScanFlow() {
 
   const confirmCriteria = useCallback(() => setStage("final"), []);
   const refineSearch = useCallback(() => {
+    resetConversation();
+    setClarificationText("");
     clearResults();
     setStarted(false);
     setRefineReturn(true);
     setStage("need");
-  }, [clearResults]);
+  }, [clearResults, resetConversation]);
 
   const newSearch = useCallback(() => {
     resetConversation();
+    setClarificationText("");
     clearResults();
     setStarted(false);
     setNeedText("");
@@ -122,7 +135,9 @@ export function useScanFlow() {
     needText,
     interpretation,
     conversation,
-    answerClarification,
+    clarificationText,
+    setClarificationText: updateClarificationText,
+    submitClarification,
     setNeedText: updateNeedText,
     stage,
     refineReturn,
