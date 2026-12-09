@@ -2,13 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
-const flowSteps = [
-  ["scan.detail.flow.step1.title", "scan.detail.flow.step1.body"],
-  ["scan.detail.flow.step2.title", "scan.detail.flow.step2.body"],
-  ["scan.detail.flow.step3.title", "scan.detail.flow.step3.body"],
-  ["scan.detail.flow.step4.title", "scan.detail.flow.step4.body"],
-  ["scan.detail.flow.step5.title", "scan.detail.flow.step5.body"],
-  ["scan.detail.flow.step6.title", "scan.detail.flow.step6.body"],
+const flowCards = [
+  { Icon: MessageCircle, id: "express", title: "scan.detail.flow.card.express.title", body: "scan.detail.flow.card.express.body" },
+  { Icon: Brain, id: "intent", title: "scan.detail.flow.card.intent.title", body: "scan.detail.flow.card.intent.body" },
+  { Icon: SlidersHorizontal, id: "clarify", title: "scan.detail.flow.card.clarify.title", body: "scan.detail.flow.card.clarify.body" },
+  { Icon: MapPinned, id: "target", title: "scan.detail.flow.card.target.title", body: "scan.detail.flow.card.target.body" },
+  { Icon: SearchCheck, id: "explore", title: "scan.detail.flow.card.explore.title", body: "scan.detail.flow.card.explore.body" },
+  { Icon: Lightbulb, id: "explain", title: "scan.detail.flow.card.explain.title", body: "scan.detail.flow.card.explain.body" },
+  { Icon: HeartHandshake, id: "choose", title: "scan.detail.flow.card.choose.title", body: "scan.detail.flow.card.choose.body" },
 ] as const;
 
 const whatCards = [
@@ -133,17 +134,33 @@ export function ScanVisionPage() {
                 ))}
               </div>
             ) : id === "flow" ? (
-              <ol className="mt-4 space-y-3">
-                {flowSteps.map(([stepTitle, stepBody], stepIndex) => (
-                  <li key={stepTitle} className="flex gap-3 rounded-2xl border border-border/60 bg-muted/35 p-3 sm:p-4">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">{stepIndex + 1}</span>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-semibold">{t(stepTitle)}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(stepBody)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div className="mt-5 space-y-5">
+                <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-muted/50 p-5 sm:p-6">
+                  <div aria-hidden className="absolute -right-10 -top-12 size-36 rounded-full bg-primary/10 blur-3xl" />
+                  <div className="relative">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{t("scan.detail.flow.principle.label")}</p>
+                    <h3 className="mt-2 max-w-2xl text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{t("scan.detail.flow.principle.title")}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">{t("scan.detail.flow.principle.body")}</p>
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {flowCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
+                    <article key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"><CardIcon className="size-5" /></span>
+                        <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold tabular-nums text-muted-foreground">{String(cardIndex + 1).padStart(2, "0")} / 07</span>
+                      </div>
+                      <h3 className="mt-4 text-sm font-semibold leading-snug">{t(cardTitle)}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(cardBody)}</p>
+                      <div aria-hidden className="pointer-events-none absolute -bottom-8 -right-8 size-20 rounded-full bg-primary/5 opacity-0 blur-2xl transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100" />
+                    </article>
+                  ))}
+                </div>
+                <aside className="rounded-2xl border border-border/70 bg-muted/35 p-4">
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.flow.current.label")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("scan.detail.flow.current.body")}</p>
+                </aside>
+              </div>
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
