@@ -38,10 +38,18 @@ describe("Flash author quantity capability", () => {
   });
 
   it("accepts valid mass, volume, length and duration units", () => {
-    expect(isValidFlashQuantityCapability({ dimension: "mass", unit: "kg", subject: "riz", capacity: 5 })).toBe(true);
-    expect(isValidFlashQuantityCapability({ dimension: "volume", unit: "l", subject: "eau", capacity: 20 })).toBe(true);
-    expect(isValidFlashQuantityCapability({ dimension: "length", unit: "m", subject: "câble", capacity: 3 })).toBe(true);
-    expect(isValidFlashQuantityCapability({ dimension: "duration", unit: "hour", subject: "cours", capacity: 2 })).toBe(true);
+    expect(
+      isValidFlashQuantityCapability({ dimension: "mass", unit: "kg", subject: "riz", capacity: 5 }),
+    ).toBe(true);
+    expect(
+      isValidFlashQuantityCapability({ dimension: "volume", unit: "l", subject: "eau", capacity: 20 }),
+    ).toBe(true);
+    expect(
+      isValidFlashQuantityCapability({ dimension: "length", unit: "m", subject: "câble", capacity: 3 }),
+    ).toBe(true);
+    expect(
+      isValidFlashQuantityCapability({ dimension: "duration", unit: "hour", subject: "cours", capacity: 2 }),
+    ).toBe(true);
   });
 
   it("rejects a missing subject", () => {
