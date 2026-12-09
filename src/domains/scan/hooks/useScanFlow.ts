@@ -1,9 +1,8 @@
-import { useCallback, useState, type SetStateAction } from "react";
+import { useCallback, useMemo, useState, type SetStateAction } from "react";
 import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
-import { useMemo } from "react";
 import { interpretScanRequest } from "@eco/core-logic";
 
 const SCAN_LIMIT = 20;
