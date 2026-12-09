@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, HandHelping, ShoppingBag, Clock3, MapPinned, Users, ClipboardCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, Compass, Eye, MapPin, ShieldCheck, Sparkles, Target, Brain, Database, ListChecks, Lightbulb, Rocket, MessageSquareText, Network, MessageCircle, SearchCheck, Layers3, Scale, HeartHandshake, Zap, Heart, Users, Store, MapPinned, WandSparkles, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 
 const flowSteps = [
@@ -21,12 +21,14 @@ const whatCards = [
 ] as const;
 
 const needsCards = [
-  { Icon: HandHelping, id: "help", title: "scan.detail.needs.card.help.title", body: "scan.detail.needs.card.help.body" },
-  { Icon: ShoppingBag, id: "goods", title: "scan.detail.needs.card.goods.title", body: "scan.detail.needs.card.goods.body" },
-  { Icon: Users, id: "services", title: "scan.detail.needs.card.services.title", body: "scan.detail.needs.card.services.body" },
-  { Icon: Clock3, id: "timing", title: "scan.detail.needs.card.timing.title", body: "scan.detail.needs.card.timing.body" },
-  { Icon: MapPinned, id: "place", title: "scan.detail.needs.card.place.title", body: "scan.detail.needs.card.place.body" },
-  { Icon: ClipboardCheck, id: "clarity", title: "scan.detail.needs.card.clarity.title", body: "scan.detail.needs.card.clarity.body" },
+  { Icon: Zap, id: "immediate", title: "scan.detail.needs.card.help.title", body: "scan.detail.needs.card.help.body" },
+  { Icon: Heart, id: "personal", title: "scan.detail.needs.card.goods.title", body: "scan.detail.needs.card.goods.body" },
+  { Icon: Sparkles, id: "desire", title: "scan.detail.needs.card.services.title", body: "scan.detail.needs.card.services.body" },
+  { Icon: Users, id: "company", title: "scan.detail.needs.card.timing.title", body: "scan.detail.needs.card.timing.body" },
+  { Icon: Store, id: "sell", title: "scan.detail.needs.card.place.title", body: "scan.detail.needs.card.place.body" },
+  { Icon: MapPinned, id: "target", title: "scan.detail.needs.card.clarity.title", body: "scan.detail.needs.card.clarity.body" },
+  { Icon: WandSparkles, id: "unusual", title: "scan.detail.needs.card.unusual.title", body: "scan.detail.needs.card.unusual.body" },
+  { Icon: SlidersHorizontal, id: "details", title: "scan.detail.needs.card.details.title", body: "scan.detail.needs.card.details.body" },
 ] as const;
 
 const sections = [
