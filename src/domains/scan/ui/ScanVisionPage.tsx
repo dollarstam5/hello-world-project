@@ -143,7 +143,7 @@ export function ScanVisionPage() {
                     <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{t("scan.detail.flow.principle.body")}</p>
                   </div>
                 </div>
-                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+                <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                   {flowCards.map(({ Icon: CardIcon, id: cardId, title: cardTitle, body: cardBody }, cardIndex) => (
                     <article key={cardId} className="group relative overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-background via-background to-muted/50 p-4 transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/35 motion-safe:hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
                       <div className="flex items-start justify-between gap-3">
@@ -162,7 +162,7 @@ export function ScanVisionPage() {
                 </aside>
               </div>
             ) : (
-              <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
+              <div className="mt-4 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
                 {[
                   ...t(body).split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => ({
                     id: `detail-${paragraphIndex}`,
