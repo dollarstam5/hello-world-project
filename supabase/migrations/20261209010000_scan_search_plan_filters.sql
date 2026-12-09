@@ -97,6 +97,22 @@ BEGIN
           lower(btrim(preference.value))
           IN lower(concat_ws(' ', f.title, f.body))
         ) > 0
+        OR (
+          lower(btrim(preference.value)) IN ('demain', 'demain matin')
+          AND f.time_slot = 'tomorrow'
+        )
+        OR (
+          lower(btrim(preference.value)) IN ('aujourd hui', 'ce soir', 'cet apres midi')
+          AND f.time_slot = 'today'
+        )
+        OR (
+          lower(btrim(preference.value)) IN ('cette semaine', 'ce week end')
+          AND f.time_slot = 'this_week'
+        )
+        OR (
+          lower(btrim(preference.value)) IN ('maintenant', 'tout de suite')
+          AND f.time_slot = 'now'
+        )
       ) AS matched_preference_filters
     FROM public.flashes AS f
     JOIN public.flash_private_locations AS loc
@@ -115,7 +131,9 @@ BEGIN
       AND f.scope IN ('current_area', 'expanded_area', 'half_city', 'whole_city')
       AND (p_category IS NULL OR f.category = p_category)
       AND (
-        nullif(btrim(p_text), '') IS NULL
+        cardinality(coalesce(p_strict_filters, ARRAY[]::TEXT[])) > 0
+        OR cardinality(coalesce(p_preference_filters, ARRAY[]::TEXT[])) > 0
+        OR nullif(btrim(p_text), '') IS NULL
         OR f.title ILIKE '%' || btrim(p_text) || '%'
         OR f.body ILIKE '%' || btrim(p_text) || '%'
       )
@@ -130,9 +148,21 @@ BEGIN
           OR (
             lower(btrim(required.value)) IN (
               'ouvert maintenant', 'disponible maintenant',
-              'open now', 'available now'
+              'open now', 'available now', 'maintenant', 'tout de suite'
             )
             AND f.time_slot = 'now'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('demain', 'demain matin')
+            AND f.time_slot = 'tomorrow'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('aujourd hui', 'ce soir', 'cet apres midi')
+            AND f.time_slot = 'today'
+          )
+          OR (
+            lower(btrim(required.value)) IN ('cette semaine', 'ce week end')
+            AND f.time_slot = 'this_week'
           )
         )
       )
