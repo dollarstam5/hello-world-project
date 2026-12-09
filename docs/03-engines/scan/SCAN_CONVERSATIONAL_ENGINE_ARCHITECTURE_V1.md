@@ -1,0 +1,370 @@
+# Scan — architecture du moteur conversationnel et de recherche V1
+
+**Statut :** proposition d'architecture documentée, à valider avant implémentation.  
+**Nature :** cible technique, non preuve de capacités runtime.  
+**Périmètre :** compréhension du langage naturel, clarification adaptative, planification de recherche, orchestration des sources, évaluation et intégration facultative d'un fournisseur IA.  
+**Principe directeur :** le backend demeure l'autorité sur les règles, les permissions, les filtres, la sécurité et l'exécution. Un modèle IA ne reçoit jamais le pouvoir d'exécuter directement une recherche ou de modifier les politiques.
+
+---
+
+## 1. Objectif et expérience visée
+
+Scan doit permettre à l'utilisateur de formuler son besoin en langage courant, à l'écrit ou par dictée lorsque cette capacité est prise en charge. Le moteur identifie l'objectif, extrait les informations explicites, repère les ambiguïtés réellement bloquantes, pose une question concise si nécessaire, puis construit une recherche contrôlée.
+
+Exemples d'entrées :
+- « Je cherche un emploi. »
+- « J'ai besoin d'un mécanicien demain près de Bonamoussadi. »
+- « Je veux donner des cours le week-end. »
+- « Quelqu'un peut m'aider à déplacer mes meubles ? »
+
+Le système doit distinguer les informations dites par l'utilisateur, les hypothèses, les valeurs par défaut et les inconnues. Il ne doit pas inventer le métier, le lieu, le budget, la disponibilité ou la durée.
+
+La recherche de base reste utilisable sans fournisseur IA, sans abonnement à un modèle et sans infrastructure vectorielle.
+
+## 2. Architecture logique
+
+```text
+UI Scan / saisie / dictée facultative
+        |
+        v
+Scan Conversation Engine (logique pure)
+  |-- interprétation initiale
+  |-- extraction / normalisation des slots
+  |-- résolution d'ambiguïtés
+  |-- politique de clarification
+  |-- état de conversation
+        |
+        v
+Search Plan validé par le serveur
+        |
+        v
+Scan Search Orchestrator
+  |-- validation des permissions et limites
+  |-- résolution du point de recherche
+  |-- adaptateurs de sources activés
+  |-- quotas, timeout, pagination
+        |
+        v
+Normalisation des candidats
+        |
+        v
+Candidate Assessment / ranking
+        |
+        v
+Outcome : résultats, état partiel, indisponibilité,
+          ou question / action nécessaire
+        |
+        v
+UI : résultats et explications fondées sur preuves
+```
+
+L'IA est une capacité transversale optionnelle utilisée dans l'interprétation et, si utile, la formulation de questions. Elle n'est pas un passage obligatoire du flux.
+
+## 3. Séparation des responsabilités
+
+| Couche | Responsabilité | Interdictions |
+|---|---|---|
+| UI / hooks | Afficher les étapes, recueillir réponses et consentements, soumettre l'état | Ne pas contenir les politiques métier ou appeler directement un modèle |
+| Conversation Engine | Construire et faire évoluer l'état de conversation | Ne pas exécuter SQL, géolocaliser ou inventer des slots |
+| Policy Registry | Définir slots requis/facultatifs et ordre de clarification par intention | Ne pas masquer une règle stricte ou assouplir un filtre |
+| AI Provider Adapter | Proposer une interprétation structurée et éventuellement un libellé naturel | Ne pas être source d'autorité, accéder aux secrets ou déclencher des actions |
+| Search Planner | Transformer l'état confirmé en plan borné | Ne pas convertir une préférence en exigence stricte sans confirmation |
+| Orchestrator | Valider et exécuter auprès des sources explicitement disponibles | Ne pas annoncer une source non interrogée |
+| Source Adapter | Traduire le plan en requête et normaliser les retours | Ne pas exposer données privées ou coordonnées précises |
+| Assessment | Qualifier sur preuves, classer et expliquer | Ne pas certifier une correspondance sans preuve suffisante |
+
+## 4. Contrats conceptuels
+
+Les contrats ci-dessous sont des propositions de conception. Les noms et types définitifs devront être alignés sur les types existants du package `@eco/core-contracts` avant développement.
+
+### 4.1 Provenance d'un slot
+
+Chaque valeur extraite doit porter son origine :
+
+- `explicit` : dite clairement par l'utilisateur ;
+- `inferred` : interprétation probable, à confirmer lorsqu'elle affecte la recherche ;
+- `default` : valeur par défaut de politique, annoncée et modifiable ;
+- `unknown` : non déterminée.
+
+Un slot contient au minimum `value`, `source`, `confidence` et `confirmedByUser`. La confiance numérique n'est pas une probabilité calibrée tant qu'elle n'a pas été évaluée sur un jeu de données ; éviter de la présenter à l'utilisateur.
+
+### 4.2 Conversation
+
+La conversation conserve :
+- le texte original et sa version normalisée ;
+- l'intention détectée ;
+- les slots et leur provenance ;
+- les ambiguïtés ;
+- les champs requis encore absents ;
+- la question actuellement posée ;
+- le statut : clarification, prêt, recherche, terminé ou erreur récupérable.
+
+La conversation ne doit pas conserver de coordonnées GPS exactes dans l'historique de recherche. La localisation nécessaire à l'exécution est transmise temporairement au serveur et suit la politique de minimisation existante.
+
+### 4.3 Question de clarification
+
+Une question contient :
+- un identifiant de slot ;
+- une raison courte ;
+- un libellé ;
+- des choix structurés facultatifs ;
+- la possibilité de répondre librement ;
+- un indicateur requis/facultatif ;
+- une règle de validation.
+
+Le moteur choisit une seule question à la fois. Les questions facultatives ne bloquent pas une recherche déjà exploitable, conformément aux principes fondamentaux Vitalis.
+
+### 4.4 Search Plan
+
+Le plan structuré comprend :
+- intention métier ;
+- requête sémantique conservant le besoin original ;
+- filtres stricts confirmés ;
+- préférences souples ;
+- contexte temporel ;
+- point de référence géographique et mode de localisation ;
+- rayon autorisé ;
+- identifiants des sources activées ;
+- limites de résultats et pagination.
+
+Le plan est une proposition interne contrôlée par le serveur. Le client ne peut pas imposer des sources, dépasser les plafonds ou s'auto-attribuer un filtre validé.
+
+### 4.5 Search Outcome
+
+La réponse distingue explicitement :
+- recherche complète ;
+- recherche partielle (budget, pagination ou source manquante) ;
+- source indisponible ;
+- clarification nécessaire ;
+- erreur récupérable.
+
+Elle expose les sources effectivement interrogées, le nombre de candidats examinés, les filtres appliqués et les critères non vérifiables. Un résultat vide ne signifie « aucun résultat dans l'univers » que si les sources et le périmètre ont réellement été exhaustivement examinés.
+
+## 5. Politique de clarification par intention
+
+Le Policy Registry définit, pour chaque intention, les slots requis pour rendre la recherche exploitable, les slots facultatifs et l'ordre de questions. Il ne faut pas poser un questionnaire universel.
+
+| Intention | Clarifications prioritaires possibles | Facultatif selon le contexte |
+|---|---|---|
+| Emploi / mission | nature du travail ; zone si aucun point de recherche disponible | type de contrat, date, durée, rémunération |
+| Réparation | objet et problème ; zone / point de recherche | urgence, budget, disponibilité |
+| Transport | origine et destination ; date si nécessaire | passagers, bagages |
+| Achat | produit ou besoin suffisamment précis | budget, état neuf/occasion |
+| Cours / apprentissage | matière et niveau si ambigus | fréquence, horaires, format |
+| Aide ponctuelle | tâche et zone de recherche | durée, quantité, échéance |
+| Lieu / activité | type de lieu ou activité si demande trop large | période, budget, accessibilité |
+
+Règles :
+1. Demander seulement ce qui change substantiellement la recherche ou est nécessaire pour l'exécuter.
+2. Préserver une exploration générale quand la demande est exploitable.
+3. Distinguer strictement filtres requis et préférences.
+4. Ne pas inférer un lieu depuis la géolocalisation sans permission et choix explicite du mode « autour de moi ».
+5. Présenter toute valeur par défaut importante et permettre sa modification.
+6. Si plusieurs intentions plausibles changent radicalement les résultats, proposer des options courtes plutôt que choisir arbitrairement.
+
+## 6. Adaptateur IA, indépendant du fournisseur
+
+Contrat interne recommandé :
+
+```ts
+interface ScanAIProvider {
+  interpret(input: {
+    text: string;
+    conversation?: ScanConversation;
+  }): Promise<ScanAIInterpretation>;
+  formulateQuestion?(input: {
+    conversation: ScanConversation;
+    slot: string;
+  }): Promise<string>;
+}
+```
+
+Implémentations possibles :
+- interpréteur déterministe local, disponible par défaut ;
+- API commerciale ;
+- modèle open-source hébergé ;
+- modèle auto-hébergé compatible avec une interface d'inférence commune.
+
+L'application dépend de l'interface, jamais du SDK d'un fournisseur dans les composants métier. Les secrets et appels réseau restent dans le serveur.
+
+### Validation des sorties IA
+
+Toute sortie modèle :
+1. est limitée en taille et durée ;
+2. est validée par schéma strict ;
+3. ne peut renseigner que des champs autorisés ;
+4. est normalisée et vérifiée par les politiques métier ;
+5. est rejetée ou remplacée par l'interpréteur déterministe si invalide ;
+6. ne peut pas déclencher un outil, une mutation, un SQL ou une notification ;
+7. n'est jamais considérée comme preuve d'une disponibilité, d'une identité ou d'un critère d'annonce.
+
+L'IA peut améliorer la compréhension et la formulation, mais le backend valide la sémantique opérationnelle et les paramètres effectifs.
+
+## 7. Stratégie de recherche et retrieval
+
+### Étape A — retrieval de base
+- recherche textuelle existante sur les sources réellement connectées ;
+- catégories et synonymes contrôlés ;
+- filtres géographiques et temporels appliqués côté serveur ;
+- plafonds et pagination explicites.
+
+### Étape B — PostgreSQL full-text
+Introduire une recherche linguistique adaptée au français et aux données réelles, avec index et migration réversible. Évaluer stemming, synonymes et classement sur corpus d'annonces. Ne pas remplacer le filtrage de visibilité ou de rayon par le ranking textuel.
+
+### Étape C — recherche sémantique
+Embeddings ou retrieval vectoriel uniquement si un benchmark montre un gain réel sur les formulations paraphrasées. Définir coût, confidentialité, réindexation, suppression, version des embeddings et fallback. Le vectoriel complète les filtres autoritaires ; il ne les contourne jamais.
+
+### Fusion
+Dédupliquer par identifiant source, conserver la provenance, puis évaluer chaque candidat sur les critères disponibles. Les critères stricts restent éliminatoires uniquement lorsqu'ils sont réellement vérifiables ; les inconnus doivent être signalés, pas transformés en refus ni en confirmation artificielle.
+
+## 8. Sources et adaptateurs
+
+Chaque source est encapsulée dans un adapter documentant :
+- propriétaire et autorité des données ;
+- types et champs retournés ;
+- filtres pris en charge ;
+- visibilité et permissions ;
+- portée géographique et temporelle ;
+- pagination, limite, timeout et quotas ;
+- erreurs et disponibilité ;
+- coûts et métriques ;
+- tests de contrat.
+
+Le premier adapter est la source Flash publique déjà utilisée par Scan. Les services, produits, événements et autres familles ne sont activés que lorsqu'un contrat runtime, des permissions et une preuve de disponibilité existent. La liste de sources dans un plan n'autorise pas à prétendre qu'elles ont été consultées.
+
+## 9. Sécurité, confidentialité et coûts
+
+- Validation Zod serveur de tous les paramètres et enums.
+- Limites serveur sur rayon, page size, texte, nombre de sources et durée d'exécution.
+- Permissions/RLS et périmètre de publication de l'auteur appliqués indépendamment du ranking.
+- Aucun accès IA aux coordonnées exactes, profil complet, secrets ou champs non nécessaires.
+- Texte libre potentiellement sensible : minimisation des logs, rétention limitée et analyse de la politique d'envoi vers fournisseur externe.
+- Consentement/notice claire avant transmission de texte à un service tiers selon les exigences produit et juridiques.
+- Rate limiting, quotas, timeout, circuit breaker, fallback déterministe.
+- Métriques sans texte personnel : latence, coût par scan, erreurs de parsing, taux de clarification, sources interrogées.
+- Pas d'appel IA systématique à chaque rafraîchissement Realtime ; re-interprétation seulement si l'entrée ou la conversation change.
+
+## 10. État runtime actuel et écarts
+
+Inspection de la branche `feat/scan-vision-page-navigation` :
+
+| Élément | Observé dans le code | Écart avec l'architecture cible |
+|---|---|---|
+| Interpréteur | `packages/core-logic/src/scan-interpreter.ts`, règles déterministes et extraction limitée | Pas de slots conversationnels avec provenance |
+| Contrats | `ScanQuery`, `ScanResult`, evidence/assessment et pagination future partielle dans core-contracts | Conversation, question et Search Plan non définis comme contrats opérationnels |
+| Flow UI | `useScanFlow.ts`, étapes besoin/confirmation/critères/final | Pas de policy registry ni question adaptative générée par slots |
+| Hook de recherche | `useScan.ts`, interprète le texte après réception des candidats et les qualifie | Interprétation structurée ne pilote pas encore la requête RPC |
+| API | Zod valide texte, catégorie, coordonnées, rayon, limite | Pas de Search Plan structuré ni résultat avec complétude et sources |
+| Backend | `scan.server.ts` délègue à la découverte Flash publique | Orchestration multi-adapter non démontrée |
+| SQL | RPC de proximité Flash, texte ILIKE et limites géographiques | Le texte libre complet peut manquer des paraphrases |
+| IA | Aucun fournisseur IA intégré dans le flux Scan examiné | Adaptateur optionnel à ajouter après contrat et validation |
+
+Les éléments ci-dessus sont une inspection de code à un instant donné, non une certification par test de bout en bout.
+
+## 11. Arborescence cible proposée
+
+```text
+packages/core-contracts/src/
+  scan.ts
+  scan-conversation.ts       # à créer / consolider
+  scan-search-plan.ts        # à créer
+
+packages/core-logic/src/
+  scan-interpreter.ts        # faire évoluer, conserver fallback
+  scan-slot-extractor.ts     # extraction normalisée
+  scan-conversation-engine.ts
+  scan-policy-registry.ts
+  scan-search-planner.ts
+  scan.ts                    # assessment/ranking
+
+src/domains/scan/
+  api/scan.functions.ts
+  api/scan.server.ts
+  services/
+    scan-ai-provider.server.ts
+    scan-ai-provider-factory.server.ts
+    scan-search-orchestrator.server.ts
+    scan-response-composer.server.ts
+    adapters/flash-scan-adapter.server.ts
+  hooks/
+    useScanConversation.ts
+    useScan.ts
+    useScanFlow.ts
+  ui/
+    ScanClarification.tsx
+    ScanConversationSummary.tsx
+    ScanSearchResults.tsx
+```
+
+Les noms sont indicatifs : réutiliser les modules et conventions déjà présents, éviter les doublons et garder les packages core purs (pas d'import React, Supabase, SDK IA ou secrets).
+
+## 12. Séquencement d'implémentation
+
+### Phase 1 — contrats et moteur conversationnel sans IA
+- définir slots, provenance, conversation, clarification et policy registry ;
+- écrire les transitions pures et l'ordre des questions ;
+- brancher progressivement l'UI au moteur, avec fallback sur le parcours existant ;
+- conserver la recherche exécutable sans IA.
+
+### Phase 2 — Search Plan et backend
+- convertir les slots confirmés en Search Plan ;
+- valider le plan côté serveur ;
+- transmettre les critères effectivement supportés au retrieval ;
+- retourner sources, filtres, complétude et raisons de limites ;
+- ne pas présenter un filtre comme appliqué s'il n'est pas implémenté.
+
+### Phase 3 — qualité retrieval
+- corpus de formulations représentatives ;
+- analyse des faux négatifs et faux positifs ;
+- synonymes et PostgreSQL full-text ;
+- comparaison contrôlée avec approche vectorielle, si nécessaire.
+
+### Phase 4 — fournisseur IA facultatif
+- sélectionner fournisseur/hosting sur critères qualité, confidentialité, coût, latence et disponibilité ;
+- implémenter adapter sans coupler les contracts ;
+- schema validation, timeout, fallback et limites ;
+- mesurer bénéfice avant d'activer par défaut.
+
+### Phase 5 — observabilité et release
+- métriques anonymisées et dashboards ;
+- tests de permission et source ;
+- test mobile/réseau lent et GPS refusé ;
+- validation coûts et seuils ;
+- documenter exactement les capacités livrées et celles restant expérimentales.
+
+## 13. Critères d'acceptation
+
+- Le même besoin produit un état structuré cohérent sans dépendance réseau IA.
+- Les valeurs explicitement dites ne sont pas écrasées par une hypothèse.
+- Une information inférée est marquée comme telle et confirmée lorsqu'elle change les résultats.
+- Le moteur pose au plus une question ciblée à la fois et n'interroge pas inutilement sur les champs facultatifs.
+- L'utilisateur peut corriger les slots avant lancement.
+- Le Search Plan est validé côté serveur et borné par les politiques.
+- Les filtres stricts, permissions, portée de publication et rayon sont appliqués réellement.
+- Les sources indisponibles et résultats partiels sont distincts d'un résultat vide complet.
+- Les résultats et explications reposent sur les données des sources.
+- Un provider IA invalide, lent ou absent entraîne un fallback contrôlé, pas une panne générale.
+- Aucun secret, donnée privée ou coordonnée exacte n'est envoyé au modèle sans nécessité et politique explicite.
+- Les coûts et latences par scan sont mesurables.
+- La qualité est évaluée sur des requêtes françaises réelles, y compris formulations orales et variantes locales.
+
+## 14. Décisions ouvertes avant implémentation
+
+- Quelle famille de modèles et quel hébergement seront évalués, si un provider est activé ?
+- Quelle politique de consentement et de rétention s'applique au texte envoyé à un fournisseur tiers ?
+- Quelles intentions et quels slots sont prioritaires pour la première version ?
+- Quelle métrique définit une amélioration acceptable du retrieval ?
+- Quel seuil de latence et de coût autorise un appel IA ?
+- Le full-text PostgreSQL suffit-il au premier palier ou le corpus justifie-t-il embeddings ?
+- Quels champs de Search Outcome sont exposés à l'interface et lesquels restent internes ?
+
+Ces décisions ne bloquent pas la Phase 1 déterministe ; elles bloquent seulement les choix de fournisseur et d'optimisation correspondants.
+
+## 15. Références et dépendances
+
+- [Référence produit, UX et technique Scan V1](./SCAN_ENGINE_REFERENCE_V1.md)
+- [Décisions produit Scan V1](./SCAN_PRODUCT_DECISIONS_V1.md)
+- [Principes fondamentaux Vitalis](../../00-foundation/vitalis-core-principles.md)
+- [Documentation des moteurs](../README.md)
+
+**Maintenance :** toute évolution doit distinguer proposition, décision validée, code présent et capacité vérifiée. Ne jamais transformer une cible architecturale en affirmation runtime sans preuve.
