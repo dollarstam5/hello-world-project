@@ -21,7 +21,7 @@ export function useScanFlow() {
 
   const updateNeedText = useCallback(
     (value: SetStateAction<string>) => {
-      setNeedText((current) => (typeof value === "function" ? value(current) : value));
+      setNeedText((current) => (typeof value === "function" ? value(current) : value).slice(0, 120));
       setStage("need");
       setRefineReturn(false);
       setStarted(false);
