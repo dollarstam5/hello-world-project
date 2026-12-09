@@ -505,6 +505,9 @@ export const messages = {
     "scan.locating": "Je vous situe…",
     "scan.busy": "Je cherche les Flashs autour de vous…",
     "scan.empty": "Aucun Flash actif dans cette zone pour le moment.",
+    "scan.recovery.retry": "Relancer la recherche",
+    "scan.recovery.rephrase": "Reformuler ma demande",
+    "scan.recovery.radius": "Élargir ou ajuster la zone",
     "scan.location.permission":
       "L’accès à la position est refusé. Modifiez l’autorisation du navigateur puis réessayez.",
     "scan.location.unavailable":
@@ -1686,6 +1689,9 @@ export const messages = {
     "scan.locating": "Finding your location…",
     "scan.busy": "Looking for Flash posts nearby…",
     "scan.empty": "No active Flash in this area yet.",
+    "scan.recovery.retry": "Try the search again",
+    "scan.recovery.rephrase": "Rephrase my request",
+    "scan.recovery.radius": "Adjust the search area",
     "scan.location.permission":
       "Location access was denied. Update your browser permission and try again.",
     "scan.location.unavailable":
