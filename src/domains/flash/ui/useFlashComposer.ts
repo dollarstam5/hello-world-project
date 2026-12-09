@@ -6,18 +6,14 @@ import type {
   FlashTimeSlot,
   FlashUrgency,
   QuantityDimension,
-  CapabilityAttribute,
   UserId,
 } from "@eco/core-contracts";
 import { parseFlashIntent } from "@eco/core-logic";
-
-export const FLASH_QUANTITY_UNITS: Readonly<Record<QuantityDimension, readonly string[]>> = {
-  count: ["item", "unit", "person", "piece", "box", "carton"],
-  mass: ["g", "kg"],
-  volume: ["ml", "l"],
-  length: ["mm", "cm", "m", "km"],
-  duration: ["second", "minute", "hour", "day"],
-};
+import {
+  buildFlashQuantityCapability,
+  FLASH_QUANTITY_UNITS,
+  isValidFlashQuantityCapability,
+} from "../model/flash-quantity-capability";
 import { reverseGeocodeFlashLocation } from "../api/flash-geocoding.functions";
 import { createFlash } from "../data";
 import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
@@ -199,10 +195,12 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
   const quantityDeclarationValid =
     !declareQuantity ||
     kind !== "offer" ||
-    (quantitySubject.trim().length > 0 &&
-      Number.isFinite(quantityAmount) &&
-      quantityAmount > 0 &&
-      FLASH_QUANTITY_UNITS[quantityDimension].includes(quantityUnit));
+    isValidFlashQuantityCapability({
+      dimension: quantityDimension,
+      unit: quantityUnit,
+      subject: quantitySubject,
+      capacity: quantityAmount,
+    });
 
   function setQuantityDimensionAndUnit(value: QuantityDimension) {
     setQuantityDimension(value);
@@ -215,6 +213,15 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     setPublishError(false);
     try {
       const body = text.trim();
+      const quantityCapability =
+        kind === "offer" && declareQuantity
+          ? buildFlashQuantityCapability({
+              dimension: quantityDimension,
+              unit: quantityUnit,
+              subject: quantitySubject,
+              capacity: quantityAmount,
+            })
+          : null;
       const savedFlash = await createFlash({
         authorId: user.id as UserId,
         title: body.length > 80 ? `${body.slice(0, 77)}…` : body,
@@ -225,22 +232,7 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
         scope: scope ?? undefined,
         urgency: urgency ?? undefined,
         areaLabel: areaLabel.trim() || undefined,
-        capabilities:
-          kind === "offer" && declareQuantity
-            ? ([
-                {
-                  kind: "quantity",
-                  key: "quantity",
-                  dimension: quantityDimension,
-                  unit: quantityUnit,
-                  subject: quantitySubject.trim(),
-                  capacity: quantityAmount,
-                  priority: "required",
-                  confidence: "explicit",
-                  source: "flash_author",
-                },
-              ] satisfies CapabilityAttribute[])
-            : undefined,
+        capabilities: quantityCapability ? [quantityCapability] : undefined,
         expiresAt: expiryFor(timeSlot),
       });
       publishFlashCommunicationEvent(communication, savedFlash, "draft-saved");
