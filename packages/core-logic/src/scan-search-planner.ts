@@ -35,12 +35,19 @@ export function buildScanSearchPlan(input: BuildScanSearchPlanInput): ScanSearch
       mode: "preference" as const,
       confirmedByUser: true,
     }));
-  const strictFilters = conversation.interpretation.requiredCriteria.map((value, index) => ({
-    id: `required-${index + 1}`,
-    value,
-    mode: "strict" as const,
-    confirmedByUser: true,
-  }));
+  // Distance is represented by maxDistanceKm, not by a text predicate.
+  // Quantity is intentionally withheld until Flash has a typed comparable field.
+  const strictFilters = conversation.interpretation.requiredCriteria
+    .filter((value) =>
+      !/\\b(?:dans un rayon de|a moins de|moins de|dans|a) [0-9]+(?:[.,][0-9]+)? ?(?:km|kilometres?|m|metres?)\\b/i.test(value) &&
+      !/\\b[0-9]+ (?:personnes?|meubles?|cartons?|chambres?|pieces?|kilos?|kg|litres?|articles?|colis|bagages?)\\b/i.test(value),
+    )
+    .map((value, index) => ({
+      id: `required-${index + 1}`,
+      value,
+      mode: "strict" as const,
+      confirmedByUser: true,
+    }));
   const filters = [...strictFilters, ...preferenceFilters];
   const distanceSlot = conversation.slots.distance;
   const distanceMatch = distanceSlot?.status === "confirmed"
