@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- This is a long-form, section-driven guide. Its content is keyed in the translation catalog and rendered from a single navigable section index. */
 import { Link } from "@tanstack/react-router";
 import {
   Baby,
