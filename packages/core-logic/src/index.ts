@@ -13,4 +13,5 @@ export * from "./scan-interpreter";
 export * from "./scan-slot-extractor";
 export * from "./scan-policy-registry";
 export * from "./scan-conversation-engine";
+export * from "./scan-search-planner";
 export * from "./radar";
