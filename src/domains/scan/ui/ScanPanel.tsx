@@ -36,6 +36,7 @@ export function ScanPanel() {
     needText,
     setNeedText,
     stage,
+    refineReturn,
     confirmNeed,
     confirmInterpretation,
     confirmCriteria,
@@ -56,6 +57,7 @@ export function ScanPanel() {
   return (
     <div className="stack-4">
       {rows.length === 0 ? <section className="relative overflow-hidden rounded-[1.5rem] border border-primary/15 bg-gradient-to-br from-surface via-surface to-primary/[0.035] p-4 shadow-sm sm:rounded-[2rem] sm:p-6">
+        <style>{`@keyframes scan-refine-form-enter { from { opacity: 0; transform: translateY(16px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }`}</style>
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-primary/10 blur-3xl"
           aria-hidden
@@ -102,7 +104,7 @@ export function ScanPanel() {
           </div>
 
           {stage === "need" ? (
-            <div className="stack-3">
+            <div className={`stack-3 ${refineReturn ? "motion-safe:[animation:scan-refine-form-enter_520ms_cubic-bezier(0.16,1,0.3,1)_both]" : ""}`}>
               <label className="stack-2" htmlFor="scan-need">
                 <span className="flex items-center justify-between gap-3 text-sm font-medium">
                   <span>{t("scan.need.label")}</span>
