@@ -11,8 +11,27 @@ const scanQuerySchema = z
     longitude: z.number().finite().min(-180).max(180),
     radiusKm: z.number().finite().min(1).max(50),
     limit: z.number().int().min(1).max(50),
+    filters: z.array(z.object({
+      id: z.string().regex(/^(?:location|time|distance|quantity|task|object|work_type|help_task|repair_target|required-[1-9]\\d*)$/),
+      value: z.string().trim().min(1).max(120),
+      mode: z.enum(["strict", "preference"]),
+      confirmedByUser: z.literal(true),
+    }).strict()).max(12).default([]),
   })
-  .strict();
+  .strict()
+  .superRefine((query, context) => {
+    const ids = new Set<string>();
+    for (const filter of query.filters) {
+      if (ids.has(filter.id)) {
+        context.addIssue({ code: "custom", message: "Duplicate Scan filter id.", path: ["filters"] });
+      }
+      ids.add(filter.id);
+      const isRequired = filter.id.startsWith("required-");
+      if ((isRequired && filter.mode !== "strict") || (!isRequired && filter.mode !== "preference")) {
+        context.addIssue({ code: "custom", message: "Scan filter mode does not match its source.", path: ["filters"] });
+      }
+    }
+  });
 
 /** Public proximity search; no account required, no private data returned. */
 export const scanNearby = createServerFn({ method: "POST" })
