@@ -253,3 +253,52 @@ Le type Supabase `flashes` est également réaligné : latitude, longitude et pr
 Le test `142_flash_scan_author_scope.test.sql` couvre la fermeture du flux global, l'absence de coordonnées en sortie, la limite de portée auteur et la réduction supplémentaire par le rayon visiteur. Le test historique `122_flash_public_rpcs.test.sql` est ajusté pour vérifier le chemin géographique au lieu du flux global.
 
 **État de validation :** migrations, types et tests sont enregistrés dans la branche de la PR #72. Leur validation automatisée reste en attente des contrôles GitHub sur le dernier commit. Aucune base distante n'a été modifiée. La publication reste désactivée tant que le parcours client complet et ses tests de publication atomique ne sont pas raccordés.
+
+
+## 11. Audit du cycle Flash pour l'intégration Need / Capability
+
+**Référence :** audit statique de la branche `feat/scan-vision-page-navigation`, après l'ajout des contrats `Need` / `Capability`. Aucun test n'a été lancé et aucune migration distante n'a été exécutée.
+
+### 11.1 Cycle actuellement constaté
+
+1. **Saisie** — `FlashExperienceScreen` utilise `useFlashComposer`. Le compositeur reçoit un texte libre, puis propose type (need/offer), catégorie, créneau, portée et urgence.
+2. **Interprétation** — `parseFlashIntent` pré-remplit le type, la catégorie et le créneau. Cette interprétation ne produit pas encore de `Capability` structurée.
+3. **Localisation** — l'auteur peut demander la géolocalisation et le géocodage inverse. Le point (latitude, longitude, précision) reste dans l'état React du compositeur. Le libellé de zone est affichable/modifiable.
+4. **Création locale** — `saveFlashDraft` appelle `createFlash`, qui écrit un `FlashRecord` local avec `status: draft`, les métadonnées de Flash et le libellé de zone. Les coordonnées capturées ne sont pas passées à `createFlash` et ne sont donc pas persistées dans le Flash.
+5. **Outbox** — `packages/core-db/src/repository.ts` crée la mutation dans la même transaction Dexie que l'enregistrement local. La policy autorise déjà les champs Flash `scope` et `urgency` en écriture générique ; `status` reste un champ de commande.
+6. **Validation Sync** — `packages/core-contracts/src/sync-validation.ts` valide les enums Flash et les limites génériques JSON. Il n'existe pas encore de validation de schéma métier pour une collection d'attributs `Capability`.
+7. **Transport** — `src/lib/sync/transport.server.ts` utilise la session de l'appelant. Les créations/éditions de contenu Flash passent par le transport générique ; la seule commande Flash spéciale est l'archivage via `transition_flash`. Aucune branche `publish_flash` n'est présente dans le transport Sync.
+8. **Stockage** — `public.flashes` contient les métadonnées synchronisées. Les coordonnées précises ont une table dédiée `flash_private_locations`, exclue de `SYNCED_TABLES`, ce qui protège la projection `SELECT *` du transport Sync.
+9. **Découverte** — le RPC Scan retourne une projection publique minimale et ne renvoie ni le corps complet ni les coordonnées privées.
+
+### 11.2 Écarts et précautions
+
+- Le formulaire collecte déjà portée et urgence, mais elles restent facultatives dans l'interface et dans le modèle historique. Ne pas leur attribuer une valeur par défaut à des Flash existants.
+- La localisation précise est actuellement transitoire dans le compositeur. Le libellé grossier est enregistré, mais le point et sa précision ne le sont pas dans le brouillon.
+- Le cycle actuel est une **sauvegarde de brouillon**, pas une publication géographique. Le message de succès doit continuer à parler d'un brouillon sauvegardé.
+- Les attributs `Need` / `Capability` ne sont pas encore présents dans `FlashRecord`, le schéma Dexie, la policy Sync, la validation, la table SQL ou la projection publique.
+- Le type généré `Database.public.Tables.flashes` doit être réconcilié avec les migrations : il expose actuellement `latitude`, `longitude` et `accuracy_meters` sur `flashes`, alors que les migrations documentent leur stockage dans `flash_private_locations`. Ne pas propager cette incohérence dans le nouveau contrat.
+- Le schéma Sync autorise des patches JSON génériques bornés, mais cette protection de transport ne remplace pas une validation discriminée des attributs métier.
+- La publication atomique `publish_flash` existe dans une migration préparée, mais son droit EXECUTE est explicitement révoqué. Ne pas appeler cette RPC ni présenter la publication distante comme active sans migration et activation de sécurité dédiées.
+
+### 11.3 Plan d'intégration recommandé
+
+L'intégration doit rester additive et être livrée en étapes réversibles :
+
+1. **Contrat Flash local** — ajouter une propriété optionnelle et versionnable de capacités déclarées à `FlashRecord`, sans coordonnées privées. Ne pas imposer de migration destructive aux Flash historiques.
+2. **Validation métier** — créer un validateur pur des attributs autorisés par type de Flash et par source (`flash_author`). Refuser les dimensions/unités incohérentes, valeurs non finies, intervalles inversés, identifiants de zones inconnus et coordonnées hors limites. Distinguer absence de capacité et capacité vide.
+3. **Persistance offline** — vérifier la sérialisation JSON Dexie/outbox et le round-trip Pull/Push. Les attributs publics synchronisables ne doivent contenir aucune coordonnée précise ou information privée.
+4. **Publication** — conserver le brouillon comme étape locale. Une évolution ultérieure de la publication devra envoyer les coordonnées privées directement à une commande authentifiée atomique, jamais via l'outbox générique ni la ligne `flashes`.
+5. **Interface auteur** — ajouter progressivement la déclaration de capacité, en commençant par les attributs qui peuvent être renseignés sans ambiguïté (quantité/capacité, unité, sujet). Les zones et trajets devront utiliser un vocabulaire d'identifiants partagé, pas des chaînes libres non comparables.
+6. **Projection et recherche** — ne publier que les attributs explicitement autorisés et nécessaires à la comparaison. Le matcher reste côté logique métier ; le SQL filtre uniquement les attributs dont la comparaison et la confidentialité sont définies.
+7. **Compatibilité** — les Flash anciens ou sans capacité gardent une capacité inconnue. Ils restent consultables selon les critères existants, mais ne reçoivent aucune correspondance positive inventée.
+
+### 11.4 Découpage technique proposé
+
+- Phase A : `FlashRecord.capabilities?`, validateur pur et contrat JSON de sync.
+- Phase B : stockage/synchronisation et tests de round-trip (à écrire ; exécution uniquement sur demande).
+- Phase C : expérience auteur pour les capacités de quantité, avec unités contrôlées et sujet mesuré explicite.
+- Phase D : projection publique minimale et comparaison Need/Capability dans Scan.
+- Phase E : couverture géographique/itinéraires et disponibilité structurée, après choix d'un vocabulaire de zones et d'une politique de confidentialité.
+
+**Décision d'architecture :** ne pas transformer immédiatement tous les champs de `FlashRecord` en un gros objet JSON libre. Le champ de capacités doit rester un tableau d'attributs discriminés par le contrat partagé, validé à la frontière Sync. Les coordonnées privées et les commandes de cycle de vie restent hors de ce tableau.
