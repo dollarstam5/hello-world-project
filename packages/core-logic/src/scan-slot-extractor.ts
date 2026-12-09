@@ -5,7 +5,7 @@ import type {
 
 function extractWorkType(text: string): string | null {
   const match = text.match(
-    /\b(?:emploi|poste|travail|mission)\s+(?:de|dans|comme|en tant que)\s+(.+?)(?:\s+(?:a|au|aux|dans|pres de|demain|aujourd hui|cette semaine)\b|$)/,
+    /\b(?:emploi|poste|travail|mission)\s+(?:de|dans|comme|en tant que)\s+(.+?)(?:\s+(?:a|au|aux|dans|pres de|maintenant|tout de suite|aujourd hui|ce soir|cet apres midi|demain|cette semaine|ce week end)\b|$)/,
   );
   const value = match?.[1]?.trim();
   return value && !/^(?:recherche|chercher|trouver|emploi|travail)$/i.test(value)
