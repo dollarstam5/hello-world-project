@@ -12,6 +12,7 @@ import {
 } from "./sync";
 import { CLIENT_WRITE_POLICY, clientWritableFields } from "./write-policy";
 import { FLASH_SCOPES, FLASH_TIME_SLOTS, FLASH_URGENCIES } from "./flash";
+import type { CapabilityAttribute, QuantityDimension } from "./need-capability";
 
 export const MAX_PUSH_ENTRIES = 50;
 export const MAX_PULL_LIMIT = 100;
@@ -106,6 +107,82 @@ function enumValue<T extends string>(value: unknown, allowed: readonly T[], labe
   return value as T;
 }
 
+/**
+ * Validates the public, author-declared capability payload at both Sync
+ * boundaries. This is deliberately stricter than generic JSON validation.
+ */
+export function validateCapabilityAttributes(
+  value: unknown,
+  label = "flashes.capabilities",
+): CapabilityAttribute[] {
+  if (!Array.isArray(value) || value.length > 12) {
+    fail(`${label} must contain at most 12 capability attributes.`);
+  }
+
+  const seen = new Set<string>();
+  return value.map((item, index) => {
+    const itemLabel = `${label}[${index}]`;
+    const raw = object(item, itemLabel);
+    const kind = enumValue(raw.kind, ["quantity", "spatial", "availability"] as const, `${itemLabel}.kind`);
+    const common = ["key", "priority", "confidence", "source", "kind"];
+    const key = string(raw.key, `${itemLabel}.key`, { min: 1, max: 64, pattern: /^[a-z][a-z0-9_]*$/ });
+    if (key !== kind) fail(`${itemLabel}.key must match its attribute kind.`);
+    if (seen.has(key)) fail(`${label} cannot contain duplicate attribute kinds.`);
+    seen.add(key);
+    enumValue(raw.priority, ["required", "preferred"] as const, `${itemLabel}.priority`);
+    enumValue(raw.confidence, ["explicit", "confirmed"] as const, `${itemLabel}.confidence`);
+    if (raw.source !== "flash_author") fail(`${itemLabel}.source must be flash_author.`);
+
+    if (kind === "quantity") {
+      exactKeys(raw, [...common, "dimension", "unit", "subject", "capacity"], itemLabel);
+      const dimension = enumValue(raw.dimension, ["count", "mass", "volume", "length", "duration"] as const, `${itemLabel}.dimension`);
+      const units: Record<QuantityDimension, readonly string[]> = {
+        count: ["item", "unit", "person", "piece", "box", "carton"],
+        mass: ["g", "kg"],
+        volume: ["ml", "l"],
+        length: ["mm", "cm", "m", "km"],
+        duration: ["second", "minute", "hour", "day"],
+      };
+      const unit = string(raw.unit, `${itemLabel}.unit`, { min: 1, max: 16 });
+      if (!units[dimension].includes(unit)) fail(`${itemLabel}.unit is not canonical for its dimension.`);
+      string(raw.subject, `${itemLabel}.subject`, { min: 1, max: 80 });
+      finiteNumber(raw.capacity, `${itemLabel}.capacity`, 0, 1_000_000_000);
+      return raw as unknown as CapabilityAttribute;
+    }
+
+    if (kind === "spatial") {
+      const coverage = enumValue(raw.coverage, ["radius", "areas", "route"] as const, `${itemLabel}.coverage`);
+      if (coverage === "radius") {
+        exactKeys(raw, [...common, "coverage", "center", "radiusMeters"], itemLabel);
+        const center = object(raw.center, `${itemLabel}.center`);
+        exactKeys(center, ["latitude", "longitude"], `${itemLabel}.center`);
+        finiteNumber(center.latitude, `${itemLabel}.center.latitude`, -90, 90);
+        finiteNumber(center.longitude, `${itemLabel}.center.longitude`, -180, 180);
+        finiteNumber(raw.radiusMeters, `${itemLabel}.radiusMeters`, 0, 500_000);
+      } else if (coverage === "areas") {
+        exactKeys(raw, [...common, "coverage", "areaIds"], itemLabel);
+        stringArray(raw.areaIds, `${itemLabel}.areaIds`);
+        const ids = raw.areaIds as string[];
+        if (ids.length === 0 || ids.some((id) => !/^[a-z0-9][a-z0-9:_-]{0,119}$/i.test(id)) || new Set(ids).size !== ids.length) {
+          fail(`${itemLabel}.areaIds must contain unique normalized area identifiers.`);
+        }
+      } else {
+        exactKeys(raw, [...common, "coverage", "originAreaId", "destinationAreaId"], itemLabel);
+        const origin = string(raw.originAreaId, `${itemLabel}.originAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/i });
+        const destination = string(raw.destinationAreaId, `${itemLabel}.destinationAreaId`, { min: 1, max: 120, pattern: /^[a-z0-9][a-z0-9:_-]*$/i });
+        if (origin === destination) fail(`${itemLabel} route origin and destination must differ.`);
+      }
+      return raw as unknown as CapabilityAttribute;
+    }
+
+    exactKeys(raw, [...common, "from", "until"], itemLabel);
+    const from = integer(raw.from, `${itemLabel}.from`, 1);
+    const until = integer(raw.until, `${itemLabel}.until`, 1);
+    if (until <= from) fail(`${itemLabel}.until must be after from.`);
+    return raw as unknown as CapabilityAttribute;
+  });
+}
+
 function numberEnum<T extends number>(value: unknown, allowed: readonly T[], label: string): T {
   if (typeof value !== "number" || !allowed.includes(value as T)) {
     fail(`${label} has an unsupported value.`);
@@ -188,6 +265,8 @@ function validateField(table: SyncedTable, field: string, value: unknown): unkno
       return enumValue(value, FLASH_URGENCIES, label);
     case "flashes.areaLabel":
       return string(value, label, { min: 2, max: 80 });
+    case "flashes.capabilities":
+      return value === null ? null : validateCapabilityAttributes(value, label);
     case "flashes.responseLimit":
       return finiteNumber(value, label, 1, 12);
     case "flashes.status":
@@ -305,6 +384,9 @@ export function validateMutationPatch(
   for (const [field, value] of Object.entries(raw)) {
     if (!allowed.has(field)) fail(`${table}.${field} is not writable.`);
     result[field] = validateField(table, field, value);
+  }
+  if (table === "flashes" && result.capabilities != null && result.kind === "need") {
+    fail("Need Flash records cannot declare offer capabilities.");
   }
   if (kind === "update" && Object.keys(result).length === 0) fail("Update patch cannot be empty.");
   if (kind === "create") {
@@ -425,6 +507,10 @@ export function validateSyncEnvelope(input: unknown, label = "record"): SyncReco
   if (data === null || Array.isArray(data) || typeof data !== "object")
     fail(`${label}.data must be an object.`);
   uuid(data.id, `${label}.data.id`);
+  if (raw.table === "flashes" && data.capabilities != null) {
+    if (data.kind !== "offer") fail(`${label}.data.capabilities are only valid on offer Flash records.`);
+    validateCapabilityAttributes(data.capabilities, `${label}.data.capabilities`);
+  }
   return {
     table: raw.table,
     revision: integer(raw.revision, `${label}.revision`, 1),
