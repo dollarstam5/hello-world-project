@@ -67,7 +67,7 @@ describe("shared public Flash discovery service", () => {
     callAppRpcMock.mockResolvedValue([{
       id: "flash-1",
       kind: "offer",
-      category: "service",
+      category: "other",
       title: "Aide au déménagement",
       time_slot: "today",
       area_label: "Bonapriso",
@@ -81,7 +81,7 @@ describe("shared public Flash discovery service", () => {
         display_name: "Auteur public",
         area_label: "Bonapriso",
         summary: "Aide locale",
-        category: "individual",
+        category: "other",
       },
       latitude: 4.05,
       longitude: 9.76,
@@ -91,7 +91,7 @@ describe("shared public Flash discovery service", () => {
     expect(result).toEqual({
       id: "flash-1",
       kind: "offer",
-      category: "service",
+      category: "other",
       title: "Aide au déménagement",
       timeSlot: "today",
       areaLabel: "Bonapriso",
@@ -111,7 +111,7 @@ describe("shared public Flash discovery service", () => {
         avatarUrl: null,
         areaLabel: "Bonapriso",
         summary: "Aide locale",
-        category: "individual",
+        category: "other",
       },
     });
     expect(result).not.toHaveProperty("latitude");
@@ -122,7 +122,7 @@ describe("shared public Flash discovery service", () => {
     callAppRpcMock.mockResolvedValue([{
       id: "flash-2",
       kind: "offer",
-      category: "service",
+      category: "other",
       title: "Mécanicien",
       time_slot: "today",
       area_label: "Douala",
