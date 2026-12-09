@@ -174,10 +174,11 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
         </fieldset>
       </div>
 
-
       {state.kind === "offer" ? (
         <fieldset className="mt-4 grid gap-3 rounded-2xl border border-border p-4">
-          <legend className="px-1 text-sm font-semibold">{t("flash.capability.quantity.title")}</legend>
+          <legend className="px-1 text-sm font-semibold">
+            {t("flash.capability.quantity.title")}
+          </legend>
           <label className="flex items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -187,7 +188,9 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
             />
             <span>
               <span className="block font-medium">{t("flash.capability.quantity.enable")}</span>
-              <span className="mt-1 block text-xs text-muted-foreground">{t("flash.capability.quantity.description")}</span>
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {t("flash.capability.quantity.description")}
+              </span>
             </span>
           </label>
           {state.declareQuantity ? (
@@ -206,11 +209,15 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
                 {t("flash.capability.quantity.dimension")}
                 <select
                   value={state.quantityDimension}
-                  onChange={(event) => state.setQuantityDimension(event.target.value as keyof typeof state.quantityUnits)}
+                  onChange={(event) =>
+                    state.setQuantityDimension(event.target.value as keyof typeof state.quantityUnits)
+                  }
                   className="min-h-11 rounded-xl border border-input bg-background px-3"
                 >
                   {(["count", "mass", "volume", "length", "duration"] as const).map((value) => (
-                    <option key={value} value={value}>{t(`flash.capability.dimension.${value}`)}</option>
+                    <option key={value} value={value}>
+                      {t(`flash.capability.dimension.${value}`)}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -222,7 +229,9 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
                   className="min-h-11 rounded-xl border border-input bg-background px-3"
                 >
                   {state.quantityUnits[state.quantityDimension].map((value) => (
-                    <option key={value} value={value}>{t(`flash.capability.unit.${value}`)}</option>
+                    <option key={value} value={value}>
+                      {t(`flash.capability.unit.${value}`)}
+                    </option>
                   ))}
                 </select>
               </label>
