@@ -87,7 +87,7 @@ SELECT throws_ok(
 );
 
 SELECT ok(
-  position('p_max_distance_km' IN pg_get_functiondef(
+  position('coalesce(p_max_distance_km * 1000.0' IN pg_get_functiondef(
     'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) > 0
   AND position('LEAST(' IN pg_get_functiondef(
