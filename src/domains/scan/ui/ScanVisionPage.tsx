@@ -120,7 +120,7 @@ export function ScanVisionPage() {
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  ...t(body).split("\\n\\n").filter(Boolean).map((paragraph, paragraphIndex) => ({
+                  ...t(body).split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => ({
                     id: `detail-${paragraphIndex}`,
                     label: paragraphIndex === 0 ? t("scan.detail.subcard.context") : t("scan.detail.subcard.detail"),
                     content: paragraph,
