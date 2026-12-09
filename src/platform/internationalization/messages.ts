@@ -1653,7 +1653,8 @@ export const messages = {
     "scan.flow.editCriteria": "Review criteria",
     "scan.results.unverified": "Unverified result",
     "scan.results.unverified.description":
-      "The post may be nearby or contextually relevant, but its content does not confirm your need.",
+      "The post may be useful, but the available public information cannot confirm that it meets your need.",
+    "scan.results.rankingNote": "Groups distinguish the available evidence level. Within each group, ordering favors proximity and freshness; it does not guarantee that a post meets your need.",
     "scan.results.group.unverified": "Results to verify",
     "scan.results.group.close": "Close matches",
     "scan.results.group.alternative": "Other options",
