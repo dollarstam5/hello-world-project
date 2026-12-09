@@ -165,7 +165,7 @@ const sections = [
   { Icon: ShieldCheck, id: "privacy", title: "scan.detail.privacy.title", body: "scan.detail.privacy.body", takeaway: "scan.detail.privacy.takeaway" },
   { Icon: Rocket, id: "roadmap", title: "scan.detail.roadmap.title", body: "scan.detail.roadmap.body", takeaway: "scan.detail.roadmap.takeaway" },
   { Icon: MessageSquareText, id: "examples", title: "scan.detail.examples.title", body: "scan.detail.examples.body", takeaway: "scan.detail.examples.takeaway" },
-  { Icon: MessageCircle, id: "closing", title: "scan.vision.cta.title", body: "scan.vision.cta.description", takeaway: "scan.detail.examples.takeaway" },
+  { Icon: Network, id: "engines", title: "scan.detail.engines.title", body: "scan.detail.engines.body", takeaway: "scan.detail.engines.takeaway" },
 ] as const;
 
 export function ScanVisionPage() {
@@ -211,27 +211,43 @@ export function ScanVisionPage() {
 
       <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
         {sections.map(({ Icon, id, title, body, takeaway }, index) => (
-          <article id={`scan-detail-${id}`} key={id} className={`min-w-0 scroll-mt-6 rounded-3xl border p-4 shadow-sm sm:p-6 lg:p-7 ${id === "closing" ? "lg:col-span-2 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/15 via-card to-primary/5 sm:p-8 lg:p-10" : "border-border/70 bg-card"}`}>
+          <article id={`scan-detail-${id}`} key={id} className={`min-w-0 scroll-mt-6 rounded-3xl border p-4 shadow-sm sm:p-6 lg:p-7 ${id === "engines" ? "lg:col-span-2 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/5 via-card to-muted/20 sm:p-7 lg:p-8" : "border-border/70 bg-card"}`}>
             <div className="mb-5 flex items-center justify-between gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-bold tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</span>
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{String(index + 1).padStart(2, "0")} · {t("scan.detail.sectionLabel")}</p>
             <h2 className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">{t(title)}</h2>
-            {id === "closing" ? (
-              <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-                <span className="grid size-16 place-items-center rounded-2xl border border-primary/20 bg-background/80 text-primary shadow-sm sm:size-20">
-                  <MessageCircle className="size-8 sm:size-10" aria-hidden="true" />
-                </span>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t(body)}</p>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new Event("vitalis:open-assistant"))}
-                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[transform,background-color,box-shadow] hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98] sm:w-auto sm:min-w-64"
-                >
-                  <MessageCircle className="size-4" aria-hidden="true" />
-                  {t("scan.vision.cta.button")}
-                </button>
+            {id === "engines" ? (
+              <div className="mt-5 space-y-6">
+                <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
+                  {t(body).split(/\n\s*\n/).filter(Boolean).map((paragraph, paragraphIndex) => (
+                    <article key={paragraphIndex} className="rounded-2xl border border-border/70 bg-background/80 p-4 sm:p-5">
+                      <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
+                        {paragraphIndex === 0 ? <Database className="size-4" aria-hidden="true" /> : <ShieldCheck className="size-4" aria-hidden="true" />}
+                      </span>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{paragraph}</p>
+                    </article>
+                  ))}
+                </div>
+                <section aria-labelledby="scan-vitalis-cta-title" className="relative isolate overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/15 via-background to-primary/5 p-5 sm:p-7 lg:p-8">
+                  <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-primary/15 blur-3xl" />
+                  <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+                    <span className="grid size-14 place-items-center rounded-2xl border border-primary/20 bg-background/85 text-primary shadow-sm sm:size-16">
+                      <MessageCircle className="size-7 sm:size-8" aria-hidden="true" />
+                    </span>
+                    <h3 id="scan-vitalis-cta-title" className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{t("scan.vision.cta.title")}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base [overflow-wrap:anywhere]">{t("scan.vision.cta.description")}</p>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("vitalis:open-assistant"))}
+                      className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-[transform,background-color,box-shadow] hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-safe:active:scale-[0.98] sm:w-auto sm:min-w-64"
+                    >
+                      <MessageCircle className="size-4" aria-hidden="true" />
+                      {t("scan.vision.cta.button")}
+                    </button>
+                  </div>
+                </section>
               </div>
             ) : id === "what" ? (
               <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
@@ -654,7 +670,7 @@ export function ScanVisionPage() {
                 ))}
               </div>
             )}
-            {id !== "closing" ? (
+            {id !== "engines" ? (
               <>
                 <div className="mt-5 min-w-0 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-primary">{t("scan.detail.takeaway.label")}</p>
