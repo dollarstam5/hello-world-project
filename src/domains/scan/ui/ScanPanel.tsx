@@ -15,6 +15,7 @@ import { useScanFlow } from "../hooks/useScanFlow";
 import { ScanResults } from "./ScanResults";
 import { ScanNeedInterpretation } from "./ScanNeedInterpretation";
 import { ScanClarification } from "./ScanClarification";
+import { ScanConversationSummary } from "./ScanConversationSummary";
 import { ScanPreferences } from "./ScanPreferences";
 import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
@@ -204,6 +205,7 @@ export function ScanPanel() {
           {stage === "criteria" ? (
             <div className="stack-3">
               <ScanNeedInterpretation parsed={interpretation} />
+              {conversation ? <ScanConversationSummary conversation={conversation} /> : null}
               <ScanPreferences
                 radiusKm={radiusKm}
                 availableRadii={availableRadii}
@@ -238,6 +240,7 @@ export function ScanPanel() {
               <div className="stack-2 rounded-2xl border border-border-soft bg-surface p-3 sm:p-4">
                 <h3 className="text-sm font-semibold">{t("scan.flow.finalTitle")}</h3>
                 <p className="text-sm leading-relaxed">{needText}</p>
+                {conversation ? <ScanConversationSummary conversation={conversation} /> : null}
                 <div className="flex flex-wrap gap-2 text-xs">
                   <span className="rounded-full border border-border bg-background px-3 py-1.5">
                     {t("scan.flow.radiusLabel") + ": " + radiusKm + " " + t("scan.radius.unit")}
