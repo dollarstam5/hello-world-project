@@ -29,7 +29,11 @@ export function readScanHistory(): ScanHistoryEntry[] {
           entry.resultCount >= 0,
       )
       .slice(0, HISTORY_LIMIT);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(retained));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(retained));
+    } catch {
+      // Retained entries remain readable when storage cleanup cannot be persisted.
+    }
     return retained;
   } catch {
     return [];
