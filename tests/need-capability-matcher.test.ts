@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
-import type { Capability, Need } from "@eco/core-contracts";
+import type {
+  Capability,
+  Need,
+  QuantityCapabilityAttribute,
+  QuantityNeedAttribute,
+} from "@eco/core-contracts";
 import { assessNeedCapability } from "@eco/core-logic";
 
-const quantityNeed = (overrides: Partial<Need["attributes"][number]> = {}): Need => ({
+const quantityNeed = (overrides: Partial<QuantityNeedAttribute> = {}): Need => ({
   id: "need-1",
   description: "Fournitures scolaires",
   attributes: [{
@@ -16,11 +21,11 @@ const quantityNeed = (overrides: Partial<Need["attributes"][number]> = {}): Need
     subject: "school_kit",
     amount: 10,
     ...overrides,
-  } as Need["attributes"][number]],
+  }],
 });
 
 const quantityCapability = (
-  overrides: Partial<Capability["attributes"][number]> = {},
+  overrides: Partial<QuantityCapabilityAttribute> = {},
 ): Capability => ({
   id: "capability-1",
   flashId: "flash-1",
@@ -36,7 +41,7 @@ const quantityCapability = (
     subject: "school_kit",
     capacity: 12,
     ...overrides,
-  } as Capability["attributes"][number]],
+  }],
 });
 
 describe("Need / Capability deterministic matcher", () => {
@@ -115,11 +120,18 @@ describe("Need / Capability deterministic matcher", () => {
     };
 
     expect(assessNeedCapability(need, capability).attributes[0]?.status).toBe("satisfied");
-    const outsideCenter = {
-      ...need,
+    const outsideCenter: Need = {
+      id: "need-spatial-outside",
+      description: "Service en bordure de zone",
       attributes: [{
-        ...need.attributes[0],
+        key: "service_area",
+        kind: "spatial",
+        relation: "within",
         point: { latitude: 0, longitude: 0.0135 },
+        maxDistanceMeters: 500,
+        priority: "required",
+        confidence: "explicit",
+        source: "searcher",
       }],
     };
     expect(assessNeedCapability(outsideCenter, capability).attributes[0]?.status).toBe(
