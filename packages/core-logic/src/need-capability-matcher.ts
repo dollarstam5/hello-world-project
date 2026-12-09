@@ -68,15 +68,42 @@ function assessSpatial(
   need: SpatialNeedAttribute,
   capability: CapabilityAttribute | undefined,
 ): NeedCapabilityAttributeAssessment {
-  if (!capability || capability.kind !== "spatial" || !isValidCoordinate(need.point)) {
-    return { key: need.key, kind: need.kind, priority: need.priority, status: "unknown", explanationCode: "spatial_coverage_unknown" };
+  const unknown = (explanationCode: string): NeedCapabilityAttributeAssessment => ({
+    key: need.key, kind: need.kind, priority: need.priority, status: "unknown", explanationCode,
+  });
+  if (!capability || capability.kind !== "spatial") return unknown("spatial_coverage_unknown");
+
+  if (need.relation === "in_area") {
+    if (capability.coverage !== "areas") return unknown("spatial_representation_not_comparable");
+    const matched = capability.areaIds.includes(need.areaId);
+    return {
+      key: need.key, kind: need.kind, priority: need.priority,
+      status: matched ? "satisfied" : "refuted",
+      explanationCode: matched ? "spatial_area_covered" : "spatial_area_not_covered",
+    };
   }
-  if (capability.coverage !== "radius") {
-    return { key: need.key, kind: need.kind, priority: need.priority, status: "unknown", explanationCode: "spatial_representation_not_comparable" };
+
+  if (need.relation === "route") {
+    if (capability.coverage !== "route") return unknown("spatial_representation_not_comparable");
+    const matched = capability.originAreaId === need.originAreaId
+      && capability.destinationAreaId === need.destinationAreaId;
+    const reversed = capability.originAreaId === need.destinationAreaId
+      && capability.destinationAreaId === need.originAreaId;
+    return {
+      key: need.key, kind: need.kind, priority: need.priority,
+      status: matched ? "satisfied" : reversed ? "refuted" : "unknown",
+      explanationCode: matched ? "spatial_route_matches" : reversed ? "spatial_route_direction_mismatch" : "spatial_route_not_confirmed",
+    };
   }
+
+  if (!isValidCoordinate(need.point)) return unknown("spatial_need_invalid");
+  if (capability.coverage !== "radius") return unknown("spatial_representation_not_comparable");
   const coverage = capability as SpatialCoverageCapabilityAttribute;
   if (!isValidCoordinate(coverage.center) || !Number.isFinite(coverage.radiusMeters) || coverage.radiusMeters < 0) {
-    return { key: need.key, kind: need.kind, priority: need.priority, status: "unknown", explanationCode: "spatial_coverage_invalid" };
+    return unknown("spatial_coverage_invalid");
+  }
+  if (need.relation === "within" && (!Number.isFinite(need.maxDistanceMeters) || (need.maxDistanceMeters ?? -1) < 0)) {
+    return unknown("spatial_need_radius_invalid");
   }
   const distance = distanceMeters(need.point, coverage.center);
   const requiredReach = need.relation === "within" ? (need.maxDistanceMeters ?? 0) : 0;
