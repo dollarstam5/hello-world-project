@@ -17,11 +17,13 @@ export function useScanFlow() {
   const [started, setStarted] = useState(false);
   const [needText, setNeedText] = useState("");
   const [stage, setStage] = useState<ScanPreparationStage>("need");
+  const [refineReturn, setRefineReturn] = useState(false);
 
   const updateNeedText = useCallback(
     (value: SetStateAction<string>) => {
       setNeedText((current) => (typeof value === "function" ? value(current) : value));
       setStage("need");
+      setRefineReturn(false);
       setStarted(false);
       clearResults();
     },
@@ -38,7 +40,10 @@ export function useScanFlow() {
   );
 
   const confirmNeed = useCallback(() => {
-    if (needText.trim()) setStage("confirmation");
+    if (needText.trim()) {
+      setRefineReturn(false);
+      setStage("confirmation");
+    }
   }, [needText]);
 
   const confirmInterpretation = useCallback(() => setStage("criteria"), []);
@@ -47,6 +52,7 @@ export function useScanFlow() {
   const refineSearch = useCallback(() => {
     clearResults();
     setStarted(false);
+    setRefineReturn(true);
     setStage("need");
   }, [clearResults]);
 
@@ -54,6 +60,7 @@ export function useScanFlow() {
     clearResults();
     setStarted(false);
     setNeedText("");
+    setRefineReturn(false);
     setStage("need");
   }, [clearResults]);
   const backToCriteria = useCallback(() => setStage("criteria"), []);
@@ -98,6 +105,7 @@ export function useScanFlow() {
     needText,
     setNeedText: updateNeedText,
     stage,
+    refineReturn,
     confirmNeed,
     confirmInterpretation,
     confirmCriteria,
