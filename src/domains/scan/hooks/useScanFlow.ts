@@ -3,7 +3,11 @@ import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
-import { buildScanSearchPlan, interpretScanRequest, selectConfirmedScanConversationSlots } from "@eco/core-logic";
+import {
+  buildScanSearchPlan,
+  interpretScanRequest,
+  selectConfirmedScanConversationSlots,
+} from "@eco/core-logic";
 import { useScanConversation } from "./useScanConversation";
 
 const SCAN_LIMIT = 20;
@@ -14,7 +18,13 @@ export function useScanFlow() {
   const location = useScanLocation();
   const preferences = useScanPreferences();
   const conversationFlow = useScanConversation();
-  const { conversation, start: startConversation, answer: answerConversation, confirm: confirmConversation, reset: resetConversation } = conversationFlow;
+  const {
+    conversation,
+    start: startConversation,
+    answer: answerConversation,
+    confirm: confirmConversation,
+    reset: resetConversation,
+  } = conversationFlow;
   const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory } = scan;
   const { locate, locating, locationError, unsupported } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
@@ -26,7 +36,9 @@ export function useScanFlow() {
 
   const updateNeedText = useCallback(
     (value: SetStateAction<string>) => {
-      setNeedText((current) => (typeof value === "function" ? value(current) : value).slice(0, 120));
+      setNeedText((current) =>
+        (typeof value === "function" ? value(current) : value).slice(0, 120),
+      );
       resetConversation();
       setClarificationText("");
       setStage("need");
@@ -117,7 +129,8 @@ export function useScanFlow() {
       conversation.stage !== "confirmed" ||
       busy ||
       locating
-    ) return;
+    )
+      return;
     setStarted(true);
     void locate().then((coordinates) => {
       if (!coordinates) return;

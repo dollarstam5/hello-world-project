@@ -15,7 +15,10 @@ export function ScanConversationSummary({ slots }: ScanConversationSummaryProps)
       <h3 className="text-sm font-semibold">{t("scan.conversation.summaryTitle")}</h3>
       <ul className="stack-2">
         {slots.map((slot) => (
-          <li key={slot.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+          <li
+            key={slot.id}
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm"
+          >
             <span className="text-muted-foreground">
               {t(`scan.conversation.slot.${slot.id}` as MessageKey)}
             </span>

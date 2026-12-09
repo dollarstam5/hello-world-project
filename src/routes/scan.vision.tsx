@@ -10,8 +10,5 @@ export const Route = createFileRoute("/scan/vision")({
       },
     ],
   }),
-  component: lazyRouteComponent(
-    () => import("@/domains/scan/ui/ScanVisionPage"),
-    "ScanVisionPage",
-  ),
+  component: lazyRouteComponent(() => import("@/domains/scan/ui/ScanVisionPage"), "ScanVisionPage"),
 });

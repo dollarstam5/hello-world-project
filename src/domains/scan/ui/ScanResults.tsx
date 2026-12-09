@@ -41,7 +41,10 @@ export function ScanResults({
 }) {
   const { t } = useI18n();
   const counts = LEVELS.reduce(
-    (acc, level) => ({ ...acc, [level]: assessments.filter((item) => item.level === level).length }),
+    (acc, level) => ({
+      ...acc,
+      [level]: assessments.filter((item) => item.level === level).length,
+    }),
     { exact: 0, close: 0, alternative: 0, unverified: 0 },
   );
   const suggestions = [
@@ -66,18 +69,23 @@ export function ScanResults({
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
             <Sparkles className="h-5 w-5" aria-hidden />
           </span>
-          <span className="text-xs font-semibold uppercase tracking-[0.12em]">{t("scan.results.eyebrow")}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.12em]">
+            {t("scan.results.eyebrow")}
+          </span>
         </div>
         <div className="stack-1">
-          <h2 id="scan-results-title" className="text-fluid-display-sm font-semibold tracking-tight">
+          <h2
+            id="scan-results-title"
+            className="text-fluid-display-sm font-semibold tracking-tight"
+          >
             {t("scan.results.title")}
           </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("scan.results.intro")}
-          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("scan.results.intro")}</p>
         </div>
         <div className="rounded-2xl border border-border-soft bg-background/75 p-3 sm:p-4">
-          <p className="text-xs font-medium text-muted-foreground">{t("scan.results.requestLabel")}</p>
+          <p className="text-xs font-medium text-muted-foreground">
+            {t("scan.results.requestLabel")}
+          </p>
           <p className="mt-1 text-sm font-semibold leading-relaxed">{query}</p>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Compass className="h-3.5 w-3.5" aria-hidden />
@@ -90,7 +98,10 @@ export function ScanResults({
           </span>
           {LEVELS.map((level) =>
             counts[level] > 0 ? (
-              <span key={level} className={`rounded-full border px-2.5 py-1.5 text-xs font-medium tabular-nums ${LEVEL_PILL_STYLES[level]}`}>
+              <span
+                key={level}
+                className={`rounded-full border px-2.5 py-1.5 text-xs font-medium tabular-nums ${LEVEL_PILL_STYLES[level]}`}
+              >
                 {counts[level]} {t(`scan.results.group.${level}`)}
               </span>
             ) : null,
@@ -106,7 +117,10 @@ export function ScanResults({
           </div>
           <ul className="stack-2">
             {suggestions.map((suggestion) => (
-              <li key={suggestion} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+              <li
+                key={suggestion}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
+              >
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 {t(`scan.results.suggestion.${suggestion}`)}
               </li>
@@ -115,7 +129,10 @@ export function ScanResults({
         </section>
       ) : null}
 
-      <p className="rounded-xl border border-border-soft bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground" role="note">
+      <p
+        className="rounded-xl border border-border-soft bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground"
+        role="note"
+      >
         {t("scan.results.rankingNote")}
       </p>
 
@@ -149,7 +166,8 @@ export function ScanResults({
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    {t(`flash.kind.${result.kind}`)} · {t(`flash.category.${result.category}`)} · {t(`flash.slot.${result.timeSlot}`)} · {result.areaLabel}
+                    {t(`flash.kind.${result.kind}`)} · {t(`flash.category.${result.category}`)} ·{" "}
+                    {t(`flash.slot.${result.timeSlot}`)} · {result.areaLabel}
                   </p>
                   {level === "unverified" ? (
                     <p className="mt-2 rounded-lg bg-muted/40 px-2.5 py-2 text-xs leading-relaxed text-muted-foreground">
@@ -167,10 +185,15 @@ export function ScanResults({
           </section>
         );
       })}
-      <section className="stack-3 rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.045] to-surface p-4 sm:p-5" aria-label={t("scan.results.nextActions")}>
+      <section
+        className="stack-3 rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.045] to-surface p-4 sm:p-5"
+        aria-label={t("scan.results.nextActions")}
+      >
         <div className="stack-1">
           <h3 className="text-sm font-semibold">{t("scan.results.refineTitle")}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">{t("scan.results.refineDescription")}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t("scan.results.refineDescription")}
+          </p>
         </div>
         <button
           type="button"

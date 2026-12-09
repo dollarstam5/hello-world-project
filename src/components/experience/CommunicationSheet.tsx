@@ -60,7 +60,11 @@ export function CommunicationSheet({
           {t("communication.offline")}
         </p>
       ) : null}
-      <Tabs defaultValue={assistantEnabled && initialTab === "assistant" ? "assistant" : "notifications"}>
+      <Tabs
+        defaultValue={
+          assistantEnabled && initialTab === "assistant" ? "assistant" : "notifications"
+        }
+      >
         <TabsList
           aria-label={t("communication.title")}
           className={`grid w-full ${assistantEnabled ? "grid-cols-4" : "grid-cols-3"}`}

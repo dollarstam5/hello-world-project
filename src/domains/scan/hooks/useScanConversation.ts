@@ -11,23 +11,27 @@ export function useScanConversation() {
   const hookId = useId();
   const [conversation, setConversation] = useState<ScanConversation | null>(null);
 
-  const start = useCallback((text: string) => {
-    const next = startScanConversation({ id: `scan-${hookId}`, text });
-    setConversation(next);
-    return next;
-  }, [hookId]);
+  const start = useCallback(
+    (text: string) => {
+      const next = startScanConversation({ id: `scan-${hookId}`, text });
+      setConversation(next);
+      return next;
+    },
+    [hookId],
+  );
 
-  const answer = useCallback((slotId: string, value: string) => {
-    if (!conversation) return null;
-    const next = answerScanConversation(conversation, { slotId, value });
-    if (next !== conversation) setConversation(next);
-    return next;
-  }, [conversation]);
+  const answer = useCallback(
+    (slotId: string, value: string) => {
+      if (!conversation) return null;
+      const next = answerScanConversation(conversation, { slotId, value });
+      if (next !== conversation) setConversation(next);
+      return next;
+    },
+    [conversation],
+  );
 
   const confirm = useCallback(() => {
-    setConversation((current) =>
-      current ? confirmScanConversation(current) : current,
-    );
+    setConversation((current) => (current ? confirmScanConversation(current) : current));
   }, []);
 
   const reset = useCallback(() => setConversation(null), []);

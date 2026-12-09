@@ -56,7 +56,8 @@ export function createRepository<T extends BaseRecord>(name: SyncedTable): Repos
       // defaults/ownership and protected lifecycle state must not be client-supplied.
       const patch = filterClientWritablePatch(name, record as unknown as Record<string, unknown>);
       if (name === "flashes" && patch.capabilities != null) {
-        if (patch.kind !== "offer") throw new Error("Only offer Flash records can declare capabilities.");
+        if (patch.kind !== "offer")
+          throw new Error("Only offer Flash records can declare capabilities.");
         validateCapabilityAttributes(patch.capabilities);
       }
       await db.transaction("rw", dexieTable(), db.outbox, async () => {

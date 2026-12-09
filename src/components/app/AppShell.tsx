@@ -51,7 +51,9 @@ const OnboardingSheet = lazy(() =>
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [communicationOpen, setCommunicationOpen] = useState(false);
-  const [communicationInitialTab, setCommunicationInitialTab] = useState<"notifications" | "assistant">("notifications");
+  const [communicationInitialTab, setCommunicationInitialTab] = useState<
+    "notifications" | "assistant"
+  >("notifications");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const responsive = useResponsive();
   const onboardingReady = useOnboarding((state) => state.hydrated && state.shouldShow);
@@ -153,7 +155,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ReelCommunicationBridge />
         <AssistantNoticeLayer />
         <OfflineBanner />
-        {!routeOwnsHeader && <AppHeader onOpenCommunication={() => { setCommunicationInitialTab("notifications"); setCommunicationOpen(true); }} />}
+        {!routeOwnsHeader && (
+          <AppHeader
+            onOpenCommunication={() => {
+              setCommunicationInitialTab("notifications");
+              setCommunicationOpen(true);
+            }}
+          />
+        )}
         <main
           id="main"
           className={`relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto ${hasBottomNavigation ? "pb-28" : "pb-0"}`}
@@ -181,7 +190,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
         {communicationOpen && (
           <Suspense fallback={null}>
-            <CommunicationSheet open={communicationOpen} onOpenChange={setCommunicationOpen} initialTab={communicationInitialTab} />
+            <CommunicationSheet
+              open={communicationOpen}
+              onOpenChange={setCommunicationOpen}
+              initialTab={communicationInitialTab}
+            />
           </Suspense>
         )}
         <InstallBanner />

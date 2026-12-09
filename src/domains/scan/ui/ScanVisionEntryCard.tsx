@@ -6,7 +6,10 @@ export function ScanVisionEntryCard() {
   const { t } = useI18n();
 
   return (
-    <section className="mt-5 border-t border-border/70 pt-5 sm:mt-7 sm:pt-7" aria-label={t("scan.vision.card.eyebrow")}>
+    <section
+      className="mt-5 border-t border-border/70 pt-5 sm:mt-7 sm:pt-7"
+      aria-label={t("scan.vision.card.eyebrow")}
+    >
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
         {t("scan.vision.card.eyebrow")}
       </p>
@@ -27,7 +30,10 @@ export function ScanVisionEntryCard() {
           </span>
           <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
             {t("scan.vision.card.action")}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
           </span>
         </span>
       </Link>

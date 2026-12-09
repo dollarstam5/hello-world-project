@@ -117,16 +117,28 @@ export function VitalisVisionPage() {
           >
             {engine.id === "scan" ? (
               <div className="rounded-3xl border border-border/70 bg-card p-5 sm:p-7">
-                <p className="max-w-3xl text-base leading-relaxed text-foreground/90">{t("vision.deep.scan.why")}</p>
+                <p className="max-w-3xl text-base leading-relaxed text-foreground/90">
+                  {t("vision.deep.scan.why")}
+                </p>
                 <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-                  {(["vision.deep.scan.quick.1", "vision.deep.scan.quick.2", "vision.deep.scan.quick.3"] as const).map((key, stepIndex) => (
+                  {(
+                    [
+                      "vision.deep.scan.quick.1",
+                      "vision.deep.scan.quick.2",
+                      "vision.deep.scan.quick.3",
+                    ] as const
+                  ).map((key, stepIndex) => (
                     <li key={key} className="flex gap-3 rounded-2xl bg-muted/45 p-4">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">{stepIndex + 1}</span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-xs font-bold tabular-nums text-primary">
+                        {stepIndex + 1}
+                      </span>
                       <p className="text-sm leading-relaxed text-muted-foreground">{t(key)}</p>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t("vision.deep.scan.quickBoundary")}</p>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                  {t("vision.deep.scan.quickBoundary")}
+                </p>
               </div>
             ) : (
               <>
@@ -135,17 +147,31 @@ export function VitalisVisionPage() {
                 >
                   <div className="space-y-5">
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold tabular-nums text-muted-foreground">{engine.number}</span>
+                      <span className="text-sm font-bold tabular-nums text-muted-foreground">
+                        {engine.number}
+                      </span>
                       <span className="h-px w-10 bg-border" />
-                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{t("vision.engine.label")}</span>
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                        {t("vision.engine.label")}
+                      </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-6" /></span>
-                      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t(`vision.engine.${engine.id}.title`)}</h2>
+                      <span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+                        <Icon className="size-6" />
+                      </span>
+                      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {t(`vision.engine.${engine.id}.title`)}
+                      </h2>
                     </div>
-                    <p className="text-lg leading-relaxed text-foreground/90">{t(`vision.deep.${engine.id}.why`)}</p>
-                    <Link to={engine.route} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/15">
-                      {t("vision.deep.open")} {t(`vision.engine.${engine.id}.title`)} <ArrowRight className="size-4" />
+                    <p className="text-lg leading-relaxed text-foreground/90">
+                      {t(`vision.deep.${engine.id}.why`)}
+                    </p>
+                    <Link
+                      to={engine.route}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/15"
+                    >
+                      {t("vision.deep.open")} {t(`vision.engine.${engine.id}.title`)}{" "}
+                      <ArrowRight className="size-4" />
                     </Link>
                   </div>
                   <VisionEngineArtwork
@@ -170,26 +196,45 @@ export function VitalisVisionPage() {
                 </div>
                 <div className="grid gap-4 lg:grid-cols-3">
                   <article className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6">
-                    <div className="mb-3 flex items-center gap-2 text-primary"><Target className="size-4" /><h3 className="text-sm font-bold">{t("vision.engine.actionTitle")}</h3></div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{t(`vision.deep.${engine.id}.use`)}</p>
+                    <div className="mb-3 flex items-center gap-2 text-primary">
+                      <Target className="size-4" />
+                      <h3 className="text-sm font-bold">{t("vision.engine.actionTitle")}</h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t(`vision.deep.${engine.id}.use`)}
+                    </p>
                   </article>
                   <article className="rounded-3xl border border-border/70 bg-card p-5 sm:p-6">
-                    <div className="mb-3 flex items-center gap-2 text-primary"><Check className="size-4" /><h3 className="text-sm font-bold">{t("vision.engine.stepsTitle")}</h3></div>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{t(`vision.deep.${engine.id}.flow`)}</p>
+                    <div className="mb-3 flex items-center gap-2 text-primary">
+                      <Check className="size-4" />
+                      <h3 className="text-sm font-bold">{t("vision.engine.stepsTitle")}</h3>
+                    </div>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
+                      {t(`vision.deep.${engine.id}.flow`)}
+                    </p>
                   </article>
                   <article className="rounded-3xl border border-border/70 bg-muted/50 p-5 sm:p-6">
-                    <div className="mb-3 flex items-center gap-2 text-primary"><Sparkles className="size-4" /><h3 className="text-sm font-bold">{t("vision.deep.realLife")}</h3></div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{t(`vision.deep.${engine.id}.example`)}</p>
+                    <div className="mb-3 flex items-center gap-2 text-primary">
+                      <Sparkles className="size-4" />
+                      <h3 className="text-sm font-bold">{t("vision.deep.realLife")}</h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {t(`vision.deep.${engine.id}.example`)}
+                    </p>
                   </article>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="rounded-2xl border border-border/70 p-5">
                     <h3 className="font-semibold">{t("vision.deep.unique")}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`vision.deep.${engine.id}.difference`)}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {t(`vision.deep.${engine.id}.difference`)}
+                    </p>
                   </div>
                   <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
                     <h3 className="font-semibold">{t("vision.deep.remember")}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`vision.engine.${engine.id}.boundary`)}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {t(`vision.engine.${engine.id}.boundary`)}
+                    </p>
                   </div>
                 </div>
               </>
