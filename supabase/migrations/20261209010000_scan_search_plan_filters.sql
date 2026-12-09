@@ -94,7 +94,7 @@ BEGIN
       ARRAY(
         SELECT btrim(required.value)
         FROM unnest(coalesce(p_strict_filters, ARRAY[]::TEXT[])) AS required(value)
-        WHERE position(lower(btrim(required.value)) IN lower(concat_ws(' ', f.title, f.body))) > 0
+        WHERE position(lower(btrim(required.value)) IN translate(lower(concat_ws(' ', f.title, f.body)), 'àáâäãåçèéêëìíîïñòóôöõùúûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy')) > 0
           OR (
             lower(btrim(required.value)) IN (
               'ouvert maintenant', 'disponible maintenant',
@@ -120,7 +120,7 @@ BEGIN
         FROM unnest(coalesce(p_preference_filters, ARRAY[]::TEXT[])) AS preference(value)
         WHERE position(
           lower(btrim(preference.value))
-          IN lower(concat_ws(' ', f.title, f.body))
+          IN translate(lower(concat_ws(' ', f.title, f.body)), 'àáâäãåçèéêëìíîïñòóôöõùúûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy')
         ) > 0
         OR (
           lower(btrim(preference.value)) IN ('demain', 'demain matin')
@@ -169,7 +169,7 @@ BEGIN
         SELECT 1
         FROM unnest(coalesce(p_strict_filters, ARRAY[]::TEXT[])) AS required(value)
         WHERE NOT (
-          position(lower(btrim(required.value)) IN lower(concat_ws(' ', f.title, f.body))) > 0
+          position(lower(btrim(required.value)) IN translate(lower(concat_ws(' ', f.title, f.body)), 'àáâäãåçèéêëìíîïñòóôöõùúûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy')) > 0
           OR (
             lower(btrim(required.value)) IN (
               'ouvert maintenant', 'disponible maintenant',
