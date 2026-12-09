@@ -4,14 +4,17 @@ import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
 import { interpretScanRequest } from "@eco/core-logic";
+import { useScanConversation } from "./useScanConversation";
 
 const SCAN_LIMIT = 20;
-export type ScanPreparationStage = "need" | "confirmation" | "criteria" | "final";
+export type ScanPreparationStage = "need" | "clarification" | "confirmation" | "criteria" | "final";
 
 export function useScanFlow() {
   const scan = useScan();
   const location = useScanLocation();
   const preferences = useScanPreferences();
+  const conversationFlow = useScanConversation();
+  const { conversation, start: startConversation, answer: answerConversation, confirm: confirmConversation, reset: resetConversation } = conversationFlow;
   const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory } = scan;
   const { locate, locating, locationError, unsupported } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
@@ -23,12 +26,13 @@ export function useScanFlow() {
   const updateNeedText = useCallback(
     (value: SetStateAction<string>) => {
       setNeedText((current) => (typeof value === "function" ? value(current) : value).slice(0, 120));
+      resetConversation();
       setStage("need");
       setRefineReturn(false);
       setStarted(false);
       clearResults();
     },
-    [clearResults],
+    [clearResults, resetConversation],
   );
 
   const updateRadiusKm = useCallback(
@@ -41,13 +45,22 @@ export function useScanFlow() {
   );
 
   const confirmNeed = useCallback(() => {
-    if (needText.trim()) {
-      setRefineReturn(false);
-      setStage("confirmation");
-    }
-  }, [needText]);
+    if (!needText.trim()) return;
+    const next = startConversation(needText.trim());
+    setRefineReturn(false);
+    setStage(next.pendingQuestion ? "clarification" : "confirmation");
+  }, [needText, startConversation]);
 
-  const confirmInterpretation = useCallback(() => setStage("criteria"), []);
+  const answerClarification = useCallback((slotId: string, value: string) => {
+    const next = answerConversation(slotId, value);
+    if (!next) return;
+    setStage(next.pendingQuestion ? "clarification" : "confirmation");
+  }, [answerConversation]);
+
+  const confirmInterpretation = useCallback(() => {
+    confirmConversation();
+    setStage("criteria");
+  }, [confirmConversation]);
 
   const confirmCriteria = useCallback(() => setStage("final"), []);
   const refineSearch = useCallback(() => {
@@ -58,12 +71,13 @@ export function useScanFlow() {
   }, [clearResults]);
 
   const newSearch = useCallback(() => {
+    resetConversation();
     clearResults();
     setStarted(false);
     setNeedText("");
     setRefineReturn(false);
     setStage("need");
-  }, [clearResults]);
+  }, [clearResults, resetConversation]);
   const backToCriteria = useCallback(() => setStage("criteria"), []);
 
   const interpretation = useMemo(() => interpretScanRequest(needText), [needText]);
@@ -107,6 +121,8 @@ export function useScanFlow() {
     availableRadii,
     needText,
     interpretation,
+    conversation,
+    answerClarification,
     setNeedText: updateNeedText,
     stage,
     refineReturn,
