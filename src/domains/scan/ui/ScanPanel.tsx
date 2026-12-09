@@ -41,6 +41,8 @@ export function ScanPanel() {
     confirmCriteria,
     backToNeed,
     backToCriteria,
+    refineSearch,
+    newSearch,
     status,
     start,
   } = useScanFlow();
@@ -312,7 +314,7 @@ export function ScanPanel() {
           </div>
         </div>
       ) : null}
-      {rows.length > 0 ? <ScanResults assessments={assessments} query={needText} radiusKm={radiusKm} onNewSearch={backToNeed} /> : null}
+      {rows.length > 0 ? <ScanResults assessments={assessments} query={needText} radiusKm={radiusKm} onRefine={refineSearch} onNewSearch={newSearch} /> : null}
       <ScanHistory entries={history} onClear={clearHistory} />
       <ScanVisionEntryCard />
     </div>
