@@ -183,6 +183,7 @@ export function ScanPanel() {
           {stage === "confirmation" ? (
             <div className="stack-3">
               <ScanNeedInterpretation parsed={interpretation} />
+              {conversation ? <ScanConversationSummary conversation={conversation} /> : null}
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <button
                   type="button"
