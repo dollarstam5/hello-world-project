@@ -90,7 +90,7 @@ SELECT ok(
   position('p_max_distance_km' IN pg_get_functiondef(
     'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) > 0
-  AND position('p_max_distance_km' IN pg_get_functiondef(
+  AND position('LEAST(' IN pg_get_functiondef(
     'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) > 0,
   'the current Scan RPC signature exposes the confirmed maximum-distance bound'
