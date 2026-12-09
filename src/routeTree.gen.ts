@@ -211,6 +211,7 @@ export interface FileRoutesByTo {
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
+  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/api/health': typeof ApiHealthRoute
@@ -238,6 +239,7 @@ export interface FileRoutesById {
   '/reel': typeof ReelRoute
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
+  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -293,6 +295,7 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
+    | '/scan/vision'
     | '/talents'
     | '/vision'
     | '/api/health'
@@ -319,6 +322,7 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
+    | '/scan/vision'
     | '/talents'
     | '/vision'
     | '/_authenticated/admin'
