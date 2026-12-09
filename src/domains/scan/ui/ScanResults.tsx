@@ -8,6 +8,7 @@ export function ScanResults({ assessments }: { assessments: ScanCandidateAssessm
   const { t } = useI18n();
   return (
     <div className="stack-3">
+      <p className="rounded-xl border border-border-soft bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground" role="note">{t("scan.results.rankingNote")}</p>
       {LEVELS.map((level) => {
         const items = assessments.filter((item) => item.level === level);
         if (!items.length) return null;
