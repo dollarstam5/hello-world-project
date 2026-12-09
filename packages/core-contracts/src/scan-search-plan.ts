@@ -24,6 +24,8 @@ export interface ScanSearchPlan {
   filters: ScanSearchFilter[];
   location: ScanSearchLocation;
   radiusKm: number;
+  /** Parsed only from a confirmed distance slot; server enforces it in meters. */
+  maxDistanceKm?: number | null;
   limit: number;
 }
 
