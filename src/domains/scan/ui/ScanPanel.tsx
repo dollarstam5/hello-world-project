@@ -273,7 +273,7 @@ export function ScanPanel() {
         </p>
       ) : null}
       {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
-      <ScanDiscoveryGuide onChooseExample={(example) => setNeedText(example)} />
+      <ScanDiscoveryGuide showExamples={stage === "need"} onChooseExample={(example) => setNeedText(example)} />
       <ScanHistory entries={history} onClear={clearHistory} />
     </div>
   );
