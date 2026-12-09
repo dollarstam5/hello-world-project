@@ -541,3 +541,45 @@ flowchart TD
 - Le classement intervient après les exclusions de sécurité et de critères stricts; pertinence métier précède proximité, fraîcheur et fiabilité conformément aux règles Scan.
 - Le résultat final distingue recherche complète, partielle, vide, source indisponible et erreur récupérable.
 - Le diagramme représente la cible d'architecture; il ne signifie pas que l'orchestration multi-sources ou le Search Plan sont déjà implémentés dans le runtime.
+
+
+## 18. Modèle métier commun Need / Capability
+
+Le domaine distingue maintenant deux objets complémentaires :
+
+- **Need** : ce que le chercheur demande, normalisé à partir de son expression et de ses confirmations.
+- **Capability** : ce que l'auteur d'un Flash déclare pouvoir fournir, transporter, réaliser ou couvrir.
+
+Ils partagent un vocabulaire d'attributs typés, sans supposer que les deux côtés sont exprimés de la même manière. Le modèle est défini dans `packages/core-contracts/src/need-capability.ts`; le comparateur déterministe est dans `packages/core-logic/src/need-capability-matcher.ts`. Ces contrats sont exportés par les packages centraux.
+
+### 18.1 Attributs typés de la première fondation
+
+- **Quantité** : dimension, unité canonique, sujet mesuré et valeur demandée ou capacité maximale. Une comparaison n'est valide que si dimension, unité et sujet correspondent exactement. Aucune conversion implicite n'est effectuée.
+- **Espace** : point demandé, rayon de service déclaré, zone nommée ou trajet directionnel. Une zone de service ne doit pas être confondue avec la position du chercheur ou avec un rayon de recherche UI.
+- **Disponibilité** : intervalles UTC semi-ouverts, comparés par couverture et chevauchement.
+
+Chaque attribut porte une clé de vocabulaire, une priorité (`required` ou `preferred`), une confiance/provenance et sa source. Les coordonnées précises sont des données sensibles : leur présence dans un contrat interne ne les autorise ni dans une projection publique, ni dans les logs, ni dans l'historique.
+
+### 18.2 Règles de compatibilité
+
+Le matcher retourne un statut par attribut :
+
+- `satisfied` : la capacité déclarée couvre le besoin ;
+- `partial` : elle ne couvre qu'une partie ;
+- `refuted` : les données déclarées contredisent le besoin ;
+- `unknown` : absence, invalidité ou incompatibilité de représentation empêchant de conclure.
+
+Le niveau global d'un besoin est l'un de :
+
+- `compatible` : tous les attributs requis sont satisfaits ;
+- `partially_compatible` : au moins un attribut requis n'est que partiellement couvert ;
+- `needs_confirmation` : aucun attribut requis n'est réfuté ou partiel, mais au moins un reste inconnu ;
+- `incompatible` : au moins un attribut requis est réfuté.
+
+Les préférences sont évaluées et restituées mais ne peuvent pas exclure un candidat. Une quantité partielle n'est jamais présentée comme une couverture totale : par exemple, une capacité de 6 cartons face à un besoin de 10 cartons est partielle. Une capacité exprimée en kilogrammes ne peut pas satisfaire un besoin exprimé en cartons sans donnée de conversion fiable et explicitement modélisée.
+
+### 18.3 Limites de cette première livraison
+
+Le modèle et le matcher sont des fondations pures, pas encore une intégration complète de publication et de recherche. Ils ne modifient pas encore le formulaire de création Flash, la persistance Dexie/Supabase, la projection publique ni les filtres SQL. Le flux existant ne doit donc pas prétendre exploiter ces attributs avant que les champs de capacité soient réellement collectés, synchronisés, validés et interrogés côté serveur.
+
+La prochaine étape d'intégration doit auditer le cycle complet d'un Flash (création, édition, stockage local, synchronisation, migration SQL, projection publique et RPC) puis activer progressivement les attributs réellement renseignés. Les capacités inconnues doivent rester inconnues, sans inférence favorable.
