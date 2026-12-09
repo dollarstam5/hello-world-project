@@ -3,6 +3,16 @@ import type {
   ScanInterpretation,
 } from "@eco/core-contracts";
 
+function extractWorkType(text: string): string | null {
+  const match = text.match(
+    /\b(?:emploi|poste|travail|mission)\s+(?:de|dans|comme|en tant que)\s+(.+?)(?:\s+(?:a|au|aux|dans|pres de|demain|aujourd hui|cette semaine)\b|$)/,
+  );
+  const value = match?.[1]?.trim();
+  return value && !/^(?:recherche|chercher|trouver|emploi|travail)$/i.test(value)
+    ? value
+    : null;
+}
+
 /** Extracts only values present in the deterministic interpretation. */
 export function extractScanSlots(
   interpretation: ScanInterpretation,
@@ -25,13 +35,13 @@ export function extractScanSlots(
   add("task", interpretation.taskContext.join(", ") || null);
   add("object", interpretation.objectContext.join(", ") || null);
   add("work_type", interpretation.intent === "work"
-    ? [interpretation.taskContext, interpretation.objectContext].flat().join(", ") || null
+    ? extractWorkType(interpretation.normalizedText)
     : null);
   add("help_task", interpretation.intent === "help"
     ? [interpretation.taskContext, interpretation.objectContext].flat().join(", ") || null
     : null);
   add("repair_target", interpretation.intent === "repair"
-    ? [interpretation.taskContext, interpretation.objectContext].flat().join(", ") || null
+    ? interpretation.objectContext.join(", ") || null
     : null);
 
   return slots;
