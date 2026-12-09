@@ -185,7 +185,6 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/scan': typeof ScanRoute
   '/scan/vision': typeof ScanVisionRoute
-  '/scan/vision': typeof ScanVisionRoute
   '/talents': typeof TalentsRoute
   '/vision': typeof VisionRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -267,8 +266,6 @@ export interface FileRouteTypes {
     | '/reel'
     | '/reset-password'
     | '/scan'
-    | '/scan/vision'
-    | '/scan/vision'
     | '/scan/vision'
     | '/talents'
     | '/vision'
