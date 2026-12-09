@@ -255,34 +255,35 @@ export function ScanPanel() {
 
       {isWorking ? (
         <section
-          className="stack-3 rounded-2xl border border-primary/20 bg-primary/[0.035] p-4 sm:p-5"
+          className="stack-3 rounded-2xl border border-primary/15 bg-surface p-4 shadow-sm sm:p-5"
           role="status"
           aria-live="polite"
           aria-atomic="true"
           aria-label={locating ? t("scan.locating") : t("scan.busy")}
         >
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden />
-            </span>
-            <div className="min-w-0 stack-1">
-              <p className="text-sm font-semibold">{locating ? t("scan.locating") : t("scan.busy")}</p>
-            </div>
+          <div className="stack-1">
+            <p className="text-sm font-semibold">{t("scan.progress.title")}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">{t("scan.progress.helper")}</p>
           </div>
-          <div className="grid grid-cols-2 gap-2" aria-hidden="true">
-            <div className="stack-1">
-              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (locating ? "w-1/2 animate-pulse" : "w-full")} />
-              </div>
-              <span className={"text-[11px] " + (locating ? "font-semibold text-primary" : "text-muted-foreground")}>{t("scan.locating")}</span>
-            </div>
-            <div className="stack-1">
-              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className={"h-full rounded-full bg-primary transition-all duration-500 " + (busy ? "w-1/3 animate-pulse" : "w-0")} />
-              </div>
-              <span className={"text-[11px] " + (busy ? "font-semibold text-primary" : "text-muted-foreground")}>{t("scan.busy")}</span>
-            </div>
-          </div>
+          <ol className="stack-3">
+            <li className="flex items-center gap-3">
+              <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full " + (busy ? "bg-primary/10 text-primary" : "bg-primary text-primary-foreground")}>
+                {busy ? <Check className="h-4 w-4" aria-hidden /> : <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={"block text-sm " + (locating ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>{t("scan.progress.locating")}</span>
+              </span>
+              {busy ? <span className="text-xs font-medium text-primary">{t("scan.progress.done")}</span> : null}
+            </li>
+            <li className="flex items-center gap-3">
+              <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full " + (busy ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}>
+                {busy ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : <span className="text-xs font-semibold">2</span>}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={"block text-sm " + (busy ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>{t("scan.progress.searching")}</span>
+              </span>
+            </li>
+          </ol>
         </section>
       ) : null}
       {status === "unsupported" && (
