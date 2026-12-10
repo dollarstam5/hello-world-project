@@ -165,9 +165,13 @@ function checkReproducibility(): void {
   if (first !== second) {
     const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
     const exactPathDifferences = artifactPaths
-      .filter((path) => firstContents.has(path) !== secondContents.has(path) ||
-        (firstContents.has(path) && secondContents.has(path) &&
-          sha256(firstContents.get(path)!) !== sha256(secondContents.get(path)!)))
+      .filter(
+        (path) =>
+          firstContents.has(path) !== secondContents.has(path) ||
+          (firstContents.has(path) &&
+            secondContents.has(path) &&
+            sha256(firstContents.get(path)!) !== sha256(secondContents.get(path)!)),
+      )
       .map((path) => {
         const firstContent = firstContents.get(path);
         const secondContent = secondContents.get(path);
@@ -188,7 +192,10 @@ function checkReproducibility(): void {
         };
       });
     const logicalPathGroups = new Map<string, { first: string[]; second: string[] }>();
-    for (const [side, contents] of [["first", firstContents], ["second", secondContents]] as const) {
+    for (const [side, contents] of [
+      ["first", firstContents],
+      ["second", secondContents],
+    ] as const) {
       for (const path of contents.keys()) {
         const logicalPath = canonicalPath(path);
         const group = logicalPathGroups.get(logicalPath) ?? { first: [], second: [] };
@@ -197,8 +204,11 @@ function checkReproducibility(): void {
       }
     }
     const unmatchedLogicalGroups = [...logicalPathGroups.entries()]
-      .filter(([, group]) => group.first.length !== group.second.length ||
-        group.first.some((path) => !group.second.includes(path)))
+      .filter(
+        ([, group]) =>
+          group.first.length !== group.second.length ||
+          group.first.some((path) => !group.second.includes(path)),
+      )
       .map(([logicalPath, group]) => ({
         logicalPath,
         firstOriginalPaths: group.first.sort(),
