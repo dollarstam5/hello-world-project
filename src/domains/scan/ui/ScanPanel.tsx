@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep the existing Scan flow orchestration together. */
 import {
   Compass,
   Mic,
@@ -258,28 +259,65 @@ export function ScanPanel() {
         </p>
       )}
       {status === "location-error" && locationError && (
-        <div className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4" role="alert">
-          <p className="text-sm text-destructive">{formatCommunicationMessage(t, `scan.location.${locationError}`)}</p>
-          <button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.recovery.retry")}</button>
+        <div
+          className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4"
+          role="alert"
+        >
+          <p className="text-sm text-destructive">
+            {formatCommunicationMessage(t, `scan.location.${locationError}`)}
+          </p>
+          <button
+            type="button"
+            onClick={start}
+            disabled={isWorking}
+            className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
+          >
+            {t("scan.recovery.retry")}
+          </button>
         </div>
       )}
       {status === "scan-error" && (
-        <div className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4" role="alert">
+        <div
+          className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4"
+          role="alert"
+        >
           <p className="text-sm text-destructive">{formatCommunicationMessage(t, "scan.error")}</p>
-          <button type="button" onClick={start} disabled={isWorking} className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50">{t("scan.recovery.retry")}</button>
+          <button
+            type="button"
+            onClick={start}
+            disabled={isWorking}
+            className="inline-flex min-h-10 w-fit items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted disabled:opacity-50"
+          >
+            {t("scan.recovery.retry")}
+          </button>
         </div>
       )}
       {status === "empty" ? (
         <div className="stack-3 rounded-2xl border border-border-soft bg-surface p-4" role="status">
           <p className="text-sm text-muted-foreground">{t("scan.empty")}</p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={backToNeed} className="inline-flex min-h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted">{t("scan.recovery.rephrase")}</button>
-            <button type="button" onClick={backToCriteria} className="inline-flex min-h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted">{t("scan.recovery.radius")}</button>
+            <button
+              type="button"
+              onClick={backToNeed}
+              className="inline-flex min-h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted"
+            >
+              {t("scan.recovery.rephrase")}
+            </button>
+            <button
+              type="button"
+              onClick={backToCriteria}
+              className="inline-flex min-h-10 items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:bg-muted"
+            >
+              {t("scan.recovery.radius")}
+            </button>
           </div>
         </div>
       ) : null}
       {rows.length > 0 ? <ScanResults assessments={assessments} /> : null}
-      <ScanDiscoveryGuide showExamples={stage === "need"} onChooseExample={(example) => setNeedText(example)} />
+      <ScanDiscoveryGuide
+        showExamples={stage === "need"}
+        onChooseExample={(example) => setNeedText(example)}
+      />
       <ScanHistory entries={history} onClear={clearHistory} />
     </div>
   );
