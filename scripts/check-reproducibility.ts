@@ -88,7 +88,7 @@ function publicBuildContents(directory = ".output/public"): Map<string, string> 
 }
 
 function bundleImports(content: string): string[] {
-  const matches = content.matchAll(/(?:from\\s*|import\\s*\\(|import\\s*)["']([^"']+\\.(?:m?js)(?:\\?[^"']*)?)["']/g);
+  const matches = content.matchAll(/(?:from\s*|import\s*\(|import\s*)["']([^"']+\.(?:m?js)(?:\?[^"']*)?)["']/g);
   return [...new Set([...matches].map((match) => match[1]))].sort();
 }
 
@@ -180,8 +180,8 @@ function checkReproducibility(): void {
           },
           firstLength: firstContent?.length ?? null,
           secondLength: secondContent?.length ?? null,
-          firstImports: firstContent && /\\.m?js(?:$|\\?)/.test(path) ? bundleImports(firstContent) : [],
-          secondImports: secondContent && /\\.m?js(?:$|\\?)/.test(path) ? bundleImports(secondContent) : [],
+          firstImports: firstContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(firstContent) : [],
+          secondImports: secondContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(secondContent) : [],
           contentDiff: diffExcerpt(firstContent, secondContent),
         };
       });
