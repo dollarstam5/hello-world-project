@@ -36,6 +36,11 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(value);
 }
 
+// Bun's isolated linker may expose either the public node_modules symlink or its
+// physical .bun store target in Vite metadata. They identify the same installed package.
+function normalizePackageStorePaths(value: string): string {
+  return value.replace(/node_modules\\/\\.bun\\/[^/]+\\/node_modules\\//g, "node_modules/");
+}
 function canonicalPath(path: string): string {
   return path.replace(
     /-([A-Za-z0-9_-]{8})(\.(?:js|mjs|css|json|svg|png|jpe?g|webp|woff2?|ttf|otf))$/,
@@ -55,7 +60,7 @@ export function publicBuildFiles(directory = ".output/public"): Map<string, stri
     if (relativePath.endsWith(".vite/manifest.json")) {
       content = canonicalJson(JSON.parse(content));
     }
-    content = normalizeAssetHashes(content);
+    content = normalizeAssetHashes(normalizePackageStorePaths(content));
     return { path: canonicalPath(relativePath), digest: sha256(content) };
   });
 
@@ -81,7 +86,7 @@ function publicBuildContents(directory = ".output/public"): Map<string, string> 
         if (relativePath.endsWith(".vite/manifest.json")) {
           content = canonicalJson(JSON.parse(content));
         }
-        return [relativePath, normalizeAssetHashes(content)] as const;
+        return [relativePath, normalizeAssetHashes(normalizePackageStorePaths(content))] as const;
       })
       .sort(([a], [b]) => a.localeCompare(b)),
   );
