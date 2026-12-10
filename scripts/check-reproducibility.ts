@@ -70,6 +70,39 @@ export function publicBuildFiles(directory = ".output/public"): Map<string, stri
   );
 }
 
+function publicBuildContents(directory = ".output/public"): Map<string, string> {
+  const normalized = filesUnder(directory).map((path) => {
+    const relativePath = relative(directory, path);
+    let content = readFileSync(path, "utf8");
+    if (relativePath.endsWith(".vite/manifest.json")) content = canonicalJson(JSON.parse(content));
+    content = normalizeAssetHashes(content);
+    return { path: canonicalPath(relativePath), content, digest: sha256(content) };
+  });
+  normalized.sort((a, b) => a.path.localeCompare(b.path) || a.digest.localeCompare(b.digest));
+  const occurrences = new Map<string, number>();
+  return new Map(
+    normalized.map(({ path, content }) => {
+      const index = occurrences.get(path) ?? 0;
+      occurrences.set(path, index + 1);
+      return [`${path}#${index}`, content] as const;
+    }),
+  );
+}
+
+function diffExcerpt(a: string | undefined, b: string | undefined): string {
+  if (a === undefined || b === undefined) return "file missing in one build";
+  let offset = 0;
+  while (offset < a.length && offset < b.length && a[offset] === b[offset]) offset++;
+  const start = Math.max(0, offset - 100);
+  return JSON.stringify({
+    offset,
+    first: a.slice(start, offset + 350),
+    second: b.slice(start, offset + 350),
+    firstLength: a.length,
+    secondLength: b.length,
+  });
+}
+
 function publicBuildDigest(files: Map<string, string>): string {
   const hash = createHash("sha256");
   for (const [path, digest] of files) {
@@ -97,10 +130,12 @@ function checkReproducibility(): void {
   build();
   const firstFiles = publicBuildFiles();
   const first = publicBuildDigest(firstFiles);
+  const firstContents = publicBuildContents();
 
   build();
   const secondFiles = publicBuildFiles();
   const second = publicBuildDigest(secondFiles);
+  const secondContents = publicBuildContents();
 
   if (first !== second) {
     const paths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
@@ -110,6 +145,7 @@ function checkReproducibility(): void {
         path,
         first: firstFiles.get(path) ?? null,
         second: secondFiles.get(path) ?? null,
+        contentDiff: diffExcerpt(firstContents.get(path), secondContents.get(path)),
       }));
     throw new Error(
       `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
