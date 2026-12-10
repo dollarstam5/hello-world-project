@@ -4,11 +4,7 @@ import {
   type ReelChatChannel,
   type ReelChatStatus,
 } from "@/domains/presence/services/reel-chat-realtime.service";
-import {
-  appendReelChatMessage,
-  normalizeReelChatText,
-  type ReelChatMessage,
-} from "./reel-chat";
+import { appendReelChatMessage, normalizeReelChatText, type ReelChatMessage } from "./reel-chat";
 
 /** Live-only chat for one active connection; state is dropped on close. */
 export function useReelEphemeralChat(connectionId: string | null, selfId: string | null) {
