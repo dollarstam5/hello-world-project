@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Keep the existing Scan flow orchestration together. */
 import {
   Compass,
   Mic,

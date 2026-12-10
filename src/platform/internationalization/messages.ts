@@ -1615,8 +1615,7 @@ export const messages = {
       "Describe what you need in your own words. Scan explores what's available and helps you find what may be useful.",
     "scan.door.privacy": "Your location is used for this search and isn't shown to others.",
     "scan.guide.examples.title": "A few ideas to get you started",
-    "scan.guide.examples.desc":
-      "Choose an example to reuse, or simply write what comes to mind.",
+    "scan.guide.examples.desc": "Choose an example to reuse, or simply write what comes to mind.",
     "scan.guide.example.repair": "I’m looking for a plumber for a leak",
     "scan.guide.example.food": "Where can I find a meal nearby?",
     "scan.guide.example.help": "I could use a hand moving house",
@@ -1624,8 +1623,7 @@ export const messages = {
     "scan.guide.how.desc":
       "You stay in control at every step: Scan helps you along without deciding for you.",
     "scan.guide.how.step1.title": "Tell us what you need",
-    "scan.guide.how.step1.desc":
-      "Type your need or speak it. No special keywords are required.",
+    "scan.guide.how.step1.desc": "Type your need or speak it. No special keywords are required.",
     "scan.guide.how.step2.title": "Check what Scan understood",
     "scan.guide.how.step2.desc":
       "Review the suggested interpretation and edit your request if needed.",
