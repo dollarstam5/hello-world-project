@@ -103,6 +103,28 @@ function diffExcerpt(a: string | undefined, b: string | undefined): string {
   });
 }
 
+function manifestEntryDiff(
+  firstContents: Map<string, string>,
+  secondContents: Map<string, string>,
+): { total: number; entries: Array<{ key: string; first: unknown; second: unknown }> } | null {
+  const firstText = firstContents.get(".vite/manifest.json#0");
+  const secondText = secondContents.get(".vite/manifest.json#0");
+  if (firstText === undefined || secondText === undefined) return null;
+
+  const first = JSON.parse(firstText) as Record<string, unknown>;
+  const second = JSON.parse(secondText) as Record<string, unknown>;
+  const keys = [...new Set([...Object.keys(first), ...Object.keys(second)])].sort();
+  const entries = keys
+    .filter((key) => JSON.stringify(first[key]) !== JSON.stringify(second[key]))
+    .map((key) => ({
+      key,
+      first: first[key] ?? null,
+      second: second[key] ?? null,
+    }));
+
+  return { total: entries.length, entries: entries.slice(0, 40) };
+}
+
 function publicBuildDigest(files: Map<string, string>): string {
   const hash = createHash("sha256");
   for (const [path, digest] of files) {
@@ -148,7 +170,7 @@ function checkReproducibility(): void {
         contentDiff: diffExcerpt(firstContents.get(path), secondContents.get(path)),
       }));
     throw new Error(
-      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
+      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
     );
   }
 
