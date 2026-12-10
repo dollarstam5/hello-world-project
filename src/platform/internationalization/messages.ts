@@ -475,7 +475,8 @@ export const messages = {
     "scan.results.unverified": "Correspondance non vérifiée",
     "scan.results.unverified.description":
       "La publication peut être utile, mais les informations publiques disponibles ne permettent pas de confirmer qu’elle répond à votre besoin.",
-    "scan.results.rankingNote": "Les groupes distinguent le niveau de preuve disponible. Dans chaque groupe, l’ordre privilégie la proximité et la fraîcheur ; il ne constitue pas une garantie de réponse.",
+    "scan.results.rankingNote":
+      "Les groupes distinguent le niveau de preuve disponible. Dans chaque groupe, l’ordre privilégie la proximité et la fraîcheur ; il ne constitue pas une garantie de réponse.",
     "scan.results.group.unverified": "Résultats à vérifier",
     "scan.results.group.close": "Résultats proches",
     "scan.results.group.alternative": "Autres pistes",
@@ -1664,7 +1665,8 @@ export const messages = {
     "scan.results.unverified": "Unverified result",
     "scan.results.unverified.description":
       "The post may be useful, but the available public information cannot confirm that it meets your need.",
-    "scan.results.rankingNote": "Groups distinguish the available evidence level. Within each group, ordering favors proximity and freshness; it does not guarantee that a post meets your need.",
+    "scan.results.rankingNote":
+      "Groups distinguish the available evidence level. Within each group, ordering favors proximity and freshness; it does not guarantee that a post meets your need.",
     "scan.results.group.unverified": "Results to verify",
     "scan.results.group.close": "Close matches",
     "scan.results.group.alternative": "Other options",
