@@ -39,7 +39,7 @@ function canonicalJson(value: unknown): string {
 // Bun's isolated linker may expose either the public node_modules symlink or its
 // physical .bun store target in Vite metadata. They identify the same installed package.
 function normalizePackageStorePaths(value: string): string {
-  return value.replace(/node_modules\\/\\.bun\\/[^/]+\\/node_modules\\//g, "node_modules/");
+  return value.replace(/node_modules\/\.bun\/[^/]+\/node_modules\//g, "node_modules/");
 }
 function canonicalPath(path: string): string {
   return path.replace(
