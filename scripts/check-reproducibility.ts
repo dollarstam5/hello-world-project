@@ -36,6 +36,11 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(value);
 }
 
+// Bun's isolated linker may expose either the public node_modules symlink or its
+// physical .bun store target in Vite metadata. They identify the same installed package.
+function normalizePackageStorePaths(value: string): string {
+  return value.replace(/node_modules\/\.bun\/[^/]+\/node_modules\//g, "node_modules/");
+}
 function canonicalPath(path: string): string {
   return path.replace(
     /-([A-Za-z0-9_-]{8})(\.(?:js|mjs|css|json|svg|png|jpe?g|webp|woff2?|ttf|otf))$/,
@@ -55,7 +60,7 @@ export function publicBuildFiles(directory = ".output/public"): Map<string, stri
     if (relativePath.endsWith(".vite/manifest.json")) {
       content = canonicalJson(JSON.parse(content));
     }
-    content = normalizeAssetHashes(content);
+    content = normalizeAssetHashes(normalizePackageStorePaths(content));
     return { path: canonicalPath(relativePath), digest: sha256(content) };
   });
 
@@ -68,6 +73,66 @@ export function publicBuildFiles(directory = ".output/public"): Map<string, stri
       return [`${path}#${index}`, digest];
     }),
   );
+}
+
+function publicBuildContents(directory = ".output/public"): Map<string, string> {
+  // Keep the emitted filename (including its content hash) as the artifact identity.
+  // Logical paths are useful for grouping, but must never be used to pair distinct files.
+  return new Map(
+    filesUnder(directory)
+      .map((path) => {
+        const relativePath = relative(directory, path);
+        let content = readFileSync(path, "utf8");
+        if (relativePath.endsWith(".vite/manifest.json")) {
+          content = canonicalJson(JSON.parse(content));
+        }
+        return [relativePath, normalizeAssetHashes(normalizePackageStorePaths(content))] as const;
+      })
+      .sort(([a], [b]) => a.localeCompare(b)),
+  );
+}
+
+function bundleImports(content: string): string[] {
+  const matches = content.matchAll(
+    /(?:from\s*|import\s*\(|import\s*)["']([^"']+\.(?:m?js)(?:\?[^"']*)?)["']/g,
+  );
+  return [...new Set([...matches].map((match) => match[1]))].sort();
+}
+
+function diffExcerpt(a: string | undefined, b: string | undefined): string {
+  if (a === undefined || b === undefined) return "file missing in one build";
+  let offset = 0;
+  while (offset < a.length && offset < b.length && a[offset] === b[offset]) offset++;
+  const start = Math.max(0, offset - 100);
+  return JSON.stringify({
+    offset,
+    first: a.slice(start, offset + 350),
+    second: b.slice(start, offset + 350),
+    firstLength: a.length,
+    secondLength: b.length,
+  });
+}
+
+function manifestEntryDiff(
+  firstContents: Map<string, string>,
+  secondContents: Map<string, string>,
+): { total: number; entries: Array<{ key: string; first: unknown; second: unknown }> } | null {
+  const firstText = firstContents.get(".vite/manifest.json");
+  const secondText = secondContents.get(".vite/manifest.json");
+  if (firstText === undefined || secondText === undefined) return null;
+
+  const first = JSON.parse(firstText) as Record<string, unknown>;
+  const second = JSON.parse(secondText) as Record<string, unknown>;
+  const keys = [...new Set([...Object.keys(first), ...Object.keys(second)])].sort();
+  const entries = keys
+    .filter((key) => JSON.stringify(first[key]) !== JSON.stringify(second[key]))
+    .map((key) => ({
+      key,
+      first: first[key] ?? null,
+      second: second[key] ?? null,
+    }));
+
+  return { total: entries.length, entries: entries.slice(0, 40) };
 }
 
 function publicBuildDigest(files: Map<string, string>): string {
@@ -97,22 +162,76 @@ function checkReproducibility(): void {
   build();
   const firstFiles = publicBuildFiles();
   const first = publicBuildDigest(firstFiles);
+  const firstContents = publicBuildContents();
 
   build();
   const secondFiles = publicBuildFiles();
   const second = publicBuildDigest(secondFiles);
+  const secondContents = publicBuildContents();
 
   if (first !== second) {
-    const paths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
-    const differences = paths
-      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
-      .map((path) => ({
-        path,
-        first: firstFiles.get(path) ?? null,
-        second: secondFiles.get(path) ?? null,
+    const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
+    const exactPathDifferences = artifactPaths
+      .filter(
+        (path) =>
+          firstContents.has(path) !== secondContents.has(path) ||
+          (firstContents.has(path) &&
+            secondContents.has(path) &&
+            sha256(firstContents.get(path)!) !== sha256(secondContents.get(path)!)),
+      )
+      .map((path) => {
+        const firstContent = firstContents.get(path);
+        const secondContent = secondContents.get(path);
+        return {
+          originalPath: path,
+          logicalPath: canonicalPath(path),
+          presence: {
+            first: firstContent === undefined ? "missing" : "present",
+            second: secondContent === undefined ? "missing" : "present",
+          },
+          firstLength: firstContent?.length ?? null,
+          secondLength: secondContent?.length ?? null,
+          firstImportCount:
+            firstContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(firstContent).length : 0,
+          firstImports:
+            firstContent && /\.m?js(?:$|\?)/.test(path)
+              ? bundleImports(firstContent).slice(0, 100)
+              : [],
+          secondImportCount:
+            secondContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(secondContent).length : 0,
+          secondImports:
+            secondContent && /\.m?js(?:$|\?)/.test(path)
+              ? bundleImports(secondContent).slice(0, 100)
+              : [],
+          contentDiff: diffExcerpt(firstContent, secondContent),
+        };
+      });
+    const logicalPathGroups = new Map<string, { first: string[]; second: string[] }>();
+    for (const [side, contents] of [
+      ["first", firstContents],
+      ["second", secondContents],
+    ] as const) {
+      for (const path of contents.keys()) {
+        const logicalPath = canonicalPath(path);
+        const group = logicalPathGroups.get(logicalPath) ?? { first: [], second: [] };
+        group[side].push(path);
+        logicalPathGroups.set(logicalPath, group);
+      }
+    }
+    const unmatchedLogicalGroups = [...logicalPathGroups.entries()]
+      .filter(
+        ([, group]) =>
+          group.first.length !== group.second.length ||
+          group.first.some((path) => !group.second.includes(path)),
+      )
+      .map(([logicalPath, group]) => ({
+        logicalPath,
+        firstOriginalPaths: group.first.sort(),
+        secondOriginalPaths: group.second.sort(),
+        note: "Grouped for inspection only; files are not paired by logical path.",
       }));
     throw new Error(
-      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Differing files: ${JSON.stringify(differences)}`,
+      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Exact-path artifact differences: ${JSON.stringify(exactPathDifferences)}. Unmatched logical-path groups (not paired): ${JSON.stringify(unmatchedLogicalGroups)}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
     );
   }
 
