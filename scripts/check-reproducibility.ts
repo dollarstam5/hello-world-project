@@ -25,6 +25,22 @@ function normalizeAssetHashes(value: string): string {
   );
 }
 
+function canonicalManifest(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonicalManifest);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => {
+        const normalized = canonicalManifest(item);
+        if (["imports", "dynamicImports", "css", "assets"].includes(key) && Array.isArray(normalized)) {
+          return [key, [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
+        }
+        return [key, normalized];
+      }),
+    );
+  }
+  return value;
+}
+
 function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
   if (value && typeof value === "object") {
@@ -58,7 +74,7 @@ export function publicBuildFiles(directory = ".output/public"): Map<string, stri
     const bytes = readFileSync(path);
     let content = bytes.toString("utf8");
     if (relativePath.endsWith(".vite/manifest.json")) {
-      content = canonicalJson(JSON.parse(content));
+      content = canonicalJson(canonicalManifest(JSON.parse(content)));
     }
     content = normalizeAssetHashes(normalizePackageStorePaths(content));
     return { path: canonicalPath(relativePath), digest: sha256(content) };
@@ -84,7 +100,7 @@ function publicBuildContents(directory = ".output/public"): Map<string, string> 
         const relativePath = relative(directory, path);
         let content = readFileSync(path, "utf8");
         if (relativePath.endsWith(".vite/manifest.json")) {
-          content = canonicalJson(JSON.parse(content));
+          content = canonicalJson(canonicalManifest(JSON.parse(content)));
         }
         return [relativePath, normalizeAssetHashes(normalizePackageStorePaths(content))] as const;
       })
