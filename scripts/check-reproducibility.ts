@@ -187,17 +187,13 @@ function checkReproducibility(): void {
           firstLength: firstContent?.length ?? null,
           secondLength: secondContent?.length ?? null,
           firstImportCount:
-            firstContent && /\.m?js(?:$|\?)/.test(path)
-              ? bundleImports(firstContent).length
-              : 0,
+            firstContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(firstContent).length : 0,
           firstImports:
             firstContent && /\.m?js(?:$|\?)/.test(path)
               ? bundleImports(firstContent).slice(0, 100)
               : [],
           secondImportCount:
-            secondContent && /\.m?js(?:$|\?)/.test(path)
-              ? bundleImports(secondContent).length
-              : 0,
+            secondContent && /\.m?js(?:$|\?)/.test(path) ? bundleImports(secondContent).length : 0,
           secondImports:
             secondContent && /\.m?js(?:$|\?)/.test(path)
               ? bundleImports(secondContent).slice(0, 100)
