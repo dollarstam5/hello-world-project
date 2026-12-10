@@ -280,9 +280,7 @@ export function ScanPanel() {
           className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4"
           role="alert"
         >
-          <p className="text-sm text-destructive">
-            {formatCommunicationMessage(t, "scan.error")}
-          </p>
+          <p className="text-sm text-destructive">{formatCommunicationMessage(t, "scan.error")}</p>
           <button
             type="button"
             onClick={start}
@@ -294,10 +292,7 @@ export function ScanPanel() {
         </div>
       )}
       {status === "empty" ? (
-        <div
-          className="stack-3 rounded-2xl border border-border-soft bg-surface p-4"
-          role="status"
-        >
+        <div className="stack-3 rounded-2xl border border-border-soft bg-surface p-4" role="status">
           <p className="text-sm text-muted-foreground">{t("scan.empty")}</p>
           <div className="flex flex-wrap gap-2">
             <button

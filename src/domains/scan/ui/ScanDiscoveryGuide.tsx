@@ -22,9 +22,7 @@ export function ScanDiscoveryGuide({
       {showExamples ? (
         <section className="stack-3 rounded-3xl border border-border-soft bg-surface p-4 sm:p-5">
           <div className="stack-1">
-            <h3 className="text-sm font-semibold">
-              {t("scan.guide.examples.title")}
-            </h3>
+            <h3 className="text-sm font-semibold">{t("scan.guide.examples.title")}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
               {t("scan.guide.examples.desc")}
             </p>
@@ -46,9 +44,7 @@ export function ScanDiscoveryGuide({
 
       <section className="stack-3">
         <div className="stack-1">
-          <h3 className="text-base font-semibold tracking-tight">
-            {t("scan.guide.how.title")}
-          </h3>
+          <h3 className="text-base font-semibold tracking-tight">{t("scan.guide.how.title")}</h3>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {t("scan.guide.how.desc")}
           </p>
@@ -69,9 +65,7 @@ export function ScanDiscoveryGuide({
                 <Icon className="size-4" aria-hidden />
               </span>
               <h4 className="text-sm font-semibold">{t(title)}</h4>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {t(description)}
-              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t(description)}</p>
             </article>
           ))}
         </div>
@@ -80,9 +74,7 @@ export function ScanDiscoveryGuide({
       <section className="flex items-start gap-3 rounded-2xl border border-border-soft p-4">
         <Search className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <div className="stack-1">
-          <h3 className="text-sm font-semibold">
-            {t("scan.guide.privacy.title")}
-          </h3>
+          <h3 className="text-sm font-semibold">{t("scan.guide.privacy.title")}</h3>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {t("scan.guide.privacy.desc")}
           </p>
