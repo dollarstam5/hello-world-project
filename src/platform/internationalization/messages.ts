@@ -424,6 +424,27 @@ export const messages = {
       "Exprimez votre besoin avec vos mots. Scan explore les possibilités et vous rapproche de ce qui peut vous être utile.",
     "scan.door.privacy":
       "Votre position est utilisée pour cette exploration et n’est pas affichée aux autres.",
+    "scan.guide.examples.title": "Pour vous lancer, voici quelques idées",
+    "scan.guide.examples.desc":
+      "Choisissez un exemple pour le reprendre, ou écrivez simplement ce qui vous vient à l’esprit.",
+    "scan.guide.example.repair": "Je cherche un plombier pour une fuite",
+    "scan.guide.example.food": "Où trouver un repas près de moi ?",
+    "scan.guide.example.help": "J’aurais besoin d’un coup de main pour déménager",
+    "scan.guide.how.title": "Comment ça se passe ?",
+    "scan.guide.how.desc":
+      "Vous gardez la main à chaque étape : Scan vous accompagne, sans décider à votre place.",
+    "scan.guide.how.step1.title": "Dites ce qu’il vous faut",
+    "scan.guide.how.step1.desc":
+      "Écrivez votre besoin ou dictez-le. Pas besoin de mots-clés particuliers.",
+    "scan.guide.how.step2.title": "Vérifiez ce que Scan a compris",
+    "scan.guide.how.step2.desc":
+      "Relisez l’interprétation proposée et corrigez votre demande si nécessaire.",
+    "scan.guide.how.step3.title": "Choisissez la proximité et lancez",
+    "scan.guide.how.step3.desc":
+      "Ajustez le rayon, puis consultez les Flash publics actifs trouvés autour de vous.",
+    "scan.guide.privacy.title": "Une recherche ponctuelle, à votre initiative",
+    "scan.guide.privacy.desc":
+      "Scan utilise votre position pour cette recherche de proximité. Elle n’est pas affichée aux autres et aucun suivi en arrière-plan n’est effectué.",
     "scan.preferences.title": "Ajuster ma recherche",
     "scan.preferences.optional": "Facultatif",
     "scan.preferences.radiusNote":
@@ -490,6 +511,9 @@ export const messages = {
     "scan.locating": "Je vous situe…",
     "scan.busy": "Je cherche les Flashs autour de vous…",
     "scan.empty": "Aucun Flash actif dans cette zone pour le moment.",
+    "scan.recovery.retry": "Relancer la recherche",
+    "scan.recovery.rephrase": "Reformuler ma demande",
+    "scan.recovery.radius": "Élargir ou ajuster la zone",
     "scan.location.permission":
       "L’accès à la position est refusé. Modifiez l’autorisation du navigateur puis réessayez.",
     "scan.location.unavailable":
@@ -1590,6 +1614,25 @@ export const messages = {
     "scan.door.desc":
       "Describe what you need in your own words. Scan explores what's available and helps you find what may be useful.",
     "scan.door.privacy": "Your location is used for this search and isn't shown to others.",
+    "scan.guide.examples.title": "A few ideas to get you started",
+    "scan.guide.examples.desc": "Choose an example to reuse, or simply write what comes to mind.",
+    "scan.guide.example.repair": "I’m looking for a plumber for a leak",
+    "scan.guide.example.food": "Where can I find a meal nearby?",
+    "scan.guide.example.help": "I could use a hand moving house",
+    "scan.guide.how.title": "How does it work?",
+    "scan.guide.how.desc":
+      "You stay in control at every step: Scan helps you along without deciding for you.",
+    "scan.guide.how.step1.title": "Tell us what you need",
+    "scan.guide.how.step1.desc": "Type your need or speak it. No special keywords are required.",
+    "scan.guide.how.step2.title": "Check what Scan understood",
+    "scan.guide.how.step2.desc":
+      "Review the suggested interpretation and edit your request if needed.",
+    "scan.guide.how.step3.title": "Set the distance and search",
+    "scan.guide.how.step3.desc":
+      "Adjust the radius, then review active public Flash posts found nearby.",
+    "scan.guide.privacy.title": "A one-time search, started by you",
+    "scan.guide.privacy.desc":
+      "Scan uses your location for this nearby search. It is not shown to others, and no background tracking takes place.",
     "scan.preferences.title": "Adjust my search",
     "scan.preferences.optional": "Optional",
     "scan.preferences.radiusNote":
@@ -1656,6 +1699,9 @@ export const messages = {
     "scan.locating": "Finding your location…",
     "scan.busy": "Looking for Flash posts nearby…",
     "scan.empty": "No active Flash in this area yet.",
+    "scan.recovery.retry": "Try the search again",
+    "scan.recovery.rephrase": "Rephrase my request",
+    "scan.recovery.radius": "Adjust the search area",
     "scan.location.permission":
       "Location access was denied. Update your browser permission and try again.",
     "scan.location.unavailable":
