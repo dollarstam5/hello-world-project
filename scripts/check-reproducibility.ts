@@ -31,7 +31,10 @@ function canonicalManifest(value: unknown): unknown {
     return Object.fromEntries(
       Object.entries(value as Record<string, unknown>).map(([key, item]) => {
         const normalized = canonicalManifest(item);
-        if (["imports", "dynamicImports", "css", "assets"].includes(key) && Array.isArray(normalized)) {
+        if (
+          ["imports", "dynamicImports", "css", "assets"].includes(key) &&
+          Array.isArray(normalized)
+        ) {
           return [key, [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
         }
         return [key, normalized];
