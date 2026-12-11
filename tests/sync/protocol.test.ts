@@ -7,6 +7,8 @@ import {
   validatePullRequest,
   validatePullResult,
   validatePushRequest,
+  validateSyncEnvelope,
+  validateCapabilityAttributes,
   filterClientWritablePatch,
 } from "@eco/core-contracts";
 
@@ -222,6 +224,289 @@ describe("sync protocol validation", () => {
         }),
       ).toThrow(SyncValidationError);
     }
+  });
+
+  it("validates semantic capability keys and allows multiple spatial declarations", () => {
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+      {
+        key: "service_area",
+        kind: "spatial",
+        priority: "preferred",
+        confidence: "confirmed",
+        source: "flash_author",
+        coverage: "radius",
+        center: { latitude: 4.05, longitude: 9.7 },
+        radiusMeters: 4_000,
+      },
+      {
+        key: "delivery_route",
+        kind: "spatial",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        coverage: "route",
+        originAreaId: "akwa",
+        destinationAreaId: "bonaberi",
+      },
+      {
+        key: "availability",
+        kind: "availability",
+        priority: "preferred",
+        confidence: "confirmed",
+        source: "flash_author",
+        from: 1_700_000_000_000,
+        until: 1_700_003_600_000,
+      },
+    ];
+
+    expect(validateCapabilityAttributes(capabilities)).toEqual(capabilities);
+  });
+
+  it("rejects duplicate capability keys, incompatible units, invalid coordinates and empty intervals", () => {
+    const quantity = {
+      key: "quantity",
+      kind: "quantity",
+      priority: "required",
+      confidence: "explicit",
+      source: "flash_author",
+      dimension: "mass",
+      unit: "item",
+      subject: "rice",
+      capacity: 10,
+    };
+    expect(() => validateCapabilityAttributes([quantity])).toThrow(SyncValidationError);
+    expect(() =>
+      validateCapabilityAttributes([
+        { ...quantity, unit: "kg" },
+        { ...quantity, unit: "kg" },
+      ]),
+    ).toThrow(SyncValidationError);
+    expect(() =>
+      validateCapabilityAttributes([
+        {
+          key: "service_area",
+          kind: "spatial",
+          priority: "required",
+          confidence: "explicit",
+          source: "flash_author",
+          coverage: "radius",
+          center: { latitude: 91, longitude: 9.7 },
+          radiusMeters: 500,
+        },
+      ]),
+    ).toThrow(SyncValidationError);
+    expect(() =>
+      validateCapabilityAttributes([
+        {
+          key: "availability",
+          kind: "availability",
+          priority: "required",
+          confidence: "explicit",
+          source: "flash_author",
+          from: 100,
+          until: 100,
+        },
+      ]),
+    ).toThrow(SyncValidationError);
+  });
+
+  it("requires normalized lowercase identifiers for both ends of a declared route", () => {
+    expect(() =>
+      validateCapabilityAttributes([
+        {
+          key: "delivery_route",
+          kind: "spatial",
+          priority: "required",
+          confidence: "explicit",
+          source: "flash_author",
+          coverage: "route",
+          originAreaId: "akwa",
+          destinationAreaId: "Bonaberi",
+        },
+      ]),
+    ).toThrow(SyncValidationError);
+  });
+
+  it("transports capability JSON in Flash create patches and rejects it for need Flash records", () => {
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+    const created = validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [
+        {
+          ...mutation,
+          kind: "create",
+          patch: {
+            title: "Fournitures disponibles",
+            body: "Je peux fournir des fournitures",
+            expiresAt: 1_900_000_000_000,
+            kind: "offer",
+            category: "education",
+            timeSlot: "today",
+            capabilities,
+          },
+        },
+      ],
+    });
+    expect(created.entries[0].patch.capabilities).toEqual(capabilities);
+
+    expect(() =>
+      validatePushRequest({
+        protocolVersion: SYNC_PROTOCOL_VERSION,
+        entries: [
+          {
+            ...mutation,
+            kind: "create",
+            patch: {
+              title: "Besoin de fournitures",
+              body: "Je cherche des fournitures",
+              expiresAt: 1_900_000_000_000,
+              kind: "need",
+              category: "education",
+              timeSlot: "today",
+              capabilities,
+            },
+          },
+        ],
+      }),
+    ).toThrow(SyncValidationError);
+  });
+
+  it("accepts capability-only updates and explicit clearing on offer Flash records", () => {
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+
+    const updated = validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [{ ...mutation, patch: { capabilities } }],
+    });
+    expect(updated.entries[0]?.patch.capabilities).toEqual(capabilities);
+
+    const cleared = validatePushRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      entries: [{ ...mutation, patch: { capabilities: null } }],
+    });
+    expect(cleared.entries[0]?.patch.capabilities).toBeNull();
+
+    expect(() =>
+      validatePushRequest({
+        protocolVersion: SYNC_PROTOCOL_VERSION,
+        entries: [{ ...mutation, patch: { kind: "need", capabilities } }],
+      }),
+    ).toThrow(SyncValidationError);
+  });
+
+  it("validates capabilities on pulled Flash envelopes while preserving legacy records", () => {
+    const capabilities = [
+      {
+        key: "quantity",
+        kind: "quantity",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        dimension: "count",
+        unit: "item",
+        subject: "school_kit",
+        capacity: 20,
+      },
+    ];
+    expect(
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 1,
+        deleted: false,
+        data: { id: uuid(3), kind: "offer", capabilities },
+      }).data.capabilities,
+    ).toEqual(capabilities);
+
+    expect(
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 2,
+        deleted: false,
+        data: { id: uuid(4), kind: "offer" },
+      }).data,
+    ).not.toHaveProperty("capabilities");
+
+    expect(() =>
+      validateSyncEnvelope({
+        table: "flashes",
+        revision: 3,
+        deleted: false,
+        data: { id: uuid(5), kind: "need", capabilities },
+      }),
+    ).toThrow(SyncValidationError);
+  });
+
+  it("preserves validated capabilities through a complete Pull result", () => {
+    const request = validatePullRequest({
+      protocolVersion: SYNC_PROTOCOL_VERSION,
+      cursors,
+      limit: 10,
+    });
+    const capabilities = [
+      {
+        key: "service_area",
+        kind: "spatial",
+        priority: "required",
+        confidence: "explicit",
+        source: "flash_author",
+        coverage: "areas",
+        areaIds: ["akwa", "bonapriso"],
+      },
+    ];
+    const result = validatePullResult(
+      {
+        records: [
+          {
+            table: "flashes",
+            revision: 1,
+            deleted: false,
+            data: { id: uuid(30), kind: "offer", capabilities },
+          },
+        ],
+        cursors: cursors.map((cursor) =>
+          cursor.table === "flashes" ? { ...cursor, revision: 1 } : cursor,
+        ),
+        hasMore: false,
+      },
+      request,
+    );
+
+    expect(result.records[0]?.data.capabilities).toEqual(capabilities);
   });
 
   it("rejects an unsupported protocol version", () => {

@@ -59,21 +59,21 @@ export type Database = {
       }
       flashes: {
         Row: {
-          accuracy_meters: number | null
           area_label: string | null
           author_id: string
           body: string
           category: string | null
+          capabilities: Json | null
           created_at: number
           deleted_at: number | null
           expires_at: number | null
           id: string
           kind: string | null
-          latitude: number | null
-          longitude: number | null
           media_ids: string[]
           revision: number
           server_updated_at: string
+          scope: string | null
+          urgency: string | null
           status: string
           time_slot: string | null
           title: string
@@ -81,21 +81,21 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          accuracy_meters?: number | null
           area_label?: string | null
           author_id: string
           body?: string
           category?: string | null
+          capabilities?: Json | null
           created_at?: number
           deleted_at?: number | null
           expires_at?: number | null
           id?: string
           kind?: string | null
-          latitude?: number | null
-          longitude?: number | null
           media_ids?: string[]
           revision?: number
           server_updated_at?: string
+          scope?: string | null
+          urgency?: string | null
           status?: string
           time_slot?: string | null
           title?: string
@@ -786,8 +786,11 @@ export type Database = {
           p_latitude?: number
           p_limit?: number
           p_longitude?: number
+          p_max_distance_km?: number
           p_radius_km?: number
           p_text?: string
+          p_strict_filters?: string[]
+          p_preference_filters?: string[]
         }
         Returns: {
           area_label: string
@@ -797,6 +800,8 @@ export type Database = {
           expires_at: number
           id: string
           kind: string
+          matched_preference_filters: string[]
+          matched_strict_filters: string[]
           time_slot: string
           title: string
         }[]

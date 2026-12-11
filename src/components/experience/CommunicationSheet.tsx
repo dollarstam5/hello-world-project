@@ -22,9 +22,11 @@ const AssistantTab = lazy(() =>
 export function CommunicationSheet({
   open,
   onOpenChange,
+  initialTab = "notifications",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  initialTab?: "notifications" | "assistant";
 }) {
   const { t, locale } = useI18n();
   const { online } = useNetworkStatus();
@@ -58,7 +60,11 @@ export function CommunicationSheet({
           {t("communication.offline")}
         </p>
       ) : null}
-      <Tabs defaultValue="notifications">
+      <Tabs
+        defaultValue={
+          assistantEnabled && initialTab === "assistant" ? "assistant" : "notifications"
+        }
+      >
         <TabsList
           aria-label={t("communication.title")}
           className={`grid w-full ${assistantEnabled ? "grid-cols-4" : "grid-cols-3"}`}

@@ -5,6 +5,7 @@ import type {
   FlashScope,
   FlashTimeSlot,
   FlashUrgency,
+  CapabilityAttribute,
   UserId,
 } from "@eco/core-contracts";
 import { newId } from "@eco/core-contracts";
@@ -42,6 +43,7 @@ export interface NewFlashInput {
   scope?: FlashScope;
   urgency?: FlashUrgency;
   areaLabel?: string;
+  capabilities?: CapabilityAttribute[] | null;
   expiresAt: number | null;
 }
 
@@ -58,6 +60,7 @@ export function createFlash(input: NewFlashInput) {
     scope: input.scope,
     urgency: input.urgency,
     areaLabel: input.areaLabel,
+    capabilities: input.capabilities,
     expiresAt: input.expiresAt,
   } as never);
 }

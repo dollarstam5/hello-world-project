@@ -44,6 +44,7 @@ export const CLIENT_WRITE_POLICY = {
       "expiresAt",
       "scope",
       "urgency",
+      "capabilities",
     ],
     command: ["status"],
     delete: true,

@@ -1,23 +1,23 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(9);
+SELECT plan(10);
 
 SELECT ok(
-  position('ST_DWithin' IN pg_get_functiondef(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
-  )) > 0,
+  position('st_dwithin' IN lower(pg_get_functiondef(
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
+  ))) > 0,
   'Scan uses PostGIS ST_DWithin for the visitor-radius spatial prefilter'
 );
 SELECT ok(
   position('loc.location' IN pg_get_functiondef(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) > 0,
   'the spatial prefilter uses the derived private geography column'
 );
 SELECT ok(
-  position('ST_Distance' IN pg_get_functiondef(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
-  )) > 0,
+  position('st_distance' IN lower(pg_get_functiondef(
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
+  ))) > 0,
   'Scan computes final distance with PostGIS ST_Distance'
 );
 SELECT ok(
@@ -31,10 +31,10 @@ SELECT ok(
 );
 SELECT ok(
   position('latitude' IN pg_get_function_result(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) = 0
   AND position('longitude' IN pg_get_function_result(
-    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer,text[],text[],double precision)'::regprocedure
   )) = 0,
   'Scan public return schema does not expose private latitude or longitude'
 );
@@ -120,6 +120,16 @@ SELECT is(
     'f7500000-0000-4000-8000-000000000002'::uuid
   ],
   'accepted results are returned in increasing distance order'
+);
+
+SELECT is(
+  (SELECT count(*)::integer
+   FROM public.scan_public_flashes(
+     'B4 geospatial', NULL, 0, 0, 2, 50,
+     ARRAY[]::text[], ARRAY[]::text[], 1
+   )),
+  1,
+  'the confirmed maximum distance further caps the visitor radius'
 );
 
 SELECT * FROM finish();

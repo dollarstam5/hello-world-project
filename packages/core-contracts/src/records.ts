@@ -1,4 +1,5 @@
 import type { FlashCategory, FlashKind, FlashScope, FlashTimeSlot, FlashUrgency } from "./flash";
+import type { CapabilityAttribute } from "./need-capability";
 import type {
   AuditEntryId,
   FlashId,
@@ -74,6 +75,8 @@ export interface FlashRecord extends BaseRecord {
   /** Priority selected independently from requested time and expiry. */
   urgency?: FlashUrgency;
   areaLabel?: string;
+  /** Explicit author-declared offer capabilities. Null/absent means unknown, never inferred. */
+  capabilities?: CapabilityAttribute[] | null;
 
   /** Epoch ms after which the flash stops being visible. */
   expiresAt: number | null;

@@ -1,4 +1,4 @@
-import { interpretScanRequest } from "@eco/core-logic";
+import type { ScanInterpretation } from "@eco/core-contracts";
 import { useI18n } from "@/lib/i18n/useI18n";
 import type { MessageKey } from "@/lib/i18n/messages";
 
@@ -18,9 +18,8 @@ const INTENT_KEYS = [
 ] as const;
 
 /** Honest, deterministic summary: does not claim to paraphrase beyond local extraction. */
-export function ScanNeedInterpretation({ text }: { text: string }) {
+export function ScanNeedInterpretation({ parsed }: { parsed: ScanInterpretation }) {
   const { t } = useI18n();
-  const parsed = interpretScanRequest(text);
   const intentKey: MessageKey = INTENT_KEYS.includes(parsed.intent as (typeof INTENT_KEYS)[number])
     ? (`scan.interpretation.intent.${parsed.intent}` as MessageKey)
     : "scan.interpretation.intent.unknown";
