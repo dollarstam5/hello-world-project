@@ -40,6 +40,13 @@ La conversion confirme sources, zones, cadence, fenêtre/expiration, seuil, déd
 
 La veille expire, est annulée ou passe en attention si une permission/source nécessaire est révoquée. Pause et reprise sont distinctes; reprise vérifie configuration et échéance.
 
+## Décision C3 validée — périmètre géographique V1
+Le modèle cible distingue quatre modes : **position actuelle**, **lieu nommé**, **coordonnées choisies** et **zones multiples**. La V1 ne doit toutefois exposer comme disponible que le mode réellement raccordé : **recherche Flash ponctuelle autour de la position actuelle du navigateur, après autorisation**.
+
+**Hors périmètre V1 :** recherche par lieu nommé, point/coordonnées saisis et zones multiples, jusqu'à ce que des adaptateurs correspondants soient implémentés, testés et que leur couverture soit documentée. L'interface doit désactiver ou présenter explicitement ces modes comme indisponibles, sans laisser croire qu'ils sont exécutés.
+
+Une zone explicitement choisie ne peut jamais être remplacée par la position actuelle. Une autorisation GPS ponctuelle ne vaut ni suivi continu ni consentement à un Suivi programmé. Les capacités géographiques sont déclarées par source, jamais globalement par simple promesse produit.
+
 ## Longue portée
 Le terme doit être décomposé en trois axes :
 - historique : profondeur temporelle réellement indexée ;
