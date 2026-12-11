@@ -1638,21 +1638,29 @@ export const messages = {
     "flash.category.other": "Other",
     "scan.detail.eyebrow": "Complete guide",
     "scan.detail.title": "Understand Scan, from your need to results",
-    "scan.detail.subtitle": "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
+    "scan.detail.subtitle":
+     "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
     "scan.detail.open": "Read the guide",
     "scan.detail.what.title": "What Scan does",
-    "scan.detail.what.body": "Scan performs a one-time search among accessible active public Flash posts in the requested area. It does not search every profile or disconnected source. Results depend on publications actually available when you launch.",
+    "scan.detail.what.body":
+     "Scan performs a one-time search among accessible active public Flash posts in the requested area. It does not search every profile or disconnected source. Results depend on publications actually available when you launch.",
     "scan.detail.flow.title": "Your journey, step by step",
-    "scan.detail.flow.body": "1) Describe your need by typing or dictating. 2) Review the interpreted elements and confirm or edit your request. 3) Choose an available radius. 4) Review the summary and deliberately launch the search. 5) Read the groups and visible details. 6) If it is not useful, rephrase or adjust the radius and run again.",
+    "scan.detail.flow.body":
+     "1) Describe your need by typing or dictating. 2) Review the interpreted elements and confirm or edit your request. 3) Choose an available radius. 4) Review the summary and deliberately launch the search. 5) Read the groups and visible details. 6) If it is not useful, rephrase or adjust the radius and run again.",
     "scan.detail.read.title": "Read results without overclaiming",
-    "scan.detail.read.body": "Groups distinguish the evidence available (confirmed, close, alternative or unverified). Current public data generally cannot confirm that your expressed need and a Flash are an exact match. Within groups, order favors proximity and freshness: it is not a quality score or a promise.",
+    "scan.detail.read.body":
+     "Groups distinguish the evidence available (confirmed, close, alternative or unverified). Current public data generally cannot confirm that your expressed need and a Flash are an exact match. Within groups, order favors proximity and freshness: it is not a quality score or a promise.",
     "scan.detail.area.title": "Radius and location",
-    "scan.detail.area.body": "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
+    "scan.detail.area.body":
+     "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
     "scan.detail.privacy.title": "Privacy and control",
-    "scan.detail.privacy.body": "You decide when to launch Scan. It is an on-demand search, not visible presence or continuous background monitoring. Scan does not publish a Flash on your behalf. Location permission is tied to the requested use and can be managed in browser settings.",
+    "scan.detail.privacy.body":
+     "You decide when to launch Scan. It is an on-demand search, not visible presence or continuous background monitoring. Scan does not publish a Flash on your behalf. Location permission is tied to the requested use and can be managed in browser settings.",
     "scan.detail.limits.title": "What Scan does not promise",
-    "scan.detail.limits.body": "A result is not confirmed availability, a verified recommendation or a guarantee of response. An empty search means no active Flash was returned in that area at that moment, not that no help exists. Advanced semantic filters, continuous monitoring and alerts are not presented as active here.",
-    "scan.detail.engines": "Flash publishes information; Scan runs a one-time search; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
+    "scan.detail.limits.body":
+     "A result is not confirmed availability, a verified recommendation or a guarantee of response. An empty search means no active Flash was returned in that area at that moment, not that no help exists. Advanced semantic filters, continuous monitoring and alerts are not presented as active here.",
+    "scan.detail.engines":
+     "Flash publishes information; Scan runs a one-time search; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
     "scan.detail.visionLink": "Explore the Vitalis vision",
     "scan.title": "Scan Flash",
     "scan.door.eyebrow": "A doorway to discovery",
