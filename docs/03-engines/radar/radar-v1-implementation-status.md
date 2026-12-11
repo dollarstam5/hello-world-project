@@ -78,3 +78,8 @@ Le paragraphe de périmètre initial indiquant « pas encore de déclenchement U
 | Scheduler, nouvelles détections et notifications | non constatés | À construire |
 | Consentement bilatéral et conversation suite à signalement auteur | non constatés dans Radar | À construire |
 
+
+
+## Documents de cible et de validation
+
+La cible unifiée et ses critères de réalisation sont détaillés dans [spécification produit](./radar-unified-product-spec.md), [cycle de vie](./radar-search-watch-lifecycle.md), [sécurité/consentement](./radar-alerts-consent-security.md) et [roadmap/acceptance](./radar-acceptance-roadmap.md). Ces documents décrivent la cible et ne changent pas les capacités runtime recensées ci-dessus.
