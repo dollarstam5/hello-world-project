@@ -104,3 +104,8 @@ Un déploiement pilote requiert : feature flag et cohortes limitées; observabil
 ## Contrat décisionnel associé
 
 Voir [contrat d'intention et de décision de match](./radar-intent-and-match-decision-contract.md) pour le versioning de l'intention, les hard gates, les états unknown/needs-review, les preuves, la couverture, la déduplication et les critères d'acceptation.
+
+
+## Revue transversale
+
+Consulter la [revue de cohérence documentaire Radar](./radar-documentation-coherence-review.md) pour les ambiguïtés C1–C10, les décisions préalables et les dépendances de mise en œuvre.
