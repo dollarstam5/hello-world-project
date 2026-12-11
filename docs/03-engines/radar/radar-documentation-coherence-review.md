@@ -116,14 +116,14 @@ Avant de déclarer une route existante ou d'en concevoir de nouvelles, le contra
 
 **Conséquence :** aucun changement runtime n'est autorisé par cette décision; elle fixe la gouvernance documentaire et le gate de vérification préalable.
 
-### C7 — In-app alert: baseline ou décision ouverte
-**Constat :** alerts-security dit « In-app comme canal de base à décider »; roadmap Phase 3 liste Inbox in-app comme tâche; spec produit traite alertes/notifications sans canal V1 décidé.
+### C7 — Décision validée : Inbox in-app obligatoire pour Suivi V1
+**Statut : RÉSOLU — inclus V1 comme canal de base.** Chaque nouveau match produit par un Suivi actif génère une alerte persistante, consultable dans une boîte de réception Radar. L'alerte possède au minimum un état de lecture (nouvelle/consultée) et une action pour la masquer; la déduplication évite les alertes répétées pour le même signal/version selon les règles du contrat Alert.
 
-**Risque :** un MVP de veille sans surface de notification ou, à l'inverse, promesse d'une Inbox non conçue.
+L'Inbox est un canal interne à Radar, disponible sans push/email/SMS. Les canaux externes restent facultatifs, opt-in séparé, dépendants d'intégrations réellement disponibles et de permissions propres. Leur absence ou leur désactivation ne supprime pas l'Inbox ni n'annule le Suivi. Une alerte et sa livraison ne valent ni mise en relation ni consentement à divulguer des données privées.
 
-**Décision recommandée :** choisir explicitement si l'inbox est obligatoire pour Watch V1 (recommandation : oui, comme liste persistante de nouveaux matches, sans push) ou reporter tout Watch à un canal défini. Push/email/SMS restent opt-in et dépendants d'intégrations réelles.
+**Conséquence :** l'Inbox persistante est un critère d'acceptation du Suivi V1; son schéma, sa déduplication, sa rétention et ses règles de sécurité doivent être spécifiés avant implémentation.
 
-**Bloquant avant :** Watch MVP et modèle Alert.
+
 
 ### C8 — Durée/rayon actuels vs périmètres cible
 **Constat :** runtime autorise radiusKm dans {1,3,5,10,25,50} et durée 3–90 jours. La cible parle de multiples zones, cadence, expiration, période historique et source scope; elle ne définit pas si les valeurs legacy sont limites V1 ou héritage uniquement. L'expiration Watch et SearchRun temporal window sont distinctes.
@@ -158,7 +158,7 @@ Avant de déclarer une route existante ou d'en concevoir de nouvelles, le contra
 1. Lexique Radar Watch vs Veille Engine.
 2. Modes géographiques et support V1 (GPS ponctuel, place manuel, multi-zone).
 3. Gates de brouillon / Search / Watch et champs obligatoires par source.
-4. Baseline alert inbox in-app et canaux externes.
+4. Politique Inbox in-app V1 validée; spécification des canaux externes facultatifs.
 5. Contrat détaillé Interest (séquence, scopes, notices, révocation) après validation du modèle progressif.
 6. Périmètres temporal/geographic/history, quotas et rétention.
 
@@ -202,7 +202,7 @@ Avant de déclarer une route existante ou d'en concevoir de nouvelles, le contra
 | C4 | Séparation Intent / SearchRun / Watch / WatchRun; mapping legacy et migration | Domain + DB | lifecycle/API — modèle cible validé; mapping et migration restent bloqués |
 | C5 | Consentement progressif et divulgation par étapes | Product + Trust/Security | Interest/chat — modèle validé; contrat détaillé à spécifier |
 | C6 | Contrat API canonique unique; routes historiques non vérifiées | API/Domain | conception API et clients — **Résolu sur la gouvernance documentaire; matrice runtime à établir** |
-| C7 | Inbox baseline | Product + Notifications | Watch MVP |
+| C7 | Inbox in-app persistante obligatoire pour Suivi V1 | Product + Notifications | Suivi V1 — **Résolu; spécification détaillée et implémentation restent à faire** |
 | C8 | time/radius scopes | Product + Domain | validations |
 | C9 | evidence/ranking contract | Search/Radar | unified results |
 | C10 | Mission discoverability | Mission owner + Security | multi-source |
