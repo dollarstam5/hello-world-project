@@ -90,3 +90,8 @@ La cible unifiée et ses critères de réalisation sont détaillés dans [spéci
 - [Pipeline de matching, critères bloquants, ranking, explications et benchmark](./radar-matching-ranking-evaluation.md).
 
 Ces documents sont des spécifications cible et ne certifient pas l'activation runtime des sources ou du moteur.
+
+
+## Matrice d'intégration approfondie
+
+La revue des contrats de données et du parcours effectif est consignée dans [l'inventaire runtime des sources](./radar-source-runtime-inventory.md). Flash public via Scan est le chemin ponctuel confirmé ; Mission reste non démontrée comme flux Radar autorisé malgré sa prise en charge par une fonction matcher pure.
