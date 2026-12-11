@@ -116,6 +116,14 @@ Les routes de l'ancien document `9. Radar API.md` sont historiques/legacy et non
 
 Cette décision ne crée aucune route et n'autorise aucun changement runtime. Elle interdit de maintenir deux contrats API concurrents.
 
+## Décision C7 validée — Inbox in-app obligatoire pour Suivi V1
+
+Tout nouveau match dédupliqué d'un Suivi actif génère une **alerte persistante dans la boîte de réception Radar**. L'utilisateur peut consulter ses alertes, distinguer au minimum les alertes nouvelles des alertes consultées et masquer une alerte. La livraison dans l'Inbox est le canal de base du Suivi V1; elle ne dépend pas d'un service push ou d'un canal externe.
+
+Push, email et SMS ne sont pas requis pour V1 par cette décision. Ils restent des canaux facultatifs, opt-in séparément, activables uniquement si une intégration réelle, les permissions et les contrôles de confidentialité sont disponibles. Désactiver un canal externe ne supprime pas l'alerte in-app et n'annule pas le Suivi. Une alerte ne révèle aucune donnée privée non autorisée et ne vaut jamais consentement à une mise en relation.
+
+Le modèle Alert devra préciser persistance, déduplication, états, masquage, rétention, accès propriétaire et comportement après pause/expiration/révocation avant toute implémentation. Cette décision produit ne signifie pas que l'Inbox existe déjà dans le runtime.
+
 ## 14. Règles de classement et transparence
 
 Le classement peut combiner critères explicites, correspondance lexicale/semantic, fraîcheur, source et zone, mais le score ne doit pas masquer une règle bloquante. Les critères obligatoires ont priorité : un score élevé ne compense pas un critère impératif non satisfait. La version initiale doit privilégier des raisons lisibles (« correspond au terme X », « source publiée hier », « localisation non vérifiée ») et exposer les champs inconnus. Le calibrage d'un score probabiliste, sa validation et ses seuils restent des décisions de conception avec tests d'évaluation; aucune précision chiffrée n'est annoncée sans benchmark.
