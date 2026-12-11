@@ -33,6 +33,10 @@ Le modèle cible distingue quatre objets : **Intent** (état de la demande), **S
 
 Cette décision ne déclenche aucune migration. Le modèle legacy `RadarRecord` reste en place et ses statuts ne sont pas convertis implicitement. Avant toute évolution de schéma ou de données, une table de correspondance devra être établie puis validée : tous les statuts et cas ambigus, règles de transition, données à préserver ou dériver, compatibilité des anciens consommateurs et plan de rollback. Aucun mapping ni comportement de migration n'est supposé dans la présente spécification.
 
+## Décision C5 validée — consentement progressif
+
+Une mise en relation n'avance que par étapes explicites. La demande d'intérêt initiale n'autorise aucune divulgation additionnelle. Chaque étape ultérieure (données révélées, partage de coordonnées, ouverture d'un canal ou action équivalente) exige une notice claire et un accord distinct de chaque personne concernée, limité aux données/actions et au canal présentés. Les preuves sont traçables par acteur, objet, scope, canal, version de notice et horodatage; elles sont révocables. Refus, silence et expiration ne valent jamais consentement. Aucun profil complet, coordonnée privée ou canal n'est ouvert par défaut. Le contrat Interest détaillera la séquence exacte et les effets de révocation avant toute implémentation.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
