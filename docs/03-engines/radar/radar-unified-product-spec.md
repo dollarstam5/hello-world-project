@@ -92,3 +92,8 @@ Radar ne se limite pas à consulter Flash. Dès que l'utilisateur dépose une de
 Le moteur compare l'intention validée à des objets découvrables autorisés (Flash, Mission et connecteurs futurs). Une demande privée Radar n'est jamais visible ni candidate pour autrui par défaut. Une publication éventuelle doit être une action distincte, avec visibilité et consentement explicites. Les propositions de reformulation ou d'élargissement ne modifient pas les critères actifs sans confirmation.
 
 Contrats détaillés : [adaptateurs et couverture des sources](./radar-source-adapters-and-coverage.md) et [pipeline de matching, ranking et évaluation](./radar-matching-ranking-evaluation.md).
+
+
+## Contrat décisionnel associé
+
+Voir [contrat d'intention et de décision de match](./radar-intent-and-match-decision-contract.md) pour le versioning de l'intention, les hard gates, les états unknown/needs-review, les preuves, la couverture, la déduplication et les critères d'acceptation.
