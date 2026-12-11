@@ -82,6 +82,11 @@ Ne jamais remplacer silencieusement une zone choisie par la position actuelle. L
 
 **Bloquant avant :** schéma/DB migration et API lifecycle.
 
+### C4 — Décision validée : séparation des quatre objets, migration différée
+**Statut : RÉSOLU — modèle cible validé; migration hors périmètre avant mapping.** Décision produit validée : distinguer quatre objets et responsabilités : **Intent** porte l’état de la demande; **SearchRun** porte chaque exécution ponctuelle; **Watch** porte la configuration et l’état du suivi programmé; **WatchRun** porte chaque exécution planifiée. Les résultats/matches ne doivent pas être encodés dans le statut d’un de ces objets.
+
+Cette validation porte sur le modèle cible, pas sur une migration immédiate. Le modèle legacy `RadarRecord` et ses statuts restent inchangés tant qu’une table de correspondance normative n’a pas été définie et validée. Cette table devra couvrir chaque statut et les combinaisons/cas ambigus, les règles de transition, les données conservées ou dérivées, la rétrocompatibilité des lecteurs/écritures, ainsi que les conditions de rollback. **Aucune correspondance implicite ne doit être inventée**; aucun schéma, endpoint ou code runtime ne doit être migré avant ce gate.
+
 ### C5 — Consentement de mise en relation
 **Constat :** alertes-security décrit match → demande explicite → auteur accepte/refuse → confirmation additionnelle du demandeur si ouverture/partage supplémentaire → canal après tous consentements. Product spec et contract intent disent consentement bilatéral, mais la portée exacte, la révélation d'identité, le « second confirmation » et l'expiration restent à décider. Interest conceptuel contient requester/owner consent timestamps mais pas scope/version/notice IDs dans le premier modèle (security exige granularité).
 
@@ -183,7 +188,7 @@ Ne jamais remplacer silencieusement une zone choisie par la position actuelle. L
 | C1 | Terminologie Watch / Veille | Product + UX | **Résolu — V1 : Recherche + Suivi; Veille réservé au moteur** |
 | C2 | Draft vs run vs watch validation | Product + Domain | **Résolu — V1 : quatre gates distinctes SaveDraft / Sync / StartSearch / ConfirmWatch** |
 | C3 | GeoScope V1 | Product + Scan/Radar | **Résolu — V1 : Flash ponctuel sur position actuelle autorisée; lieu nommé, coordonnées et multi-zones hors périmètre** |
-| C4 | State mapping/migration | Domain + DB | lifecycle/API |
+| C4 | Séparation Intent / SearchRun / Watch / WatchRun; mapping legacy et migration | Domain + DB | lifecycle/API — modèle cible validé; mapping et migration restent bloqués |
 | C5 | Consent flow | Product + Trust/Security | Interest/chat |
 | C6 | Canonical API mapping | API/Domain | client contracts |
 | C7 | Inbox baseline | Product + Notifications | Watch MVP |
@@ -195,7 +200,7 @@ Ne jamais remplacer silencieusement une zone choisie par la position actuelle. L
 
 La documentation pourra être déclarée prête lorsque :
 - les décisions C1–C10 sont soit résolues soit explicitement hors périmètre V1;
-- les statuts et commandes ont une seule matrice normative et un mapping legacy;
+- les statuts et commandes ont une seule matrice normative; le mapping legacy est défini et validé avant toute migration;
 - chaque promesse UI correspond à un source/adapter/permission et un coverage report vérifiable;
 - les schémas Intent, GeoScope, TemporalScope, Candidate, Evidence, Run, Alert et Interest sont versionnés;
 - l'API cible est distinguée de toutes les routes historiques;
