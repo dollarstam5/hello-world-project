@@ -1,0 +1,205 @@
+# Radar — revue de cohérence documentaire transversale
+
+**Date de revue :** 2026-12-11  
+**Branche revue :** `docs/radar-unified-search-watch`  
+**Portée :** documentation produit, cycle de vie, API, sécurité, sources, matching, runtime et roadmap.  
+**Statut :** revue documentaire; aucun changement applicatif et aucune décision produit implicite ne sont introduits par ce rapport.
+
+## 1. Conclusion exécutive
+
+La vision cible est globalement alignée sur les invariants suivants : interface Radar unifiée; Recherche ponctuelle et Veille programmée comme deux modes d'une intention; confirmation explicite; intentions privées; sources candidates autorisées uniquement; provenance/couverture et limites visibles; pas de contact ou de Mission automatique; runtime actuel clairement distingué des capacités futures.
+
+La documentation n'est toutefois **pas encore prête à être utilisée comme spécification d'implémentation sans arbitrages**. Les points bloquants principaux sont :
+1. deux sens du mot « Veille » (mode Watch de Radar et moteur Veille agrégateur) ;
+2. brouillon partiel attendu par le principe produit, mais formulaire/validation runtime qui exige actuellement query et zone ;
+3. recherche géographique cible multi-zones distantes, alors que l'intégration Flash réellement raccordée dépend de la géolocalisation navigateur actuelle ;
+4. statuts legacy Radar et états cible Intent/SearchRun/Watch/WatchRun non mappés ;
+5. modèle de consentement d'intérêt bilatéral encore incomplet sur les étapes exactes et les données révélées.
+
+Ces écarts sont des décisions et contrats à résoudre, pas une raison de réécrire la vision unifiée.
+
+## 2. Cohérences confirmées
+
+- Les documents récents (spécification unifiée, lifecycle, intent/match contract, matching/ranking, source adapters, security et roadmap) disent explicitement « cible documentaire » et n'affirment pas que scheduler, alertes ou sources multi-domaines sont livrés.
+- L'intention Radar est un contexte de recherche, pas un candidat public à matcher.
+- Les hard constraints ne peuvent pas être compensées par un score; les inconnues restent inconnues.
+- L'accès et la projection autorisée doivent être contrôlés avant classement et revalidés avant interaction.
+- Le matcher générique recevant FlashRecord/MissionRecord n'établit pas qu'un flux source sécurisé existe.
+- Les documents runtime identifient Flash public via Scan comme parcours ponctuel limité; Mission et historique ne sont pas démontrés comme adaptateurs Radar.
+- La portée « longue distance » est bien séparée en profondeur historique, géographie et diversité des sources.
+- La cadence, le retard, les résultats partiels et les limites de couverture ne doivent pas être masqués.
+
+## 3. Contradictions, ambiguïtés et arbitrages
+
+### C1 — « Veille » : mode Radar ou moteur Veille
+**Constat :** la cible unifiée appelle « Veille » le suivi programmable d'une intention. Le charter désigne aussi le moteur Veille comme superviseur de progression et agrégateur de signaux anonymisés, qui ne lance pas la stratégie Radar.
+
+**Risque :** UX, événements, responsabilités de service et analytics confondus; délégation implicite au moteur Veille.
+
+**Décision recommandée :** dans l'UX, nommer le mode « Suivi » ou « Surveillance programmée » (à valider produit), et réserver « Veille » au moteur/agrégateur. Si le mot Veille reste retenu comme label de mode, documenter un lexique formel (Radar Watch vs Veille Engine) dans tous les contrats.
+
+**Bloquant avant :** architecture API/events et nomenclature UI.
+
+### C2 — Brouillon incomplet vs validation runtime
+**Constat :** engine-charter et spécification cible demandent qu'un brouillon incomplet puisse être sauvegardé. RADAR_MODULE rapporte que le formulaire exige actuellement query ≥3 caractères et areaLabel ≥2; le modèle courant contient rayon et durée. Le contrat intent décrit des unknowns, mais ne décide pas quelles validations sont nécessaires à l'enregistrement local, sync, confirmation d'une recherche ponctuelle ou programmation Watch.
+
+**Risque :** l'implémentation ne respecte pas le principe des demandes partielles; ou l'on assouplit des validations nécessaires à l'exécution sans séparer les phases.
+
+**Décision recommandée :** définir quatre gates distinctes : sauvegarde locale draft (minimal, peut être vide/partielle selon principe fondamental), synchronisation draft (ownership/format), StartSearch (query et source/périmètre exécutable confirmés), ConfirmWatch (source, zone/périmètre, cadence, expiration, notification et autorisations effectivement supportés). Une zone n'est obligatoire que pour une source qui en a besoin; ne pas l'imposer au brouillon.
+
+**Bloquant avant :** UX/forms, schéma validation, API commands et migration.
+
+### C3 — Multi-zone distante vs GPS courant
+**Constat :** charter et produit cible autorisent une ou plusieurs zones indépendantes de la position actuelle. Le parcours Flash public observé obtient la position actuelle via navigateur et ne prouve pas l'exploration d'une zone distante manuelle ou multi-zone.
+
+**Risque :** interface promet une couverture que le service Scan n'exécute pas; consentement GPS ponctuel confondu avec une Watch.
+
+**Décision recommandée :** spécifier un contrat de GeoScope avec modes `current_location_once`, `named_place`, `coordinates` (si UX/permission/policy l'autorise), `multiple_areas`; définir pour chaque source les modes supportés. En V1, désactiver ou étiqueter clairement les options non supportées; ne jamais substituer GPS courant à une zone choisie.
+
+**Bloquant avant :** contrat GeoScope et adapter Flash/Scan.
+
+### C4 — États legacy et modèle cible
+**Constat :** RadarRecord utilise notamment draft/active/watching/matched/paused/expired/cancelled. La cible sépare Intent, SearchRun, Watch et WatchRun (draft/ready/archive; queued/running/partial/completed/failed/cancelled; pending_confirmation/scheduled/paused/needs_attention/expired/cancelled; runs distincts). Les documents disent que mapping/migration reste requis, sans table normative.
+
+**Risque :** un statut de record porte simultanément l'état d'intention, d'exécution et de résultat; « active » peut suggérer une surveillance réellement exécutée.
+
+**Décision recommandée :** ne pas migrer avant une table de mapping et stratégie rétrocompatibilité. Définir le statut de l'intention séparément du SearchRun/Watch. Le legacy `matched` devient un indicateur dérivé ou événement/Match, pas nécessairement état terminal de Watch. Documenter les transitions, états impossibles et rollback.
+
+**Bloquant avant :** schéma/DB migration et API lifecycle.
+
+### C5 — Consentement de mise en relation
+**Constat :** alertes-security décrit match → demande explicite → auteur accepte/refuse → confirmation additionnelle du demandeur si ouverture/partage supplémentaire → canal après tous consentements. Product spec et contract intent disent consentement bilatéral, mais la portée exacte, la révélation d'identité, le « second confirmation » et l'expiration restent à décider. Interest conceptuel contient requester/owner consent timestamps mais pas scope/version/notice IDs dans le premier modèle (security exige granularité).
+
+**Risque :** accord à une demande interprété comme consentement général au profil/chat; divulgation avant l'étape attendue.
+
+**Décision recommandée :** consentement structuré par acteur, objet, scope de données, canal, notice/version, timestamp et révocation. Établir explicitement la séquence et l'information révélée à chaque étape; refuser/silence/expiry n'ouvrent rien.
+
+**Bloquant avant :** schema Interest, API/event contract, profil/conversation.
+
+### C6 — API historique vs opérations logiques cible
+**Constat :** `9. Radar API.md` expose des endpoints GET /radar, /radar/{id}, save/hide/report dans un contrat historique MVP; le contrat canonique indique que ces routes ne sont pas vérifiées runtime. Les opérations de SearchRun/Watch/consent sont actuellement des verbes logiques, pas des routes confirmées.
+
+**Risque :** implémenteurs ou clients prennent les endpoints historiques pour un contrat déployé; création d'une deuxième API incohérente.
+
+**Décision recommandée :** maintenir une seule source canonique API avec matrice endpoint/handler/auth/schema/status. Marquer explicitement les endpoints legacy « proposal/historical »; ne définir routes nouvelles qu'après choix REST/RPC/commands, idempotency et erreurs.
+
+**Bloquant avant :** design API et génération clients.
+
+### C7 — In-app alert: baseline ou décision ouverte
+**Constat :** alerts-security dit « In-app comme canal de base à décider »; roadmap Phase 3 liste Inbox in-app comme tâche; spec produit traite alertes/notifications sans canal V1 décidé.
+
+**Risque :** un MVP de veille sans surface de notification ou, à l'inverse, promesse d'une Inbox non conçue.
+
+**Décision recommandée :** choisir explicitement si l'inbox est obligatoire pour Watch V1 (recommandation : oui, comme liste persistante de nouveaux matches, sans push) ou reporter tout Watch à un canal défini. Push/email/SMS restent opt-in et dépendants d'intégrations réelles.
+
+**Bloquant avant :** Watch MVP et modèle Alert.
+
+### C8 — Durée/rayon actuels vs périmètres cible
+**Constat :** runtime autorise radiusKm dans {1,3,5,10,25,50} et durée 3–90 jours. La cible parle de multiples zones, cadence, expiration, période historique et source scope; elle ne définit pas si les valeurs legacy sont limites V1 ou héritage uniquement. L'expiration Watch et SearchRun temporal window sont distinctes.
+
+**Risque :** validations, UX et migration divergent; confusion entre expiration d'intention et période de recherche de contenus.
+
+**Décision recommandée :** conserver les limites actuelles comme contraintes de l'adaptateur legacy/Watch V1 tant qu'une décision produit ne les change pas; définir séparément `intent validity`, `watch expiresAt`, `search window`, `source history window`, `geo radius` et cadence. Toute extension doit être compatible source par source.
+
+**Bloquant avant :** validations de formulaire et GeoScope/TemporalScope.
+
+### C9 — Matcher lexical public vs contrat evidence/criteria
+**Constat :** matcher Flash public ponctuel compare titre/tokens, seuil 0,5, et expose terms matched; contrat cible exige critères hard/soft, contradicted/unknown, evidence, source coverage et benchmark. ScanResult evidence optionnelle n'est pas assurée par le mapper RPC inspecté.
+
+**Risque :** panel ou API prétend une vérification de critères que le service n'a pas les champs pour établir; score 0,5 est pris pour seuil global validé.
+
+**Décision recommandée :** traiter le matcher actuel comme baseline de recherche Flash simple, afficher score lexical non probabiliste et seulement preuves réellement disponibles. Ne pas brancher des hard gates sur champs absents. Versionner matcher/normalizer, fixtures benchmark, et définir une interface EvidenceResult avant enrichissement.
+
+**Bloquant avant :** résultats expliqués, ranking unifié et alert qualification.
+
+### C10 — Mission matcher vs découvrabilité
+**Constat :** matcher générique prend MissionRecord mais aucun adapter/endpoint Radar→Mission autorisé n'a été démontré. La documentation précise le risque des records privés sync.
+
+**Risque :** fuite cross-user et confusion entre capacité pure du matcher et source produit activée.
+
+**Décision recommandée :** Mission reste explicitement « non connectée » jusqu'à définition de discoverability scope, RPC/endpoint, RLS tests négatifs, projection minimale et revalidation.
+
+**Bloquant avant :** tout lancement multi-source.
+
+## 4. Dépendances ordonnées avant implémentation
+
+### Gate A — décisions produit (pas de code)
+1. Lexique Radar Watch vs Veille Engine.
+2. Modes géographiques et support V1 (GPS ponctuel, place manuel, multi-zone).
+3. Gates de brouillon / Search / Watch et champs obligatoires par source.
+4. Baseline alert inbox in-app et canaux externes.
+5. Consentement Interest et surfaces de données.
+6. Périmètres temporal/geographic/history, quotas et rétention.
+
+### Gate B — contrats de domaine
+7. Intent + IntentVersion et modèle de conflits offline/sync.
+8. SearchRun/Watch/WatchRun/Match/Alert/Interest, statuts et transitions.
+9. GeoScope/TemporalScope et source coverage contract.
+10. CanonicalCandidate/EvidenceResult et déduplication.
+11. API command/REST/RPC, erreurs, idempotency, auth et events.
+
+### Gate C — preuve sécurité et sources
+12. Flash Scan RPC SQL/policies/visibility/coverage et limites exactes.
+13. Mission adapter, visibility contract et RLS tests.
+14. revalidation/suppression/cache/index et droit de rétention.
+15. test privacy matrix cross-user et notifications.
+
+### Gate D — qualité/exécution
+16. benchmark annoté baseline lexical et règles hard gate.
+17. scheduler lease/retry/checkpoint/late-run semantics.
+18. alert dedup, delivery semantics et opt-in.
+19. observability, quotas, kill switch, rollout/rollback.
+
+**Ordre de build conseillé :** recherche ponctuelle Flash avec périmètre honnêtement limité et couverture → canonical evidence/criteria → SearchRun/history/idempotency → adapter Mission sécurisé → Watch scheduler + alert inbox → external notifications → interest/connection flow. L'ordre peut être revalidé par produit mais évite de commencer par la veille en arrière-plan sans modèle de source/couverture.
+
+## 5. Contradictions à corriger éditorialement
+
+- Dans `RADAR_MODULE.md`, les statuts `active/watching/matched` sont legacy; le document doit renvoyer vers la matrice normative et éviter de les présenter comme lifecycle cible.
+- Dans `radar-alerts-consent-security.md`, remplacer « In-app comme canal de base à décider » après décision C7.
+- Dans `radar-unified-product-spec.md`, ajouter les modes GeoScope/TemporalScope et rappeler les limites du parcours GPS Flash ponctuel.
+- Dans `radar-v1-implementation-status.md`, maintenir le constat runtime factuel et différencier « discovery Flash one-shot raccordée » de la future Recherche unifiée.
+- Dans `9. Radar API.md`, faire apparaître le statut legacy/historique dans l'en-tête et renvoyer au contrat canonique.
+- Dans `radar-acceptance-roadmap.md`, ajouter les gates C1–C10 comme prérequis de Phase 0, puis éviter de marquer une phase comme complète sans preuves.
+
+## 6. Matrice des décisions (owner suggéré)
+
+| ID | Décision | Owner à désigner | Bloque |
+|---|---|---|---|
+| C1 | Terminologie Watch / Veille | Product + UX | UI, API/events |
+| C2 | Draft vs run vs watch validation | Product + Domain | schema/forms |
+| C3 | GeoScope V1 | Product + Scan/Radar | adapter |
+| C4 | State mapping/migration | Domain + DB | lifecycle/API |
+| C5 | Consent flow | Product + Trust/Security | Interest/chat |
+| C6 | Canonical API mapping | API/Domain | client contracts |
+| C7 | Inbox baseline | Product + Notifications | Watch MVP |
+| C8 | time/radius scopes | Product + Domain | validations |
+| C9 | evidence/ranking contract | Search/Radar | unified results |
+| C10 | Mission discoverability | Mission owner + Security | multi-source |
+
+## 7. Gate de cohérence « ready for implementation »
+
+La documentation pourra être déclarée prête lorsque :
+- les décisions C1–C10 sont soit résolues soit explicitement hors périmètre V1;
+- les statuts et commandes ont une seule matrice normative et un mapping legacy;
+- chaque promesse UI correspond à un source/adapter/permission et un coverage report vérifiable;
+- les schémas Intent, GeoScope, TemporalScope, Candidate, Evidence, Run, Alert et Interest sont versionnés;
+- l'API cible est distinguée de toutes les routes historiques;
+- les critères d'acceptation couvrent partial results, privacy/RLS, idempotency, expiration, consentement et rollback.
+
+## Références inspectées
+
+- `engine-charter.md`
+- `RADAR_MODULE.md`
+- `radar-v1-implementation-status.md`
+- `radar-unified-product-spec.md`
+- `radar-search-watch-lifecycle.md`
+- `radar-intent-and-match-decision-contract.md`
+- `radar-source-adapters-and-coverage.md`
+- `radar-source-runtime-inventory.md`
+- `radar-matching-ranking-evaluation.md`
+- `radar-alerts-consent-security.md`
+- `radar-acceptance-roadmap.md`
+- `docs/03-api/radar-api.md`
+- `9. Radar API.md`
+
+Aucun fichier applicatif n'a été modifié par cette revue.
