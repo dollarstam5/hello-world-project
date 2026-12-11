@@ -156,6 +156,13 @@ Aucun changement runtime ni extension de couverture n'est autorisé par cette d�
 
 **Bloquant avant :** résultats expliqués, ranking unifié et alert qualification.
 
+### C9 — Décision validée : baseline lexicale et preuves explicites
+**Statut : RÉSOLU — approche V1 validée; enrichissement conditionné aux preuves disponibles.** Le matcher Flash actuel reste une baseline lexicale limitée à la recherche Flash raccordée. Son seuil `0,5` et son score ne sont ni une probabilité ni un seuil universel de pertinence; l'interface doit les présenter comme un signal lexical, sans calibration implicite.
+
+Un critère n'est déclaré satisfait ou contredit que si les champs et éléments probants nécessaires sont réellement fournis par la source et sa projection autorisée. Un champ absent, non interrogé ou non exposé reste **inconnu**; il ne peut être considéré comme satisfait, ni servir à un rejet, sauf règle métier explicitement définie et confirmée. Aucun hard gate ne doit dépendre d'un champ indisponible.
+
+Avant d'étendre le classement : définir un contrat canonique versionné `EvidenceResult`, versionner matcher et normaliseur, construire des fixtures/benchmark annotés et exécuter les tests de non-régression. Aucun score calibré ou classement unifié ne doit être annoncé sans protocole et preuves reproductibles. Cette décision ne modifie pas le runtime.
+
 ### C10 — Mission matcher vs découvrabilité
 **Constat :** matcher générique prend MissionRecord mais aucun adapter/endpoint Radar→Mission autorisé n'a été démontré. La documentation précise le risque des records privés sync.
 
