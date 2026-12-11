@@ -40,6 +40,11 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 
 **Bloquant avant :** architecture API/events et nomenclature UI.
 
+### C1 — Terminologie : décision validée
+**Statut : RÉSOLU — inclus V1.** Décision produit validée : dans l’UX Radar, les modes sont nommés **Recherche** (ponctuelle) et **Suivi** (surveillance programmée). Le terme **Veille** est réservé au moteur Veille/agrégateur. Les noms techniques et événements Radar doivent utiliser Watch/Suivi et ne pas laisser entendre que le moteur Veille exécute la stratégie Radar.
+
+**Conséquence documentaire :** remplacer les labels UX « Veille » par « Suivi » lorsque cela désigne la surveillance programmée Radar; conserver « Veille » uniquement pour le moteur/agrégateur.
+
 ### C2 — Brouillon incomplet vs validation runtime
 **Constat :** engine-charter et spécification cible demandent qu'un brouillon incomplet puisse être sauvegardé. RADAR_MODULE rapporte que le formulaire exige actuellement query ≥3 caractères et areaLabel ≥2; le modèle courant contient rayon et durée. Le contrat intent décrit des unknowns, mais ne décide pas quelles validations sont nécessaires à l'enregistrement local, sync, confirmation d'une recherche ponctuelle ou programmation Watch.
 
@@ -165,7 +170,7 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 
 | ID | Décision | Owner à désigner | Bloque |
 |---|---|---|---|
-| C1 | Terminologie Watch / Veille | Product + UX | UI, API/events |
+| C1 | Terminologie Watch / Veille | Product + UX | **Résolu — V1 : Recherche + Suivi; Veille réservé au moteur** |
 | C2 | Draft vs run vs watch validation | Product + Domain | schema/forms |
 | C3 | GeoScope V1 | Product + Scan/Radar | adapter |
 | C4 | State mapping/migration | Domain + DB | lifecycle/API |
