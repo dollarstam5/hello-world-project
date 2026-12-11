@@ -69,6 +69,12 @@ Les champs privés ou non projetés restent absents. Une projection publique ré
 
 La collecte peut être partielle. Radar doit afficher « sources consultées », période couverte, pagination terminée ou interrompue, limites et dernière mise à jour. Une absence de résultat ne signifie pas absence universelle de contenu.
 
+## 4 bis. GeoScope et promesse de couverture
+
+Le support géographique est une capacité de chaque adaptateur, pas une capacité implicite de Radar. Chaque source déclare explicitement les modes pris en charge : position actuelle, lieu nommé, coordonnées ou zones multiples, ainsi que la précision et la couverture réellement obtenues.
+
+**Décision V1 (C3) :** le seul parcours géographique raccordé identifié est Flash ponctuel via Scan avec position actuelle du navigateur et autorisation explicite. Lieu nommé, coordonnées choisies et zones multiples sont hors périmètre V1 jusqu'à réalisation et vérification des adaptateurs correspondants. Ne jamais substituer la position actuelle à une zone explicitement choisie. Une permission ponctuelle n'autorise pas une surveillance continue ni une réutilisation automatique par Suivi.
+
 ## 5. Flash et Mission — règles d'intégration
 
 ### Flash
