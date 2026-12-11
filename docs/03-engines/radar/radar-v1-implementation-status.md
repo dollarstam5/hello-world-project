@@ -83,3 +83,10 @@ Le paragraphe de périmètre initial indiquant « pas encore de déclenchement U
 ## Documents de cible et de validation
 
 La cible unifiée et ses critères de réalisation sont détaillés dans [spécification produit](./radar-unified-product-spec.md), [cycle de vie](./radar-search-watch-lifecycle.md), [sécurité/consentement](./radar-alerts-consent-security.md) et [roadmap/acceptance](./radar-acceptance-roadmap.md). Ces documents décrivent la cible et ne changent pas les capacités runtime recensées ci-dessus.
+
+## Documentation de conception complémentaire
+
+- [Contrats d'adaptateurs, normalisation, provenance, couverture et déduplication](./radar-source-adapters-and-coverage.md).
+- [Pipeline de matching, critères bloquants, ranking, explications et benchmark](./radar-matching-ranking-evaluation.md).
+
+Ces documents sont des spécifications cible et ne certifient pas l'activation runtime des sources ou du moteur.
