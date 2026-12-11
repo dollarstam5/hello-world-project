@@ -73,3 +73,11 @@ Recherche et Veille sont des **modes complémentaires du même espace Radar**. I
 - Les éventuelles mises en relation suivent une étape de consentement bilatéral et les permissions du domaine propriétaire.
 
 Cette cible fonctionnelle ne doit pas être confondue avec la disponibilité technique actuelle : les traitements programmés, l'IA de reformulation, l'exploration historique globale et les notifications restent à développer/valider.
+
+
+## Documentation de référence de la cible
+
+- [Spécification produit unifiée](./radar-unified-product-spec.md)
+- [Parcours/cycle de vie](./radar-search-watch-lifecycle.md)
+- [Alertes, consentement, sécurité](./radar-alerts-consent-security.md)
+- [Roadmap et critères d'acceptation](./radar-acceptance-roadmap.md)
