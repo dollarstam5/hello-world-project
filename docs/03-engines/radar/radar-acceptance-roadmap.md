@@ -99,3 +99,8 @@ Radar est « complet » uniquement pour un périmètre explicite et vérifié : 
 ## Gate avant ouverture à des utilisateurs
 
 Un déploiement pilote requiert : feature flag et cohortes limitées; observabilité/alerting et kill switch; limites quotas et coûts; runbook de panne source/scheduler; procédure support et signalement; politique de rétention validée; test de migration/rollback; vérification d'accessibilité et UX mobile; analyse des abus/spam et mécanisme de blocage; métriques sans collecte excessive de données.
+
+
+## Contrat décisionnel associé
+
+Voir [contrat d'intention et de décision de match](./radar-intent-and-match-decision-contract.md) pour le versioning de l'intention, les hard gates, les états unknown/needs-review, les preuves, la couverture, la déduplication et les critères d'acceptation.
