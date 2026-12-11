@@ -122,3 +122,8 @@ Pas de promesse « précision X % » sans protocole, taille d'échantillon, inte
 ## Sources réellement raccordées
 
 Consulter la [matrice d'intégration runtime](./radar-source-runtime-inventory.md) pour les champs exacts, le parcours public Flash, les limites de la projection et l'écart entre type Mission et source découvrable raccordée.
+
+
+## Contrat décisionnel associé
+
+Voir [contrat d'intention et de décision de match](./radar-intent-and-match-decision-contract.md) pour le versioning de l'intention, les hard gates, les états unknown/needs-review, les preuves, la couverture, la déduplication et les critères d'acceptation.
