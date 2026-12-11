@@ -54,8 +54,12 @@ Le terme doit être décomposé en trois axes :
 - sources : domaines/types effectivement connectés.
 Droits, rétention, quotas et permissions peuvent limiter la couverture. Radar ne promet pas d'exhaustivité du web ni des contenus privés.
 
-## Intérêt et mise en relation
-Un match ne permet pas à lui seul d'accéder aux coordonnées privées, d'envoyer un message, de créer une conversation ou une Mission. Si interaction supportée, les parties acceptent séparément et explicitement; silence/expiration/refus ne valent pas consentement. Données révélées limitées au minimum et au contexte autorisé.
+## Décision C5 validée — consentement progressif à la mise en relation
+Un match ne permet jamais, à lui seul, d'accéder aux coordonnées privées, d'envoyer un message, de créer une conversation ou une Mission. La mise en relation suit un **consentement progressif** : chaque niveau de divulgation et chaque ouverture de canal exige un accord distinct, explicite et contextualisé des personnes concernées.
+
+Une demande d'intérêt ne révèle pas de données supplémentaires et ne vaut pas consentement général. L'acceptation d'une étape n'autorise que le scope présenté à cette étape; l'accord d'une personne ne vaut pas celui de l'autre. Avant chaque accord, l'interface indique les données qui seront révélées, à qui, dans quel but et par quel canal. Aucun profil complet, coordonnée privée ou conversation n'est partagé par défaut.
+
+Chaque preuve de consentement référence au minimum l'acteur, l'objet, le scope de données/actions, le canal éventuel, la version de la notice présentée et l'horodatage. Le consentement est révocable; la révocation bloque les traitements et divulgations futurs relevant du scope révoqué. Refus, silence et expiration ne valent jamais accord et n'ouvrent aucun accès ou canal. Les détails opérationnels (étapes exactes, expirations et effets de révocation sur les données déjà partagées) restent à spécifier dans le contrat Interest avant implémentation.
 
 ## Décision C4 validée — séparation des quatre objets
 Le modèle cible sépare quatre objets qui ne partagent pas un statut global :
@@ -76,7 +80,7 @@ Source indisponible : résultat partiel et raison. Permission manquante : demand
 Radar n'est pas un outil de surveillance individuelle ou de géolocalisation continue, ne consulte pas de contenu privé sans permission, ne garantit pas la disponibilité/exactitude des sources et ne contacte personne sans action explicite.
 
 ## Décisions ouvertes
-Sources V1; permissions et couverture; cadence/quotas; rétention des runs; pertinence/seuils; canaux de notification; expiration des demandes d'intérêt; garanties du scheduler; table de correspondance legacy et stratégie de migration des statuts actuels (prérequis avant toute migration).
+Sources V1; permissions et couverture; cadence/quotas; rétention des runs; pertinence/seuils; canaux de notification; séquence, scopes, expiration et révocation des demandes d'intérêt; garanties du scheduler; table de correspondance legacy et stratégie de migration des statuts actuels (prérequis avant toute migration).
 
 ## 12. Contrat de données conceptuel (proposition)
 
@@ -95,8 +99,8 @@ Ces entités sont conceptuelles; elles ne déclarent pas que les tables ou route
 
 ### Alert / Interest
 - Alert : id, owner_id, match_id, channel, dedup_key, status, created_at, delivery_attempts, delivered_at.
-- Interest : id, match_id, requester_id, source_owner_id, state, requester_consent_at, owner_consent_at, expires_at, revoked_at, connection_ref.
-- Les champs de consentement ne sont pas des booléens génériques : ils doivent référencer acteur, portée, version de texte/notice et horodatage. Les payloads d'événements ne contiennent pas les critères privés.
+- Interest : id, match_id, requester_id, source_owner_id, state, expires_at, connection_ref.
+- Chaque étape d'accord est enregistrée comme une preuve distincte référant acteur, objet, scope de données/actions, canal, version de notice, horodatage et éventuelle révocation. Ne pas réduire plusieurs étapes à deux timestamps génériques sur Interest. Les payloads d'événements ne contiennent pas les critères privés.
 
 ## 13. Contrat API logique (non routes runtime)
 
