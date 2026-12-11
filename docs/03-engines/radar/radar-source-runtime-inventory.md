@@ -9,7 +9,7 @@
 | Intention Radar | `RadarRecord` : id/owner, title, query, category, areaLabel, radiusKm, startsAt/expiresAt, status, nextReviewAt/lastReviewedAt et enveloppe BaseRecord | IndexedDB/sync Supabase; RLS owner; commandes lifecycle | Stockage de l'intention utilisateur, pas un flux de candidats |
 | Flash public via Scan | `ScanQuery`: text/category/latitude/longitude/radiusKm/limit. `ScanResult`: id, kind, category, title, timeSlot, areaLabel, distanceKm, createdAt, expiresAt, authorPreview optionnel, evidence optionnelle | UI Radar déclenche explicitement navigateur geolocation puis Server Function POST strict Zod; service `discoverPublicFlashes` appelle RPC `scan_public_flashes`; limite server-side 30 | Connecteur public Flash réellement présent, ponctuel, périmètre GPS courant et projection réduite |
 | FlashRecord complet | id, authorId, title/body, status, kind/category/timeSlot/scope/urgency/areaLabel optionnels, expiresAt; BaseRecord | Le matcher générique accepte une liste FlashRecord passée par appelant | Fonction matcher disponible, mais ce type riche ne prouve pas qu'un endpoint Radar a droit de le charger ou le fournir |
-| MissionRecord | id, authorId, assigneeId, title, brief, status, rewardAmount/rewardCurrency, dueAt; BaseRecord | Le matcher générique reçoit une liste de MissionRecord; aucun adaptateur Radar Mission ni endpoint de recherche Mission n'a été identifié dans les fichiers inspectés | Candidate future / source non démontrée comme raccordée à Radar |
+| MissionRecord | id, authorId, assigneeId, title, brief, status, rewardAmount/rewardCurrency, dueAt; BaseRecord | Le matcher générique reçoit une liste de MissionRecord; aucun adaptateur Radar Mission ni endpoint de recherche Mission n'a été identifié dans les fichiers inspectés | **Exclue de Radar V1**; aucune découvrabilité ni intégration autorisée démontrée |
 | Archives/historique externe | Aucun adaptateur ou contrat runtime confirmé dans cette revue | Non identifié | Future source, couverture et droits à établir par intégration |
 
 ## 2. Parcours public Flash observé
@@ -43,7 +43,7 @@
 - aucune lecture réseau/DB, autorisation, persistence, scheduler ou notification intrinsèque ;
 - documentation du code exige que le snapshot soit déjà assemblé à partir des sources autorisées.
 
-**Attention d'intégration :** ce matcher reçoit des FlashRecord complets et Missions ; l'alimenter depuis des tables privées synchronisées sans contrôles de découvrabilité serait une faille de confidentialité. Pour la recherche publique Flash, préférer la projection Scan dédiée. Pour Mission, définir et auditer le scope public/partagé avant de créer l'adaptateur.
+**Attention d'intégration :** ce matcher reçoit des FlashRecord complets et Missions ; l'alimenter depuis des tables privées synchronisées sans contrôles de découvrabilité serait une faille de confidentialité. Pour la recherche publique Flash, préférer la projection Scan dédiée. Mission est exclue de Radar V1 (C10). Ne pas créer d'adaptateur avant réouverture explicite de cette décision et validation cumulative de la politique de visibilité, des contrôles serveur, des tests RLS négatifs, de la projection minimale et de la revalidation.
 
 ## 4. Schéma canonique minimal — proposition concrète
 
@@ -65,7 +65,7 @@ La couche canonique est non destructive : elle conserve la source et ne crée pa
 
 1. Faire l'inventaire de la RPC Scan et de ses politiques/SQL : champs, filtres, géo, pagination, visibilité et preuves.
 2. Ajouter contrat et fixtures d'adaptateur Flash public, en testant projection minimale et erreurs.
-3. Concevoir la requête Mission dédiée avec critères de visibilité, RLS et tests négatifs inter-utilisateurs ; ne pas réutiliser les records sync par défaut.
+3. **Hors V1 / différé par C10 :** ne réexaminer Mission qu'après réouverture explicite de la décision et preuve de découvrabilité/sécurité complète; ne jamais réutiliser les records sync par défaut.
 4. Définir la clé logique/cross-source et l'historique des versions avant persistance des matches.
 5. Ajouter sources historiques une par une, avec couverture et cursor explicites.
 6. Réconcilier le matcher lexical avec les critères structurés et evidence Scan ; ensuite benchmarker le ranking.
@@ -73,7 +73,7 @@ La couche canonique est non destructive : elle conserve la source et ne crée pa
 ## 6. Questions qui exigent inspection / décision avant code
 
 - La RPC `scan_public_flashes` utilise-t-elle des critères textuels, spatiaux et visibilité exacts ; quelles garanties de tri et d'exhaustivité ?
-- Quel est le contrat de visibilité d'une Mission : publique, groupe, zone, relations, ou seulement autorisée par rôle ?
+- **Mission (hors V1, C10) :** si une réouverture est envisagée, quel contrat de visibilité explicite (public, partagé, organisation, rôle, propriétaire) et quelles preuves de sécurité seront exigés ?
 - Un candidat doit-il être consultable par le demandeur au moment de l'affichage, même si un match historique est conservé ?
 - Quelle durée cache/index autorisée et quel traitement des suppressions/retraits ?
 - Quelle clé cross-source fiable existe (si aucune, ne pas auto-fusionner sur similarité) ?
