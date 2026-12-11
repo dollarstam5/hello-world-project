@@ -105,3 +105,9 @@ Ordre chronologique : changements de critères/auteur, runs ponctuels et program
 - Les changements d'heure (DST), jours manquants/dupliqués et échéances tombant à une heure inexistante sont couverts par une politique stable (par défaut avancer au prochain instant valide et le signaler).
 - Une cadence n'est pas une garantie de délai exact : afficher cadence nominale, dernière exécution effective et éventuel retard.
 - La fenêtre de recherche est définie sans ambiguïté (bornes inclusives/exclusives) et les runs enregistrent le watermark réellement interrogé.
+
+## Décision C8 validée — rayon, durée, fenêtres et cadence
+
+Les paramètres suivants sont distincts et doivent être validés/affichés séparément : rayon géographique, validité de l'intention, expiration du Watch, fenêtre temporelle interrogée pour les contenus, profondeur historique disponible par source et cadence nominale du Watch.
+
+Les valeurs runtime actuelles — rayons **1/3/5/10/25/50 km** et durée **3–90 jours** — sont conservées comme contraintes V1 uniquement sur les parcours qui les prennent réellement en charge. Elles ne constituent pas des limites universelles et ne prouvent pas la disponibilité d'un scheduler ou du Suivi pour une source donnée. La cadence n'est pas la durée; la fenêtre de recherche n'est pas la profondeur historique de la source. Chaque run doit rapporter les bornes réellement interrogées et la couverture effective. Aucun élargissement ni changement runtime n'est inclus.
