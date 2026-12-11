@@ -57,10 +57,17 @@ Droits, rétention, quotas et permissions peuvent limiter la couverture. Radar n
 ## Intérêt et mise en relation
 Un match ne permet pas à lui seul d'accéder aux coordonnées privées, d'envoyer un message, de créer une conversation ou une Mission. Si interaction supportée, les parties acceptent séparément et explicitement; silence/expiration/refus ne valent pas consentement. Données révélées limitées au minimum et au contexte autorisé.
 
-## États fonctionnels proposés
-Intent : draft, ready, archived. SearchRun : queued, running, partial, completed, failed, cancelled. Watch : pending_confirmation, scheduled, paused, needs_attention, expired, cancelled. WatchRun : queued, running, partial, completed, failed, skipped.
+## Décision C4 validée — séparation des quatre objets
+Le modèle cible sépare quatre objets qui ne partagent pas un statut global :
 
-Ce modèle sépare les responsabilités et ne remplace pas immédiatement les états legacy. Mapping et migration explicites requis.
+- **Intent** : état de la demande (`draft`, `ready`, `archived`).
+- **SearchRun** : état d'une exécution ponctuelle (`queued`, `running`, `partial`, `completed`, `failed`, `cancelled`).
+- **Watch** : état de la configuration de suivi (`pending_confirmation`, `scheduled`, `paused`, `needs_attention`, `expired`, `cancelled`).
+- **WatchRun** : état d'une exécution programmée (`queued`, `running`, `partial`, `completed`, `failed`, `skipped`).
+
+Les résultats et matches sont des objets/événements distincts; ils ne doivent pas être confondus avec l'état de l'intention, du SearchRun ou du Watch. Cette séparation est le modèle cible validé.
+
+**Migration différée :** le `RadarRecord` legacy et ses statuts restent inchangés pour le moment. Aucune conversion de `draft`, `active`, `watching`, `matched`, `paused`, `expired` ou `cancelled` vers les états cibles n'est présumée. Avant toute migration, une table de correspondance devra être définie et validée, y compris les cas ambigus, les transitions, la conservation/ dérivation des données, la rétrocompatibilité et le rollback. Jusqu'à cette validation, schéma, API et runtime existants ne sont pas migrés.
 
 ## Dégradations
 Source indisponible : résultat partiel et raison. Permission manquante : demander au moment utile sans empêcher le brouillon. Quota : exposer limite et prochaine disponibilité. Critères contradictoires : demander une décision. Zéro résultat signifie « aucun trouvé dans la couverture consultée », jamais « rien n'existe ». Scheduler en retard : afficher dernière exécution réelle et retard.
@@ -69,7 +76,7 @@ Source indisponible : résultat partiel et raison. Permission manquante : demand
 Radar n'est pas un outil de surveillance individuelle ou de géolocalisation continue, ne consulte pas de contenu privé sans permission, ne garantit pas la disponibilité/exactitude des sources et ne contacte personne sans action explicite.
 
 ## Décisions ouvertes
-Sources V1; permissions et couverture; cadence/quotas; rétention des runs; pertinence/seuils; canaux de notification; expiration des demandes d'intérêt; garanties du scheduler; migration des statuts actuels.
+Sources V1; permissions et couverture; cadence/quotas; rétention des runs; pertinence/seuils; canaux de notification; expiration des demandes d'intérêt; garanties du scheduler; table de correspondance legacy et stratégie de migration des statuts actuels (prérequis avant toute migration).
 
 ## 12. Contrat de données conceptuel (proposition)
 
