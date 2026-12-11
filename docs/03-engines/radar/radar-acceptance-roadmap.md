@@ -110,3 +110,7 @@ Voir [contrat d'intention et de décision de match](./radar-intent-and-match-dec
 ## Revue transversale
 
 Consulter la [revue de cohérence documentaire Radar](./radar-documentation-coherence-review.md) pour les ambiguïtés C1–C10, les décisions préalables et les dépendances de mise en œuvre.
+
+## Décision C8 — contraintes spatiales et temporelles V1
+
+Les critères d'acceptation doivent vérifier séparément rayon, validité de l'intention, expiration du Watch, fenêtre de recherche, profondeur historique de la source et cadence. Les valeurs runtime actuelles (rayons **1/3/5/10/25/50 km**, durée **3–90 jours**) restent applicables uniquement aux parcours/adaptateurs qui les supportent réellement; elles ne doivent pas être présentées comme des limites universelles. La cadence et la profondeur historique sont documentées indépendamment. Aucun statut « livré » pour le Suivi ou pour une couverture historique ne peut être déduit de ces seules valeurs.
