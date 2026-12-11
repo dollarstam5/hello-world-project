@@ -1,4 +1,4 @@
-# Radar — parcours et cycle de vie Recherche / Veille
+# Radar — parcours et cycle de vie Recherche / Suivi
 
 Spécification cible, non déclaration du runtime livré. Voir [spécification unifiée](./radar-unified-product-spec.md).
 
