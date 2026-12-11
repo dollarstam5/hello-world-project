@@ -2,6 +2,9 @@
 
 Spécification cible, non déclaration du runtime livré. Voir [spécification unifiée](./radar-unified-product-spec.md).
 
+## Terminologie validée (C1)
+Les parcours UX Radar sont **Recherche** et **Suivi**. « Veille » désigne exclusivement le moteur Veille/agrégateur, distinct de l’exécution des suivis Radar.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
