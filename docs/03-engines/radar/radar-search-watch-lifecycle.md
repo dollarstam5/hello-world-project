@@ -27,6 +27,12 @@ Une zone n'est requise que par les sources qui en dépendent. Les permissions so
 
 Le périmètre est déclaré par source. L'autorisation ponctuelle de géolocalisation ne constitue pas un consentement à un suivi continu ni à une réutilisation silencieuse dans un Suivi programmé.
 
+## Décision C4 validée — modèle d'états séparé, migration différée
+
+Le modèle cible distingue quatre objets : **Intent** (état de la demande), **SearchRun** (état d'une recherche ponctuelle), **Watch** (état du suivi programmé) et **WatchRun** (état d'une exécution de suivi). Un résultat/match n'est pas un état de ces objets.
+
+Cette décision ne déclenche aucune migration. Le modèle legacy `RadarRecord` reste en place et ses statuts ne sont pas convertis implicitement. Avant toute évolution de schéma ou de données, une table de correspondance devra être établie puis validée : tous les statuts et cas ambigus, règles de transition, données à préserver ou dériver, compatibilité des anciens consommateurs et plan de rollback. Aucun mapping ni comportement de migration n'est supposé dans la présente spécification.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
