@@ -1,4 +1,4 @@
-# Radar — spécification produit unifiée Recherche & Veille
+# Radar — spécification produit unifiée Recherche & Suivi
 
 **Nature :** spécification cible, à valider avant implémentation. Rien dans ce document ne certifie une capacité runtime.
 
