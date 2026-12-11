@@ -50,3 +50,37 @@ Radar n'est pas un outil de surveillance individuelle ou de géolocalisation con
 
 ## Décisions ouvertes
 Sources V1; permissions et couverture; cadence/quotas; rétention des runs; pertinence/seuils; canaux de notification; expiration des demandes d'intérêt; garanties du scheduler; migration des statuts actuels.
+
+## 12. Contrat de données conceptuel (proposition)
+
+Ces entités sont conceptuelles; elles ne déclarent pas que les tables ou routes existent déjà.
+
+### Intent / IntentVersion
+- Intent : id, owner_id, lifecycle_status, created_at, updated_at, archived_at.
+- IntentVersion : intent_id, version, query_original, query_confirmed, criteria_json, exclusions_json, source_scope, temporal_scope, geo_scope, privacy_policy_ref, created_by, created_at.
+- Une version publiée est immuable. Une modification crée une version; runs historiques gardent leur version de référence.
+
+### SearchRun / Watch / WatchRun
+- SearchRun : id, intent_id, intent_version, requested_by, idempotency_key, status, requested_at, started_at, finished_at, effective_scope, source_summary, result_count, error_summary, correlation_id.
+- Watch : id, intent_id, intent_version, owner_id, status, cadence, starts_at, expires_at, next_run_at, notification_preferences, schedule_id, confirmed_at, paused_at, cancelled_at.
+- WatchRun : id, watch_id, intent_version, scheduled_for, started_at, finished_at, status, source_coverage, cursor/checkpoint, retry_count, error_class, correlation_id.
+- Match : id, intent_id, source_type, source_object_id, source_version, first_seen_at, last_seen_at, explanation, evidence_refs, status. Une contrainte d'unicité déterministe empêche la répétition d'un même signal sans effacer son historique.
+
+### Alert / Interest
+- Alert : id, owner_id, match_id, channel, dedup_key, status, created_at, delivery_attempts, delivered_at.
+- Interest : id, match_id, requester_id, source_owner_id, state, requester_consent_at, owner_consent_at, expires_at, revoked_at, connection_ref.
+- Les champs de consentement ne sont pas des booléens génériques : ils doivent référencer acteur, portée, version de texte/notice et horodatage. Les payloads d'événements ne contiennent pas les critères privés.
+
+## 13. Contrat API logique (non routes runtime)
+
+Les opérations logiques envisagées sont : create/update draft, get intent, create search run, cancel run, list runs/results, create watch proposal, confirm schedule, pause/resume/reconfigure/cancel watch, list alerts, dismiss match, request interest, accept/decline interest, revoke consent.
+
+Chaque mutation doit appliquer authentification, ownership, état autorisé, version optimiste, idempotency key si répétable, validation de payload et audit. Les réponses distinguent « accepté/en file » de « terminé ». Les routes HTTP, RPC et mécanismes de transport seront décidés dans le contrat API après inventaire des handlers existants; ne pas matérialiser ces verbes en endpoints sans vérification.
+
+## 14. Règles de classement et transparence
+
+Le classement peut combiner critères explicites, correspondance lexicale/semantic, fraîcheur, source et zone, mais le score ne doit pas masquer une règle bloquante. Les critères obligatoires ont priorité : un score élevé ne compense pas un critère impératif non satisfait. La version initiale doit privilégier des raisons lisibles (« correspond au terme X », « source publiée hier », « localisation non vérifiée ») et exposer les champs inconnus. Le calibrage d'un score probabiliste, sa validation et ses seuils restent des décisions de conception avec tests d'évaluation; aucune précision chiffrée n'est annoncée sans benchmark.
+
+## 15. Conflits offline et synchronisation
+
+Le brouillon local peut être édité hors ligne. Lors de synchronisation concurrente, ne pas écraser silencieusement une version distante ni fusionner des critères contradictoires. Utiliser une révision/version, détecter conflit et présenter comparaison/choix utilisateur. Les commandes d'activation, annulation, consentement et suppression sont serveur-authoritative; l'UI peut afficher une action en attente mais ne doit pas afficher le succès avant confirmation. Une suppression ou révocation gagne contre une reprise/retry tardif, selon une règle de priorité documentée.
