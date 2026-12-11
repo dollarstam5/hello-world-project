@@ -254,3 +254,13 @@ La documentation pourra être déclarée prête lorsque :
 - `9. Radar API.md`
 
 Aucun fichier applicatif n'a été modifié par cette revue.
+
+### C10 — Matcher Mission vs découvrabilité réelle
+**Statut : RÉSOLU — Mission exclue de Radar V1.** Décision produit validée : aucun objet Mission ne peut être présenté comme candidat Radar V1 tant que sa découvrabilité et sa sécurité ne sont pas démontrées de bout en bout.
+
+La capacité du matcher générique à comparer des snapshots `MissionRecord` est une capacité technique pure; elle ne prouve ni l'existence d'un adaptateur Mission, ni celle d'un flux de découverte autorisé raccordé à Radar. Un objet interne, synchronisé ou privé n'est pas automatiquement un candidat découvrable.
+
+Une réintégration éventuelle exige cumulativement : (1) une politique de découvrabilité explicite (public, partagé, organisation, rôle, propriétaire); (2) un adaptateur et un endpoint/RPC réellement raccordés avec contrôles d'accès côté serveur; (3) des tests RLS négatifs prouvant qu'un autre utilisateur ne peut pas découvrir les Missions privées; (4) une projection minimale des seuls champs autorisés; (5) une revalidation des droits et de la disponibilité avant affichage détaillé ou interaction.
+
+**Conséquence V1 :** Mission n'est pas une source Radar connectée. Le matcher générique MissionRecord ne doit pas être décrit comme une intégration produit. Aucun changement runtime n'est autorisé par cette décision.
+
