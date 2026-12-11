@@ -37,6 +37,14 @@ Cette décision ne déclenche aucune migration. Le modèle legacy `RadarRecord` 
 
 Une mise en relation n'avance que par étapes explicites. La demande d'intérêt initiale n'autorise aucune divulgation additionnelle. Chaque étape ultérieure (données révélées, partage de coordonnées, ouverture d'un canal ou action équivalente) exige une notice claire et un accord distinct de chaque personne concernée, limité aux données/actions et au canal présentés. Les preuves sont traçables par acteur, objet, scope, canal, version de notice et horodatage; elles sont révocables. Refus, silence et expiration ne valent jamais consentement. Aucun profil complet, coordonnée privée ou canal n'est ouvert par défaut. Le contrat Interest détaillera la séquence exacte et les effets de révocation avant toute implémentation.
 
+## Décision C7 validée — Inbox in-app du Suivi V1
+
+Tout nouveau match dédupliqué d'un Suivi actif crée une alerte persistante dans l'Inbox Radar, accessible au propriétaire du Suivi. L'interface distingue au minimum les états **nouvelle** et **consultée**, et permet de **masquer** une alerte. La lecture et le masquage ne modifient ni le match source ni les critères du Suivi.
+
+L'Inbox est le canal de base obligatoire du Suivi V1; elle ne dépend pas d'une notification push. Push/email/SMS restent facultatifs, opt-in séparément et conditionnés à une intégration réelle. La désactivation d'un canal externe ne supprime pas l'alerte in-app et n'annule pas le Suivi. Les alertes respectent ownership, projection minimale, déduplication, révocation et absence de divulgation privée.
+
+Cette décision fixe le comportement produit attendu, pas un état du runtime livré. Le contrat Alert doit encore définir précisément la clé de déduplication, les mises à jour/rappels, la rétention et les transitions avant implémentation.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
