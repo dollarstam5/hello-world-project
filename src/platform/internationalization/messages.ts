@@ -422,6 +422,7 @@ export const messages = {
     "scan.detail.subtitle":
       "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
     "scan.detail.open": "Lire le guide",
+    "scan.detail.close": "Fermer le guide",
     "scan.detail.what.title": "Ce que Scan fait",
     "scan.detail.what.body":
       "Scan effectue une recherche ponctuelle parmi les Flash publics actifs accessibles dans la zone demandée. Il ne recherche pas dans tous les profils ni dans des sources non raccordées. Le résultat dépend des publications réellement disponibles au moment du lancement.",
@@ -430,7 +431,7 @@ export const messages = {
       "1) Décrivez votre besoin en texte ou par dictée. 2) Examinez les éléments interprétés et confirmez ou revenez modifier la demande. 3) Choisissez le rayon disponible. 4) Vérifiez le récapitulatif puis lancez volontairement la recherche. 5) Lisez les groupes et les informations visibles. 6) Si le résultat ne convient pas, reformulez ou ajustez le rayon et relancez.",
     "scan.detail.read.title": "Lire les résultats sans surinterpréter",
     "scan.detail.read.body":
-      "Les groupes distinguent le niveau de preuve disponible (confirmé, proche, alternative ou non vérifié). Les données publiques actuelles ne permettent généralement pas de confirmer que le besoin exprimé et le Flash correspondent exactement. À l’intérieur des groupes, l’ordre privilégie proximité et fraîcheur : ce n’est ni une note de qualité ni une promesse.",
+      "Important : avec les Flash publics actuellement raccordés, les informations disponibles ne permettent pas de vérifier sémantiquement votre besoin ; les résultats restent donc « non vérifiés ». Les niveaux exact, proche ou alternative ne doivent être attribués que si une source apporte des preuves explicites. Le classement tient compte de la proximité, de la fraîcheur et du temps de validité restant ; ce n’est ni une note de qualité ni une promesse.",
     "scan.detail.area.title": "Rayon et position",
     "scan.detail.area.body":
       "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
@@ -1641,6 +1642,7 @@ export const messages = {
     "scan.detail.subtitle":
       "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
     "scan.detail.open": "Read the guide",
+    "scan.detail.close": "Close the guide",
     "scan.detail.what.title": "What Scan does",
     "scan.detail.what.body":
       "Scan performs a one-time search among accessible active public Flash posts in the requested area. It does not search every profile or disconnected source. Results depend on publications actually available when you launch.",
@@ -1649,7 +1651,7 @@ export const messages = {
       "1) Describe your need by typing or dictating. 2) Review the interpreted elements and confirm or edit your request. 3) Choose an available radius. 4) Review the summary and deliberately launch the search. 5) Read the groups and visible details. 6) If it is not useful, rephrase or adjust the radius and run again.",
     "scan.detail.read.title": "Read results without overclaiming",
     "scan.detail.read.body":
-      "Groups distinguish the evidence available (confirmed, close, alternative or unverified). Current public data generally cannot confirm that your expressed need and a Flash are an exact match. Within groups, order favors proximity and freshness: it is not a quality score or a promise.",
+      "Important: with the public Flash sources currently connected, the available information cannot semantically verify your need, so results remain “unverified”. Exact, close or alternative levels should only be assigned when a source provides explicit evidence. Ranking considers proximity, freshness and remaining validity; it is not a quality score or a promise.",
     "scan.detail.area.title": "Radius and location",
     "scan.detail.area.body":
       "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
