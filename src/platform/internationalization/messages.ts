@@ -417,6 +417,33 @@ export const messages = {
     "flash.category.health": "Santé",
     "flash.category.events": "Événement",
     "flash.category.other": "Autre",
+    "scan.detail.eyebrow": "Guide complet",
+    "scan.detail.title": "Comprendre Scan, du besoin aux résultats",
+    "scan.detail.subtitle":
+      "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
+    "scan.detail.open": "Lire le guide",
+    "scan.detail.close": "Fermer le guide",
+    "scan.detail.what.title": "Ce que Scan fait",
+    "scan.detail.what.body":
+      "Scan effectue une recherche ponctuelle parmi les Flash publics actifs accessibles dans la zone demandée. Il ne recherche pas dans tous les profils ni dans des sources non raccordées. Le résultat dépend des publications réellement disponibles au moment du lancement.",
+    "scan.detail.flow.title": "Votre parcours, étape par étape",
+    "scan.detail.flow.body":
+      "1) Décrivez votre besoin en texte ou par dictée. 2) Examinez les éléments interprétés et confirmez ou revenez modifier la demande. 3) Choisissez le rayon disponible. 4) Vérifiez le récapitulatif puis lancez volontairement la recherche. 5) Lisez les groupes et les informations visibles. 6) Si le résultat ne convient pas, reformulez ou ajustez le rayon et relancez.",
+    "scan.detail.read.title": "Lire les résultats sans surinterpréter",
+    "scan.detail.read.body":
+      "Important : avec les Flash publics actuellement raccordés, les informations disponibles ne permettent pas de vérifier sémantiquement votre besoin ; les résultats restent donc « non vérifiés ». Les niveaux exact, proche ou alternative ne doivent être attribués que si une source apporte des preuves explicites. Le classement tient compte de la proximité, de la fraîcheur et du temps de validité restant ; ce n’est ni une note de qualité ni une promesse.",
+    "scan.detail.area.title": "Rayon et position",
+    "scan.detail.area.body":
+      "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan affiche une erreur et propose de réessayer. À ce jour, l’écran ne propose pas de saisie manuelle d’une zone en remplacement du GPS ; aucune position n’est inventée.",
+    "scan.detail.privacy.title": "Confidentialité et contrôle",
+    "scan.detail.privacy.body":
+      "Vous décidez quand lancer Scan. La recherche démarre à la demande ; tant que l’écran Scan reste ouvert, les changements Flash reçus en temps réel peuvent actualiser automatiquement les résultats. L’abonnement s’arrête lorsque l’écran est démonté : il n’y a pas de surveillance en arrière-plan ni de présence visible. Scan ne publie pas de Flash à votre place. Les autorisations de localisation peuvent être gérées dans les réglages du navigateur.",
+    "scan.detail.limits.title": "Ce que Scan ne promet pas",
+    "scan.detail.limits.body":
+      "Un résultat n’est pas une disponibilité confirmée, une recommandation vérifiée ou une garantie de réponse. Une recherche vide signifie qu’aucun Flash actif n’a été retourné dans ce périmètre à cet instant, pas qu’aucune aide n’existe. Les filtres sémantiques avancés, la veille continue et les alertes ne sont pas présentés comme actifs ici.",
+    "scan.detail.engines":
+      "Flash publie une information ; Scan lance une recherche à la demande et actualise les résultats en temps réel tant que son écran reste ouvert ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
+    "scan.detail.visionLink": "Explorer la Vision Vitalis",
     "scan.title": "Scanner les Flash",
     "scan.door.eyebrow": "Une porte vers la découverte",
     "scan.door.title": "Qu’est-ce qui pourrait vous aider aujourd’hui ?",
@@ -1610,6 +1637,33 @@ export const messages = {
     "flash.category.health": "Health",
     "flash.category.events": "Event",
     "flash.category.other": "Other",
+    "scan.detail.eyebrow": "Complete guide",
+    "scan.detail.title": "Understand Scan, from your need to results",
+    "scan.detail.subtitle":
+      "A clear explanation of the flow, evidence levels, location, privacy and current boundaries.",
+    "scan.detail.open": "Read the guide",
+    "scan.detail.close": "Close the guide",
+    "scan.detail.what.title": "What Scan does",
+    "scan.detail.what.body":
+      "Scan performs a one-time search among accessible active public Flash posts in the requested area. It does not search every profile or disconnected source. Results depend on publications actually available when you launch.",
+    "scan.detail.flow.title": "Your journey, step by step",
+    "scan.detail.flow.body":
+      "1) Describe your need by typing or dictating. 2) Review the interpreted elements and confirm or edit your request. 3) Choose an available radius. 4) Review the summary and deliberately launch the search. 5) Read the groups and visible details. 6) If it is not useful, rephrase or adjust the radius and run again.",
+    "scan.detail.read.title": "Read results without overclaiming",
+    "scan.detail.read.body":
+      "Important: with the public Flash sources currently connected, the available information cannot semantically verify your need, so results remain “unverified”. Exact, close or alternative levels should only be assigned when a source provides explicit evidence. Ranking considers proximity, freshness and remaining validity; it is not a quality score or a promise.",
+    "scan.detail.area.title": "Radius and location",
+    "scan.detail.area.body":
+      "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan shows an error and offers retry. The current screen does not provide manual area entry as a GPS fallback; it never fabricates a position.",
+    "scan.detail.privacy.title": "Privacy and control",
+    "scan.detail.privacy.body":
+      "You decide when to launch Scan. The search starts on demand; while the Scan screen remains open, incoming real-time Flash changes can refresh results automatically. The subscription ends when the screen unmounts: there is no background monitoring or visible presence. Scan does not publish a Flash on your behalf. Location permission can be managed in browser settings.",
+    "scan.detail.limits.title": "What Scan does not promise",
+    "scan.detail.limits.body":
+      "A result is not confirmed availability, a verified recommendation or a guarantee of response. An empty search means no active Flash was returned in that area at that moment, not that no help exists. Advanced semantic filters, continuous monitoring and alerts are not presented as active here.",
+    "scan.detail.engines":
+      "Flash publishes information; Scan starts an on-demand search and refreshes results in real time while its screen stays open; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
+    "scan.detail.visionLink": "Explore the Vitalis vision",
     "scan.title": "Scan Flash",
     "scan.door.eyebrow": "A doorway to discovery",
     "scan.door.title": "What could help you today?",

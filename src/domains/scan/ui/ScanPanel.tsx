@@ -18,6 +18,7 @@ import { ScanPreferences } from "./ScanPreferences";
 import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
 import { ScanDiscoveryGuide } from "./ScanDiscoveryGuide";
+import { ScanCompleteGuide } from "./ScanCompleteGuide";
 
 export function ScanPanel() {
   const { t, locale } = useI18n();
@@ -318,6 +319,7 @@ export function ScanPanel() {
         showExamples={stage === "need"}
         onChooseExample={(example) => setNeedText(example)}
       />
+      <ScanCompleteGuide />
       <ScanHistory entries={history} onClear={clearHistory} />
     </div>
   );
