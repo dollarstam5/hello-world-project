@@ -149,3 +149,11 @@ Voir [contrat d'intention et de décision de match](./radar-intent-and-match-dec
 ## Revue transversale
 
 Consulter la [revue de cohérence documentaire Radar](./radar-documentation-coherence-review.md) pour les ambiguïtés C1–C10, les décisions préalables et les dépendances de mise en œuvre.
+
+## Décision C8 validée — périmètres spatiaux et temporels distincts
+
+Radar distingue six paramètres qui ne doivent pas être fusionnés : **rayon géographique**, **validité de l'intention**, **expiration du Watch**, **fenêtre temporelle de recherche des contenus**, **profondeur historique réellement accessible par source** et **cadence du Watch**.
+
+Pour les seuls parcours et adaptateurs qui les prennent réellement en charge, les contraintes runtime actuelles sont conservées en V1 : rayons de **1, 3, 5, 10, 25 et 50 km**, et durées de **3 à 90 jours**. Ce ne sont pas des limites universelles de Radar. Leur présence dans le modèle legacy ne prouve pas qu'une source prend en charge tous ces rayons, ni qu'elle prend en charge le Suivi programmé. Chaque source déclare sa couverture réelle. La cadence reste indépendante de la durée et de l'expiration; la fenêtre historique disponible ne se déduit pas de la période demandée par l'utilisateur.
+
+Cette décision est documentaire et n'étend aucune capacité runtime.
