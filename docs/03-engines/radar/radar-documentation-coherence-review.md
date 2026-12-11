@@ -68,6 +68,11 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 
 **Bloquant avant :** contrat GeoScope et adapter Flash/Scan.
 
+### C3 — Décision validée : GeoScope V1 honnête
+**Statut : RÉSOLU — V1 limitée au mode raccordé.** Décision produit validée : distinguer quatre modes conceptuels — position actuelle, lieu nommé, coordonnées et zones multiples — mais ne promettre en V1 que les modes effectivement supportés par un adaptateur. Au vu de l'inventaire runtime, cela signifie uniquement la recherche ponctuelle Flash via position actuelle du navigateur, avec autorisation explicite. Le lieu nommé, les coordonnées choisies et les zones multiples sont **hors périmètre V1** tant que leurs adaptateurs ne sont pas réalisés et vérifiés.
+
+Ne jamais remplacer silencieusement une zone choisie par la position actuelle. La permission GPS ponctuelle ne vaut ni autorisation permanente ni consentement à un suivi programmé. Toute évolution du périmètre doit être documentée source par source avec sa couverture réelle.
+
 ### C4 — États legacy et modèle cible
 **Constat :** RadarRecord utilise notamment draft/active/watching/matched/paused/expired/cancelled. La cible sépare Intent, SearchRun, Watch et WatchRun (draft/ready/archive; queued/running/partial/completed/failed/cancelled; pending_confirmation/scheduled/paused/needs_attention/expired/cancelled; runs distincts). Les documents disent que mapping/migration reste requis, sans table normative.
 
@@ -177,7 +182,7 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 |---|---|---|---|
 | C1 | Terminologie Watch / Veille | Product + UX | **Résolu — V1 : Recherche + Suivi; Veille réservé au moteur** |
 | C2 | Draft vs run vs watch validation | Product + Domain | **Résolu — V1 : quatre gates distinctes SaveDraft / Sync / StartSearch / ConfirmWatch** |
-| C3 | GeoScope V1 | Product + Scan/Radar | adapter |
+| C3 | GeoScope V1 | Product + Scan/Radar | **Résolu — V1 : Flash ponctuel sur position actuelle autorisée; lieu nommé, coordonnées et multi-zones hors périmètre** |
 | C4 | State mapping/migration | Domain + DB | lifecycle/API |
 | C5 | Consent flow | Product + Trust/Security | Interest/chat |
 | C6 | Canonical API mapping | API/Domain | client contracts |
