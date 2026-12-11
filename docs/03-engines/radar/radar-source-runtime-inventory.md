@@ -93,3 +93,10 @@ La couche canonique est non destructive : elle conserve la source et ne crée pa
 - `src/domains/radar/model/radar-matching-engine.ts`
 
 Ce document est une revue documentaire. Aucun fichier applicatif n'a été modifié.
+
+## Décision C10 — Mission n'est pas un adaptateur Radar V1
+
+L'inventaire ne doit pas assimiler le matcher générique de snapshots `MissionRecord` à une intégration Mission. Aucun adaptateur Radar ni flux de découverte Mission autorisé n'est démontré. En conséquence, Mission est **hors des sources Radar V1** et ne doit pas alimenter les candidats ou résultats Radar.
+
+Une évolution exige une politique de découvrabilité explicite, un adaptateur/endpoint raccordé et contrôlé côté serveur, des tests RLS négatifs prouvant l'isolation des Missions privées, une projection minimale et une revalidation avant toute consultation ou interaction. Aucun changement runtime n'est effectué par cette décision.
+
