@@ -108,6 +108,14 @@ Les opérations logiques envisagées sont : create/update draft, get intent, cre
 
 Chaque mutation doit appliquer authentification, ownership, état autorisé, version optimiste, idempotency key si répétable, validation de payload et audit. Les réponses distinguent « accepté/en file » de « terminé ». Les routes HTTP, RPC et mécanismes de transport seront décidés dans le contrat API après inventaire des handlers existants; ne pas matérialiser ces verbes en endpoints sans vérification.
 
+## Décision C6 validée — contrat API canonique unique
+
+Le seul document de référence pour le contrat API Radar est [docs/03-api/radar-api.md](../../03-api/radar-api.md). Les opérations décrites dans cette spécification (création de SearchRun, confirmation/pause de Watch, demandes d'intérêt, révocation de consentement, etc.) sont des **opérations logiques de domaine**; elles ne préjugent ni du transport ni de routes HTTP/RPC existantes.
+
+Les routes de l'ancien document `9. Radar API.md` sont historiques/legacy et non vérifiées. Elles ne sont pas réputées déployées ni utilisables par un client. Avant toute déclaration de disponibilité ou conception de route nouvelle, le contrat canonique doit relier chaque opération à un handler réel et documenter méthode/chemin ou commande, authentification, ownership/permissions, schémas, erreurs, idempotence, statut et tests. En l'absence de preuve, le statut demeure **non vérifié**.
+
+Cette décision ne crée aucune route et n'autorise aucun changement runtime. Elle interdit de maintenir deux contrats API concurrents.
+
 ## 14. Règles de classement et transparence
 
 Le classement peut combiner critères explicites, correspondance lexicale/semantic, fraîcheur, source et zone, mais le score ne doit pas masquer une règle bloquante. Les critères obligatoires ont priorité : un score élevé ne compense pas un critère impératif non satisfait. La version initiale doit privilégier des raisons lisibles (« correspond au terme X », « source publiée hier », « localisation non vérifiée ») et exposer les champs inconnus. Le calibrage d'un score probabiliste, sa validation et ses seuils restent des décisions de conception avec tests d'évaluation; aucune précision chiffrée n'est annoncée sans benchmark.
