@@ -16,12 +16,23 @@ Les parcours UX Radar sont **Recherche** et **Suivi**. « Veille » désigne exc
 
 Une zone n'est requise que par les sources qui en dépendent. Les permissions sont demandées au moment utile; leur absence ne bloque pas SaveDraft.
 
+## GeoScope — décision V1 validée (C3)
+
+| Mode géographique | Statut V1 | Règle |
+|---|---|---|
+| Position actuelle du navigateur | Inclus, pour Flash ponctuel uniquement | Autorisation explicite; portée réellement renvoyée par Scan affichée |
+| Lieu nommé | Hors périmètre V1 | Ne pas simuler via GPS courant |
+| Coordonnées choisies | Hors périmètre V1 | À activer après adaptateur et tests |
+| Zones multiples | Hors périmètre V1 | À activer après adaptateurs et couverture par zone |
+
+Le périmètre est déclaré par source. L'autorisation ponctuelle de géolocalisation ne constitue pas un consentement à un suivi continu ni à une réutilisation silencieuse dans un Suivi programmé.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
 3. Interprétation et reformulation proposée.
 4. Clarification des seules ambiguïtés qui changent matériellement la recherche.
-5. Choix explicite sources, période, zones/rayons. GPS non silencieux; alternative manuelle.
+5. Choix explicite des sources et de la période; pour le parcours Flash V1, position actuelle du navigateur après autorisation. Les modes géographiques non raccordés sont signalés indisponibles.
 6. Résumé critères, exclusions, couverture et limites.
 7. Confirmation et création d'un SearchRun.
 8. Progression, source partielle, erreur/quota visibles.
