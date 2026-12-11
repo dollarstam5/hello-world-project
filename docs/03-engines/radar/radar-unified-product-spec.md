@@ -84,3 +84,11 @@ Le classement peut combiner critères explicites, correspondance lexicale/semant
 ## 15. Conflits offline et synchronisation
 
 Le brouillon local peut être édité hors ligne. Lors de synchronisation concurrente, ne pas écraser silencieusement une version distante ni fusionner des critères contradictoires. Utiliser une révision/version, détecter conflit et présenter comparaison/choix utilisateur. Les commandes d'activation, annulation, consentement et suppression sont serveur-authoritative; l'UI peut afficher une action en attente mais ne doit pas afficher le succès avant confirmation. Une suppression ou révocation gagne contre une reprise/retry tardif, selon une règle de priorité documentée.
+
+## 16. Radar produit aussi ses propres données de contexte
+
+Radar ne se limite pas à consulter Flash. Dès que l'utilisateur dépose une demande, Radar crée/maintient des données propres : texte original, reformulation proposée puis confirmée, critères structurés, exclusions, expansions acceptées, versions, paramètres et traces de recherche, feedback et alertes. Ce sont les **données de l'intention et de l'exécution**, pas des contenus externes à faire matcher comme candidats.
+
+Le moteur compare l'intention validée à des objets découvrables autorisés (Flash, Mission et connecteurs futurs). Une demande privée Radar n'est jamais visible ni candidate pour autrui par défaut. Une publication éventuelle doit être une action distincte, avec visibilité et consentement explicites. Les propositions de reformulation ou d'élargissement ne modifient pas les critères actifs sans confirmation.
+
+Contrats détaillés : [adaptateurs et couverture des sources](./radar-source-adapters-and-coverage.md) et [pipeline de matching, ranking et évaluation](./radar-matching-ranking-evaluation.md).
