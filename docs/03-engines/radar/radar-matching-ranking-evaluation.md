@@ -117,3 +117,8 @@ Pas de promesse « précision X % » sans protocole, taille d'échantillon, inte
 - benchmark, seuils/version et tests anti-régression ;
 - partial failure, replay, retrait et suppression traités ;
 - aucun scheduler, notification ou contact prétendu actif sans implémentation validée.
+
+
+## Sources réellement raccordées
+
+Consulter la [matrice d'intégration runtime](./radar-source-runtime-inventory.md) pour les champs exacts, le parcours public Flash, les limites de la projection et l'écart entre type Mission et source découvrable raccordée.
