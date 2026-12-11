@@ -95,3 +95,8 @@ Ces documents sont des spécifications cible et ne certifient pas l'activation r
 ## Matrice d'intégration approfondie
 
 La revue des contrats de données et du parcours effectif est consignée dans [l'inventaire runtime des sources](./radar-source-runtime-inventory.md). Flash public via Scan est le chemin ponctuel confirmé ; Mission reste non démontrée comme flux Radar autorisé malgré sa prise en charge par une fonction matcher pure.
+
+
+## Revue transversale
+
+Consulter la [revue de cohérence documentaire Radar](./radar-documentation-coherence-review.md) pour les ambiguïtés C1–C10, les décisions préalables et les dépendances de mise en œuvre.
