@@ -58,3 +58,18 @@ Voir [l'état d'implémentation Radar V1](./radar-v1-implementation-status.md).
 2. Vérifier les transitions synchronisées et les tests RLS sur le dernier commit.
 3. Ajouter le moteur de correspondances, le traitement planifié et les notifications.
 4. Ajouter les vues de résultats et les alertes uniquement après validation des règles de confidentialité et de pertinence.
+
+
+## Cible produit — deux modes, une seule interface
+
+Recherche et Veille sont des **modes complémentaires du même espace Radar**. Il n'est pas prévu de créer deux interfaces distinctes ni deux objets métier isolés.
+
+- **Recherche** : exécution ponctuelle et explicite à partir d'une intention validée ; résultats actuels ou historiques selon les sources disponibles ; explications et affinage des critères.
+- **Veille** : surveillance programmable de la même intention, avec fréquence, durée et notifications configurées ; nouvelles correspondances présentées dans l'espace Radar.
+- L'utilisateur peut passer d'une recherche à une veille en confirmant les paramètres de surveillance.
+- Les exécutions ponctuelles et les runs programmés sont historisés et clairement identifiés.
+- Les suggestions de reformulation, d'extension géographique, de rayon ou de source restent des propositions jusqu'à acceptation.
+- La notion de « longue portée » doit distinguer explicitement profondeur historique, distance géographique et étendue des sources.
+- Les éventuelles mises en relation suivent une étape de consentement bilatéral et les permissions du domaine propriétaire.
+
+Cette cible fonctionnelle ne doit pas être confondue avec la disponibilité technique actuelle : les traitements programmés, l'IA de reformulation, l'exploration historique globale et les notifications restent à développer/valider.
