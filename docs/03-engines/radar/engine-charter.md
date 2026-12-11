@@ -106,3 +106,25 @@ Veille peut également analyser des signaux agrégés et anonymisés provenant d
 - Ne pas présenter un état `active` comme preuve suffisante d'une recherche automatique.
 - Ne jamais créer une mission ou une mise en relation concrète à partir d'une simple correspondance sans action explicite de l'utilisateur.
 - L'utilisateur garde le contrôle des paramètres et des modifications importantes.
+
+
+## Évolution produit — Recherche et Veille dans une interface unifiée
+
+Décision produit confirmée : **Recherche et Veille sont deux modes complémentaires réunis dans une seule interface Radar**, pas deux espaces ou moteurs indépendants exposés séparément.
+
+### Mode Recherche
+L'utilisateur exprime son besoin. Radar interprète la demande, propose une reformulation et des critères explicites (dont catégories, temporalité, sources et zones/rayons), puis attend la validation avant de lancer. Il recherche dans les sources autorisées, y compris les contenus anciens lorsque ces sources et leur rétention le permettent, présente les résultats avec provenance et explication de pertinence, et suggère des affinages. L'utilisateur décide d'accepter, modifier ou rejeter chaque suggestion et peut relancer.
+
+### Mode Veille
+Depuis la même demande et le même contexte, l'utilisateur peut convertir ou enregistrer les critères en veille programmable. La veille surveille les sources réellement raccordées selon une fréquence, une durée et des règles de notification explicites. Les nouvelles correspondances sont présentées dans le même espace Radar, distinguées des résultats de recherche ponctuelle.
+
+### Continuité et contrôle
+- Une intention/fiche de recherche commune conserve les critères et l'historique des exécutions.
+- Recherche ponctuelle et surveillance programmée ont des états d'exécution distincts ; l'une ne doit pas être déduite de l'autre.
+- La conversion Recherche → Veille requiert confirmation des paramètres de planification et notifications.
+- La modification de zones, rayons, sources ou critères est soumise à validation utilisateur ; Radar peut recommander des alternatives sans les appliquer silencieusement.
+- La longue portée peut signifier historique, distance géographique ou couverture de sources : l'interface et le contrat doivent expliciter ces dimensions plutôt que les confondre.
+- Les résultats incluent source, date, zone, critères matchés, score/raison et limites connues.
+- Une mise en relation n'est proposée qu'à partir d'une ressource vérifiable et avec consentement des parties. Radar ne révèle pas les coordonnées privées et ne crée pas automatiquement une conversation.
+
+Cette section décrit la cible produit approuvée, pas une capacité runtime déjà livrée. Le statut réel demeure celui du document V1 et des vérifications du code.
