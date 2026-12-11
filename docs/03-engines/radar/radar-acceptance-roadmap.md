@@ -137,3 +137,6 @@ La validation C9 ne change pas le matcher runtime.
 
 La capacité du matcher générique à comparer `MissionRecord` ne satisfait aucun de ces critères à elle seule. Mission est exclue de Radar V1 jusqu'à validation de tous les points. Décision documentaire; aucun changement runtime.
 
+## Plan d'implantation
+
+Le séquencement proposé, les dépendances, gates, tests transversaux, critères pilote et stratégie de rollback sont détaillés dans le [plan d'implantation Radar](./radar-implementation-plan.md). Ce plan est préparatoire et ne constitue pas une autorisation de modifier le runtime.
