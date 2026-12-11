@@ -81,3 +81,10 @@ Cette cible fonctionnelle ne doit pas être confondue avec la disponibilité tec
 - [Parcours/cycle de vie](./radar-search-watch-lifecycle.md)
 - [Alertes, consentement, sécurité](./radar-alerts-consent-security.md)
 - [Roadmap et critères d'acceptation](./radar-acceptance-roadmap.md)
+
+## Matching et sources — contrats cible
+
+- [Adaptateurs de sources, couverture, schéma canonique, provenance et déduplication](./radar-source-adapters-and-coverage.md).
+- [Matching, ranking et évaluation](./radar-matching-ranking-evaluation.md).
+
+Les demandes et artefacts générés par Radar forment le contexte de l'intention ; seuls les contenus explicitement découvrables et autorisés sont candidats au matching. La spécification ne signifie pas que ces adaptateurs sont implémentés.
