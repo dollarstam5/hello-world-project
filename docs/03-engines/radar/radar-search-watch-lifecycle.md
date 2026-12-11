@@ -46,3 +46,19 @@ radar.intent.created/versioned; radar.search.queued/started/source_completed/com
 
 ## Historique UX
 Ordre chronologique : changements de critères/auteur, runs ponctuels et programmés avec couverture, alertes nouvelles/répétées/fusionnées, pause/reprise/expiration, permission et consentement révoqués/renouvelés. L'historique n'est pas une preuve de couverture exhaustive.
+
+## Concurrence, idempotence et commandes tardives
+
+- Les transitions doivent être effectuées par une commande serveur atomique avec vérification de l'état courant et de la révision attendue (optimistic concurrency ou verrouillage transactionnel).
+- Une clé idempotente est associée au propriétaire et à l'action; réutilisée avec un payload différent, elle est rejetée comme conflit.
+- Les workers utilisent un lease avec expiration et heartbeat; un worker ayant perdu son lease ne peut plus publier les résultats ni transitions finales.
+- L'annulation et la révocation sont prioritaires sur les retries, la reprise et les commandes de planification différées. Un job déjà commencé peut être interrompu ou finir en résultat partiel selon politique, mais ne doit pas créer de nouvelle alerte après annulation.
+- Un résultat de source est enregistré avant d'avancer le checkpoint. Le checkpoint est monotone; si une source ne supporte pas un curseur fiable, la stratégie de fenêtre de recouvrement et sa déduplication sont documentées.
+- Les transitions terminales ne sont pas réactivées par une livraison tardive d'événement. Toute réouverture est une nouvelle commande utilisateur explicite.
+
+## Fenêtres temporelles et fuseaux
+
+- Les instants et échéances sont stockés UTC; les règles calendaires/cadence choisies par la personne conservent le fuseau IANA utilisé pour l'interprétation.
+- Les changements d'heure (DST), jours manquants/dupliqués et échéances tombant à une heure inexistante sont couverts par une politique stable (par défaut avancer au prochain instant valide et le signaler).
+- Une cadence n'est pas une garantie de délai exact : afficher cadence nominale, dernière exécution effective et éventuel retard.
+- La fenêtre de recherche est définie sans ambiguïté (bornes inclusives/exclusives) et les runs enregistrent le watermark réellement interrogé.
