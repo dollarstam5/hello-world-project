@@ -134,6 +134,19 @@ L'Inbox est un canal interne à Radar, disponible sans push/email/SMS. Les canau
 
 **Bloquant avant :** validations de formulaire et GeoScope/TemporalScope.
 
+### C8 — Décision validée : séparation des périmètres spatiaux et temporels
+**Statut : RÉSOLU — limites V1 conservées sous réserve des capacités réelles de chaque source.** La décision valide la séparation entre :
+- **rayon géographique** : distance autour d'un périmètre effectivement supporté ;
+- **validité de l'intention** : période pendant laquelle la demande reste pertinente/active ;
+- **expiration du Watch** : échéance du suivi programmé ;
+- **fenêtre temporelle de recherche** : période de publication/création des contenus recherchés ;
+- **fenêtre historique de la source** : profondeur réellement accessible et autorisée dans chaque source ;
+- **cadence du Watch** : fréquence nominale des exécutions programmées.
+
+Pour les parcours runtime qui les prennent effectivement en charge, les valeurs actuelles restent les contraintes V1 : rayons `1, 3, 5, 10, 25, 50 km` et durées `3 à 90 jours`. Elles ne deviennent pas des limites universelles de Radar et ne prouvent pas, à elles seules, qu'une source ou un parcours prend en charge le Suivi programmé. Chaque adaptateur doit déclarer ses capacités et limites réelles. La cadence est définie séparément de la durée/expiration; la profondeur historique n'est jamais déduite de la période choisie par l'utilisateur.
+
+Aucun changement runtime ni extension de couverture n'est autorisé par cette décision.
+
 ### C9 — Matcher lexical public vs contrat evidence/criteria
 **Constat :** matcher Flash public ponctuel compare titre/tokens, seuil 0,5, et expose terms matched; contrat cible exige critères hard/soft, contradicted/unknown, evidence, source coverage et benchmark. ScanResult evidence optionnelle n'est pas assurée par le mapper RPC inspecté.
 
