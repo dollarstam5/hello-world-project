@@ -165,3 +165,10 @@ Le matcher Flash existant est conservé comme **baseline lexicale limitée** au 
 Les critères ne peuvent être marqués satisfaits ou contredits que lorsque les champs et preuves nécessaires sont présents dans la projection autorisée de la source. Les champs absents, non interrogés ou non exposés restent **inconnus**; aucun hard gate ne peut s'appuyer sur un champ indisponible. Le contrat canonique `EvidenceResult`, les versions du matcher/normaliseur et un benchmark annoté devront être définis et testés avant l'enrichissement du ranking ou toute promesse de score calibré.
 
 Cette décision fixe la cible documentaire V1; elle ne modifie pas le matcher runtime.
+
+## Décision C10 — Mission exclue des sources Radar V1
+
+Mission n'est pas une source candidate connectée à Radar V1. La présence d'une capacité générique de matching sur des snapshots `MissionRecord` ne démontre ni adaptateur, ni flux de découverte autorisé, ni intégration produit. Les objets Mission internes, synchronisés ou privés ne sont pas découvrables par défaut.
+
+Toute réintégration nécessite une politique de visibilité explicite, un adaptateur réellement raccordé avec contrôles serveur, des tests RLS négatifs inter-utilisateurs, une projection minimale des champs autorisés et une revalidation des droits avant détail ou interaction. En attendant ces preuves cumulatives, aucune Mission ne doit apparaître dans les résultats Radar V1. Décision documentaire uniquement; aucun changement runtime.
+
