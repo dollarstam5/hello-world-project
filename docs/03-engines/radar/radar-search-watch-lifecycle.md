@@ -5,6 +5,17 @@ Spécification cible, non déclaration du runtime livré. Voir [spécification u
 ## Terminologie validée (C1)
 Les parcours UX Radar sont **Recherche** et **Suivi**. « Veille » désigne exclusivement le moteur Veille/agrégateur, distinct de l’exécution des suivis Radar.
 
+## Gates de validation validées (C2)
+
+| Étape | Contrôles requis | Ce qui reste interdit |
+|---|---|---|
+| SaveDraft | Brouillon privé; payload minimal valide | Aucun SearchRun ou Watch implicite |
+| Synchronisation | Identité/ownership, format et sécurité | Ne pas exiger une intention exécutable |
+| StartSearch | Demande suffisamment claire, source et périmètre exécutables, confirmation | Ne pas substituer une zone ou permission supposée |
+| ConfirmWatch | Sources/périmètre supportés, cadence, expiration, notifications, autorisations et consentement | Pas d'activation silencieuse ni de suivi GPS continu implicite |
+
+Une zone n'est requise que par les sources qui en dépendent. Les permissions sont demandées au moment utile; leur absence ne bloque pas SaveDraft.
+
 ## Parcours Recherche
 1. Saisie en langage naturel.
 2. Brouillon privé sauvegardable même incomplet.
@@ -17,8 +28,8 @@ Les parcours UX Radar sont **Recherche** et **Suivi**. « Veille » désigne exc
 9. Résultats expliqués, filtres et actions d'affinage.
 10. Consulter, sauvegarder, masquer, signaler, relancer ou convertir en veille.
 
-## Conversion Recherche → Veille
-Conserve l'intention/version choisie mais crée un Watch traçable. Présente critères, sources accessibles/inaccessibles, zones, cadence, expiration, seuil, déduplication, notifications, confidentialité et quotas. Confirmation explicite « Activer la veille ». Une permission GPS ponctuelle n'est jamais réutilisée comme consentement au suivi continu.
+## Conversion Recherche → Suivi
+Conserve l'intention/version choisie mais crée un Watch traçable. Présente critères, sources accessibles/inaccessibles, zones, cadence, expiration, seuil, déduplication, notifications, confidentialité et quotas. Confirmation explicite « Activer le suivi ». Une permission GPS ponctuelle n'est jamais réutilisée comme consentement au suivi continu.
 
 ## Commandes et préconditions
 | Commande | Précondition | Effet |
@@ -29,7 +40,7 @@ Conserve l'intention/version choisie mais crée un Watch traçable. Présente cr
 | CancelSearch | propriétaire, run annulable | demande d'arrêt confirmée par worker |
 | CreateWatch | paramètres présentés | pending_confirmation |
 | ConfirmWatch | consentement et plan valide | schedule enregistré |
-| PauseWatch | propriétaire, veille active | suspend les futurs runs |
+| PauseWatch | propriétaire, suivi actif | suspend les futurs runs |
 | ResumeWatch | permissions/config toujours valides | recalcul et affichage du prochain run |
 | ReconfigureWatch | propriétaire | prévisualise impact et confirme |
 | CancelWatch | propriétaire | annule schedule et notifications futures |
