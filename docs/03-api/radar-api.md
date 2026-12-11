@@ -9,3 +9,15 @@ The endpoints in the historical contract are target behavior, not proof of curre
 ## Legacy references
 
 - [`docs/03-engines/radar/9. Radar API.md`](<../03-engines/radar/9. Radar API.md>)
+
+
+## Décision produit — interface Radar unifiée
+
+Recherche et Veille sont deux modes complémentaires dans une interface unique. Le contrat cible devra distinguer :
+- une exécution ponctuelle de recherche (requête validée, sources, zones/rayons, résultats et provenance) ;
+- une veille programmable attachée à l'intention (fréquence, durée, règles d'alerte, état et runs) ;
+- l'action explicite de conversion d'une recherche en veille ;
+- les ajustements/suggestions de critères acceptés par l'utilisateur ;
+- le consentement et le flux de mise en relation éventuel.
+
+Les routes REST citées dans les documents historiques ne sont pas confirmées comme runtime. Ne pas les considérer comme implémentées sans mapping de handlers et tests. Le parcours Flash ponctuel actuellement observé est une fonction serveur/RPC partagée, non preuve que les endpoints historiques ci-dessus existent.
