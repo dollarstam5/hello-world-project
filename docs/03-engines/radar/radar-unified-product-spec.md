@@ -5,13 +5,23 @@
 ## Décision terminologique validée — C1
 Dans l’UX Radar, les deux modes sont **Recherche** (ponctuelle) et **Suivi** (surveillance programmée). Le terme **Veille** est réservé au moteur Veille/agrégateur; celui-ci ne pilote pas les runs Radar. Cette nomenclature est retenue pour la V1 documentaire et doit être reflétée dans les labels et contrats Radar.
 
+## Décision C2 validée — gates de validation
+La V1 distingue quatre étapes qui ne partagent pas les mêmes exigences :
+
+- **SaveDraft** : sauvegarde privée d'une intention partielle; aucune zone, permission de source ou exécution n'est exigée. Aucun run n'est lancé.
+- **Synchronisation** : vérifie identité, ownership, format et sécurité; ne transforme pas le brouillon en demande exécutable.
+- **StartSearch** : exige une demande suffisamment claire, une source et un périmètre réellement exécutables, puis une confirmation explicite.
+- **ConfirmWatch** : exige que les sources et le périmètre soient supportés, ainsi que cadence, expiration, notifications et autorisations nécessaires; activation après consentement explicite.
+
+Une zone est obligatoire uniquement lorsqu'une source en dépend. Une permission manquante ne bloque pas l'enregistrement du brouillon; elle est demandée au moment où elle devient nécessaire.
+
 ## Vision
-Radar est un espace unique où une personne formule un besoin, l'explore maintenant, puis peut choisir de le surveiller. Recherche et Veille partagent une intention, mais leurs exécutions sont séparées et visibles.
+Radar est un espace unique où une personne formule un besoin, l'explore maintenant, puis peut choisir de le surveiller. Recherche et Suivi partagent une intention, mais leurs exécutions sont séparées et visibles.
 
 Principes : confirmation explicite; aucune activité automatique simulée par un statut; provenance et fraîcheur visibles; suggestions jamais appliquées silencieusement; brouillon privé incomplet permis; résultats présentés comme pistes et non garanties.
 
 ## Interface commune
-Composer, clarifier, fiche validable, résultats, veille programmée, historique et détail d'une correspondance sont des vues/actions du même espace Radar. Recherche et Veille ne sont pas deux applications. Les résultats d'un run ponctuel ne sont pas confondus avec des détections nouvelles de la veille.
+Composer, clarifier, fiche validable, résultats, suivi programmé, historique et détail d'une correspondance sont des vues/actions du même espace Radar. Recherche et Suivi ne sont pas deux applications. Les résultats d'un run ponctuel ne sont pas confondus avec des détections nouvelles de la veille.
 
 ## Modèle d'intention
 Une intention peut contenir propriétaire, formulation originale et reformulation approuvée, critères inclus/exclus, catégories, sources autorisées, temporalité, zones/rayons, stratégie de classement, confidentialité, statut, version et dates. Les valeurs inconnues restent inconnues. Aucun lieu, disponibilité, identité ou caractéristique sensible n'est inventé. Le brouillon incomplet reste sauvegardable.
@@ -25,7 +35,7 @@ Chaque résultat, selon la source, expose référence stable, provenance, date d
 
 L'affinage (terme, exclusion, rayon, zone, période, source) crée une nouvelle version et un nouveau run. Radar présente l'impact attendu; un élargissement significatif demande accord. Historique conservé.
 
-## Veille programmable
+## Suivi programmé
 La conversion confirme sources, zones, cadence, fenêtre/expiration, seuil, déduplication, notifications, quotas et limites. La prochaine exécution n'est annoncée que si le scheduler l'a effectivement enregistrée. Chaque WatchRun est traçable. La stratégie delta doit être documentée et son exhaustivité ne doit pas être supposée.
 
 La veille expire, est annulée ou passe en attention si une permission/source nécessaire est révoquée. Pause et reprise sont distinctes; reprise vérifie configuration et échéance.
