@@ -107,6 +107,15 @@ Cette validation porte sur le modèle cible, pas sur une migration immédiate. L
 
 **Bloquant avant :** design API et génération clients.
 
+### C6 — Décision validée : contrat API canonique unique
+**Statut : RÉSOLU — règle documentaire validée; inventaire et conception API restent à faire.** Il n'existe qu'un seul document de référence pour le contrat API Radar : `docs/03-api/radar-api.md`. Les autres documents peuvent décrire le domaine, le cycle de vie ou conserver des références historiques, mais ne constituent pas un second contrat API.
+
+Les routes de `9. Radar API.md` (GET /radar, GET /radar/{id}, POST save/hide/report) sont conservées uniquement comme **proposition historique/legacy non vérifiée**. Elles ne doivent être présentées ni comme déployées, ni comme disponibles aux clients. Les opérations SearchRun, Watch et consentement décrites dans la spécification produit sont des **opérations logiques**, pas des routes HTTP/RPC confirmées.
+
+Avant de déclarer une route existante ou d'en concevoir de nouvelles, le contrat canonique doit disposer d'une matrice vérifiée : méthode et chemin/commande, handler réellement raccordé, authentification, contrôle d'ownership/permissions, schéma d'entrée et de sortie, erreurs, idempotence et statut de disponibilité, avec tests associés. Toute route sans preuve de handler et de tests reste « non vérifiée ». Aucun nouveau contrat parallèle ni génération de client ne doit partir des anciennes routes.
+
+**Conséquence :** aucun changement runtime n'est autorisé par cette décision; elle fixe la gouvernance documentaire et le gate de vérification préalable.
+
 ### C7 — In-app alert: baseline ou décision ouverte
 **Constat :** alerts-security dit « In-app comme canal de base à décider »; roadmap Phase 3 liste Inbox in-app comme tâche; spec produit traite alertes/notifications sans canal V1 décidé.
 
