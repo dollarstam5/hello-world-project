@@ -437,12 +437,12 @@ export const messages = {
       "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
     "scan.detail.privacy.title": "Confidentialité et contrôle",
     "scan.detail.privacy.body":
-      "Vous décidez quand lancer Scan. Il s’agit d’une recherche à la demande, pas d’une présence visible ni d’une surveillance continue en arrière-plan. Scan ne publie pas de Flash à votre place. Les autorisations de localisation sont liées à l’usage demandé et peuvent être gérées dans les réglages du navigateur.",
+      "Vous décidez quand lancer Scan. La recherche démarre à la demande ; tant que l’écran Scan reste ouvert, les changements Flash reçus en temps réel peuvent actualiser automatiquement les résultats. L’abonnement s’arrête lorsque l’écran est démonté : il n’y a pas de surveillance en arrière-plan ni de présence visible. Scan ne publie pas de Flash à votre place. Les autorisations de localisation peuvent être gérées dans les réglages du navigateur.",
     "scan.detail.limits.title": "Ce que Scan ne promet pas",
     "scan.detail.limits.body":
       "Un résultat n’est pas une disponibilité confirmée, une recommandation vérifiée ou une garantie de réponse. Une recherche vide signifie qu’aucun Flash actif n’a été retourné dans ce périmètre à cet instant, pas qu’aucune aide n’existe. Les filtres sémantiques avancés, la veille continue et les alertes ne sont pas présentés comme actifs ici.",
     "scan.detail.engines":
-      "Flash publie une information ; Scan lance une recherche ponctuelle ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
+      "Flash publie une information ; Scan lance une recherche à la demande et actualise les résultats en temps réel tant que son écran reste ouvert ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
     "scan.detail.visionLink": "Explorer la Vision Vitalis",
     "scan.title": "Scanner les Flash",
     "scan.door.eyebrow": "Une porte vers la découverte",
@@ -1657,12 +1657,12 @@ export const messages = {
       "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
     "scan.detail.privacy.title": "Privacy and control",
     "scan.detail.privacy.body":
-      "You decide when to launch Scan. It is an on-demand search, not visible presence or continuous background monitoring. Scan does not publish a Flash on your behalf. Location permission is tied to the requested use and can be managed in browser settings.",
+      "You decide when to launch Scan. The search starts on demand; while the Scan screen remains open, incoming real-time Flash changes can refresh results automatically. The subscription ends when the screen unmounts: there is no background monitoring or visible presence. Scan does not publish a Flash on your behalf. Location permission can be managed in browser settings.",
     "scan.detail.limits.title": "What Scan does not promise",
     "scan.detail.limits.body":
       "A result is not confirmed availability, a verified recommendation or a guarantee of response. An empty search means no active Flash was returned in that area at that moment, not that no help exists. Advanced semantic filters, continuous monitoring and alerts are not presented as active here.",
     "scan.detail.engines":
-      "Flash publishes information; Scan runs a one-time search; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
+      "Flash publishes information; Scan starts an on-demand search and refreshes results in real time while its screen stays open; Live concerns voluntary presence; Radar is intended for tracking over time when its sources and alerts are genuinely connected.",
     "scan.detail.visionLink": "Explore the Vitalis vision",
     "scan.title": "Scan Flash",
     "scan.door.eyebrow": "A doorway to discovery",
