@@ -129,3 +129,15 @@ Un connecteur n'est « prêt » que si ses droits, autorisations, schéma, prove
 ## Inventaire runtime vérifié
 
 Voir [matrice des contrats et parcours runtime](./radar-source-runtime-inventory.md), qui distingue projections réellement raccordées, types de données et intégrations seulement possibles.
+
+## 4 ter. TemporalScope, rayon et cadence — décision C8
+
+Les contrats de source doivent distinguer :
+- le rayon géographique accepté par l'adaptateur ;
+- la validité de l'intention ;
+- l'expiration du Watch ;
+- la fenêtre temporelle demandée pour les contenus ;
+- la profondeur historique réellement disponible et autorisée dans la source ;
+- la cadence nominale du Watch.
+
+Les valeurs runtime existantes de rayon (**1, 3, 5, 10, 25, 50 km**) et de durée (**3 à 90 jours**) sont conservées pour la V1 uniquement sur les parcours/adaptateurs qui les prennent effectivement en charge. Elles ne sont pas des limites globales Radar. La présence d'une durée dans le modèle ne prouve pas que l'adaptateur prend en charge le Suivi programmé. La cadence est une propriété distincte; la profondeur historique doit être rapportée par source et ne peut être déduite de la fenêtre demandée.
