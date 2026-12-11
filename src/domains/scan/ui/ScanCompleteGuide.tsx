@@ -24,9 +24,7 @@ export function ScanCompleteGuide() {
             <span className="block text-xs font-bold uppercase tracking-[0.16em] text-primary">
               {t("scan.detail.eyebrow")}
             </span>
-            <span className="mt-1 block text-base font-semibold">
-              {t("scan.detail.title")}
-            </span>
+            <span className="mt-1 block text-base font-semibold">{t("scan.detail.title")}</span>
             <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
               {t("scan.detail.subtitle")}
             </span>

@@ -419,21 +419,29 @@ export const messages = {
     "flash.category.other": "Autre",
     "scan.detail.eyebrow": "Guide complet",
     "scan.detail.title": "Comprendre Scan, du besoin aux résultats",
-    "scan.detail.subtitle": "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
+    "scan.detail.subtitle":
+      "Le parcours, les niveaux de preuve, la localisation, la confidentialité et les limites expliqués clairement.",
     "scan.detail.open": "Lire le guide",
     "scan.detail.what.title": "Ce que Scan fait",
-    "scan.detail.what.body": "Scan effectue une recherche ponctuelle parmi les Flash publics actifs accessibles dans la zone demandée. Il ne recherche pas dans tous les profils ni dans des sources non raccordées. Le résultat dépend des publications réellement disponibles au moment du lancement.",
+    "scan.detail.what.body":
+      "Scan effectue une recherche ponctuelle parmi les Flash publics actifs accessibles dans la zone demandée. Il ne recherche pas dans tous les profils ni dans des sources non raccordées. Le résultat dépend des publications réellement disponibles au moment du lancement.",
     "scan.detail.flow.title": "Votre parcours, étape par étape",
-    "scan.detail.flow.body": "1) Décrivez votre besoin en texte ou par dictée. 2) Examinez les éléments interprétés et confirmez ou revenez modifier la demande. 3) Choisissez le rayon disponible. 4) Vérifiez le récapitulatif puis lancez volontairement la recherche. 5) Lisez les groupes et les informations visibles. 6) Si le résultat ne convient pas, reformulez ou ajustez le rayon et relancez.",
+    "scan.detail.flow.body":
+      "1) Décrivez votre besoin en texte ou par dictée. 2) Examinez les éléments interprétés et confirmez ou revenez modifier la demande. 3) Choisissez le rayon disponible. 4) Vérifiez le récapitulatif puis lancez volontairement la recherche. 5) Lisez les groupes et les informations visibles. 6) Si le résultat ne convient pas, reformulez ou ajustez le rayon et relancez.",
     "scan.detail.read.title": "Lire les résultats sans surinterpréter",
-    "scan.detail.read.body": "Les groupes distinguent le niveau de preuve disponible (confirmé, proche, alternative ou non vérifié). Les données publiques actuelles ne permettent généralement pas de confirmer que le besoin exprimé et le Flash correspondent exactement. À l’intérieur des groupes, l’ordre privilégie proximité et fraîcheur : ce n’est ni une note de qualité ni une promesse.",
+    "scan.detail.read.body":
+      "Les groupes distinguent le niveau de preuve disponible (confirmé, proche, alternative ou non vérifié). Les données publiques actuelles ne permettent généralement pas de confirmer que le besoin exprimé et le Flash correspondent exactement. À l’intérieur des groupes, l’ordre privilégie proximité et fraîcheur : ce n’est ni une note de qualité ni une promesse.",
     "scan.detail.area.title": "Rayon et position",
-    "scan.detail.area.body": "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
+    "scan.detail.area.body":
+      "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
     "scan.detail.privacy.title": "Confidentialité et contrôle",
-    "scan.detail.privacy.body": "Vous décidez quand lancer Scan. Il s’agit d’une recherche à la demande, pas d’une présence visible ni d’une surveillance continue en arrière-plan. Scan ne publie pas de Flash à votre place. Les autorisations de localisation sont liées à l’usage demandé et peuvent être gérées dans les réglages du navigateur.",
+    "scan.detail.privacy.body":
+      "Vous décidez quand lancer Scan. Il s’agit d’une recherche à la demande, pas d’une présence visible ni d’une surveillance continue en arrière-plan. Scan ne publie pas de Flash à votre place. Les autorisations de localisation sont liées à l’usage demandé et peuvent être gérées dans les réglages du navigateur.",
     "scan.detail.limits.title": "Ce que Scan ne promet pas",
-    "scan.detail.limits.body": "Un résultat n’est pas une disponibilité confirmée, une recommandation vérifiée ou une garantie de réponse. Une recherche vide signifie qu’aucun Flash actif n’a été retourné dans ce périmètre à cet instant, pas qu’aucune aide n’existe. Les filtres sémantiques avancés, la veille continue et les alertes ne sont pas présentés comme actifs ici.",
-    "scan.detail.engines": "Flash publie une information ; Scan lance une recherche ponctuelle ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
+    "scan.detail.limits.body":
+      "Un résultat n’est pas une disponibilité confirmée, une recommandation vérifiée ou une garantie de réponse. Une recherche vide signifie qu’aucun Flash actif n’a été retourné dans ce périmètre à cet instant, pas qu’aucune aide n’existe. Les filtres sémantiques avancés, la veille continue et les alertes ne sont pas présentés comme actifs ici.",
+    "scan.detail.engines":
+      "Flash publie une information ; Scan lance une recherche ponctuelle ; En direct concerne la présence volontaire ; Radar est destiné au suivi dans le temps lorsque ses sources et alertes sont réellement raccordées.",
     "scan.detail.visionLink": "Explorer la Vision Vitalis",
     "scan.title": "Scanner les Flash",
     "scan.door.eyebrow": "Une porte vers la découverte",
