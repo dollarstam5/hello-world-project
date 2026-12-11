@@ -125,3 +125,15 @@ Les critères d'acceptation doivent vérifier séparément rayon, validité de l
 - [ ] Les tests couvrent champs manquants, contradictions, négations, projection publique réduite et reproductibilité.
 
 La validation C9 ne change pas le matcher runtime.
+
+## Décision C10 — gate d'acceptation de Mission
+
+- [ ] Mission reste absente des sources et résultats Radar V1 tant qu'un adaptateur autorisé n'est pas démontré.
+- [ ] La politique de découvrabilité distingue explicitement public, partagé, organisation, rôle et propriétaire.
+- [ ] Un adaptateur et un endpoint/RPC réels appliquent les contrôles d'accès côté serveur.
+- [ ] Des tests RLS négatifs prouvent qu'un autre utilisateur ne peut pas découvrir une Mission privée, y compris via compte, extrait, compteur, raison, alerte ou log exposé.
+- [ ] La projection candidate ne contient que les champs strictement autorisés.
+- [ ] Les droits et la disponibilité sont revalidés avant détail et interaction.
+
+La capacité du matcher générique à comparer `MissionRecord` ne satisfait aucun de ces critères à elle seule. Mission est exclue de Radar V1 jusqu'à validation de tous les points. Décision documentaire; aucun changement runtime.
+
