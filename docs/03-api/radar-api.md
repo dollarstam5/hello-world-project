@@ -21,3 +21,8 @@ Recherche et Veille sont deux modes complémentaires dans une interface unique. 
 - le consentement et le flux de mise en relation éventuel.
 
 Les routes REST citées dans les documents historiques ne sont pas confirmées comme runtime. Ne pas les considérer comme implémentées sans mapping de handlers et tests. Le parcours Flash ponctuel actuellement observé est une fonction serveur/RPC partagée, non preuve que les endpoints historiques ci-dessus existent.
+
+
+## Spécification cible complémentaire
+
+Le modèle produit, les états de runs, le cycle de vie, les consentements, les exigences de sécurité et la roadmap sont définis dans les [documents Radar](../03-engines/radar/radar-unified-product-spec.md), [cycle de vie](../03-engines/radar/radar-search-watch-lifecycle.md), [alertes et sécurité](../03-engines/radar/radar-alerts-consent-security.md) et [acceptation](../03-engines/radar/radar-acceptance-roadmap.md). Ils constituent un contrat cible à implémenter et ne certifient pas l'existence de routes runtime.
