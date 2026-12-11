@@ -128,3 +128,12 @@ Depuis la même demande et le même contexte, l'utilisateur peut convertir ou en
 - Une mise en relation n'est proposée qu'à partir d'une ressource vérifiable et avec consentement des parties. Radar ne révèle pas les coordonnées privées et ne crée pas automatiquement une conversation.
 
 Cette section décrit la cible produit approuvée, pas une capacité runtime déjà livrée. Le statut réel demeure celui du document V1 et des vérifications du code.
+
+
+## Spécification complète et critères de livraison
+
+La cible détaillée, les parcours, les garanties et les critères d'acceptation sont consolidés dans :
+- [Spécification produit unifiée](./radar-unified-product-spec.md)
+- [Parcours et cycle de vie Recherche/Veille](./radar-search-watch-lifecycle.md)
+- [Alertes, consentement et sécurité](./radar-alerts-consent-security.md)
+- [Roadmap et critères d'acceptation](./radar-acceptance-roadmap.md)
