@@ -167,3 +167,10 @@ Un intérêt envers un autre utilisateur est une action distincte, limitée en d
 Le matcher lexical existant constitue une baseline limitée, pas une mesure probabiliste. Son seuil `0,5` ne peut être interprété comme probabilité ni comme seuil universel. Une qualification `satisfied` ou `contradicted` requiert une preuve provenant d'un champ réellement disponible et autorisé. Un champ absent, non interrogé ou non exposé reste `unknown`; un hard gate ne peut pas être évalué à partir d'une donnée indisponible.
 
 Avant d'enrichir le matching, le contrat `EvidenceResult` devra être défini et versionné, de même que matcher et normaliseur. Les règles seront vérifiées sur des fixtures et un benchmark annoté reproductible. La décision produit ne constitue pas une implémentation de ces contrats.
+
+## Décision C10 — autorisation de découverte avant matching
+
+La capacité du matcher générique à comparer des snapshots `MissionRecord` ne vaut pas autorisation de les découvrir. Mission est exclue des sources Radar V1 tant qu'une politique de visibilité, un adaptateur raccordé avec contrôles serveur, des tests RLS négatifs inter-utilisateurs et une projection minimale autorisée ne sont pas démontrés. Les objets privés ou simplement synchronisés ne peuvent pas entrer dans le pipeline candidat.
+
+L'ordre de décision reste impératif : autorisation et projection découvrable avant validité, critères, matching ou ranking. Revalider droits et disponibilité avant affichage détaillé ou interaction. Aucune qualification ou score ne peut compenser une absence d'autorisation.
+
