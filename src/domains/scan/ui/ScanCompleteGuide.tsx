@@ -30,7 +30,8 @@ export function ScanCompleteGuide() {
             </span>
           </span>
           <span className="rounded-full border border-border px-3 py-1.5 text-xs font-semibold group-open:bg-muted">
-            {t("scan.detail.open")}
+            <span className="group-open:hidden">{t("scan.detail.open")}</span>
+            <span className="hidden group-open:inline">{t("scan.detail.close")}</span>
           </span>
         </summary>
         <div className="border-t border-border/70 p-4 sm:p-6">
