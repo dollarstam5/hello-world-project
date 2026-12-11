@@ -141,3 +141,10 @@ Les contrats de source doivent distinguer :
 - la cadence nominale du Watch.
 
 Les valeurs runtime existantes de rayon (**1, 3, 5, 10, 25, 50 km**) et de durée (**3 à 90 jours**) sont conservées pour la V1 uniquement sur les parcours/adaptateurs qui les prennent effectivement en charge. Elles ne sont pas des limites globales Radar. La présence d'une durée dans le modèle ne prouve pas que l'adaptateur prend en charge le Suivi programmé. La cadence est une propriété distincte; la profondeur historique doit être rapportée par source et ne peut être déduite de la fenêtre demandée.
+
+## Décision C10 — statut de la source Mission
+
+**Mission : non connectée à Radar V1.** Le matcher générique peut comparer un snapshot `MissionRecord`, mais cette capacité ne constitue pas un adaptateur ni une preuve de découvrabilité. Aucun flux Mission autorisé vers Radar n'est établi par cet inventaire.
+
+Gate de réintégration : politique de visibilité définie (public/partagé/organisation/rôle/propriétaire), adaptateur et endpoint/RPC raccordés avec autorisation côté serveur, tests RLS négatifs inter-utilisateurs, projection minimale des seuls champs découvrables, puis revalidation des droits et de la disponibilité avant détail ou interaction. Jusqu'à validation de tous ces points, Mission est exclue des sources et résultats Radar V1.
+
