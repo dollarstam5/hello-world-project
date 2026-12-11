@@ -114,3 +114,14 @@ Consulter la [revue de cohérence documentaire Radar](./radar-documentation-cohe
 ## Décision C8 — contraintes spatiales et temporelles V1
 
 Les critères d'acceptation doivent vérifier séparément rayon, validité de l'intention, expiration du Watch, fenêtre de recherche, profondeur historique de la source et cadence. Les valeurs runtime actuelles (rayons **1/3/5/10/25/50 km**, durée **3–90 jours**) restent applicables uniquement aux parcours/adaptateurs qui les supportent réellement; elles ne doivent pas être présentées comme des limites universelles. La cadence et la profondeur historique sont documentées indépendamment. Aucun statut « livré » pour le Suivi ou pour une couverture historique ne peut être déduit de ces seules valeurs.
+
+## Décision C9 — critères d'acceptation du matching V1
+
+- [ ] Le score du matcher Flash est explicitement présenté comme lexical, jamais comme probabilité ou confiance calibrée.
+- [ ] Le seuil runtime `0,5` n'est pas promu au rang de seuil universel.
+- [ ] Un critère satisfait/contredit est appuyé par un champ source réellement disponible, autorisé et traçable.
+- [ ] Les champs absents, non interrogés ou non exposés restent inconnus; aucun hard gate ne s'appuie sur eux.
+- [ ] Le contrat `EvidenceResult`, les versions matcher/normaliseur, fixtures et benchmark annoté sont validés avant tout ranking enrichi ou score calibré.
+- [ ] Les tests couvrent champs manquants, contradictions, négations, projection publique réduite et reproductibilité.
+
+La validation C9 ne change pas le matcher runtime.
