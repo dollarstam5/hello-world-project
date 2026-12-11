@@ -80,3 +80,22 @@ Délai médian/p95; taux partial/échec par source; fraîcheur; feedback pertine
 
 ## Definition of Done
 Radar est « complet » uniquement pour un périmètre explicite et vérifié : interface unifiée, états/run/historique distincts; sources/couverture documentées; scheduler/alertes réels et observables; consentement, permissions, RLS/tests; gestion claire partial/retard/expiration; runtime/contrats/tests alignés; aucune capacité cible annoncée sans preuve.
+
+## Matrice de traçabilité exigences → preuves
+
+| Exigence | Preuve minimale attendue avant statut livré |
+|---|---|
+| Confirmation utilisateur | test UI/API prouvant aucun run sans confirmation et que paramètres présentés correspondent au payload |
+| Couverture | snapshot/log structuré des sources, bornes temporelles et zones réellement interrogées |
+| Match expliqué | fixtures vérifiées; critères bloquants respectés; raison reproductible et champs inconnus visibles |
+| Historique | test de version démontrant qu'un run conserve les critères utilisés malgré édition ultérieure |
+| Scheduler | test worker application fermée, lease/retry, retard observable et run unique pour créneau |
+| Alertes | test de dedup, opt-out, payload filtré, retry sans double notification |
+| Consentement mutuel | tests des deux acteurs, refus/silence/revocation, aucune création de conversation anticipée |
+| Confidentialité | RLS négative, audit d'accès, vérification projections/logs et notification sans fuite |
+| Offline | tests conflits de versions, commandes pending et action serveur non confirmée |
+| Expiration | test frontière timezone/DST et absence de run/notification après expiry |
+
+## Gate avant ouverture à des utilisateurs
+
+Un déploiement pilote requiert : feature flag et cohortes limitées; observabilité/alerting et kill switch; limites quotas et coûts; runbook de panne source/scheduler; procédure support et signalement; politique de rétention validée; test de migration/rollback; vérification d'accessibilité et UX mobile; analyse des abus/spam et mécanisme de blocage; métriques sans collecte excessive de données.
