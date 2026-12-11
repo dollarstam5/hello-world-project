@@ -133,3 +133,10 @@ Voir [contrat d'intention et de décision de match](./radar-intent-and-match-dec
 Le matcher Flash actuel est une baseline lexicale limitée au parcours raccordé. Le seuil `0,5` n'est pas une probabilité de pertinence et ne doit pas être présenté comme un seuil global ou calibré. Les résultats peuvent exposer un indicateur lexical, clairement nommé comme tel.
 
 Les états de critères sont fondés sur les champs réellement disponibles et autorisés : **satisfied** et **contradicted** exigent une preuve exploitable; les champs absents/non interrogés/non exposés restent **unknown**. Aucun hard gate n'est appliqué à un champ indisponible. Avant l'enrichissement, formaliser un `EvidenceResult` versionné, versionner matcher et normaliseur, et établir un benchmark annoté reproductible avec tests de régression. Aucun changement runtime n'est inclus dans cette décision.
+
+## Décision C10 — ne pas confondre compatibilité du matcher et source intégrée
+
+Le matcher générique sait comparer des snapshots `MissionRecord`, mais cette compatibilité technique ne prouve ni adaptateur Mission, ni autorisation de découverte, ni disponibilité d'un flux candidat Radar. **Mission est exclue de Radar V1** tant que la découvrabilité et la sécurité ne sont pas démontrées.
+
+Aucun résultat Mission ne doit être produit à partir de données privées ou simplement synchronisées. Une réintégration suppose politique de visibilité, adaptateur contrôlé côté serveur, tests RLS négatifs inter-utilisateurs, projection minimale autorisée et revalidation avant affichage détaillé ou interaction. Les benchmarks du matcher ne peuvent pas être interprétés comme preuve de ces contrôles d'accès.
+
