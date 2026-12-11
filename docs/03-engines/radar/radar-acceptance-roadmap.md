@@ -30,19 +30,20 @@ Exit : tests unitaires/intégration; couverture affichée conforme au réel; RLS
 - [ ] Scan incrémental ou stratégie explicite.
 - [ ] Version criteria liée à chaque run.
 - [ ] Match dédupliqué; needs_attention pour source/permission bloquée.
+- [ ] Inbox in-app persistante obligatoire : alerte par nouveau match, états nouvelle/consultée, masquage et accès propriétaire.
 - [ ] Historique et prochaine échéance provenant du scheduler réel.
 - [ ] Tests races, expiration et idempotence.
 
 Exit : fonctionne application fermée selon promesse; runs auditables; panne/retard visibles.
 
-## Phase 3 — alertes
-- [ ] Inbox in-app et préférences.
-- [ ] Dédup, regroupement/digest et seuil.
-- [ ] Push/email opt-in et intégrations réellement disponibles.
+## Phase 3 — canaux externes et enrichissement des alertes
+- [ ] Préférences des canaux externes.
+- [ ] Push/email (SMS éventuel) opt-in, uniquement avec intégrations réellement disponibles.
+- [ ] Dédup, regroupement/digest et seuils avancés.
 - [ ] Pause/expiration/révocation respectées.
 - [ ] Payload externe sans fuite; livraison distincte de lecture.
 
-Exit : tests doublons, permissions, révocation, payload.
+Exit : tests doublons, permissions, révocation, payload et désabonnement; l'Inbox V1 reste disponible indépendamment des canaux externes.
 
 ## Phase 4 — consentement et conversation
 - [ ] Demande d'intérêt distincte d'un match.
