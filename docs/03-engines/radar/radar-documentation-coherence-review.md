@@ -54,6 +54,11 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 
 **Bloquant avant :** UX/forms, schéma validation, API commands et migration.
 
+### C2 — Décision validée : gates distinctes
+**Statut : RÉSOLU — inclus V1.** Décision produit validée : distinguer quatre étapes. (1) **SaveDraft** : brouillon privé partiel autorisé, sans exigence de zone ni lancement de traitement. (2) **Synchronisation** : contrôles d'identité/ownership, format et sécurité, sans exiger une intention exécutable. (3) **StartSearch** : demande suffisamment claire, source et périmètre effectivement exécutables, puis confirmation explicite. (4) **ConfirmWatch** : sources/périmètre supportés, cadence, expiration, notifications et autorisations nécessaires, puis consentement explicite. Une zone n'est obligatoire que pour une source qui en dépend. Les permissions manquantes ne bloquent pas la sauvegarde du brouillon.
+
+**Conséquence :** validations distinctes par commande; ne pas réutiliser les contraintes du formulaire d'exécution pour empêcher la sauvegarde d'un brouillon.
+
 ### C3 — Multi-zone distante vs GPS courant
 **Constat :** charter et produit cible autorisent une ou plusieurs zones indépendantes de la position actuelle. Le parcours Flash public observé obtient la position actuelle via navigateur et ne prouve pas l'exploration d'une zone distante manuelle ou multi-zone.
 
@@ -171,7 +176,7 @@ Ces écarts sont des décisions et contrats à résoudre, pas une raison de ré�
 | ID | Décision | Owner à désigner | Bloque |
 |---|---|---|---|
 | C1 | Terminologie Watch / Veille | Product + UX | **Résolu — V1 : Recherche + Suivi; Veille réservé au moteur** |
-| C2 | Draft vs run vs watch validation | Product + Domain | schema/forms |
+| C2 | Draft vs run vs watch validation | Product + Domain | **Résolu — V1 : quatre gates distinctes SaveDraft / Sync / StartSearch / ConfirmWatch** |
 | C3 | GeoScope V1 | Product + Scan/Radar | adapter |
 | C4 | State mapping/migration | Domain + DB | lifecycle/API |
 | C5 | Consent flow | Product + Trust/Security | Interest/chat |
