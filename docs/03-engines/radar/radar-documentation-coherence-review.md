@@ -94,7 +94,9 @@ Cette validation porte sur le modèle cible, pas sur une migration immédiate. L
 
 **Décision recommandée :** consentement structuré par acteur, objet, scope de données, canal, notice/version, timestamp et révocation. Établir explicitement la séquence et l'information révélée à chaque étape; refuser/silence/expiry n'ouvrent rien.
 
-**Bloquant avant :** schema Interest, API/event contract, profil/conversation.
+**Décision validée :** consentement progressif, avec accord distinct pour chaque niveau de divulgation et chaque mise en relation. Une demande d'intérêt n'autorise aucune divulgation supplémentaire; l'accord d'une partie n'engage pas l'autre. Chaque étape décrit précisément les données et le canal concernés, conserve acteur/objet/scope/notice-version/horodatage, et peut être révoquée. Refus, silence et expiration n'ouvrent aucun accès ni canal. Aucun profil complet, coordonnées ou conversation ne sont révélés par défaut.
+
+**Statut : RÉSOLU — modèle validé; schéma, séquence détaillée et implémentation restent à spécifier avant développement.**
 
 ### C6 — API historique vs opérations logiques cible
 **Constat :** `9. Radar API.md` expose des endpoints GET /radar, /radar/{id}, save/hide/report dans un contrat historique MVP; le contrat canonique indique que ces routes ne sont pas vérifiées runtime. Les opérations de SearchRun/Watch/consent sont actuellement des verbes logiques, pas des routes confirmées.
@@ -148,7 +150,7 @@ Cette validation porte sur le modèle cible, pas sur une migration immédiate. L
 2. Modes géographiques et support V1 (GPS ponctuel, place manuel, multi-zone).
 3. Gates de brouillon / Search / Watch et champs obligatoires par source.
 4. Baseline alert inbox in-app et canaux externes.
-5. Consentement Interest et surfaces de données.
+5. Contrat détaillé Interest (séquence, scopes, notices, révocation) après validation du modèle progressif.
 6. Périmètres temporal/geographic/history, quotas et rétention.
 
 ### Gate B — contrats de domaine
@@ -189,7 +191,7 @@ Cette validation porte sur le modèle cible, pas sur une migration immédiate. L
 | C2 | Draft vs run vs watch validation | Product + Domain | **Résolu — V1 : quatre gates distinctes SaveDraft / Sync / StartSearch / ConfirmWatch** |
 | C3 | GeoScope V1 | Product + Scan/Radar | **Résolu — V1 : Flash ponctuel sur position actuelle autorisée; lieu nommé, coordonnées et multi-zones hors périmètre** |
 | C4 | Séparation Intent / SearchRun / Watch / WatchRun; mapping legacy et migration | Domain + DB | lifecycle/API — modèle cible validé; mapping et migration restent bloqués |
-| C5 | Consent flow | Product + Trust/Security | Interest/chat |
+| C5 | Consentement progressif et divulgation par étapes | Product + Trust/Security | Interest/chat — modèle validé; contrat détaillé à spécifier |
 | C6 | Canonical API mapping | API/Domain | client contracts |
 | C7 | Inbox baseline | Product + Notifications | Watch MVP |
 | C8 | time/radius scopes | Product + Domain | validations |
