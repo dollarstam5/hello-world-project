@@ -16,7 +16,7 @@ export function ScanCompleteGuide() {
   return (
     <section className="overflow-hidden rounded-[1.75rem] border border-primary/15 bg-gradient-to-br from-primary/[0.06] via-card to-card">
       <details className="group">
-        <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center gap-4 rounded-[1.75rem] p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6 [&::-webkit-details-marker]:hidden">
           <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
             <BookOpen className="size-5" aria-hidden />
           </span>
