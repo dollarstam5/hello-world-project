@@ -157,3 +157,11 @@ Radar distingue six paramètres qui ne doivent pas être fusionnés : **rayon g�
 Pour les seuls parcours et adaptateurs qui les prennent réellement en charge, les contraintes runtime actuelles sont conservées en V1 : rayons de **1, 3, 5, 10, 25 et 50 km**, et durées de **3 à 90 jours**. Ce ne sont pas des limites universelles de Radar. Leur présence dans le modèle legacy ne prouve pas qu'une source prend en charge tous ces rayons, ni qu'elle prend en charge le Suivi programmé. Chaque source déclare sa couverture réelle. La cadence reste indépendante de la durée et de l'expiration; la fenêtre historique disponible ne se déduit pas de la période demandée par l'utilisateur.
 
 Cette décision est documentaire et n'étend aucune capacité runtime.
+
+## Décision C9 validée — baseline lexicale et preuves de critères
+
+Le matcher Flash existant est conservé comme **baseline lexicale limitée** au parcours Flash effectivement raccordé. Le seuil actuel de `0,5` est un seuil interne de matching lexical, pas une probabilité, une confiance calibrée ni un seuil universel de pertinence. Toute présentation du score doit le qualifier explicitement de signal lexical.
+
+Les critères ne peuvent être marqués satisfaits ou contredits que lorsque les champs et preuves nécessaires sont présents dans la projection autorisée de la source. Les champs absents, non interrogés ou non exposés restent **inconnus**; aucun hard gate ne peut s'appuyer sur un champ indisponible. Le contrat canonique `EvidenceResult`, les versions du matcher/normaliseur et un benchmark annoté devront être définis et testés avant l'enrichissement du ranking ou toute promesse de score calibré.
+
+Cette décision fixe la cible documentaire V1; elle ne modifie pas le matcher runtime.
