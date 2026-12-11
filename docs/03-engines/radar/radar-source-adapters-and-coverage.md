@@ -118,3 +118,8 @@ La normalisation est versionnée et non destructive : Unicode NFKC/NFC, casse, e
 ## 9. Conditions de sortie d'un adaptateur
 
 Un connecteur n'est « prêt » que si ses droits, autorisations, schéma, provenance, couverture, pagination, erreurs, déduplication, rétention, tests de sécurité et runbook sont validés. Le nom d'une source dans une roadmap ne signifie pas qu'elle est intégrée.
+
+
+## Inventaire runtime vérifié
+
+Voir [matrice des contrats et parcours runtime](./radar-source-runtime-inventory.md), qui distingue projections réellement raccordées, types de données et intégrations seulement possibles.
