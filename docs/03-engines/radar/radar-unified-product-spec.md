@@ -2,6 +2,9 @@
 
 **Nature :** spécification cible, à valider avant implémentation. Rien dans ce document ne certifie une capacité runtime.
 
+## Décision terminologique validée — C1
+Dans l’UX Radar, les deux modes sont **Recherche** (ponctuelle) et **Suivi** (surveillance programmée). Le terme **Veille** est réservé au moteur Veille/agrégateur; celui-ci ne pilote pas les runs Radar. Cette nomenclature est retenue pour la V1 documentaire et doit être reflétée dans les labels et contrats Radar.
+
 ## Vision
 Radar est un espace unique où une personne formule un besoin, l'explore maintenant, puis peut choisir de le surveiller. Recherche et Veille partagent une intention, mais leurs exécutions sont séparées et visibles.
 
