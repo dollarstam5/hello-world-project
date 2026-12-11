@@ -161,3 +161,9 @@ Un intérêt envers un autre utilisateur est une action distincte, limitée en d
 - [Adaptateurs et couverture des sources](./radar-source-adapters-and-coverage.md)
 - [Inventaire runtime](./radar-source-runtime-inventory.md)
 - [Roadmap et critères d'acceptation](./radar-acceptance-roadmap.md)
+
+## Décision C9 validée — EvidenceResult et inconnues
+
+Le matcher lexical existant constitue une baseline limitée, pas une mesure probabiliste. Son seuil `0,5` ne peut être interprété comme probabilité ni comme seuil universel. Une qualification `satisfied` ou `contradicted` requiert une preuve provenant d'un champ réellement disponible et autorisé. Un champ absent, non interrogé ou non exposé reste `unknown`; un hard gate ne peut pas être évalué à partir d'une donnée indisponible.
+
+Avant d'enrichir le matching, le contrat `EvidenceResult` devra être défini et versionné, de même que matcher et normaliseur. Les règles seront vérifiées sur des fixtures et un benchmark annoté reproductible. La décision produit ne constitue pas une implémentation de ces contrats.
