@@ -8,14 +8,19 @@ Créer une alerte seulement si une correspondance passe les règles et est nouve
 ## Canaux
 In-app comme canal de base à décider; push/email/SMS opt-in distinct, seulement si intégration disponible. Aucun canal activé implicitement. Désabonnement d'un canal ne doit pas annuler la veille sans explication. Notification externe minimaliste, sans critères sensibles ni identité privée. Livraison technique ne signifie pas lecture.
 
-## Intérêt bilatéral
-1. Match affiché au demandeur sous forme minimisée.
-2. Demande d'intérêt envoyée seulement par action explicite.
-3. Auteur accepte/refuse après présentation de ce qui sera partagé.
-4. Confirmation additionnelle du demandeur si ouverture ou partage supplémentaire.
-5. Canal ouvert uniquement après tous consentements requis, valides et auditables.
+## Intérêt bilatéral — décision C5 validée
+Le modèle retenu est un **consentement progressif** : chaque niveau de divulgation et chaque ouverture de canal exige un accord distinct, explicite et contextualisé de chaque personne concernée. Une demande d'intérêt ne déclenche pas à elle seule de partage supplémentaire.
 
-Le protocole exact doit être décidé. Minimum : consentement granulaire, contextualisé, révocable; aucun consentement par silence/expiration. Refus sans pénalité ni fuite de coordonnées; expiration explicite, pas de relances intrusives.
+Séquence de principe :
+1. Match présenté au demandeur sous forme minimisée, sans identité ou champ privé non nécessaire.
+2. Demande d'intérêt envoyée uniquement après action explicite du demandeur; cette demande ne vaut pas consentement à une divulgation ultérieure.
+3. L'auteur reçoit une présentation claire de la demande et des données/scope envisagés; il peut accepter ou refuser cette étape.
+4. Avant toute divulgation additionnelle ou ouverture de canal, chaque personne concernée reçoit une notice indiquant précisément les données/actions, destinataires et canal, puis donne un accord distinct pour cette étape.
+5. Le canal n'est ouvert qu'après vérification serveur de tous les consentements requis, valides, concordants et auditables pour ce scope précis.
+
+Chaque preuve de consentement doit référencer au minimum : acteur, objet concerné, scope des données/actions, destinataire(s), canal éventuel, version de notice, horodatage et état/révocation. Un accord ne peut pas être réutilisé pour un autre scope, canal ou étape. Le refus, le silence et l'expiration ne valent jamais accord; ils n'ouvrent aucun accès et ne doivent pas provoquer de divulgation. La révocation bloque les traitements et partages futurs relevant du scope révoqué. Le traitement des données déjà légalement partagées, les délais d'expiration et les modalités de retrait restent à définir dans le contrat détaillé avant implémentation.
+
+Aucun profil complet, coordonnées privées ou conversation ne sont révélés par défaut. Pas de relances intrusives après refus ou expiration.
 
 ## Données minimales
 Intentions, critères, résultats et historique privés au propriétaire. Accès support autorisé, justifié et audité. Projections publiques définies par source; pas de mapping implicite exposant champs privés. GPS précis seulement avec besoin, permission, rétention et protection documentés. Distance ne doit pas permettre de trianguler une localisation non consentie. Requêtes privées non envoyées aux auteurs ni aux tiers. Logs/analytics sans formulation complète, coordonnées, tokens ou données sensibles.
@@ -32,9 +37,9 @@ Décider durée critères/runs, suppression ou anonymisation matches, audit mini
 ## Acceptation sécurité
 - autre utilisateur ne lit/modifie/exécute/annule pas la veille;
 - match ne révèle aucun champ non autorisé;
-- aucun canal avant consentements;
+- aucun niveau de divulgation ni canal avant les consentements distincts requis pour ce scope précis;
 - GPS temporaire n'est pas converti en suivi;
-- révocation désactive traitements/notifications concernés;
+- révocation désactive les traitements, divulgations et notifications futurs concernés;
 - retries ne dupliquent ni alerte ni demande;
 - notifications ne divulguent pas le contenu privé;
 - audit sans secrets.
