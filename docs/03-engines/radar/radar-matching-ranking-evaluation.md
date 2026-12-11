@@ -127,3 +127,9 @@ Consulter la [matrice d'intégration runtime](./radar-source-runtime-inventory.m
 ## Contrat décisionnel associé
 
 Voir [contrat d'intention et de décision de match](./radar-intent-and-match-decision-contract.md) pour le versioning de l'intention, les hard gates, les états unknown/needs-review, les preuves, la couverture, la déduplication et les critères d'acceptation.
+
+## Décision C9 validée — interprétation du score et des preuves
+
+Le matcher Flash actuel est une baseline lexicale limitée au parcours raccordé. Le seuil `0,5` n'est pas une probabilité de pertinence et ne doit pas être présenté comme un seuil global ou calibré. Les résultats peuvent exposer un indicateur lexical, clairement nommé comme tel.
+
+Les états de critères sont fondés sur les champs réellement disponibles et autorisés : **satisfied** et **contradicted** exigent une preuve exploitable; les champs absents/non interrogés/non exposés restent **unknown**. Aucun hard gate n'est appliqué à un champ indisponible. Avant l'enrichissement, formaliser un `EvidenceResult` versionné, versionner matcher et normaliseur, et établir un benchmark annoté reproductible avec tests de régression. Aucun changement runtime n'est inclus dans cette décision.
