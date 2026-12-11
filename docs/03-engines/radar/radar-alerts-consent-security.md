@@ -3,10 +3,13 @@
 Spécification cible à valider. Complète [la spécification unifiée](./radar-unified-product-spec.md).
 
 ## Alertes
+
+**Décision C7 validée — Inbox in-app V1 :** la boîte de réception Radar persistante est le canal de base obligatoire pour tout Suivi V1. Chaque nouveau match dédupliqué d'un Suivi actif crée une alerte consultable par son propriétaire. L'état distingue au minimum « nouvelle » et « consultée »; l'utilisateur peut masquer une alerte. L'accès est strictement propriétaire et les contenus affichés restent limités à la projection autorisée du match.
+
 Créer une alerte seulement si une correspondance passe les règles et est nouvelle ou matériellement mise à jour. Dédupliquer source/ressource/version de critères. Considérer pertinence, fraîcheur, nouveauté, canal, cadence, pause, expiration et permissions. Distinguer match, mise à jour, rappel, échec de veille et action requise. Ne pas qualifier de « nouveau » un résultat déjà observé.
 
 ## Canaux
-In-app comme canal de base à décider; push/email/SMS opt-in distinct, seulement si intégration disponible. Aucun canal activé implicitement. Désabonnement d'un canal ne doit pas annuler la veille sans explication. Notification externe minimaliste, sans critères sensibles ni identité privée. Livraison technique ne signifie pas lecture.
+L'Inbox in-app est le canal de base obligatoire du Suivi V1. Push/email/SMS restent opt-in séparément et ne sont proposés que si une intégration réelle est disponible. Aucun canal externe n'est activé implicitement. Désabonner un canal externe n'annule pas le Suivi et ne supprime pas l'alerte in-app. Les notifications externes sont minimales, sans critères sensibles ni identité privée. Livraison technique ne signifie pas lecture.
 
 ## Intérêt bilatéral — décision C5 validée
 Le modèle retenu est un **consentement progressif** : chaque niveau de divulgation et chaque ouverture de canal exige un accord distinct, explicite et contextualisé de chaque personne concernée. Une demande d'intérêt ne déclenche pas à elle seule de partage supplémentaire.
