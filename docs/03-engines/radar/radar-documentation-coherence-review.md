@@ -201,7 +201,7 @@ Avant de déclarer une route existante ou d'en concevoir de nouvelles, le contra
 | C3 | GeoScope V1 | Product + Scan/Radar | **Résolu — V1 : Flash ponctuel sur position actuelle autorisée; lieu nommé, coordonnées et multi-zones hors périmètre** |
 | C4 | Séparation Intent / SearchRun / Watch / WatchRun; mapping legacy et migration | Domain + DB | lifecycle/API — modèle cible validé; mapping et migration restent bloqués |
 | C5 | Consentement progressif et divulgation par étapes | Product + Trust/Security | Interest/chat — modèle validé; contrat détaillé à spécifier |
-| C6 | Canonical API mapping | API/Domain | client contracts |
+| C6 | Contrat API canonique unique; routes historiques non vérifiées | API/Domain | conception API et clients — **Résolu sur la gouvernance documentaire; matrice runtime à établir** |
 | C7 | Inbox baseline | Product + Notifications | Watch MVP |
 | C8 | time/radius scopes | Product + Domain | validations |
 | C9 | evidence/ranking contract | Search/Radar | unified results |
