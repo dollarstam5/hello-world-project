@@ -434,7 +434,7 @@ export const messages = {
       "Important : avec les Flash publics actuellement raccordés, les informations disponibles ne permettent pas de vérifier sémantiquement votre besoin ; les résultats restent donc « non vérifiés ». Les niveaux exact, proche ou alternative ne doivent être attribués que si une source apporte des preuves explicites. Le classement tient compte de la proximité, de la fraîcheur et du temps de validité restant ; ce n’est ni une note de qualité ni une promesse.",
     "scan.detail.area.title": "Rayon et position",
     "scan.detail.area.body":
-      "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan explique l’erreur et propose de réessayer ; il n’invente pas de position.",
+      "Le rayon choisi encadre cette recherche et n’est pas élargi automatiquement. La position est sollicitée pour calculer la proximité et n’est pas affichée aux autres utilisateurs dans les résultats. Si le navigateur refuse ou ne peut pas fournir la position, Scan affiche une erreur et propose de réessayer. À ce jour, l’écran ne propose pas de saisie manuelle d’une zone en remplacement du GPS ; aucune position n’est inventée.",
     "scan.detail.privacy.title": "Confidentialité et contrôle",
     "scan.detail.privacy.body":
       "Vous décidez quand lancer Scan. La recherche démarre à la demande ; tant que l’écran Scan reste ouvert, les changements Flash reçus en temps réel peuvent actualiser automatiquement les résultats. L’abonnement s’arrête lorsque l’écran est démonté : il n’y a pas de surveillance en arrière-plan ni de présence visible. Scan ne publie pas de Flash à votre place. Les autorisations de localisation peuvent être gérées dans les réglages du navigateur.",
@@ -1654,7 +1654,7 @@ export const messages = {
       "Important: with the public Flash sources currently connected, the available information cannot semantically verify your need, so results remain “unverified”. Exact, close or alternative levels should only be assigned when a source provides explicit evidence. Ranking considers proximity, freshness and remaining validity; it is not a quality score or a promise.",
     "scan.detail.area.title": "Radius and location",
     "scan.detail.area.body":
-      "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan explains the error and offers retry; it does not fabricate a position.",
+      "The chosen radius bounds this search and is not expanded automatically. Location is requested to calculate proximity and is not displayed to other users in results. If the browser refuses or cannot provide location, Scan shows an error and offers retry. The current screen does not provide manual area entry as a GPS fallback; it never fabricates a position.",
     "scan.detail.privacy.title": "Privacy and control",
     "scan.detail.privacy.body":
       "You decide when to launch Scan. The search starts on demand; while the Scan screen remains open, incoming real-time Flash changes can refresh results automatically. The subscription ends when the screen unmounts: there is no background monitoring or visible presence. Scan does not publish a Flash on your behalf. Location permission can be managed in browser settings.",
