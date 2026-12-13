@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Search, MapPin } from "lucide-react";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { searchScanPlaces } from "../api/scan-places.functions";
-import type { ScanPublicPlaceSuggestion } from "../api/scan-places.server";
+import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
 
 interface ScanManualPlacePickerProps {
   disabled?: boolean;
