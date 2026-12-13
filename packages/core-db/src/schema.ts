@@ -23,6 +23,15 @@ import type {
  * bridge between this database and the Cloud.
  */
 /** Local-only, short-lived Scan history. Never enters the sync outbox. */
+export interface SyncMutationReceipt {
+  id: string;
+  ownerId: string;
+  table: SyncedTable;
+  recordId: string;
+  kind: "create" | "update" | "delete";
+  acceptedAt: number;
+}
+
 export interface ScanHistoryLocalRecord {
   id: string;
   searchedAt: number;
@@ -51,6 +60,7 @@ export class EcosystemDatabase extends Dexie {
 
   /** Pending local writes waiting to reach the Cloud. */
   outbox!: Table<OutboxEntry, string>;
+  syncReceipts!: Table<SyncMutationReceipt, string>;
   /** Permanent refusals, retained for support instead of retried forever. */
   failedMutations!: Table<FailedMutation, string>;
   /** Server-approved answers copied locally for instant offline reuse. */
@@ -101,6 +111,10 @@ export class EcosystemDatabase extends Dexie {
             delete (flash as FlashRecord & { mediaIds?: string[] }).mediaIds;
           });
       });
+
+    this.version(8).stores({
+      syncReceipts: "id, ownerId, [ownerId+table+recordId+kind], acceptedAt",
+    });
 
     // Local-only ephemeral Scan history (not synced to Cloud).
     this.version(7).stores({
