@@ -32,9 +32,11 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const profileOverlay = useHistoryAwareOverlay("profile-quick-preview", profileOpen, setProfileOpen);
 
+  const closeProfileForNavigation = profileOverlay.closeForNavigation;
+
   useEffect(() => {
-    profileOverlay.closeForNavigation();
-  }, [pathname]);
+    closeProfileForNavigation();
+  }, [pathname, closeProfileForNavigation]);
   const { user } = useAuth();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
