@@ -40,13 +40,20 @@ export function ScanManualPlacePicker({ disabled = false, onSelect }: ScanManual
     <section className="stack-3 rounded-2xl border border-border-soft bg-surface p-4">
       <div className="stack-1">
         <h3 className="text-sm font-semibold">{t("scan.place.title")}</h3>
-        <p className="text-xs leading-relaxed text-muted-foreground">{t("scan.place.description")}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {t("scan.place.description")}
+        </p>
       </div>
       <form
         className="flex flex-col gap-2 sm:flex-row"
-        onSubmit={(event) => { event.preventDefault(); void submit(); }}
+        onSubmit={(event) => {
+          event.preventDefault();
+          void submit();
+        }}
       >
-        <label className="sr-only" htmlFor="scan-public-place">{t("scan.place.searchLabel")}</label>
+        <label className="sr-only" htmlFor="scan-public-place">
+          {t("scan.place.searchLabel")}
+        </label>
         <input
           id="scan-public-place"
           value={query}
@@ -66,9 +73,15 @@ export function ScanManualPlacePicker({ disabled = false, onSelect }: ScanManual
           {loading ? t("scan.place.searching") : t("scan.place.search")}
         </button>
       </form>
-      {error ? <p className="text-xs text-destructive" role="alert">{t("scan.place.error")}</p> : null}
+      {error ? (
+        <p className="text-xs text-destructive" role="alert">
+          {t("scan.place.error")}
+        </p>
+      ) : null}
       {searched && results.length === 0 ? (
-        <p className="text-xs text-muted-foreground" role="status">{t("scan.place.empty")}</p>
+        <p className="text-xs text-muted-foreground" role="status">
+          {t("scan.place.empty")}
+        </p>
       ) : null}
       {results.length > 0 ? (
         <ul className="stack-2" aria-label={t("scan.place.results")}>
@@ -83,7 +96,9 @@ export function ScanManualPlacePicker({ disabled = false, onSelect }: ScanManual
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <span className="min-w-0 stack-1">
                   <span className="text-sm font-medium">{place.name}</span>
-                  <span className="text-xs leading-relaxed text-muted-foreground">{place.address}</span>
+                  <span className="text-xs leading-relaxed text-muted-foreground">
+                    {place.address}
+                  </span>
                 </span>
               </button>
             </li>
