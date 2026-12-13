@@ -17,10 +17,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 import { resetReelActivityProjection } from "@/domains/presence/model/reel-activity-projection";
 import { ReelCommunicationBridge } from "@/domains/presence/model/ReelCommunicationBridge";
 import { useAccessMode } from "@/domains/access-mode";
-import {
-  closeOverlayForNavigation,
-  useHistoryAwareOverlay,
-} from "./useHistoryAwareOverlay";
+import { closeOverlayForNavigation, useHistoryAwareOverlay } from "./useHistoryAwareOverlay";
 
 const MenuSheet = lazy(() =>
   import("./MenuSheet").then((module) => ({ default: module.MenuSheet })),
@@ -150,9 +147,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ReelCommunicationBridge />
         <AssistantNoticeLayer />
         <OfflineBanner />
-        {!routeOwnsHeader && (
-          <AppHeader onOpenCommunication={() => communicationOverlay.onOpenChange(true)} />
-        )}
+        {!routeOwnsHeader && <AppHeader onOpenCommunication={() => communicationOverlay.onOpenChange(true)} />}
         <main
           id="main"
           className="relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto pb-28"
