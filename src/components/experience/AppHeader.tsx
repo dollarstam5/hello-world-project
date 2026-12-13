@@ -29,7 +29,11 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
     unreadNonBipEvents + (bipsReady ? Math.max(pendingBips, unreadBipEvents) : unreadBipEvents);
   const [profileOpen, setProfileOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const profileOverlay = useHistoryAwareOverlay("profile-quick-preview", profileOpen, setProfileOpen);
+  const profileOverlay = useHistoryAwareOverlay(
+    "profile-quick-preview",
+    profileOpen,
+    setProfileOpen,
+  );
 
   const closeProfileForNavigation = profileOverlay.closeForNavigation;
 
