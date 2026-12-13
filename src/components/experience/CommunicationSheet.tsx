@@ -22,9 +22,11 @@ const AssistantTab = lazy(() =>
 export function CommunicationSheet({
   open,
   onOpenChange,
+  onNavigate,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onNavigate: () => void;
 }) {
   const { t, locale } = useI18n();
   const { online } = useNetworkStatus();
@@ -145,6 +147,7 @@ export function CommunicationSheet({
                       </p>
                       <a
                         href={event.href}
+                        onClick={onNavigate}
                         className="mt-3 inline-flex min-h-10 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
                       >
                         {t(
@@ -210,6 +213,7 @@ export function CommunicationSheet({
           )}
           <a
             href="/reel"
+            onClick={onNavigate}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t("communication.reel.open")}
