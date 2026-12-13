@@ -1,6 +1,7 @@
 import { useCallback, useState, type SetStateAction } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useI18n } from "@/lib/i18n/useI18n";
+import type { ScanQuery } from "@eco/core-contracts";
 import { searchScanPlaces } from "../api/scan-places.functions";
 import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
@@ -75,7 +76,7 @@ export function useScanFlow() {
       longitude: place.longitude,
       radiusKm,
       limit: SCAN_LIMIT,
-    });
+    }, { location: "manual_place", place: { id: place.id, name: place.name, address: place.address } });
   }, [stage, needText, busy, locating, execute, radiusKm, resetLocation]);
 
   const replayHistoryEntry = useCallback(async (entry: ScanHistoryEntry) => {
@@ -93,7 +94,7 @@ export function useScanFlow() {
       }
       await execute({
         text: entry.queryText,
-        category: entry.category as null,
+        category: entry.category as ScanQuery["category"],
         ...coordinates,
         radiusKm: entry.radiusKm,
         limit: SCAN_LIMIT,
@@ -107,7 +108,7 @@ export function useScanFlow() {
     }
     try {
       const places = await searchPlaces({
-        data: { query: entry.placeAddress, locale },
+        data: { query: entry.placeAddress.slice(0, 100), locale },
       });
       const place = places.find((candidate) => candidate.id === entry.placeId);
       if (!place) {
