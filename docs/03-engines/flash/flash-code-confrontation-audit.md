@@ -185,8 +185,8 @@ Un simple `requestSyncNow()` ne prouve pas que la mutation a été acceptée ; i
 2. Fermer la possibilité de modifier `status` par Sync générique, avec tests négatifs create/update et test de non-régression de l'archivage.
 3. Définir une primitive fiable d'attente/confirmation de mutation Sync, ou une RPC serveur atomique qui accepte le contenu du brouillon et le publie sans dépendre d'un push asynchrone.
 4. Ajouter la Server Function authentifiée de publication, avec validation stricte et appel de `publish_flash`.
-5. Raccorder une action UI explicite « Publier » ; conserver « Enregistrer comme brouillon » comme action distincte.
-6. Garder le privilège SQL `EXECUTE` de `publish_flash` révoqué jusqu'à ce que les tests d'intégration démontrent la totalité du parcours, puis seulement préparer une migration dédiée de grant.
+5. Raccorder une action UI explicite « Publier » avec confirmation Sync durable avant la RPC.
+6. Une fois le filtrage Scan par portée auteur déployé dans la chaîne SQL, ouvrir `EXECUTE` uniquement à `authenticated` par une migration dédiée ; voir la tranche 10.
 
 
 
@@ -202,7 +202,7 @@ Commits réalisés sur `feat/local-public-discovery-cache` :
 - `tests/flash-archive-action.test.ts` : tests ajoutés pour l'ordre commande serveur → application locale, le refus serveur et l'erreur réseau.
 - `tests/sync/protocol.test.ts` : l'ancien test qui acceptait `status: archived` en mise à jour exige maintenant un rejet.
 
-**Limites de vérification :** les fichiers modifiés ont été relus depuis GitHub. Les tests, le build et la CI n'ont pas été exécutés depuis cet environnement. Aucune migration ni base distante n'a été touchée. La publication reste désactivée : l'accusé de réception fiable de création du brouillon et le parcours GPS/consentement restent à implémenter.
+**Limites de vérification :** les fichiers modifiés ont été relus depuis GitHub. Les tests, le build et la CI n'ont pas été exécutés depuis cet environnement. Aucune migration ni base distante n'a été touchée. À cette étape intermédiaire, la publication restait désactivée ; le raccordement complet est décrit dans la tranche 10.
 
 
 ## 9. Confirmation durable de création du brouillon — deuxième tranche P0
@@ -221,7 +221,7 @@ Le moteur Sync recevait déjà `PushResult.accepted` et supprimait les mutations
 
 ### Garantie et limite
 
-Cette primitive établit que le serveur Sync a accepté la mutation de création ; elle ne transforme pas le Flash en publication. Le statut demeure `draft`. La publication doit encore appeler séparément `publish_flash`, avec GPS frais, consentement, précision acceptable et libellé de zone confirmé. L'exécution SQL de `publish_flash` reste révoquée.
+Cette primitive établit que le serveur Sync a accepté la mutation de création ; elle ne transforme pas le Flash en publication. Le statut demeure `draft`. La tranche 10 raccorde ensuite l'appel séparé à `publish_flash`, avec position GPS ponctuelle, consentement, précision contrôlée et libellé de zone confirmé.
 
 ### Vérifications
 
