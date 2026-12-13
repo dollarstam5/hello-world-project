@@ -101,6 +101,7 @@ async function uploadToBucket(
     id,
     owner_id: ownerId,
     kind,
+    storage_bucket: bucket,
     state: "remote",
     remote_path: remotePath,
     mime_type: file.type,
@@ -171,3 +172,17 @@ export async function deleteMedia(mediaId: string): Promise<void> {
   }
 }
 
+/** Uploads and assigns a new avatar without exposing a public URL. */
+export async function setMyAvatar(file: File): Promise<UploadedMedia> {
+  const uploaded = await uploadAvatar(file);
+  const { error } = await supabase
+    .from("profiles")
+    .update({ avatar_media_id: uploaded.id })
+    .eq("id", uploaded.ownerId);
+
+  if (error) {
+    await deleteMedia(uploaded.id);
+    throw new Error(error.message);
+  }
+  return uploaded;
+}
