@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { BottomNav } from "@/components/app/BottomNav";
 
+const routerState = vi.hoisted(() => ({ pathname: "/scan" }));
+
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
     to,
@@ -17,7 +19,7 @@ vi.mock("@tanstack/react-router", () => ({
     </a>
   ),
   useRouterState: (options: { select: (state: { location: { pathname: string } }) => string }) =>
-    options.select({ location: { pathname: "/scan" } }),
+    options.select({ location: { pathname: routerState.pathname } }),
 }));
 
 vi.mock("@/lib/i18n/useI18n", () => ({
@@ -81,6 +83,23 @@ describe("BottomNav", () => {
     expect(markup).toContain('aria-label="Ouvrir le menu"');
     expect(markup).toContain('aria-haspopup="dialog"');
     expect(markup).toContain('aria-expanded="true"');
+  });
+
+  it("keeps the parent engine active on nested routes without matching similarly prefixed routes", () => {
+    routerState.pathname = "/scan/history";
+    const nestedMarkup = renderToStaticMarkup(
+      <BottomNav onOpenMenu={() => undefined} menuOpen={false} />,
+    );
+    expect(nestedMarkup).toContain('href="/scan" aria-label="Scan" aria-current="page"');
+
+    routerState.pathname = "/scanner";
+    const siblingMarkup = renderToStaticMarkup(
+      <BottomNav onOpenMenu={() => undefined} menuOpen={false} />,
+    );
+    expect(siblingMarkup).toContain('href="/scan" aria-label="Scan"');
+    expect(siblingMarkup).not.toContain('href="/scan" aria-label="Scan" aria-current="page"');
+
+    routerState.pathname = "/scan";
   });
 
   it("keeps every navigation target at least 48 CSS pixels wide and high", () => {
