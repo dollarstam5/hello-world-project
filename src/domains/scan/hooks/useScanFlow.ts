@@ -3,6 +3,7 @@ import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
+import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
 
 const SCAN_LIMIT = 20;
 export type ScanPreparationStage = "need" | "confirmation" | "criteria" | "final";
@@ -57,6 +58,19 @@ export function useScanFlow() {
     resultCount: rows.length,
   });
 
+  const startFromManualPlace = useCallback((place: ScanPublicPlaceSuggestion) => {
+    if (stage !== "final" || !needText.trim() || busy || locating) return;
+    setStarted(true);
+    void execute({
+      text: needText.trim(),
+      category: null,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      radiusKm,
+      limit: SCAN_LIMIT,
+    });
+  }, [stage, needText, busy, locating, execute, radiusKm]);
+
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
     setStarted(true);
@@ -94,5 +108,6 @@ export function useScanFlow() {
     backToCriteria,
     status,
     start,
+    startFromManualPlace,
   };
 }
