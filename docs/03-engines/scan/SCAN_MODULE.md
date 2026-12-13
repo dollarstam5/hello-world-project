@@ -17,6 +17,16 @@ Lorsque le GPS est refusé ou indisponible, l'interface propose une recherche vo
 
 **Limite d'interprétation :** le type POI/amenity du fournisseur ne prouve pas l'accès public réel au lieu. L'interface avertit l'utilisateur de vérifier l'accès avant de s'y rendre. La présence de la clé Geoapify dans les environnements hébergés n'a pas été vérifiée dans cette session. Les tests ajoutés n'ont pas encore été exécutés.
 
+## Historique des recherches — raccordement préparé
+
+- Membres connectés : les recherches sont enregistrées dans `public.scan_search_history`, rattachées à `auth.users`, avec une durée maximale de 3 jours. RLS limite lecture et suppression au propriétaire ; les rôles publics n'ont aucun accès à la table.
+- Invités : historique conservé uniquement dans la mémoire du module pendant la session de l'application. Il n'est pas écrit dans `localStorage` ou `sessionStorage` et disparaît au rechargement complet ou à la fermeture de l'application.
+- Chaque entrée conserve le texte du besoin, la catégorie lorsqu'elle existe, le rayon, le mode de localisation, l'identifiant et le libellé du lieu manuel le cas échéant, la date et le nombre de résultats. Aucune latitude/longitude GPS n'est enregistrée.
+- La relance GPS redemande une position. La relance par lieu manuel recherche de nouveau le lieu enregistré par identifiant Geoapify avant de relancer.
+- Suppression individuelle et globale disponibles. Les lignes expirées sont immédiatement invisibles via RLS ; la migration programme aussi une purge horaire si l'extension `pg_cron` est installée.
+- **Limite du runtime actuel :** Scan n'expose pas encore de période ni de filtres structurés dans son contrat de requête ; ces champs ne sont donc pas artificiellement enregistrés. Ils devront être ajoutés au contrat et à l'historique lorsqu'ils existeront.
+- **État de validation :** code et migration préparés sur la branche de travail. La migration n'a pas été appliquée, les tests SQL/Vitest n'ont pas été exécutés et la présence effective de `pg_cron` sur le projet hébergé n'a pas été vérifiée.
+
 ## Limites actuellement vérifiées
 
 - Le validateur serveur `scanQuerySchema` accepte uniquement les rayons de **1 à 2 km**.
