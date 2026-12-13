@@ -45,7 +45,9 @@ export function BottomNav({ onOpenMenu, menuOpen }: BottomNavProps) {
         {TABS.map((tab) => {
           const isMenu = tab.key === "menu";
           const isCenter = tab.key === "reel";
-          const active = isMenu ? menuOpen : tab.to === pathname;
+          const active = isMenu
+            ? menuOpen
+            : Boolean(tab.to && (pathname === tab.to || pathname.startsWith(`${tab.to}/`)));
           const Icon = tab.icon;
           const label = t(tab.labelKey);
 
