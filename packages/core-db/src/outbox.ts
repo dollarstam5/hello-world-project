@@ -65,6 +65,7 @@ export async function dropAccepted(ids: readonly string[]): Promise<void> {
       acceptedAt,
     }));
     if (receipts.length > 0) await db.syncReceipts.bulkPut(receipts);
+    await db.syncReceipts.where("acceptedAt").below(acceptedAt - 30 * 24 * 60 * 60 * 1000).delete();
     await db.outbox.bulkDelete(entries.map((entry) => entry.id));
   });
 }
