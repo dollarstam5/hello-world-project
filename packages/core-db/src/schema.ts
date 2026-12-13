@@ -22,7 +22,7 @@ import type {
  * Nothing in this file talks to the network: the sync worker is the sole
  * bridge between this database and the Cloud.
  */
-/** Local-only, short-lived Scan history. Never enters the sync outbox. */
+/** Durable local proof that the server accepted a Sync mutation. */
 export interface SyncMutationReceipt {
   id: string;
   ownerId: string;
@@ -112,13 +112,14 @@ export class EcosystemDatabase extends Dexie {
           });
       });
 
-    this.version(8).stores({
-      syncReceipts: "id, ownerId, [ownerId+table+recordId+kind], acceptedAt",
-    });
-
     // Local-only ephemeral Scan history (not synced to Cloud).
     this.version(7).stores({
       scanHistory: "id, searchedAt, expiresAt",
+    });
+
+    // Durable receipts for accepted Sync mutations; local and owner-scoped.
+    this.version(8).stores({
+      syncReceipts: "id, ownerId, [ownerId+table+recordId+kind], acceptedAt",
     });
   }
 }
