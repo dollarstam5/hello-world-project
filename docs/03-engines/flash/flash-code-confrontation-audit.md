@@ -226,3 +226,25 @@ Cette primitive établit que le serveur Sync a accepté la mutation de création
 ### Vérifications
 
 Les fichiers ont été relus sur la branche après commit. Les tests Vitest, le build, les migrations Dexie en navigateur réel et la CI n'ont pas été exécutés dans cet environnement. La version Dexie 8 est une migration locale de schéma ; aucune migration Supabase ni modification de base distante n'a été appliquée.
+
+## 10. Publication réelle raccordée — troisième tranche P0
+
+Le parcours de composition possède maintenant une action explicite de publication, et non plus une simple sauvegarde locale présentée comme une publication.
+
+### Parcours implémenté
+
+1. L'utilisateur demande volontairement une position ponctuelle via le bouton GPS ; l'écran exige une position, un libellé de zone confirmé, une portée et une urgence.
+2. Le composer crée un brouillon local draft contenant les champs métier validés.
+3. waitForFlashDraftSync déclenche Sync et attend le reçu durable exact de la création acceptée par le serveur. Sans reçu, aucune RPC de publication n'est appelée.
+4. Une Server Function authentifiée valide l'identifiant, les coordonnées et la précision, puis appelle publish_flash.
+5. La RPC SQL vérifie le propriétaire et l'état draft, valide le contenu et la zone, écrit les coordonnées uniquement dans flash_private_locations et passe le statut à live dans une transaction.
+6. Après le retour positif du serveur seulement, le dépôt local reflète live sans ajouter de mutation Sync générique de statut. Le message de succès et l'événement Communication sont émis à ce stade.
+7. En cas d'échec réseau ou métier, le brouillon reste local et le composer conserve son identifiant pour permettre une nouvelle tentative sans créer un doublon. Le Flash n'est pas présenté comme publié.
+
+### Ouverture contrôlée de la RPC
+
+La migration 20261120001000_enable_flash_publication.sql accorde EXECUTE à authenticated seulement, après la migration Scan qui applique les deux limites spatiales (rayon du visiteur et portée de l'auteur) en mètres avant arrondi. anon et PUBLIC restent sans privilège. Le test pgTAP 145_flash_publication_grants.test.sql vérifie les droits et la présence des écritures privées/autorisation de cycle de vie dans la RPC.
+
+### Limites de vérification
+
+Les changements et les fichiers SQL ont été committés sur la branche et relus via GitHub. Les tests Vitest/pgTAP, le build, la CI et le parcours navigateur n'ont pas été exécutés ici. La migration SQL est un fichier du dépôt : elle n'a pas été appliquée à un projet Supabase distant. Tant que cette migration n'est pas appliquée dans l'environnement, le serveur continuera à refuser la publication et le brouillon restera conservé localement.
