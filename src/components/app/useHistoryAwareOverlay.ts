@@ -111,3 +111,11 @@ export function useHistoryAwareOverlay(
 
   return { onOpenChange: changeOpen, closeForNavigation };
 }
+
+/** Closes a registered overlay when its owning route changes, including unmounting headers. */
+export function closeOverlayForNavigation(id: string) {
+  const entry = stack.find((candidate) => candidate.id === id);
+  if (!entry) return;
+  deactivate(id, true);
+  entry.close();
+}
