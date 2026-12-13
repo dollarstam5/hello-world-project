@@ -53,10 +53,10 @@ describe("Home journey guidance", () => {
   it("keeps engine management states honest and localized", () => {
     expect(messages.fr["flash.mine.empty.title"]).toBeTruthy();
     expect(messages.en["flash.mine.empty.title"]).toBeTruthy();
-    expect(messages.fr["scan.history.privacy"]).toContain("reste sur cet appareil");
-    expect(messages.fr["scan.history.privacy"]).toContain("jamais votre position");
-    expect(messages.en["scan.history.privacy"]).toContain("stays on this device");
-    expect(messages.en["scan.history.privacy"]).toContain("never your location");
+    expect(messages.fr["scan.history.memberPrivacy"]).toContain("localement sur cet appareil");
+    expect(messages.fr["scan.history.memberPrivacy"]).toContain("position GPS précise");
+    expect(messages.en["scan.history.memberPrivacy"]).toContain("locally on this device");
+    expect(messages.en["scan.history.memberPrivacy"]).toContain("precise GPS position");
     expect(messages.fr["scan.history.clear"]).toBeTruthy();
     expect(messages.en["scan.history.clear"]).toBeTruthy();
     expect(messages.fr["reel.section.unavailable"]).toContain("Aucune présence");
