@@ -12,7 +12,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 interface MenuSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onNavigate: () => void;
+  onNavigate?: () => void;
 }
 
 /**
@@ -20,7 +20,7 @@ interface MenuSheetProps {
  * Espace and Talents — Savoirs Vivants.
  * Pure navigation surface, no business content yet.
  */
-export function MenuSheet({ open, onOpenChange, onNavigate }: MenuSheetProps) {
+export function MenuSheet({ open, onOpenChange, onNavigate = () => onOpenChange(false) }: MenuSheetProps) {
   const { t } = useI18n();
 
   const cards = [
