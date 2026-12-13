@@ -1,18 +1,24 @@
 import { useCallback, useState, type SetStateAction } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useI18n } from "@/lib/i18n/useI18n";
+import { searchScanPlaces } from "../api/scan-places.functions";
 import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
 import { getScanStatus } from "../utils/scanStatus";
 import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
+import type { ScanHistoryEntry } from "../services/scan-history.service";
 
 const SCAN_LIMIT = 20;
 export type ScanPreparationStage = "need" | "confirmation" | "criteria" | "final";
 
 export function useScanFlow() {
   const scan = useScan();
+  const searchPlaces = useServerFn(searchScanPlaces);
+  const { locale } = useI18n();
   const location = useScanLocation();
   const preferences = useScanPreferences();
-  const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory } = scan;
+  const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory, deleteHistoryEntry } = scan;
   const { locate, locating, locationError, unsupported, reset: resetLocation } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
   const [started, setStarted] = useState(false);
@@ -72,6 +78,56 @@ export function useScanFlow() {
     });
   }, [stage, needText, busy, locating, execute, radiusKm, resetLocation]);
 
+  const replayHistoryEntry = useCallback(async (entry: ScanHistoryEntry) => {
+    if (busy || locating) return;
+    setNeedText(entry.queryText);
+    setRadiusKm(entry.radiusKm);
+    setStage("final");
+    setStarted(true);
+
+    if (entry.locationMode === "gps") {
+      const coordinates = await locate();
+      if (!coordinates) {
+        setStarted(false);
+        return;
+      }
+      await execute({
+        text: entry.queryText,
+        category: entry.category as null,
+        ...coordinates,
+        radiusKm: entry.radiusKm,
+        limit: SCAN_LIMIT,
+      });
+      return;
+    }
+
+    if (!entry.placeId || !entry.placeAddress) {
+      setStarted(false);
+      return;
+    }
+    try {
+      const places = await searchPlaces({
+        data: { query: entry.placeAddress, locale },
+      });
+      const place = places.find((candidate) => candidate.id === entry.placeId);
+      if (!place) {
+        setStarted(false);
+        return;
+      }
+      resetLocation();
+      await execute({
+        text: entry.queryText,
+        category: entry.category as null,
+        latitude: place.latitude,
+        longitude: place.longitude,
+        radiusKm: entry.radiusKm,
+        limit: SCAN_LIMIT,
+      }, { location: "manual_place", place: { id: place.id, name: place.name, address: place.address } });
+    } catch {
+      setStarted(false);
+    }
+  }, [busy, locating, setNeedText, setRadiusKm, locate, execute, searchPlaces, locale, resetLocation]);
+
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
     setStarted(true);
@@ -93,6 +149,8 @@ export function useScanFlow() {
     busy,
     history,
     clearHistory,
+    deleteHistoryEntry,
+    replayHistoryEntry,
     locating,
     locationError,
     unsupported,
