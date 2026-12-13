@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Trash2 } from "lucide-react";
+import { Trash2, UserRound } from "lucide-react";
+import { setMyAvatar } from "@/domains/media/api/media.client";
+import { getMyProfileAvatarUrl } from "@/domains/profile/api/profile-avatar.client";
 import { Surface } from "@/components/app/Surface";
 import {
   AlertDialog,
@@ -29,6 +31,8 @@ export function ProfileManagementPage() {
   const { t } = useI18n();
   const setIdentityName = useIdentity((state) => state.setDisplayName);
   const [profile, setProfile] = useState<ProfileRecord | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarBusy, setAvatarBusy] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -55,7 +59,7 @@ export function ProfileManagementPage() {
         setUserId(authData.user.id);
         const { data, error: profileError } = await supabase
           .from("profiles")
-          .select("display_name,handle")
+          .select("display_name,handle,avatar_media_id")
           .eq("id", authData.user.id)
           .maybeSingle();
 
@@ -122,6 +126,23 @@ export function ProfileManagementPage() {
       setError("profile.error");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function changeAvatar(file: File | undefined) {
+    if (!file) return;
+    setAvatarBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      await setMyAvatar(file);
+      const url = await getMyProfileAvatarUrl(userId!);
+      setAvatarUrl(url);
+      setNotice("profile.avatarSaved");
+    } catch {
+      setError("profile.avatarError");
+    } finally {
+      setAvatarBusy(false);
     }
   }
 
