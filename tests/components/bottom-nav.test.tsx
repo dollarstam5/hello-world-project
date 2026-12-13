@@ -102,6 +102,18 @@ describe("BottomNav", () => {
     routerState.pathname = "/scan";
   });
 
+  it("keeps En direct selected and applies its proximity presentation on nested live routes", () => {
+    routerState.pathname = "/reel/activity";
+    const markup = renderToStaticMarkup(
+      <BottomNav onOpenMenu={() => undefined} menuOpen={false} />,
+    );
+
+    expect(markup).toContain("is-proximity");
+    expect(markup).toContain('href="/reel" aria-label="En direct" aria-current="page"');
+
+    routerState.pathname = "/scan";
+  });
+
   it("keeps every navigation target at least 48 CSS pixels wide and high", () => {
     const markup = renderToStaticMarkup(
       <BottomNav onOpenMenu={() => undefined} menuOpen={false} />,
