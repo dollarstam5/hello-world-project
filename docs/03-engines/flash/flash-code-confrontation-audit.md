@@ -138,3 +138,54 @@ Verdict : ce n'est pas une duplication de l'accès SQL. Il faut préserver cette
 - Aucune base distante n'a été modifiée.
 - Aucun test TypeScript, test SQL/pgtap ou CI n'a été exécuté.
 - La revue porte sur les fichiers récupérés sur la branche indiquée ; les chemins de validation Sync serveur/RLS et le parcours complet de création UI doivent encore être inspectés avant de concevoir les changements P0.
+
+
+## 7. Vérification approfondie du P0 — synchronisation et cycle de vie
+
+Cette vérification complémentaire affine le verdict initial et identifie un écart de sécurité/architecture supplémentaire.
+
+### 7.1 Le statut Flash reste accepté par le validateur Sync en mise à jour
+
+Dans `packages/core-contracts/src/write-policy.ts`, `flashes.command` contient `status`. Dans `packages/core-contracts/src/sync-validation.ts` :
+
+- les créations Flash n'acceptent que les champs `update`, donc pas le statut ;
+- les mises à jour utilisent `clientWritableFields`, qui inclut aussi les champs `command` ;
+- `flashes.status` est encore validé pour les valeurs `draft`, `live`, `expired` et `archived`.
+
+Le validateur de transport accepte donc une mutation Sync Flash qui tente de modifier le statut. La garde SQL de `20261113008000_flash_lifecycle_hardening.sql` est la vraie barrière finale et doit refuser une transition sans autorisation transactionnelle. Cela protège la base, mais le contrat applicatif est contradictoire : une transition de cycle de vie ne devrait pas passer par une mutation Sync générique.
+
+### 7.2 L'archivage client est lui aussi en conflit avec la garde SQL
+
+Le parcours actuel :
+- `archiveFlash` appelle `flashesLifecycleRepository.archive`, puis `requestSyncNow()` ;
+- `packages/core-db/src/flash-repository.ts` écrit localement `status: "archived"` et ajoute une mutation Sync générique `{ status: "archived" }` dans l'outbox ;
+- `src/domains/flash/api/flash.functions.ts` expose pourtant `commandFlash`, authentifiée, qui appelle la RPC `transition_flash` ;
+- cette commande serveur n'est pas utilisée par `archiveFlash`.
+
+Or le trigger SQL n'autorise `live → archived` que si la RPC `transition_flash` a créé l'autorisation privée pour la transaction courante. La mutation générique de l'outbox ne crée pas cette autorisation. L'archivage optimiste local est donc susceptible d'être rejeté à la synchronisation et de rester en conflit/quarantaine.
+
+**Correction nécessaire :** appeler la commande serveur d'archivage, puis appliquer localement l'état confirmé sans créer une seconde mutation Sync. Ne jamais annoncer l'archivage comme confirmé avant le succès serveur. La gestion hors ligne doit conserver une intention locale distincte, non un faux état distant.
+
+### 7.3 La publication exige d'abord une présence serveur du brouillon
+
+Le composer actuel appelle uniquement `createFlash`, qui écrit dans Dexie et place une création dans l'outbox. La RPC SQL `publish_flash` attend un `p_flash_id` déjà présent dans `public.flashes`, appartenant à l'utilisateur et encore en `draft`.
+
+Le futur parcours de publication doit donc orchestrer explicitement :
+1. persister le brouillon local ;
+2. attendre la confirmation que sa création Sync est acceptée côté serveur (ou utiliser une commande serveur atomique qui crée le brouillon et le publie) ;
+3. obtenir/confirmer une position GPS fraîche avec consentement et un libellé de zone confirmé ;
+4. appeler la RPC de publication ;
+5. ne passer le modèle local à `live` qu'après confirmation serveur.
+
+Un simple `requestSyncNow()` ne prouve pas que la mutation a été acceptée ; il ne suffit pas comme barrière avant l'appel RPC.
+
+### 7.4 Séquencement corrigé du P0
+
+1. Migrer l'archivage vers `commandFlash → transition_flash` et une application locale post-confirmation.
+2. Fermer la possibilité de modifier `status` par Sync générique, avec tests négatifs create/update et test de non-régression de l'archivage.
+3. Définir une primitive fiable d'attente/confirmation de mutation Sync, ou une RPC serveur atomique qui accepte le contenu du brouillon et le publie sans dépendre d'un push asynchrone.
+4. Ajouter la Server Function authentifiée de publication, avec validation stricte et appel de `publish_flash`.
+5. Raccorder une action UI explicite « Publier » ; conserver « Enregistrer comme brouillon » comme action distincte.
+6. Garder le privilège SQL `EXECUTE` de `publish_flash` révoqué jusqu'à ce que les tests d'intégration démontrent la totalité du parcours, puis seulement préparer une migration dédiée de grant.
+
+**Aucun de ces changements runtime n'est inclus dans cet addendum.** Les modifications exploratoires du fichier de politique Sync et de son test ont été annulées après avoir identifié que l'archivage existant dépend encore de ce chemin ; aucun changement de comportement n'a été conservé.
