@@ -45,8 +45,7 @@ export const CLIENT_WRITE_POLICY = {
       "scope",
       "urgency",
     ],
-    // Flash lifecycle changes use authenticated domain RPCs, never generic Sync.
-    command: [],
+    command: ["status"],
     delete: true,
   },
 
