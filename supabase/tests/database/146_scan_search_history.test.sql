@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(7);
+SELECT plan(8);
 
 SELECT has_table(
   'public', 'scan_search_history',
@@ -51,6 +51,15 @@ SELECT ok(
       AND indexname = 'idx_scan_search_history_expiry'
   ),
   'history expiry is indexed for automatic purge'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM cron.job
+    WHERE jobname = 'purge-expired-scan-search-history'
+      AND schedule = '17 * * * *'
+  ),
+  'expired history is purged hourly by Supabase Cron'
 );
 
 SELECT * FROM finish();
