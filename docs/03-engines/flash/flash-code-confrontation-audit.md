@@ -1,7 +1,7 @@
 # Audit de confrontation — Flash, brouillons et découverte communautaire
 
 **Branche auditée :** `feat/local-public-discovery-cache`  
-**Statut :** audit statique GitHub, avec première correction runtime de l'archivage et de la politique Sync.  
+**Statut :** audit statique GitHub, avec corrections runtime de l'archivage, de la politique Sync et une primitive d'accusé de réception durable.  
 **Référence :** contrat `flash-data-responsibilities.md`.
 
 ## 1. Verdict
@@ -133,7 +133,7 @@ Verdict : ce n'est pas une duplication de l'accès SQL. Il faut préserver cette
 
 ## 6. Ce qui n'a pas été fait / limites de cet audit
 
-- Les corrections runtime d'archivage et de refus du statut Flash par Sync générique sont maintenant commitées sur la branche (détails en section 8).
+- Les corrections runtime d'archivage, de refus du statut Flash par Sync générique et d'accusé de réception durable sont maintenant commitées sur la branche (détails sections 8 et 9).
 - Aucune migration Dexie ou Supabase n'a été créée ou exécutée.
 - Aucune base distante n'a été modifiée.
 - Aucun test TypeScript, test SQL/pgtap ou CI n'a été exécuté.
@@ -203,3 +203,26 @@ Commits réalisés sur `feat/local-public-discovery-cache` :
 - `tests/sync/protocol.test.ts` : l'ancien test qui acceptait `status: archived` en mise à jour exige maintenant un rejet.
 
 **Limites de vérification :** les fichiers modifiés ont été relus depuis GitHub. Les tests, le build et la CI n'ont pas été exécutés depuis cet environnement. Aucune migration ni base distante n'a été touchée. La publication reste désactivée : l'accusé de réception fiable de création du brouillon et le parcours GPS/consentement restent à implémenter.
+
+
+## 9. Confirmation durable de création du brouillon — deuxième tranche P0
+
+Le moteur Sync recevait déjà `PushResult.accepted` et supprimait les mutations acceptées de l'outbox. Il ne conservait toutefois aucun reçu local permettant à l'interface de savoir si une mutation précise avait été acceptée, notamment si l'acceptation arrivait avant le début de l'attente.
+
+### Implémentation committée
+
+- Ajout du store Dexie local `syncReceipts` en version 8, isolé dans la base locale de chaque propriétaire.
+- `dropAccepted` écrit atomiquement un reçu pour chaque mutation acceptée puis supprime son entrée d'outbox, dans la même transaction Dexie.
+- Les reçus enregistrent uniquement l'identifiant de mutation, le propriétaire, la table, l'enregistrement, le type de mutation et l'heure d'acceptation. Ils ne contiennent aucun contenu Flash.
+- Les reçus de plus de 30 jours sont purgés lors d'une nouvelle acceptation.
+- `waitForAcceptedMutation` attend le reçu exact, échoue si la mutation est mise en quarantaine, échoue si elle n'existe plus sans reçu, et applique un délai maximal de 30 secondes par défaut.
+- `waitForFlashDraftSync(id)` déclenche une tentative Sync puis attend l'acceptation serveur de la création du Flash.
+- Le test de persistance vérifie l'acceptation après reconnexion et le rejet d'un brouillon mis en quarantaine.
+
+### Garantie et limite
+
+Cette primitive établit que le serveur Sync a accepté la mutation de création ; elle ne transforme pas le Flash en publication. Le statut demeure `draft`. La publication doit encore appeler séparément `publish_flash`, avec GPS frais, consentement, précision acceptable et libellé de zone confirmé. L'exécution SQL de `publish_flash` reste révoquée.
+
+### Vérifications
+
+Les fichiers ont été relus sur la branche après commit. Les tests Vitest, le build, les migrations Dexie en navigateur réel et la CI n'ont pas été exécutés dans cet environnement. La version Dexie 8 est une migration locale de schéma ; aucune migration Supabase ni modification de base distante n'a été appliquée.
