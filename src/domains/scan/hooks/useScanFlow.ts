@@ -102,8 +102,13 @@ export function useScanFlow() {
     async (entry: ScanHistoryEntry) => {
       if (busy || locating) return;
       clearResults();
+      const replayRadius = availableRadii.find((radius) => radius === entry.radiusKm);
+      if (!replayRadius) {
+        setStarted(false);
+        return;
+      }
       setNeedText(entry.queryText);
-      setRadiusKm(entry.radiusKm);
+      setRadiusKm(replayRadius);
       setStage("final");
       setStarted(true);
 
@@ -117,7 +122,7 @@ export function useScanFlow() {
           text: entry.queryText,
           category: entry.category as ScanQuery["category"],
           ...coordinates,
-          radiusKm: entry.radiusKm,
+          radiusKm: replayRadius,
           limit: SCAN_LIMIT,
         });
         return;
@@ -152,7 +157,7 @@ export function useScanFlow() {
             category: entry.category as ScanQuery["category"],
             latitude: place.latitude,
             longitude: place.longitude,
-            radiusKm: entry.radiusKm,
+            radiusKm: replayRadius,
             limit: SCAN_LIMIT,
           },
           {
@@ -169,6 +174,7 @@ export function useScanFlow() {
       locating,
       clearResults,
       setRadiusKm,
+      availableRadii,
       locate,
       execute,
       searchPlaces,
