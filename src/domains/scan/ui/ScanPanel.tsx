@@ -282,7 +282,7 @@ export function ScanPanel() {
           </button>
         </div>
       )}
-      {(status === "location-error" || status === "unsupported") ? (
+      {status === "location-error" || status === "unsupported" ? (
         <ScanManualPlacePicker disabled={isWorking} onSelect={startFromManualPlace} />
       ) : null}
       {status === "scan-error" && (
