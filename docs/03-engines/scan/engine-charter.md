@@ -49,7 +49,7 @@ Distinguer :
 
 Les réglages par défaut ne doivent jamais empêcher l'utilisateur de voir les paramètres réellement appliqués au scan en cours. Le rayon, les catégories, le mode de sélection et le point de référence choisis doivent être transmis au moteur et appliqués par les sources de données. L'interface ne doit jamais afficher un paramètre comme appliqué si le service de recherche ne le respecte pas.
 
-Le rayon par défaut, les options et le plafond V1 restent à fixer. La classification est évolutive ; les catégories prioritaires sont sélectionnées selon l'environnement, et toutes les catégories réellement disponibles restent accessibles. Ne pas reprendre automatiquement les rayons d'En direct ou de Radar : ces paramètres répondent à des usages différents.
+Le plafond V1 est fixé à 2 km et les options actuellement exposées sont 1 et 2 km. Le choix initial adaptatif prévu par les décisions produit reste à implémenter ; il ne doit pas être confondu avec le plafond serveur désormais imposé. La classification est évolutive ; les catégories prioritaires sont sélectionnées selon l'environnement, et toutes les catégories réellement disponibles restent accessibles. Ne pas reprendre automatiquement les rayons d'En direct ou de Radar : ces paramètres répondent à des usages différents.
 
 ## État technique du rayon — vérification du dépôt
 
