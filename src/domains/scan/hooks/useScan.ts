@@ -16,14 +16,27 @@ export function useScan() {
   const [assessments, setAssessments] = useState<ScanCandidateAssessment[]>([]);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { history, isMember: isHistoryMember, addEntry, deleteEntry: deleteHistoryEntry, clearHistory } = useScanHistory();
+  const {
+    history,
+    isMember: isHistoryMember,
+    addEntry,
+    deleteEntry: deleteHistoryEntry,
+    clearHistory,
+  } = useScanHistory();
 
   useEffect(() => {
     runRef.current = run;
   }, [run]);
 
   const execute = useCallback(
-    async (query: ScanQuery, options: { recordHistory?: boolean; location?: ScanHistoryInput["locationMode"]; place?: ScanHistoryInput["place"] } = {}) => {
+    async (
+      query: ScanQuery,
+      options: {
+        recordHistory?: boolean;
+        location?: ScanHistoryInput["locationMode"];
+        place?: ScanHistoryInput["place"];
+      } = {},
+    ) => {
       if (inFlightRef.current) return;
       inFlightRef.current = true;
       queryRef.current = query;
@@ -80,5 +93,16 @@ export function useScan() {
     setFailed(false);
   }, []);
 
-  return { rows, assessments, busy, failed, execute, clearResults, history, isHistoryMember, deleteHistoryEntry, clearHistory };
+  return {
+    rows,
+    assessments,
+    busy,
+    failed,
+    execute,
+    clearResults,
+    history,
+    isHistoryMember,
+    deleteHistoryEntry,
+    clearHistory,
+  };
 }
