@@ -5,20 +5,20 @@
 
 **Runtime actuellement observé :** le parcours raccordé décrit ci-dessous découvre les Flash actifs dans un rayon borné. Les coordonnées précises des Flash sont stockées côté serveur et ne sont accessibles que selon les règles de sécurité prévues ; la position du scanner est transmise temporairement au RPC et n'est pas persistée par ce contrat.
 
-Le résultat expose une distance et un libellé de zone, jamais la latitude ou la longitude précises. Le serveur limite actuellement la réponse à 50 résultats ; l'écran examiné présente au maximum 20 résultats. Les recherches sont exclues du cache PWA. Le hook utilise un abonnement Supabase nettoyé au démontage, conserve la dernière requête dans une référence stable et bloque les exécutions concurrentes afin qu'un événement Realtime ne crée ni abonnement en boucle ni rafale de scans. Dans l'écran examiné lors de l'audit, le refus GPS affiche une erreur ; aucun parcours de sélection manuelle de lieu ou de zone de repli n'a été vérifié. La sélection manuelle d'un lieu public fait partie de la cible produit, mais ne doit pas être considérée comme déjà raccordée.
+Le résultat expose une distance et un libellé de zone, jamais la latitude ou la longitude précises. Le serveur limite actuellement la réponse à 50 résultats ; l'écran examiné présente au maximum 20 résultats. Le parcours Scan passe par une RPC dédiée qui impose un rayon maximal de 2 km ; la RPC partagée sous-jacente conserve sa plage technique de 1 à 50 km pour les parcours Flash et Radar. Les recherches sont exclues du cache PWA. Le hook utilise un abonnement Supabase nettoyé au démontage, conserve la dernière requête dans une référence stable et bloque les exécutions concurrentes afin qu'un événement Realtime ne crée ni abonnement en boucle ni rafale de scans. Dans l'écran examiné lors de l'audit, le refus GPS affiche une erreur ; aucun parcours de sélection manuelle de lieu ou de zone de repli n'a été vérifié. La sélection manuelle d'un lieu public fait partie de la cible produit, mais ne doit pas être considérée comme déjà raccordée.
 
 ## Limites actuellement vérifiées
 
-- Le validateur serveur `scanQuerySchema` accepte un `radiusKm` compris entre **1 et 50 km**.
-- Le RPC `scan_public_flashes` calcule la distance et applique le filtre `distance_km <= p_radius_km` lorsqu'un rayon est fourni.
-- Le plafond technique actuellement vérifié est donc de **50 km**, et non 25 km.
-- Ces limites techniques ne définissent pas les choix qui doivent être proposés dans l'interface : les valeurs de rayon V1 restent une décision produit ouverte.
-- Le plafond serveur de 50 résultats est appliqué par le validateur et par le RPC ; l'interface examinée limite l'affichage à 20 résultats.
+- Le validateur serveur `scanQuerySchema` accepte uniquement les rayons de **1 à 2 km**.
+- La Server Function Scan appelle `scan_nearby_flashes`, qui rejette côté PostgreSQL toute valeur nulle, non positive ou supérieure à **2 km**.
+- La RPC partagée `scan_public_flashes` conserve sa plage technique de **1 à 50 km** pour Flash et Radar ; elle ne constitue pas la frontière de sécurité du parcours Scan.
+- Le RPC partagé calcule la distance et applique le filtre spatial demandé ; la RPC dédiée Scan lui transmet uniquement un rayon déjà borné.
+- Le plafond serveur de 50 résultats reste appliqué par le RPC ; l'interface Scan présente au maximum 20 résultats.
 
 Le flux public utilise `list_public_flashes`, une projection SQL bornée accessible aux visiteurs. Cette projection ne retourne ni corps détaillé, ni auteur, ni coordonnées. En cas de perte réseau, l'interface peut revenir aux Flash actifs déjà présents dans IndexedDB et retenter le flux public lorsque la connexion revient.
 
 ## Cible produit V1 validée — 2026-11-18
-Les règles de Scan V1 sont consolidées dans [SCAN_PRODUCT_DECISIONS_V1.md](./SCAN_PRODUCT_DECISIONS_V1.md), sections 31 et 32. Paramètres clés : rayon maximum produit 2 km (runtime actuellement observé différent et à réconcilier) ; rayon initial adaptatif ; choix manuel d'un lieu public si GPS refusé ; historique membre 3 jours ; cache local 24 h / 5 Mo ; sélection par catégories adaptative et chargement progressif ; besoin humain, critères prioritaires et diversité intelligente à pertinence comparable. Ces paramètres sont des décisions produit, **pas des fonctionnalités runtime confirmées**. Les tests doivent prouver les limites server-side, la purge, les quotas, les permissions et le parcours mobile avant toute déclaration de conformité.
+Les règles de Scan V1 sont consolidées dans [SCAN_PRODUCT_DECISIONS_V1.md](./SCAN_PRODUCT_DECISIONS_V1.md), sections 31 et 32. Paramètres clés : rayon maximum produit 2 km (validateur serveur et RPC dédiée alignés) ; rayon initial adaptatif ; choix manuel d'un lieu public si GPS refusé ; historique membre 3 jours ; cache local 24 h / 5 Mo ; sélection par catégories adaptative et chargement progressif ; besoin humain, critères prioritaires et diversité intelligente à pertinence comparable. Ces paramètres sont des décisions produit, **pas des fonctionnalités runtime confirmées**. Les tests doivent prouver les limites server-side, la purge, les quotas, les permissions et le parcours mobile avant toute déclaration de conformité.
 
 ## Avancement du Lot 1 — audit et corrections P0 (2026-11-19)
 

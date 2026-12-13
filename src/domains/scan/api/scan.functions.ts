@@ -3,13 +3,13 @@ import { z } from "zod";
 import type { ScanResult } from "@eco/core-contracts";
 import { FLASH_CATEGORIES } from "@eco/core-contracts";
 
-const scanQuerySchema = z
+export const scanQuerySchema = z
   .object({
     text: z.string().trim().min(0).max(160),
     category: z.enum(FLASH_CATEGORIES).nullable(),
     latitude: z.number().finite().min(-90).max(90),
     longitude: z.number().finite().min(-180).max(180),
-    radiusKm: z.number().finite().min(1).max(50),
+    radiusKm: z.number().finite().min(1).max(2),
     limit: z.number().int().min(1).max(50),
   })
   .strict();

@@ -49,13 +49,13 @@ Distinguer :
 
 Les réglages par défaut ne doivent jamais empêcher l'utilisateur de voir les paramètres réellement appliqués au scan en cours. Le rayon, les catégories, le mode de sélection et le point de référence choisis doivent être transmis au moteur et appliqués par les sources de données. L'interface ne doit jamais afficher un paramètre comme appliqué si le service de recherche ne le respecte pas.
 
-Le rayon par défaut, les options et le plafond V1 restent à fixer. La classification est évolutive ; les catégories prioritaires sont sélectionnées selon l'environnement, et toutes les catégories réellement disponibles restent accessibles. Ne pas reprendre automatiquement les rayons d'En direct ou de Radar : ces paramètres répondent à des usages différents.
+Le plafond V1 est fixé à 2 km et les options actuellement exposées sont 1 et 2 km. Le choix initial adaptatif prévu par les décisions produit reste à implémenter ; il ne doit pas être confondu avec le plafond serveur désormais imposé. La classification est évolutive ; les catégories prioritaires sont sélectionnées selon l'environnement, et toutes les catégories réellement disponibles restent accessibles. Ne pas reprendre automatiquement les rayons d'En direct ou de Radar : ces paramètres répondent à des usages différents.
 
 ## État technique du rayon — vérification du dépôt
 
-À la date de cette révision, le validateur serveur de `src/domains/scan/api/scan.functions.ts` accepte les rayons de **1 à 50 km**. Le RPC `scan_public_flashes` applique effectivement le filtre de distance demandé. L'ancien plafond de 25 km mentionné dans la fiche technique était donc obsolète.
+Le validateur serveur de `src/domains/scan/api/scan.functions.ts` accepte uniquement les rayons de **1 à 2 km**. Il appelle la RPC dédiée `scan_nearby_flashes`, qui impose à son tour le plafond de 2 km dans PostgreSQL avant de déléguer le calcul spatial à `scan_public_flashes`.
 
-Cette plage décrit la capacité technique actuelle, pas les options d'interface validées. Les valeurs de rayon proposées à l'utilisateur restent à décider ; ne pas exposer automatiquement toutes les valeurs 1–50 km dans l'interface sans validation produit.
+La RPC partagée `scan_public_flashes` conserve sa plage technique de 1 à 50 km pour les parcours Flash et Radar. Elle ne doit pas être appelée directement par le parcours Scan, afin de préserver la frontière produit V1. Les tests doivent vérifier le rejet au niveau serveur et au niveau de la RPC dédiée, ainsi que l'absence de régression pour Flash et Radar.
 
 ## Sources et limites de recherche
 - La documentation technique historique de Radar identifie les Flash actifs comme une source de recherche de Scan. Cette source constitue le premier périmètre documentaire connu ; sa disponibilité effective dans le runtime doit être vérifiée.

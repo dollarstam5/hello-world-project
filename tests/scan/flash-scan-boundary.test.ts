@@ -14,9 +14,14 @@ describe("Flash and Scan engine boundaries", () => {
     const flashServer = read("src/domains/flash/api/flash.server.ts");
     const scanServer = read("src/domains/scan/api/scan.server.ts");
     const sharedService = read("src/services/public-flash-discovery.server.ts");
+    const radarDiscovery = read("src/domains/radar/api/radar-discover.functions.ts");
     expect(flashServer).toContain("@/services/public-flash-discovery.server");
     expect(scanServer).toContain("@/services/public-flash-discovery.server");
-    expect(sharedService).toContain(' "scan_public_flashes"');
+    expect(scanServer).toContain('discoverPublicFlashes(query, "scan_nearby_flashes")');
+    expect(flashServer).toContain("return discoverPublicFlashes(query)");
+    expect(sharedService).toContain('rpcName: PublicFlashDiscoveryRpc = "scan_public_flashes"');
+    expect(radarDiscovery).toContain("discoverPublicFlashes({");
+    expect(radarDiscovery).not.toContain("scan_nearby_flashes");
   });
 
   it("keeps Scan presentation separate from its preferences state", () => {
