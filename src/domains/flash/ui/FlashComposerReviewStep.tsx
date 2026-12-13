@@ -29,6 +29,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           type="button"
           className="mt-3 text-sm font-semibold text-primary"
           onClick={() => state.setStep("write")}
+          disabled={state.publishing || Boolean(state.draftId)}
         >
           {t("flash.composer.editMessage")}
         </button>
@@ -54,7 +55,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           variant="outline"
           className="min-h-11 rounded-full"
           onClick={() => void state.detectFlashLocation()}
-          disabled={state.locating || state.publishing}
+          disabled={state.locating || state.publishing || Boolean(state.draftId)}
         >
           {state.locating
             ? t("flash.location.detecting")
@@ -69,6 +70,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
               <input
                 value={state.areaLabel}
                 onChange={(event) => state.setAreaLabel(event.target.value)}
+                disabled={state.publishing || Boolean(state.draftId)}
                 maxLength={160}
                 placeholder={t("flash.location.placeholder")}
                 className="min-h-11 rounded-xl border border-input bg-background px-3 font-normal"
@@ -92,6 +94,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           <select
             value={state.kind}
             onChange={(event) => state.setKind(event.target.value as FlashKind)}
+            disabled={state.publishing || Boolean(state.draftId)}
             className="min-h-11 rounded-xl border border-input bg-background px-3"
           >
             {(["need", "offer"] as FlashKind[]).map((value) => (
@@ -106,6 +109,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           <select
             value={state.category}
             onChange={(event) => state.setCategory(event.target.value as FlashCategory)}
+            disabled={state.publishing || Boolean(state.draftId)}
             className="min-h-11 rounded-xl border border-input bg-background px-3"
           >
             {state.categories.map((value) => (
@@ -120,6 +124,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           <select
             value={state.timeSlot}
             onChange={(event) => state.setTimeSlot(event.target.value as FlashTimeSlot)}
+            disabled={state.publishing || Boolean(state.draftId)}
             className="min-h-11 rounded-xl border border-input bg-background px-3"
           >
             {state.timeSlots.map((value) => (
@@ -145,6 +150,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
                 type="button"
                 aria-pressed={state.scope === value}
                 onClick={() => state.setScope(value)}
+                disabled={state.publishing || Boolean(state.draftId)}
                 className={`min-h-12 rounded-xl border px-3 py-2 text-left text-sm font-medium transition ${state.scope === value ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/30" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"}`}
               >
                 {t(`flash.scope.${value}`)}
@@ -165,6 +171,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
                 type="button"
                 aria-pressed={state.urgency === value}
                 onClick={() => state.setUrgency(value)}
+                disabled={state.publishing || Boolean(state.draftId)}
                 className={`min-h-10 rounded-full border px-3 py-2 text-sm font-medium transition ${state.urgency === value ? "border-primary bg-primary/10 text-foreground ring-1 ring-primary/30" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"}`}
               >
                 {t(`flash.urgency.${value}`)}
@@ -209,7 +216,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           type="button"
           className="min-h-12 rounded-full"
           onClick={() => void state.saveFlashDraft()}
-          disabled={!user || authLoading || state.publishing || !state.text.trim()}
+          disabled={!user || authLoading || state.publishing || !state.text.trim() || !state.location || !state.areaLabel.trim() || !state.scope || !state.urgency}
         >
           {state.publishing ? t("app.loading") : t("flash.location.saveDraft")}
         </Button>
