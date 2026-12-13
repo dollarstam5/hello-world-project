@@ -68,7 +68,6 @@ jobs:
             src/components/app/AppShell.tsx \
             src/domains/presence/ui/components/ReelHeader.tsx \
             src/platform/device/haptics.ts \
-            tests/components/bottom-nav.test.tsx \
             tests/components/bottom-nav.test.tsx
 
       - name: Run Réel focused tests
