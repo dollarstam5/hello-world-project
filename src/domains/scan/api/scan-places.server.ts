@@ -46,7 +46,9 @@ function normalize(payload: GeoapifySearchResponse): ScanPublicPlaceSuggestion[]
         !Number.isFinite(longitude) ||
         longitude < -180 ||
         longitude > 180
-      ) return [];
+      ) {
+        return [];
+      }
       const id = clean(properties.place_id);
       const address = clean(properties.formatted);
       const name = clean(properties.name) ?? clean(properties.address_line1);
