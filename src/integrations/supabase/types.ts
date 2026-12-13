@@ -21,7 +21,7 @@ export type Database = {
           query_text: string
           category: string | null
           radius_km: number
-          location_mode: string
+          location_mode: "gps" | "manual_place"
           place_id: string | null
           place_name: string | null
           place_address: string | null
