@@ -17,7 +17,10 @@ import { useI18n } from "@/lib/i18n/useI18n";
 import { resetReelActivityProjection } from "@/domains/presence/model/reel-activity-projection";
 import { ReelCommunicationBridge } from "@/domains/presence/model/ReelCommunicationBridge";
 import { useAccessMode } from "@/domains/access-mode";
-import { useHistoryAwareOverlay } from "./useHistoryAwareOverlay";
+import {
+  closeOverlayForNavigation,
+  useHistoryAwareOverlay,
+} from "./useHistoryAwareOverlay";
 
 const MenuSheet = lazy(() =>
   import("./MenuSheet").then((module) => ({ default: module.MenuSheet })),
@@ -112,6 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     closeMenuForNavigation();
     closeCommunicationForNavigation();
+    closeOverlayForNavigation("profile-quick-preview");
   }, [pathname, closeMenuForNavigation, closeCommunicationForNavigation]);
 
   const bareChrome = pathname.startsWith("/admin") || pathname.startsWith("/auth");
