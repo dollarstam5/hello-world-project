@@ -23,7 +23,7 @@ Lorsque le GPS est refusé ou indisponible, l'interface propose une recherche vo
 - Invités : historique conservé uniquement dans la mémoire du module pendant la session de l'application. Il n'est pas écrit dans `localStorage` ou `sessionStorage` et disparaît au rechargement complet ou à la fermeture de l'application.
 - Chaque entrée conserve le texte du besoin, la catégorie lorsqu'elle existe, le rayon, le mode de localisation, l'identifiant et le libellé du lieu manuel le cas échéant, la date et le nombre de résultats. Aucune latitude/longitude GPS n'est enregistrée.
 - La relance GPS redemande une position. La relance par lieu manuel recherche de nouveau le lieu enregistré par identifiant Geoapify avant de relancer.
-- Suppression individuelle et globale disponibles. Les lignes expirées sont immédiatement invisibles via RLS ; la migration programme aussi une purge horaire si l'extension `pg_cron` est installée.
+- Suppression individuelle et globale disponibles. Les lignes expirées sont immédiatement invisibles via RLS ; la migration active `pg_cron` et programme une purge physique horaire.
 - **Limite du runtime actuel :** Scan n'expose pas encore de période ni de filtres structurés dans son contrat de requête ; ces champs ne sont donc pas artificiellement enregistrés. Ils devront être ajoutés au contrat et à l'historique lorsqu'ils existeront.
 - **État de validation :** code et migration préparés sur la branche de travail. La migration n'a pas été appliquée, les tests SQL/Vitest n'ont pas été exécutés et la présence effective de `pg_cron` sur le projet hébergé n'a pas été vérifiée.
 
