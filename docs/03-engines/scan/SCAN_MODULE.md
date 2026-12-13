@@ -7,6 +7,13 @@
 
 Le résultat expose une distance et un libellé de zone, jamais la latitude ou la longitude précises. Le serveur limite actuellement la réponse à 50 résultats ; l'écran examiné présente au maximum 20 résultats. Le parcours Scan passe par une RPC dédiée qui impose un rayon maximal de 2 km ; la RPC partagée sous-jacente conserve sa plage technique de 1 à 50 km pour les parcours Flash et Radar. Les recherches sont exclues du cache PWA. Le hook utilise un abonnement Supabase nettoyé au démontage, conserve la dernière requête dans une référence stable et bloque les exécutions concurrentes afin qu'un événement Realtime ne crée ni abonnement en boucle ni rafale de scans. Dans l'écran examiné lors de l'audit, le refus GPS affiche une erreur ; aucun parcours de sélection manuelle de lieu ou de zone de repli n'a été vérifié. La sélection manuelle d'un lieu public fait partie de la cible produit, mais ne doit pas être considérée comme déjà raccordée.
 
+
+## Choix manuel d'un lieu de référence — raccordement en cours
+
+Lorsque le GPS est refusé ou indisponible, l'interface propose une recherche volontaire de lieux nommés via Geoapify. La recherche est effectuée par une Server Function ; la clé reste côté serveur. Le serveur limite la saisie à 3–100 caractères, demande au fournisseur au plus cinq résultats de type POI/amenity et ne retourne que l'identifiant fournisseur, le nom, l'adresse et les coordonnées nécessaires au calcul du Scan. L'utilisateur doit sélectionner explicitement un résultat ; les coordonnées sélectionnées deviennent le point de référence de la requête Scan, avec le même plafond de 2 km. Le message de l'interface précise que la position GPS n'est pas utilisée dans ce mode.
+
+**Limite d'interprétation :** le type POI/amenity du fournisseur ne prouve pas l'accès public réel au lieu. L'interface avertit l'utilisateur de vérifier l'accès avant de s'y rendre. La présence de la clé Geoapify dans les environnements hébergés n'a pas été vérifiée dans cette session. Les tests ajoutés n'ont pas encore été exécutés.
+
 ## Limites actuellement vérifiées
 
 - Le validateur serveur `scanQuerySchema` accepte uniquement les rayons de **1 à 2 km**.
