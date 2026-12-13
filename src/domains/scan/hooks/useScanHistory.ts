@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
-  addGuestScanHistory,
-  clearGuestScanHistory,
+  addScanHistory,
   clearLegacyScanHistory,
-  clearMemberScanHistory,
-  deleteGuestScanHistoryEntry,
-  deleteMemberScanHistoryEntry,
-  readGuestScanHistory,
-  readMemberScanHistory,
-  recordMemberScanHistory,
+  clearScanHistory,
+  deleteScanHistoryEntry,
+  readScanHistory,
   type ScanHistoryEntry,
   type ScanHistoryInput,
 } from "../services/scan-history.service";
@@ -20,15 +16,12 @@ export function useScanHistory() {
 
   const refresh = useCallback(async () => {
     try {
-      const entries = await readMemberScanHistory();
-      if (entries === null) {
-        setIsMember(false);
-        setHistory(readGuestScanHistory());
-      } else {
-        setIsMember(true);
-        clearGuestScanHistory();
-        setHistory(entries);
-      }
+      const [entries, auth] = await Promise.all([
+        readScanHistory(),
+        supabase.auth.getUser(),
+      ]);
+      setIsMember(Boolean(auth.data.user));
+      setHistory(entries);
     } catch {
       // History availability must never block the public Scan flow.
     }
@@ -45,63 +38,33 @@ export function useScanHistory() {
 
   const addEntry = useCallback(async (input: ScanHistoryInput) => {
     if (!Number.isInteger(input.resultCount) || input.resultCount < 0) return;
-
     try {
-      const saved = await recordMemberScanHistory(input);
-      if (saved) {
-        setIsMember(true);
-        setHistory((current) =>
-          [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50),
-        );
-        return;
-      }
+      const saved = await addScanHistory(input);
+      setHistory((current) =>
+        [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50),
+      );
     } catch {
-      // A history write failure must not turn a successful Scan into a failure.
+      // Do not fail a completed Scan if local history cannot be written.
     }
-
-    setIsMember(false);
-    const entry: ScanHistoryEntry = {
-      id: globalThis.crypto?.randomUUID?.() ?? `session-${Date.now()}`,
-      searchedAt: Date.now(),
-      resultCount: input.resultCount,
-      queryText: input.queryText,
-      category: input.category,
-      radiusKm: input.radiusKm,
-      locationMode: input.locationMode,
-      placeId: input.place?.id ?? null,
-      placeName: input.place?.name ?? null,
-      placeAddress: input.place?.address ?? null,
-    };
-    setHistory(addGuestScanHistory(entry));
   }, []);
 
   const deleteEntry = useCallback(async (id: string) => {
-    if (isMember) {
-      try {
-        await deleteMemberScanHistoryEntry(id);
-      } catch {
-        return;
-      }
+    try {
+      await deleteScanHistoryEntry(id);
       setHistory((current) => current.filter((entry) => entry.id !== id));
-      return;
+    } catch {
+      // Keep UI and local data consistent on failure.
     }
-
-    setHistory(deleteGuestScanHistoryEntry(id));
-  }, [isMember]);
+  }, []);
 
   const clearHistory = useCallback(async () => {
-    if (isMember) {
-      try {
-        await clearMemberScanHistory();
-      } catch {
-        return;
-      }
-      clearGuestScanHistory();
-    } else {
-      clearGuestScanHistory();
+    try {
+      await clearScanHistory();
+      setHistory([]);
+    } catch {
+      // Keep UI and local data consistent on failure.
     }
-    setHistory([]);
-  }, [isMember]);
+  }, []);
 
   return { history, isMember, addEntry, deleteEntry, clearHistory };
 }
