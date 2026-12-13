@@ -105,6 +105,7 @@ export const messages = {
     "communication.event.flash.title": "Flash",
     "communication.event.flash.draftSaved":
       "Votre brouillon est enregistré sur cet appareil. Il sera synchronisé dès que possible.",
+    "communication.event.flash.published": "Votre Flash est maintenant publié et visible dans sa zone.",
     "communication.event.flash.updated": "Votre Flash a bien été modifié sur cet appareil.",
     "communication.event.flash.archived": "Votre Flash a bien été archivé.",
     "communication.event.flash.deleted": "Votre Flash a bien été supprimé de cet appareil.",
@@ -354,9 +355,9 @@ export const messages = {
     "flash.location.error": "Impossible de récupérer votre position. Réessayez.",
     "flash.location.privateNotice":
       "Votre GPS exact reste privé. Seul le lieu que vous confirmez sera affiché.",
-    "flash.location.saveDraft": "Enregistrer le brouillon",
+    "flash.location.saveDraft": "Publier le Flash",
     "flash.location.publishPaused":
-      "Le brouillon peut être enregistré sur cet appareil. La publication publique reste suspendue tant que le serveur n’autorise pas encore la commande atomique de publication.",
+      "La publication démarre après confirmation de la synchronisation du brouillon. Votre position GPS exacte reste privée.",
     "flash.scope.current_area": "Ma zone actuelle (500 m)",
     "flash.scope.expanded_area": "Zone élargie (2 km)",
     "flash.scope.half_city": "Grand secteur (5 km)",
@@ -393,12 +394,11 @@ export const messages = {
     "flash.feed.error":
       "Flux distant indisponible. Les données disponibles localement sont affichées.",
     "flash.composer.placeholder": "Exprimez votre besoin ou votre offre, simplement…",
-    "flash.composer.publish": "Diffuser",
-    "flash.composer.published":
-      "Flash enregistré sur cet appareil. Il sera transmis dès que possible.",
+    "flash.composer.publish": "Publier",
+    "flash.composer.published": "Votre Flash est publié. Il est visible dans la zone que vous avez choisie.",
     "flash.composer.draftSaved":
       "Votre brouillon est enregistré sur cet appareil. Il sera synchronisé dès que possible.",
-    "flash.composer.error": "Impossible d’enregistrer ce Flash. Réessayez.",
+    "flash.composer.error": "La publication n’a pas été confirmée. Votre brouillon reste enregistré ; vérifiez votre connexion et réessayez.",
     "flash.composer.signIn": "Connectez-vous pour diffuser un Flash.",
     "flash.composer.understood": "Quelques suggestions à vérifier :",
     "flash.kind.offer": "Offre",
@@ -1353,6 +1353,7 @@ export const messages = {
     "communication.event.flash.title": "Flash",
     "communication.event.flash.draftSaved":
       "Your draft is saved on this device. It will sync as soon as possible.",
+    "communication.event.flash.published": "Your Flash is now published and visible within its selected area.",
     "communication.event.flash.updated": "Your Flash has been updated on this device.",
     "communication.event.flash.archived": "Your Flash has been archived.",
     "communication.event.flash.deleted": "Your Flash has been removed from this device.",
@@ -1593,9 +1594,9 @@ export const messages = {
     "flash.location.error": "We could not retrieve your location. Please try again.",
     "flash.location.privateNotice":
       "Your exact GPS position stays private. Only the place you confirm will be shown.",
-    "flash.location.saveDraft": "Save draft",
+    "flash.location.saveDraft": "Publish Flash",
     "flash.location.publishPaused":
-      "Your draft can be saved on this device. Public publishing remains paused until the server authorizes the atomic publish command.",
+      "Publication starts only after the server confirms draft synchronization. Your exact GPS position remains private.",
     "flash.scope.current_area": "My current area (500 m)",
     "flash.scope.expanded_area": "Expanded area (2 km)",
     "flash.scope.half_city": "Large sector (5 km)",
@@ -1630,11 +1631,11 @@ export const messages = {
     "flash.feed.offline": "Offline mode",
     "flash.feed.error": "Remote feed unavailable. Offline data is shown.",
     "flash.composer.placeholder": "Share your need or offer, simply…",
-    "flash.composer.publish": "Broadcast",
-    "flash.composer.published": "Flash saved on this device. It will be sent as soon as possible.",
+    "flash.composer.publish": "Publish",
+    "flash.composer.published": "Your Flash is published and visible within the area you selected.",
     "flash.composer.draftSaved":
       "Your draft is saved on this device. It will sync as soon as possible.",
-    "flash.composer.error": "This Flash could not be saved. Please try again.",
+    "flash.composer.error": "Publication was not confirmed. Your draft remains saved; check your connection and try again.",
     "flash.composer.signIn": "Sign in to broadcast a Flash.",
     "flash.composer.understood": "A few suggestions to review:",
     "flash.kind.offer": "Offer",
