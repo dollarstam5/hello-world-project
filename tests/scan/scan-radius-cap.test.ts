@@ -16,8 +16,12 @@ describe("Scan server radius contract", () => {
   });
 
   it("accepts text up to the shared RPC limit of 120 characters", () => {
-    expect(scanQuerySchema.safeParse({ ...baseQuery, text: "x".repeat(120), radiusKm: 1 }).success).toBe(true);
-    expect(scanQuerySchema.safeParse({ ...baseQuery, text: "x".repeat(121), radiusKm: 1 }).success).toBe(false);
+    expect(
+      scanQuerySchema.safeParse({ ...baseQuery, text: "x".repeat(120), radiusKm: 1 }).success,
+    ).toBe(true);
+    expect(
+      scanQuerySchema.safeParse({ ...baseQuery, text: "x".repeat(121), radiusKm: 1 }).success,
+    ).toBe(false);
   });
 
   it("rejects radii above the 2 km V1 product ceiling", () => {
