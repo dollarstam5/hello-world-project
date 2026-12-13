@@ -1936,9 +1936,9 @@ export const messages = {
     "flash.mine.status.archived": "Archived",
     "scan.history.title": "Recent searches",
     "scan.history.memberPrivacy":
-      "Your history is linked to your account and kept for up to 3 days. Your precise GPS position is never stored.",
+      "Your history is stored locally on this device for 3 days. Your precise GPS position is never stored.",
     "scan.history.guestPrivacy":
-      "This history stays in memory for this session only and disappears when you leave it.",
+      "This history is stored locally on this device for 3 days, including after closing the app.",
     "scan.history.empty": "Your successful searches will appear here.",
     "scan.history.clear": "Clear all",
     "scan.history.replay": "Run again",
