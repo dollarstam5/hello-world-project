@@ -2,6 +2,7 @@ import Dexie from "dexie";
 import type { MutationKind, OutboxEntry, RejectedMutation, SyncedTable } from "@eco/core-contracts";
 import { newId } from "@eco/core-contracts";
 import { getDb, requireLocalDataOwnerId } from "./schema";
+import type { SyncMutationReceipt } from "./schema";
 
 /**
  * The outbox is the durable queue of local writes. Every mutation goes through
@@ -48,12 +49,24 @@ export async function dropAccepted(ids: readonly string[]): Promise<void> {
   if (ids.length === 0) return;
   const db = getDb();
   const ownerId = requireLocalDataOwnerId();
-  const owned = await db.outbox
-    .where("id")
-    .anyOf([...ids])
-    .filter((entry) => entry.ownerId === ownerId)
-    .primaryKeys();
-  await db.outbox.bulkDelete(owned);
+  await db.transaction("rw", db.outbox, db.syncReceipts, async () => {
+    const entries = await db.outbox
+      .where("id")
+      .anyOf([...ids])
+      .filter((entry) => entry.ownerId === ownerId)
+      .toArray();
+    const acceptedAt = Date.now();
+    const receipts: SyncMutationReceipt[] = entries.map((entry) => ({
+      id: entry.id,
+      ownerId: entry.ownerId,
+      table: entry.table,
+      recordId: entry.recordId,
+      kind: entry.kind,
+      acceptedAt,
+    }));
+    if (receipts.length > 0) await db.syncReceipts.bulkPut(receipts);
+    await db.outbox.bulkDelete(entries.map((entry) => entry.id));
+  });
 }
 
 /** Records a failed attempt so the worker can back off instead of hammering. */
@@ -128,4 +141,55 @@ export async function locallyChangedFields(
     for (const key of Object.keys(entry.patch)) fields.add(key);
   }
   return [...fields];
+}
+
+
+/**
+ * Waits until the server has explicitly accepted a specific local mutation.
+ * The durable receipt closes the race where the worker accepts a mutation
+ * before the caller starts waiting. A quarantined or missing mutation fails
+ * closed; it is never interpreted as successful publication readiness.
+ */
+export async function waitForAcceptedMutation(input: {
+  table: SyncedTable;
+  recordId: string;
+  kind: MutationKind;
+  timeoutMs?: number;
+  pollIntervalMs?: number;
+}): Promise<SyncMutationReceipt> {
+  const ownerId = requireLocalDataOwnerId();
+  const db = getDb();
+  const timeoutMs = input.timeoutMs ?? 30_000;
+  const pollIntervalMs = input.pollIntervalMs ?? 150;
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt <= timeoutMs) {
+    const receipt = await db.syncReceipts
+      .where("[ownerId+table+recordId+kind]")
+      .equals([ownerId, input.table, input.recordId, input.kind])
+      .first();
+    if (receipt) return receipt;
+
+    const failed = await db.failedMutations
+      .where("recordId")
+      .equals(input.recordId)
+      .filter((entry) =>
+        entry.ownerId === ownerId && entry.table === input.table && entry.kind === input.kind,
+      )
+      .first();
+    if (failed) throw new Error(`Sync mutation rejected: ${failed.failureCode}.`);
+
+    const pending = await db.outbox
+      .where("recordId")
+      .equals(input.recordId)
+      .filter((entry) =>
+        entry.ownerId === ownerId && entry.table === input.table && entry.kind === input.kind,
+      )
+      .first();
+    if (!pending) throw new Error("Sync mutation has no pending entry or server receipt.");
+    if (Date.now() - startedAt >= timeoutMs) break;
+    await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
+  }
+
+  throw new Error("Timed out waiting for server confirmation of the Sync mutation.");
 }
