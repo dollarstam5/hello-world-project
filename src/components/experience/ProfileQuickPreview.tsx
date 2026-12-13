@@ -10,6 +10,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 interface ProfileQuickPreviewProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onNavigate: () => void;
 }
 
 function getInitials(name: string): string {
@@ -23,7 +24,7 @@ function getInitials(name: string): string {
 }
 
 /** First level of the profile: useful identity details and a clear route to full management. */
-export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewProps) {
+export function ProfileQuickPreview({ open, onOpenChange, onNavigate }: ProfileQuickPreviewProps) {
   const { t } = useI18n();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
@@ -112,7 +113,7 @@ export function ProfileQuickPreview({ open, onOpenChange }: ProfileQuickPreviewP
         {t("profile.quickPreview.hint")}
       </p>
       <Button asChild className="h-12 w-full justify-between rounded-xl">
-        <Link to="/espace/profil" onClick={() => onOpenChange(false)}>
+        <Link to="/espace/profil" onClick={onNavigate}>
           {t("profile.quickPreview.full")}
           <ChevronRight className="h-4 w-4" aria-hidden />
         </Link>
