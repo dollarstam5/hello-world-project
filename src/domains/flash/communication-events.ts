@@ -1,7 +1,7 @@
 import type { FlashRecord } from "@eco/core-contracts";
 import type { CommunicationRuntime } from "@/features/communication/model/runtime";
 
-type FlashCommunicationAction = "draft-saved" | "updated" | "archived" | "deleted";
+type FlashCommunicationAction = "draft-saved" | "published" | "updated" | "archived" | "deleted";
 
 /** Adapts confirmed Flash lifecycle transitions to the one shared app runtime. */
 export function publishFlashCommunicationEvent(
@@ -11,6 +11,7 @@ export function publishFlashCommunicationEvent(
 ) {
   const messageKey = {
     "draft-saved": "communication.event.flash.draftSaved",
+    published: "communication.event.flash.published",
     updated: "communication.event.flash.updated",
     archived: "communication.event.flash.archived",
     deleted: "communication.event.flash.deleted",
