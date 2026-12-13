@@ -159,10 +159,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
         </fieldset>
 
         <fieldset className="grid gap-2 sm:col-span-2">
-          <legend className="text-sm font-semibold">
-            {t("flash.composer.urgency")}{" "}
-            <span className="font-normal text-muted-foreground">(facultatif)</span>
-          </legend>
+          <legend className="text-sm font-semibold">{t("flash.composer.urgency")}</legend>
           <div className="flex flex-wrap gap-2">
             {FLASH_URGENCIES.map((value) => (
               <button
@@ -207,7 +204,7 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
           variant="outline"
           className="min-h-12 rounded-full"
           onClick={() => state.setStep("write")}
-          disabled={state.publishing}
+          disabled={state.publishing || Boolean(state.draftId)}
         >
           {t("common.cancel")}
         </Button>
