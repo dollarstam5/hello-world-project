@@ -1,26 +1,94 @@
 import { useCallback, useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import {
-  clearScanHistory as clearStoredHistory,
-  readScanHistory,
-  recordScanHistory,
+  clearMemberScanHistory,
+  deleteMemberScanHistoryEntry,
+  readMemberScanHistory,
+  recordMemberScanHistory,
   type ScanHistoryEntry,
+  type ScanHistoryInput,
 } from "../services/scan-history.service";
+
+const SESSION_HISTORY_LIMIT = 10;
 
 export function useScanHistory() {
   const [history, setHistory] = useState<ScanHistoryEntry[]>([]);
+  const [isMember, setIsMember] = useState(false);
+
+  const refresh = useCallback(async () => {
+    try {
+      const entries = await readMemberScanHistory();
+      if (entries === null) {
+        setIsMember(false);
+        setHistory([]);
+      } else {
+        setIsMember(true);
+        setHistory(entries);
+      }
+    } catch {
+      // History availability must never block the public Scan flow.
+    }
+  }, []);
 
   useEffect(() => {
-    setHistory(readScanHistory());
+    void refresh();
+    const { data } = supabase.auth.onAuthStateChange(() => {
+      void refresh();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [refresh]);
+
+  const addEntry = useCallback(async (input: ScanHistoryInput) => {
+    if (!Number.isInteger(input.resultCount) || input.resultCount < 0) return;
+    try {
+      const saved = await recordMemberScanHistory(input);
+      if (saved) {
+        setIsMember(true);
+        setHistory((current) => [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50));
+        return;
+      }
+    } catch {
+      // A history write failure must not turn a successful Scan into a failure.
+    }
+    setIsMember(false);
+    setHistory((current) => [
+      {
+        id: globalThis.crypto?.randomUUID?.() ?? `session-${Date.now()}`,
+        searchedAt: Date.now(),
+        resultCount: input.resultCount,
+        queryText: input.queryText,
+        category: input.category,
+        radiusKm: input.radiusKm,
+        locationMode: input.locationMode,
+        placeId: input.place?.id ?? null,
+        placeName: input.place?.name ?? null,
+        placeAddress: input.place?.address ?? null,
+      },
+      ...current,
+    ].slice(0, SESSION_HISTORY_LIMIT));
   }, []);
 
-  const addEntry = useCallback((resultCount: number) => {
-    setHistory(recordScanHistory(resultCount));
-  }, []);
+  const deleteEntry = useCallback(async (id: string) => {
+    if (isMember) {
+      try {
+        await deleteMemberScanHistoryEntry(id);
+      } catch {
+        return;
+      }
+    }
+    setHistory((current) => current.filter((entry) => entry.id !== id));
+  }, [isMember]);
 
-  const clearHistory = useCallback(() => {
-    clearStoredHistory();
+  const clearHistory = useCallback(async () => {
+    if (isMember) {
+      try {
+        await clearMemberScanHistory();
+      } catch {
+        return;
+      }
+    }
     setHistory([]);
-  }, []);
+  }, [isMember]);
 
-  return { history, addEntry, clearHistory };
+  return { history, isMember, addEntry, deleteEntry, clearHistory };
 }
