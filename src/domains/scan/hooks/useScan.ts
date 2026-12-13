@@ -5,6 +5,7 @@ import { buildScanSourceEvidence, interpretScanRequest, selectScanResults } from
 import { scanNearby } from "../api/scan.functions";
 import { subscribeToFlashChanges } from "../services/scan-realtime.service";
 import { useScanHistory } from "./useScanHistory";
+import type { ScanHistoryInput } from "../services/scan-history.service";
 
 export function useScan() {
   const run = useServerFn(scanNearby);
@@ -22,7 +23,7 @@ export function useScan() {
   }, [run]);
 
   const execute = useCallback(
-    async (query: ScanQuery, options: { recordHistory?: boolean } = {}) => {
+    async (query: ScanQuery, options: { recordHistory?: boolean; location?: ScanHistoryInput["locationMode"]; place?: ScanHistoryInput["place"] } = {}) => {
       if (inFlightRef.current) return;
       inFlightRef.current = true;
       queryRef.current = query;
@@ -44,7 +45,14 @@ export function useScan() {
         setRows(nextRows);
         setAssessments(nextAssessments);
         if (options.recordHistory !== false) {
-          addEntry(nextRows.length);
+          void addEntry({
+            resultCount: nextRows.length,
+            queryText: query.text,
+            category: query.category,
+            radiusKm: query.radiusKm,
+            locationMode: options.location ?? "gps",
+            ...(options.place ? { place: options.place } : {}),
+          });
         }
       } catch {
         setFailed(true);
