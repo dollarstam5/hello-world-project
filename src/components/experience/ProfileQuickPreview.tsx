@@ -28,7 +28,7 @@ export function ProfileQuickPreview({
   open,
   onOpenChange,
   onNavigate = () => onOpenChange(false),
-}: ProfileQuickPreviewProps {
+}: ProfileQuickPreviewProps) {
   const { t } = useI18n();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
