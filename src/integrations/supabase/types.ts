@@ -690,6 +690,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      publish_flash: {
+        Args: {
+          p_accuracy_meters: number
+          p_flash_id: string
+          p_latitude: number
+          p_longitude: number
+        }
+        Returns: boolean
+      }
       command_radar: {
         Args: { p_action: string; p_radar_id: string }
         Returns: {
