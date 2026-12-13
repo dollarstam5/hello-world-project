@@ -90,7 +90,7 @@ export function FlashExperienceScreen() {
           role="status"
         >
           <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          <span>{formatCommunicationMessage(t, "flash.composer.draftSaved")}</span>
+          <span>{formatCommunicationMessage(t, "flash.composer.published")}</span>
           <button
             type="button"
             className="ml-auto rounded-full p-1 text-muted-foreground hover:text-foreground"
