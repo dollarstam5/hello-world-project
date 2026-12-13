@@ -7,6 +7,10 @@ on:
     paths:
       - "src/routes/reel.lazy.tsx"
       - "src/domains/presence/ui/**"
+      - "src/components/app/AppShell.tsx"
+      - "src/components/app/BottomNav.tsx"
+      - "src/components/app/reel-bottom-nav.css"
+      - "tests/components/bottom-nav.test.tsx"
       - "src/domains/presence/model/**"
       - "src/platform/device/haptics.ts"
       - "tests/presence/**"
@@ -50,15 +54,16 @@ jobs:
         run: |
           bunx eslint \
             src/routes/reel.lazy.tsx \
-            src/domains/presence/ui/ReelBottomNav.tsx \
+            src/components/app/BottomNav.tsx \
+            src/components/app/AppShell.tsx \
             src/domains/presence/ui/components/ReelHeader.tsx \
+            tests/components/bottom-nav.test.tsx \
             src/platform/device/haptics.ts
 
       - name: Verify formatting of changed files
         run: |
           bunx prettier --check \
             src/routes/reel.lazy.tsx \
-            src/domains/presence/ui/ReelBottomNav.tsx \
             src/domains/presence/ui/components/ReelHeader.tsx \
             src/platform/device/haptics.ts
 
