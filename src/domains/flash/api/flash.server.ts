@@ -18,3 +18,16 @@ export async function transitionFlash(
     p_status: status,
   });
 }
+
+
+export async function publishFlashRecord(
+  client: SupabaseClient<Database>,
+  input: { id: string; latitude: number; longitude: number; accuracyMeters: number },
+) {
+  return callAppRpc<boolean>(client as never, "publish_flash", {
+    p_flash_id: input.id,
+    p_latitude: input.latitude,
+    p_longitude: input.longitude,
+    p_accuracy_meters: input.accuracyMeters,
+  });
+}
