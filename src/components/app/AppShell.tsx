@@ -18,11 +18,6 @@ import { resetReelActivityProjection } from "@/domains/presence/model/reel-activ
 import { ReelCommunicationBridge } from "@/domains/presence/model/ReelCommunicationBridge";
 import { useAccessMode } from "@/domains/access-mode";
 
-const ReelBottomNav = lazy(() =>
-  import("@/domains/presence/ui/ReelBottomNav").then((module) => ({
-    default: module.ReelBottomNav,
-  })),
-);
 const MenuSheet = lazy(() =>
   import("./MenuSheet").then((module) => ({ default: module.MenuSheet })),
 );
@@ -40,8 +35,8 @@ const OnboardingSheet = lazy(() =>
 /**
  * AppShell — single mount-point that boots foundation services
  * (theme, i18n, onboarding hydration) and provides the calm canvas:
- *  - primary engine navigation on Home, Flash, Scan and Radar
- *  - dedicated navigation on Réel, with its own header and menu access
+ *  - one primary five-destination navigation across all app routes
+ *  - route-owned headers where an engine needs a dedicated header
  *  - Flash owns its own engine header; the shared primary navigation remains
  *  - optional assistant access, controlled by the person
  *  - offline awareness
@@ -112,7 +107,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isReelRoute = pathname === "/reel" || pathname.startsWith("/reel/");
   const isFlashRoute = pathname === "/flash" || pathname.startsWith("/flash/");
   const routeOwnsHeader = isReelRoute || isFlashRoute;
-  const hasBottomNavigation = !isReelRoute;
 
   const reduce = responsive.shouldReduceMotion;
   if (bareChrome) {
@@ -144,24 +138,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!routeOwnsHeader && <AppHeader onOpenCommunication={() => setCommunicationOpen(true)} />}
         <main
           id="main"
-          className={`relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto ${hasBottomNavigation ? "pb-28" : "pb-0"}`}
-          style={{
-            paddingBottom: hasBottomNavigation ? "calc(9rem + var(--safe-bottom))" : 0,
-          }}
+          className="relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto pb-28"
+          style={{ paddingBottom: "calc(9rem + var(--safe-bottom))" }}
         >
           <div key={pathname} className={reduce ? undefined : "motion-rise-in"}>
             {children}
           </div>
         </main>
 
-        {hasBottomNavigation && (
-          <BottomNav onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
-        )}
-        {isReelRoute && (
-          <Suspense fallback={null}>
-            <ReelBottomNav onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
-          </Suspense>
-        )}
+        <BottomNav onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
         {menuOpen && (
           <Suspense fallback={null}>
             <MenuSheet open={menuOpen} onOpenChange={setMenuOpen} />
