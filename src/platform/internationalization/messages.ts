@@ -554,7 +554,8 @@ export const messages = {
     "scan.unsupported":
       "Ce navigateur ne permet pas d’obtenir votre position. Essayez un navigateur compatible.",
     "scan.place.title": "Choisir un lieu public",
-    "scan.place.description": "Vous pouvez rechercher un établissement ou un point d’intérêt et choisir le point de départ du Scan. La recherche utilise ce lieu, pas votre position GPS.",
+    "scan.place.description":
+      "Vous pouvez rechercher un établissement ou un point d’intérêt et choisir le point de départ du Scan. La recherche utilise ce lieu, pas votre position GPS.",
     "scan.place.searchLabel": "Nom du lieu",
     "scan.place.placeholder": "Ex. : bibliothèque, mairie, gare…",
     "scan.place.search": "Rechercher",
@@ -562,7 +563,8 @@ export const messages = {
     "scan.place.results": "Lieux trouvés",
     "scan.place.empty": "Aucun lieu correspondant trouvé. Essayez un autre nom.",
     "scan.place.error": "La recherche de lieux est indisponible. Réessayez plus tard.",
-    "scan.place.accessNote": "La présence dans les résultats ne garantit pas que le lieu est accessible au public. Vérifiez avant de vous y rendre.",
+    "scan.place.accessNote":
+      "La présence dans les résultats ne garantit pas que le lieu est accessible au public. Vérifiez avant de vous y rendre.",
     "scan.place.provider": "Recherche de lieux fournie par Geoapify.",
     "page.scan.eyebrow": "Proximité",
     "page.scan.title": "Scan",
@@ -1786,7 +1788,8 @@ export const messages = {
     "scan.error": "The scan failed. Please try again.",
     "scan.unsupported": "This browser cannot provide your location. Try a compatible browser.",
     "scan.place.title": "Choose a public place",
-    "scan.place.description": "Search for a venue or point of interest and choose the Scan starting point. The search uses this place, not your GPS location.",
+    "scan.place.description":
+      "Search for a venue or point of interest and choose the Scan starting point. The search uses this place, not your GPS location.",
     "scan.place.searchLabel": "Place name",
     "scan.place.placeholder": "e.g. library, town hall, station…",
     "scan.place.search": "Search",
@@ -1794,7 +1797,8 @@ export const messages = {
     "scan.place.results": "Places found",
     "scan.place.empty": "No matching place found. Try another name.",
     "scan.place.error": "Place search is unavailable. Please try again later.",
-    "scan.place.accessNote": "A place appearing in the results does not guarantee public access. Please check before visiting.",
+    "scan.place.accessNote":
+      "A place appearing in the results does not guarantee public access. Please check before visiting.",
     "scan.place.provider": "Place search provided by Geoapify.",
     "page.scan.eyebrow": "Nearby",
     "page.scan.title": "Scan",
