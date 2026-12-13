@@ -37,6 +37,27 @@ afterEach(async () => {
 });
 
 describe("offline persistence and reconnect", () => {
+  it("does not treat a quarantined Flash draft create as server-confirmed", async () => {
+    const flashId = "00000000-0000-4000-8000-000000000102";
+    await flashesRepository.create({
+      id: flashId,
+      authorId: asId<"UserId">(scope.ownerId),
+      title: "Brouillon refusé",
+      body: "Contenu de test",
+      status: "draft",
+      kind: "need",
+      category: "education",
+      timeSlot: "today",
+      expiresAt: Date.now() + 60 * 60 * 1000,
+    });
+    const [pending] = await readPending();
+    await quarantineRejected([{ id: pending.id, code: "permission_denied", retryable: false }]);
+
+    await expect(
+      waitForAcceptedMutation({ table: "flashes", recordId: flashId, kind: "create", timeoutMs: 50 }),
+    ).rejects.toThrow("Sync mutation rejected: permission_denied");
+  });
+
   it("keeps a locally-created Flash and its outbox entry across a database restart, then syncs after reconnect", async () => {
     const flashId = "00000000-0000-4000-8000-000000000101";
     const flash = await flashesRepository.create({
