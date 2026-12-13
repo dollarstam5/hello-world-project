@@ -12,7 +12,7 @@ CREATE OR REPLACE FUNCTION public.publish_flash(
 RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = ''
 AS $$
 DECLARE
   flash_row public.flashes%ROWTYPE;
