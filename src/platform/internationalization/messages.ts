@@ -332,6 +332,7 @@ export const messages = {
     "flash.composer.category": "Catégorie",
     "flash.composer.when": "Quand ?",
     "flash.composer.scope": "Où souhaitez-vous diffuser ?",
+    "flash.composer.required": "requis pour publier",
     "flash.composer.scopeHint":
       "Choisissez une portée prédéfinie. Votre position précise ne sera pas affichée.",
     "flash.location.title": "Votre lieu de publication",
@@ -1573,6 +1574,7 @@ export const messages = {
     "flash.composer.category": "Category",
     "flash.composer.when": "When?",
     "flash.composer.scope": "Where should this Flash reach?",
+    "flash.composer.required": "required to publish",
     "flash.composer.scopeHint":
       "Choose a predefined area. Your precise location will not be shown.",
     "flash.location.title": "Your publication area",
