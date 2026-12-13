@@ -13,7 +13,6 @@ import {
   type ScanHistoryInput,
 } from "../services/scan-history.service";
 
-const SESSION_HISTORY_LIMIT = 10;
 
 export function useScanHistory() {
   const [history, setHistory] = useState<ScanHistoryEntry[]>([]);
@@ -79,7 +78,8 @@ export function useScanHistory() {
         return;
       }
     }
-    setHistory(isMember ? [] : deleteGuestScanHistoryEntry(id));
+    if (isMember) setHistory((current) => current.filter((entry) => entry.id !== id));
+    else setHistory(deleteGuestScanHistoryEntry(id));
   }, [isMember]);
 
   const clearHistory = useCallback(async () => {
