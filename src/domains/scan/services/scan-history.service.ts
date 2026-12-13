@@ -42,7 +42,7 @@ export async function addScanHistory(input: ScanHistoryInput): Promise<ScanHisto
     searchedAt: now,
     expiresAt: now + HISTORY_TTL_MS,
     resultCount: input.resultCount,
-    queryText: input.queryText.trim().slice(0, 160),
+    queryText: input.queryText.trim().slice(0, 120),
     category: input.category,
     radiusKm: input.radiusKm,
     locationMode: input.locationMode,
