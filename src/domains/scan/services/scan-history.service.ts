@@ -30,7 +30,11 @@ export function clearLegacyScanHistory(): void {
 export async function readScanHistory(): Promise<ScanHistoryEntry[]> {
   const db = getDb();
   await purgeExpired();
-  const rows = await db.scanHistory.orderBy("searchedAt").reverse().limit(MAX_HISTORY_ENTRIES).toArray();
+  const rows = await db.scanHistory
+    .orderBy("searchedAt")
+    .reverse()
+    .limit(MAX_HISTORY_ENTRIES)
+    .toArray();
   return rows;
 }
 
@@ -38,7 +42,9 @@ export async function addScanHistory(input: ScanHistoryInput): Promise<ScanHisto
   const now = Date.now();
   await purgeExpired(now);
   const entry: ScanHistoryEntry = {
-    id: globalThis.crypto?.randomUUID?.() ?? `scan-history-${now}-${Math.random().toString(36).slice(2)}`,
+    id:
+      globalThis.crypto?.randomUUID?.() ??
+      `scan-history-${now}-${Math.random().toString(36).slice(2)}`,
     searchedAt: now,
     expiresAt: now + HISTORY_TTL_MS,
     resultCount: input.resultCount,
