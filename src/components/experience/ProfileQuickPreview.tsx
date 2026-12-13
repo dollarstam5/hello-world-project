@@ -24,7 +24,11 @@ function getInitials(name: string): string {
 }
 
 /** First level of the profile: useful identity details and a clear route to full management. */
-export function ProfileQuickPreview({ open, onOpenChange, onNavigate = () => onOpenChange(false) }: ProfileQuickPreviewProps) {
+export function ProfileQuickPreview({
+  open,
+  onOpenChange,
+  onNavigate = () => onOpenChange(false),
+}: ProfileQuickPreviewProps {
   const { t } = useI18n();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
