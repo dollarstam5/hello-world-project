@@ -709,9 +709,9 @@ export const messages = {
     "flash.mine.status.archived": "Archivé",
     "scan.history.title": "Recherches récentes",
     "scan.history.memberPrivacy":
-      "Votre historique est lié à votre compte et conservé au maximum 3 jours. Votre position GPS précise n’est jamais enregistrée.",
+      "Votre historique est conservé localement sur cet appareil pendant 3 jours. Votre position GPS précise n’est jamais enregistrée.",
     "scan.history.guestPrivacy":
-      "Cet historique reste uniquement en mémoire pendant cette session et disparaît lorsque vous la quittez.",
+      "Cet historique est conservé localement sur cet appareil pendant 3 jours, même après fermeture de l’application.",
     "scan.history.empty": "Vos recherches réussies apparaîtront ici.",
     "scan.history.clear": "Tout effacer",
     "scan.history.replay": "Relancer",
