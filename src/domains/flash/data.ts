@@ -74,7 +74,7 @@ export function updateFlash(id: string, body: string) {
 export async function archiveFlash(id: string) {
   const confirmed = await commandFlash({ data: { id, status: "archived" } });
   if (!confirmed) throw new Error("Flash archive was not confirmed by the server.");
-  return flashesLifecycleRepository.archive(id);
+  return flashesLifecycleRepository.applyConfirmedArchive(id);
 }
 
 export function deleteFlash(id: string) {
