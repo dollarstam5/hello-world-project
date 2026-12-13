@@ -1,6 +1,8 @@
 BEGIN;
 
-CREATE EXTENSION IF NOT EXISTS pg_cron;
+CREATE EXTENSION IF NOT EXISTS pg_cron WITH SCHEMA pg_catalog;
+GRANT USAGE ON SCHEMA cron TO postgres;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA cron TO postgres;
 
 CREATE TABLE IF NOT EXISTS public.scan_search_history (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
