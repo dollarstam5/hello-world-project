@@ -37,7 +37,7 @@ export function useScanHistory() {
   useEffect(() => {
     void refresh();
     const { data } = supabase.auth.onAuthStateChange(() => {
-      void refresh();
+      void Promise.resolve().then(refresh);
     });
     return () => data.subscription.unsubscribe();
   }, [refresh]);
