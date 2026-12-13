@@ -38,7 +38,7 @@ export function BottomNav({ onOpenMenu, menuOpen }: BottomNavProps) {
       aria-label={t("nav.primary")}
       className={cn(
         "reel-bottom-nav pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center",
-        pathname === "/reel" && "is-proximity",
+        (pathname === "/reel" || pathname.startsWith("/reel/")) && "is-proximity",
       )}
     >
       <ul className="reel-bottom-nav__bar pointer-events-auto flex w-full items-end justify-between">
