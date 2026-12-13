@@ -106,10 +106,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     root.classList.toggle("low-end", responsive.shouldReduceEffects);
   }, [responsive.shouldReduceEffects]);
 
+  const closeMenuForNavigation = menuOverlay.closeForNavigation;
+  const closeCommunicationForNavigation = communicationOverlay.closeForNavigation;
+
   useEffect(() => {
-    menuOverlay.closeForNavigation();
-    communicationOverlay.closeForNavigation();
-  }, [pathname]);
+    closeMenuForNavigation();
+    closeCommunicationForNavigation();
+  }, [pathname, closeMenuForNavigation, closeCommunicationForNavigation]);
 
   const bareChrome = pathname.startsWith("/admin") || pathname.startsWith("/auth");
   const isReelRoute = pathname === "/reel" || pathname.startsWith("/reel/");
