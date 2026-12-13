@@ -1,5 +1,7 @@
 BEGIN;
 
+CREATE EXTENSION IF NOT EXISTS pg_cron;
+
 CREATE TABLE IF NOT EXISTS public.scan_search_history (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -55,36 +57,16 @@ CREATE POLICY "Members delete own Scan history"
 REVOKE ALL ON public.scan_search_history FROM PUBLIC, anon;
 GRANT SELECT, INSERT, DELETE ON public.scan_search_history TO authenticated;
 
--- Opportunistic cleanup keeps the table bounded even when scheduled jobs are unavailable.
-CREATE OR REPLACE FUNCTION public.purge_expired_scan_search_history()
-RETURNS bigint
-LANGUAGE plpgsql
-SECURITY INVOKER
-SET search_path = pg_catalog, public
-AS $$
-DECLARE
-  removed_count bigint;
-BEGIN
-  DELETE FROM public.scan_search_history WHERE expires_at <= now();
-  GET DIAGNOSTICS removed_count = ROW_COUNT;
-  RETURN removed_count;
-END;
-$$;
-
-REVOKE ALL ON FUNCTION public.purge_expired_scan_search_history() FROM PUBLIC, anon, authenticated;
-
 -- Schedule physical deletion when pg_cron is installed; RLS also hides expired rows immediately.
 DO $$
 BEGIN
-  IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
-    PERFORM cron.unschedule('purge-expired-scan-search-history')
-      WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'purge-expired-scan-search-history');
-    PERFORM cron.schedule(
-      'purge-expired-scan-search-history',
-      '17 * * * *',
-      'DELETE FROM public.scan_search_history WHERE expires_at <= now();'
-    );
-  END IF;
+  PERFORM cron.unschedule('purge-expired-scan-search-history')
+    WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'purge-expired-scan-search-history');
+  PERFORM cron.schedule(
+    'purge-expired-scan-search-history',
+    '17 * * * *',
+    'DELETE FROM public.scan_search_history WHERE expires_at <= now();'
+  );
 END;
 $$;
 
