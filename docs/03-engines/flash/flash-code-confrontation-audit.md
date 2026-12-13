@@ -1,7 +1,7 @@
 # Audit de confrontation — Flash, brouillons et découverte communautaire
 
 **Branche auditée :** `feat/local-public-discovery-cache`  
-**Statut :** audit statique GitHub, sans modification du runtime ni des migrations.  
+**Statut :** audit statique GitHub, avec première correction runtime de l'archivage et de la politique Sync.  
 **Référence :** contrat `flash-data-responsibilities.md`.
 
 ## 1. Verdict
@@ -133,7 +133,7 @@ Verdict : ce n'est pas une duplication de l'accès SQL. Il faut préserver cette
 
 ## 6. Ce qui n'a pas été fait / limites de cet audit
 
-- Aucun fichier runtime n'a été modifié.
+- Les corrections runtime d'archivage et de refus du statut Flash par Sync générique sont maintenant commitées sur la branche (détails en section 8).
 - Aucune migration Dexie ou Supabase n'a été créée ou exécutée.
 - Aucune base distante n'a été modifiée.
 - Aucun test TypeScript, test SQL/pgtap ou CI n'a été exécuté.
@@ -188,4 +188,18 @@ Un simple `requestSyncNow()` ne prouve pas que la mutation a été acceptée ; i
 5. Raccorder une action UI explicite « Publier » ; conserver « Enregistrer comme brouillon » comme action distincte.
 6. Garder le privilège SQL `EXECUTE` de `publish_flash` révoqué jusqu'à ce que les tests d'intégration démontrent la totalité du parcours, puis seulement préparer une migration dédiée de grant.
 
-**Aucun de ces changements runtime n'est inclus dans cet addendum.** Les modifications exploratoires du fichier de politique Sync et de son test ont été annulées après avoir identifié que l'archivage existant dépend encore de ce chemin ; aucun changement de comportement n'a été conservé.
+
+
+
+## 8. Première tranche P0 appliquée sur la branche
+
+Commits réalisés sur `feat/local-public-discovery-cache` :
+
+- `src/domains/flash/data.ts` : `archiveFlash` appelle maintenant `commandFlash` et n'applique le statut local qu'après retour positif du serveur.
+- `packages/core-db/src/flash-repository.ts` : l'application locale post-confirmation n'ajoute plus de mutation `status` à l'outbox Sync. Elle tolère une ligne locale en retard sur le serveur et évite de réécrire une ligne déjà archivée.
+- `packages/core-contracts/src/write-policy.ts` : `status` n'est plus un champ de commande Sync pour Flash.
+- `packages/core-contracts/src/sync-validation.ts` reste inchangé : sa validation s'appuie sur la politique commune et rejette désormais les changements de statut Flash en mise à jour.
+- `tests/flash-archive-action.test.ts` : tests ajoutés pour l'ordre commande serveur → application locale, le refus serveur et l'erreur réseau.
+- `tests/sync/protocol.test.ts` : l'ancien test qui acceptait `status: archived` en mise à jour exige maintenant un rejet.
+
+**Limites de vérification :** les fichiers modifiés ont été relus depuis GitHub. Les tests, le build et la CI n'ont pas été exécutés depuis cet environnement. Aucune migration ni base distante n'a été touchée. La publication reste désactivée : l'accusé de réception fiable de création du brouillon et le parcours GPS/consentement restent à implémenter.
