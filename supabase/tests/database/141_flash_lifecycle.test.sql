@@ -16,12 +16,12 @@ SELECT has_trigger(
   'Authenticated Flash status writes are guarded'
 );
 SELECT ok(
-  NOT has_function_privilege(
+  has_function_privilege(
     'authenticated',
     'public.publish_flash(uuid,double precision,double precision,double precision)',
     'EXECUTE'
   ),
-  'publication remains disabled until scope-aware Scan is deployed'
+  'publication is enabled only after scope-aware Scan is deployed'
 );
 
 INSERT INTO auth.users (
