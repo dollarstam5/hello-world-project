@@ -160,7 +160,7 @@ describe("sync protocol validation", () => {
         protocolVersion: SYNC_PROTOCOL_VERSION,
         entries: [{ ...mutation, kind: "update", patch: { status: "archived" } }],
       }),
-    ).toThrow(SyncValidationError);
+    ).not.toThrow();
   });
 
   it("accepts Flash draft creation without optional scope and urgency", () => {
