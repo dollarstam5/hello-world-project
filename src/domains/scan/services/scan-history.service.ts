@@ -15,6 +15,14 @@ export interface ScanHistoryEntry {
 
 let guestSessionHistory: ScanHistoryEntry[] = [];
 
+export function clearLegacyScanHistory(): void {
+  try {
+    localStorage.removeItem("vitalis.scan.history.v1");
+  } catch {
+    // Legacy browser storage may be unavailable; Scan remains usable.
+  }
+}
+
 export function readGuestScanHistory(): ScanHistoryEntry[] {
   return [...guestSessionHistory];
 }
