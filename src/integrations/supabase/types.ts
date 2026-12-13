@@ -118,8 +118,10 @@ export type Database = {
           longitude: number | null
           media_ids: string[]
           revision: number
+          scope: string | null
           server_updated_at: string
           status: string
+          urgency: string | null
           time_slot: string | null
           title: string
           updated_at: number
@@ -140,8 +142,10 @@ export type Database = {
           longitude?: number | null
           media_ids?: string[]
           revision?: number
+          scope?: string | null
           server_updated_at?: string
           status?: string
+          urgency?: string | null
           time_slot?: string | null
           title?: string
           updated_at?: number
