@@ -150,7 +150,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ReelCommunicationBridge />
         <AssistantNoticeLayer />
         <OfflineBanner />
-        {!routeOwnsHeader && <AppHeader onOpenCommunication={() => communicationOverlay.onOpenChange(true)} />}
+        {!routeOwnsHeader && (
+          <AppHeader onOpenCommunication={() => communicationOverlay.onOpenChange(true)} />
+        )}
         <main
           id="main"
           className="relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto pb-28"
