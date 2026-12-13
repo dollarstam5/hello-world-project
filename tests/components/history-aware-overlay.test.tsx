@@ -8,8 +8,12 @@ function Harness() {
   const overlay = useHistoryAwareOverlay("history-test-overlay", open, setOpen);
   return (
     <div>
-      <button type="button" onClick={() => overlay.onOpenChange(true)}>Open</button>
-      <button type="button" onClick={overlay.closeForNavigation}>Navigate</button>
+      <button type="button" onClick={() => overlay.onOpenChange(true)}>
+        Open
+      </button>
+      <button type="button" onClick={overlay.closeForNavigation}>
+        Navigate
+      </button>
       <output data-testid="state">{String(open)}</output>
     </div>
   );
