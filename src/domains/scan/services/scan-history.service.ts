@@ -34,7 +34,7 @@ export function addGuestScanHistory(entry: ScanHistoryEntry): ScanHistoryEntry[]
 
 export function deleteGuestScanHistoryEntry(id: string): ScanHistoryEntry[] {
   guestSessionHistory = guestSessionHistory.filter((entry) => entry.id !== id);
-  return readGuestSessionHistory();
+  return readGuestScanHistory();
 }
 
 export function clearGuestScanHistory(): void {
