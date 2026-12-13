@@ -16,7 +16,9 @@ describe("Flash and Scan engine boundaries", () => {
     const sharedService = read("src/services/public-flash-discovery.server.ts");
     expect(flashServer).toContain("@/services/public-flash-discovery.server");
     expect(scanServer).toContain("@/services/public-flash-discovery.server");
-    expect(sharedService).toContain(' "scan_public_flashes"');
+    expect(scanServer).toContain('discoverPublicFlashes(query, "scan_nearby_flashes")');
+    expect(flashServer).toContain("return discoverPublicFlashes(query)");
+    expect(sharedService).toContain('rpcName: PublicFlashDiscoveryRpc = "scan_public_flashes"');
   });
 
   it("keeps Scan presentation separate from its preferences state", () => {
