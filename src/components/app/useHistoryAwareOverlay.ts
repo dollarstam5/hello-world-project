@@ -107,10 +107,6 @@ export function useHistoryAwareOverlay(
 
   useEffect(() => {
     if (open) activate(id, close);
-    else deactivate(id, false);
-    return () => {
-      deactivate(id, true);
-    };
   }, [close, id, open]);
 
   return { onOpenChange: changeOpen, closeForNavigation };
