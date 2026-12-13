@@ -48,7 +48,7 @@ export function useScanHistory() {
       const saved = await recordMemberScanHistory(input);
       if (saved) {
         setIsMember(true);
-        setHistory((current) => [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50));
+        setHistory((current) =>\n          [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50),\n        );
         return;
       }
     } catch {
