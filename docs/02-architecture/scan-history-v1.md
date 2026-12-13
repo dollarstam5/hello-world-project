@@ -1,35 +1,38 @@
-# Historique Scan — V1
+# Historique Scan — V1 local-first
 
-## Comportement disponible
+## Comportement
 
-Après chaque recherche Scan réussie, Vitalis peut conserver sur l'appareil un petit historique des dix dernières recherches. Une entrée contient uniquement :
+Après chaque recherche Scan réussie, l'application conserve localement un historique consultable et relançable. Les entrées expirent au bout de **3 jours** et l'historique est limité aux **50 recherches les plus récentes**.
 
-- la date et l'heure de la recherche ;
-- le nombre de résultats renvoyés.
+Chaque entrée contient :
+- date/heure et nombre de résultats ;
+- texte de recherche et catégorie éventuelle ;
+- rayon utilisé ;
+- mode de localisation (GPS ou lieu public choisi manuellement) ;
+- si lieu manuel : identifiant de place, nom et libellé d'adresse nécessaires à une nouvelle résolution.
 
-L'historique est affiché dans la page Scan, sous les résultats. La personne peut l'effacer depuis cette même section.
+L'utilisateur peut relancer une recherche, supprimer une entrée ou effacer tout l'historique.
 
-## Données exclues
+## Confidentialité
 
-L'historique ne conserve jamais :
+L'historique ne stocke jamais :
+- latitude/longitude ou coordonnées GPS précises ;
+- résultats détaillés, profils, titres ou contenu des Flash ;
+- jetons d'authentification ou secrets.
 
-- les coordonnées GPS ou une adresse précise ;
-- le rayon ou la zone recherchée ;
-- le texte de recherche ou la catégorie ;
-- les titres, identifiants, profils ou détails des résultats ;
-- les données de compte.
+Lors de la relance :
+- le mode GPS demande une nouvelle permission/localisation, sans rejouer des coordonnées historiques ;
+- le lieu manuel est recherché à nouveau auprès du fournisseur de lieux à partir de son identifiant/label.
 
-Les résultats affichés dans la recherche restent distincts de cet historique minimal.
+## Stockage local et expiration
 
-## Stockage et limites
+- Source de vérité : Dexie/IndexedDB dans la base locale isolée par scope utilisateur/appareil.
+- L'historique Scan est **local-only** : il ne passe pas dans l'outbox et n'est pas synchronisé vers Supabase.
+- Une purge opportuniste supprime les entrées expirées à chaque lecture/ajout ; l'expiration est aussi vérifiée avant affichage.
+- La fermeture de l'application ne supprime pas les entrées ; elles restent dans IndexedDB jusqu'à expiration ou effacement.
+- Le changement de scope local isole les historiques des comptes/appareils.
+- Si IndexedDB est indisponible, Scan reste utilisable ; l'historique peut ne pas être conservé.
 
-- Stockage local au navigateur/appareil via `localStorage`, sans appel serveur et sans synchronisation.
-- Maximum : dix entrées, les plus récentes en premier.
-- Une recherche échouée ou une permission de localisation refusée n'est pas enregistrée.
-- Une mise à jour automatique des résultats en temps réel ne crée pas une nouvelle entrée.
-- Si le stockage local est indisponible ou plein, Scan continue de fonctionner ; l'historique peut simplement ne pas être conservé.
-- L'effacement supprime les entrées locales connues de ce navigateur. La désinstallation, l'effacement des données du navigateur ou le changement d'appareil peuvent également faire disparaître cet historique.
+## Évolution Cloud
 
-## Évolution
-
-Un historique synchronisé entre appareils nécessiterait une décision produit distincte, une durée de conservation, un contrôle de suppression côté serveur et une analyse de confidentialité. Ce n'est pas inclus dans la V1 actuelle.
+Supabase reste désactivé pendant la phase local-first. Toute synchronisation future de l'historique nécessitera une décision explicite sur la portabilité, la rétention et les contrôles de suppression. Aucun schéma ni job Cron hébergé n'est requis pour cette V1 locale.
