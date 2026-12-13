@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
+  addGuestScanHistory,
+  clearGuestScanHistory,
+  deleteGuestScanHistoryEntry,
+  readGuestScanHistory,
   clearMemberScanHistory,
   deleteMemberScanHistoryEntry,
   readMemberScanHistory,
@@ -20,9 +24,10 @@ export function useScanHistory() {
       const entries = await readMemberScanHistory();
       if (entries === null) {
         setIsMember(false);
-        setHistory([]);
+        setHistory(readGuestScanHistory());
       } else {
         setIsMember(true);
+        clearGuestScanHistory();
         setHistory(entries);
       }
     } catch {
@@ -51,21 +56,19 @@ export function useScanHistory() {
       // A history write failure must not turn a successful Scan into a failure.
     }
     setIsMember(false);
-    setHistory((current) => [
-      {
-        id: globalThis.crypto?.randomUUID?.() ?? `session-${Date.now()}`,
-        searchedAt: Date.now(),
-        resultCount: input.resultCount,
-        queryText: input.queryText,
-        category: input.category,
-        radiusKm: input.radiusKm,
-        locationMode: input.locationMode,
-        placeId: input.place?.id ?? null,
-        placeName: input.place?.name ?? null,
-        placeAddress: input.place?.address ?? null,
-      },
-      ...current,
-    ].slice(0, SESSION_HISTORY_LIMIT));
+    const entry: ScanHistoryEntry = {
+      id: globalThis.crypto?.randomUUID?.() ?? `session-${Date.now()}`,
+      searchedAt: Date.now(),
+      resultCount: input.resultCount,
+      queryText: input.queryText,
+      category: input.category,
+      radiusKm: input.radiusKm,
+      locationMode: input.locationMode,
+      placeId: input.place?.id ?? null,
+      placeName: input.place?.name ?? null,
+      placeAddress: input.place?.address ?? null,
+    };
+    setHistory(addGuestScanHistory(entry));
   }, []);
 
   const deleteEntry = useCallback(async (id: string) => {
@@ -76,7 +79,7 @@ export function useScanHistory() {
         return;
       }
     }
-    setHistory((current) => current.filter((entry) => entry.id !== id));
+    setHistory(isMember ? [] : deleteGuestScanHistoryEntry(id));
   }, [isMember]);
 
   const clearHistory = useCallback(async () => {
@@ -87,6 +90,7 @@ export function useScanHistory() {
         return;
       }
     }
+    if (isMember) clearGuestScanHistory();
     setHistory([]);
   }, [isMember]);
 
