@@ -67,7 +67,8 @@ export function ProfileManagementPage() {
         if (profileError || !data) {
           setError("profile.error");
         } else {
-          setProfile(data);
+          setProfile({ display_name: data.display_name, handle: data.handle });
+          void getMyProfileAvatarUrl(authData.user.id).then((url) => { if (active) setAvatarUrl(url); });
           setIdentityName(data.display_name || undefined, authData.user.id);
         }
       } catch {
@@ -228,6 +229,24 @@ export function ProfileManagementPage() {
           {t(error)}
         </p>
       ) : null}
+
+      <section className="stack-3">
+        <h2 className="text-base font-semibold">{t("profile.avatarTitle")}</h2>
+        <Surface variant="elevated" padding="lg" bordered>
+          <div className="flex items-center gap-4">
+            <div className="h-16 w-16 overflow-hidden rounded-full bg-muted flex items-center justify-center">
+              {avatarUrl ? <img src={avatarUrl} alt={t("profile.avatarAlt")} className="h-full w-full object-cover" /> : <UserRound className="h-7 w-7 text-muted-foreground" aria-hidden />}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-muted-foreground">{t("profile.avatarHint")}</p>
+              <label className="mt-2 inline-flex h-10 cursor-pointer items-center rounded-lg border px-3 text-sm font-medium hover:bg-muted">
+                {avatarBusy ? t("app.loading") : t("profile.avatarChoose")}
+                <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={avatarBusy || saving} onChange={(event) => { void changeAvatar(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
+              </label>
+            </div>
+          </div>
+        </Surface>
+      </section>
 
       <section className="stack-3">
         <h2 className="text-base font-semibold">{t("profile.section.identity")}</h2>
