@@ -12,6 +12,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 interface MenuSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onNavigate: () => void;
 }
 
 /**
@@ -19,7 +20,7 @@ interface MenuSheetProps {
  * Espace and Talents — Savoirs Vivants.
  * Pure navigation surface, no business content yet.
  */
-export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
+export function MenuSheet({ open, onOpenChange, onNavigate }: MenuSheetProps) {
   const { t } = useI18n();
 
   const cards = [
@@ -58,7 +59,7 @@ export function MenuSheet({ open, onOpenChange }: MenuSheetProps) {
               <Link
                 key={c.to}
                 to={c.to}
-                onClick={() => onOpenChange(false)}
+                onClick={onNavigate}
                 className="group flex items-center gap-4 rounded-3xl border border-border-soft bg-surface p-4 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
