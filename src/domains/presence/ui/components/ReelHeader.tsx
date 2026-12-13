@@ -1,4 +1,5 @@
-import { Bell, Eye, EyeOff, RadioTower, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Bell, Eye, EyeOff, RadioTower, SlidersHorizontal } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { haptic } from "@/platform/device/haptics";
 import type { useReelProximityController } from "@/domains/presence/model/useReelProximityController";
@@ -25,6 +26,15 @@ export function ReelHeader({ controller }: { controller: ReelController }) {
   return (
     <header className="reel-proximity__header sticky top-0 z-30 -mx-3 px-3 pt-[env(safe-area-inset-top)] border-b border-white/5 bg-background/80 backdrop-blur-xl">
       <div className="reel-proximity__heading">
+        <Link
+          to="/"
+          onClick={() => haptic.tap()}
+          className="reel-proximity__header-action native-press"
+          aria-label={t("nav.home")}
+          title={t("nav.home")}
+        >
+          <ArrowLeft aria-hidden="true" />
+        </Link>
         <RadioTower aria-hidden="true" />
         <div className="reel-proximity__heading-copy">
           <h1>{t("page.reel.title")}</h1>
