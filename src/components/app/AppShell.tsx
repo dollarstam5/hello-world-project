@@ -17,6 +17,7 @@ import { useI18n } from "@/lib/i18n/useI18n";
 import { resetReelActivityProjection } from "@/domains/presence/model/reel-activity-projection";
 import { ReelCommunicationBridge } from "@/domains/presence/model/ReelCommunicationBridge";
 import { useAccessMode } from "@/domains/access-mode";
+import { useHistoryAwareOverlay } from "./useHistoryAwareOverlay";
 
 const MenuSheet = lazy(() =>
   import("./MenuSheet").then((module) => ({ default: module.MenuSheet })),
@@ -46,6 +47,12 @@ const OnboardingSheet = lazy(() =>
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [communicationOpen, setCommunicationOpen] = useState(false);
+  const menuOverlay = useHistoryAwareOverlay("menu-2x2", menuOpen, setMenuOpen);
+  const communicationOverlay = useHistoryAwareOverlay(
+    "communication-center",
+    communicationOpen,
+    setCommunicationOpen,
+  );
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const responsive = useResponsive();
   const onboardingReady = useOnboarding((state) => state.hydrated && state.shouldShow);
@@ -100,7 +107,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [responsive.shouldReduceEffects]);
 
   useEffect(() => {
-    setMenuOpen(false);
+    menuOverlay.closeForNavigation();
+    communicationOverlay.closeForNavigation();
   }, [pathname]);
 
   const bareChrome = pathname.startsWith("/admin") || pathname.startsWith("/auth");
@@ -135,7 +143,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <ReelCommunicationBridge />
         <AssistantNoticeLayer />
         <OfflineBanner />
-        {!routeOwnsHeader && <AppHeader onOpenCommunication={() => setCommunicationOpen(true)} />}
+        {!routeOwnsHeader && <AppHeader onOpenCommunication={() => communicationOverlay.onOpenChange(true)} />}
         <main
           id="main"
           className="relative mx-auto w-full max-w-screen-md touch-pan-y overscroll-y-auto pb-28"
@@ -146,15 +154,23 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </main>
 
-        <BottomNav onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} />
+        <BottomNav onOpenMenu={() => menuOverlay.onOpenChange(true)} menuOpen={menuOpen} />
         {menuOpen && (
           <Suspense fallback={null}>
-            <MenuSheet open={menuOpen} onOpenChange={setMenuOpen} />
+            <MenuSheet
+              open={menuOpen}
+              onOpenChange={menuOverlay.onOpenChange}
+              onNavigate={menuOverlay.closeForNavigation}
+            />
           </Suspense>
         )}
         {communicationOpen && (
           <Suspense fallback={null}>
-            <CommunicationSheet open={communicationOpen} onOpenChange={setCommunicationOpen} />
+            <CommunicationSheet
+              open={communicationOpen}
+              onOpenChange={communicationOverlay.onOpenChange}
+              onNavigate={communicationOverlay.closeForNavigation}
+            />
           </Suspense>
         )}
         <InstallBanner />
