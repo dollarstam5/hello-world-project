@@ -1,9 +1,10 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export type MediaKind = "image" | "video" | "document" | "audio";
-type MediaBucket = "media";
+export type MediaBucket = "media" | "avatars";
 
 const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
+const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 const SIGNED_URL_SECONDS = 15 * 60;
 
 const MIME_BY_KIND: Record<MediaKind, readonly string[]> = {
@@ -56,11 +57,11 @@ async function requireUserId(): Promise<string> {
 }
 
 function validateFile(file: File, kind: MediaKind, bucket: MediaBucket): void {
-  const maxBytes = MAX_MEDIA_BYTES;
+  const maxBytes = bucket === "avatars" ? MAX_AVATAR_BYTES : MAX_MEDIA_BYTES;
   if (!file.size || file.size > maxBytes) {
     throw new Error(`Fichier vide ou trop volumineux (maximum ${Math.floor(maxBytes / 1024 / 1024)} Mio).`);
   }
-  if (!MIME_BY_KIND[kind].includes(file.type)) {
+  if (!MIME_BY_KIND[kind]?.includes(file.type)) {
     throw new Error("Format de fichier non autorisé.");
   }
 }
@@ -71,6 +72,10 @@ function validateFile(file: File, kind: MediaKind, bucket: MediaBucket): void {
  */
 export async function uploadMedia(file: File, kind: MediaKind): Promise<UploadedMedia> {
   return uploadToBucket(file, kind, "media");
+}
+
+export async function uploadAvatar(file: File): Promise<UploadedMedia> {
+  return uploadToBucket(file, "image", "avatars");
 }
 
 async function uploadToBucket(
@@ -116,7 +121,7 @@ export async function getMediaSignedUrl(mediaId: string): Promise<string> {
   const ownerId = await requireUserId();
   const { data: media, error } = await supabase
     .from("media")
-    .select("id,owner_id,kind,state,remote_path,deleted_at")
+    .select("id,owner_id,kind,storage_bucket,state,remote_path,deleted_at")
     .eq("id", mediaId)
     .eq("owner_id", ownerId)
     .eq("state", "remote")
@@ -125,7 +130,7 @@ export async function getMediaSignedUrl(mediaId: string): Promise<string> {
 
   if (error || !media?.remote_path) throw new Error("Média introuvable ou inaccessible.");
 
-  const bucket: MediaBucket = "media";
+  const bucket = media.storage_bucket as MediaBucket;
   assertSafePath(media.remote_path, ownerId);
   const { data, error: signedError } = await supabase.storage
     .from(bucket)
@@ -140,7 +145,7 @@ export async function deleteMedia(mediaId: string): Promise<void> {
   const ownerId = await requireUserId();
   const { data: media, error: readError } = await supabase
     .from("media")
-    .select("id,owner_id,remote_path,deleted_at")
+    .select("id,owner_id,storage_bucket,remote_path,deleted_at")
     .eq("id", mediaId)
     .eq("owner_id", ownerId)
     .is("deleted_at", null)
@@ -158,7 +163,7 @@ export async function deleteMedia(mediaId: string): Promise<void> {
 
   if (media.remote_path) {
     assertSafePath(media.remote_path, ownerId);
-    const { error: storageError } = await supabase.storage.from("media").remove([media.remote_path]);
+    const { error: storageError } = await supabase.storage.from(media.storage_bucket as MediaBucket).remove([media.remote_path]);
     if (storageError) {
       await supabase.from("media").update({ deleted_at: null, updated_at: Date.now() }).eq("id", mediaId).eq("owner_id", ownerId);
       throw new Error(storageError.message);
