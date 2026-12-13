@@ -74,7 +74,7 @@ export async function readMemberScanHistory(): Promise<ScanHistoryEntry[] | null
   if (!auth.user) return null;
   const { data, error } = await supabase
     .from("scan_search_history")
-    .select("id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address")
+    .select(\n      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",\n    )
     .eq("user_id", auth.user.id)
     .gt("expires_at", new Date().toISOString())
     .order("searched_at", { ascending: false })
@@ -83,7 +83,7 @@ export async function readMemberScanHistory(): Promise<ScanHistoryEntry[] | null
   return (data ?? []).map(fromRow);
 }
 
-export async function recordMemberScanHistory(input: ScanHistoryInput): Promise<ScanHistoryEntry | null> {
+export async function recordMemberScanHistory(\n  input: ScanHistoryInput,\n): Promise<ScanHistoryEntry | null> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
   const { data, error } = await supabase
