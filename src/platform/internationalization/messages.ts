@@ -398,7 +398,7 @@ export const messages = {
     "flash.composer.published": "Votre Flash est publié. Il est visible dans la zone que vous avez choisie.",
     "flash.composer.draftSaved":
       "Votre brouillon est enregistré sur cet appareil. Il sera synchronisé dès que possible.",
-    "flash.composer.error": "La publication n’a pas été confirmée. Votre brouillon reste enregistré ; vérifiez votre connexion et réessayez.",
+    "flash.composer.error": "La publication n’a pas abouti. Si le brouillon a été enregistré, il reste sur cet appareil. Vérifiez votre connexion et réessayez.",
     "flash.composer.signIn": "Connectez-vous pour diffuser un Flash.",
     "flash.composer.understood": "Quelques suggestions à vérifier :",
     "flash.kind.offer": "Offre",
@@ -1635,7 +1635,7 @@ export const messages = {
     "flash.composer.published": "Your Flash is published and visible within the area you selected.",
     "flash.composer.draftSaved":
       "Your draft is saved on this device. It will sync as soon as possible.",
-    "flash.composer.error": "Publication was not confirmed. Your draft remains saved; check your connection and try again.",
+    "flash.composer.error": "Publication did not complete. If the draft was saved, it remains on this device. Check your connection and try again.",
     "flash.composer.signIn": "Sign in to broadcast a Flash.",
     "flash.composer.understood": "A few suggestions to review:",
     "flash.kind.offer": "Offer",
