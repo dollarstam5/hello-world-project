@@ -563,6 +563,7 @@ export const messages = {
     "scan.place.empty": "Aucun lieu correspondant trouvé. Essayez un autre nom.",
     "scan.place.error": "La recherche de lieux est indisponible. Réessayez plus tard.",
     "scan.place.accessNote": "La présence dans les résultats ne garantit pas que le lieu est accessible au public. Vérifiez avant de vous y rendre.",
+    "scan.place.provider": "Recherche de lieux fournie par Geoapify.",
     "page.scan.eyebrow": "Proximité",
     "page.scan.title": "Scan",
     "page.scan.desc":
@@ -1789,6 +1790,7 @@ export const messages = {
     "scan.place.empty": "No matching place found. Try another name.",
     "scan.place.error": "Place search is unavailable. Please try again later.",
     "scan.place.accessNote": "A place appearing in the results does not guarantee public access. Please check before visiting.",
+    "scan.place.provider": "Place search provided by Geoapify.",
     "page.scan.eyebrow": "Nearby",
     "page.scan.title": "Scan",
     "page.scan.desc":
