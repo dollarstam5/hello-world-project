@@ -19,6 +19,7 @@ import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
 import { ScanDiscoveryGuide } from "./ScanDiscoveryGuide";
 import { ScanCompleteGuide } from "./ScanCompleteGuide";
+import { ScanManualPlacePicker } from "./ScanManualPlacePicker";
 
 export function ScanPanel() {
   const { t, locale } = useI18n();
@@ -44,6 +45,7 @@ export function ScanPanel() {
     backToCriteria,
     status,
     start,
+    startFromManualPlace,
   } = useScanFlow();
   const voice = useScanVoiceInput(locale, (transcript) => {
     setNeedText((current) =>
@@ -277,6 +279,9 @@ export function ScanPanel() {
           </button>
         </div>
       )}
+      {(status === "location-error" || status === "unsupported") ? (
+        <ScanManualPlacePicker disabled={isWorking} onSelect={startFromManualPlace} />
+      ) : null}
       {status === "scan-error" && (
         <div
           className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4"
