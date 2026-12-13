@@ -1,14 +1,14 @@
 import { useCallback, useState, type SetStateAction } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useI18n } from "@/lib/i18n/useI18n";
 import type { ScanQuery } from "@eco/core-contracts";
+import { useI18n } from "@/lib/i18n/useI18n";
 import { searchScanPlaces } from "../api/scan-places.functions";
+import type { ScanHistoryEntry } from "../services/scan-history.service";
+import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
+import { getScanStatus } from "../utils/scanStatus";
 import { useScan } from "./useScan";
 import { useScanLocation } from "./useScanLocation";
 import { useScanPreferences } from "./useScanPreferences";
-import { getScanStatus } from "../utils/scanStatus";
-import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
-import type { ScanHistoryEntry } from "../services/scan-history.service";
 
 const SCAN_LIMIT = 20;
 export type ScanPreparationStage = "need" | "confirmation" | "criteria" | "final";
@@ -61,7 +61,6 @@ export function useScanFlow() {
   }, [needText]);
 
   const confirmInterpretation = useCallback(() => setStage("criteria"), []);
-
   const confirmCriteria = useCallback(() => setStage("final"), []);
   const backToNeed = useCallback(() => setStage("need"), []);
   const backToCriteria = useCallback(() => setStage("criteria"), []);
@@ -78,74 +77,105 @@ export function useScanFlow() {
 
   const startFromManualPlace = useCallback(
     (place: ScanPublicPlaceSuggestion) => {
-    if (stage !== "final" || !needText.trim() || busy || locating) return;
-    resetLocation();
-    setStarted(true);
-    void execute({
-      text: needText.trim(),
-      category: null,
-      latitude: place.latitude,
-      longitude: place.longitude,
-      radiusKm,
-      limit: SCAN_LIMIT,
-    }, { location: "manual_place", place: { id: place.id, name: place.name, address: place.address } });
-  }, [stage, needText, busy, locating, execute, radiusKm, resetLocation]);
-
-  const replayHistoryEntry = useCallback(async (entry: ScanHistoryEntry) => {
-    if (busy || locating) return;
-    clearResults();
-    setNeedText(entry.queryText);
-    setRadiusKm(entry.radiusKm);
-    setStage("final");
-    setStarted(true);
-
-    if (entry.locationMode === "gps") {
-      const coordinates = await locate();
-      if (!coordinates) {
-        setStarted(false);
-        return;
-      }
-      await execute({
-        text: entry.queryText,
-        category: entry.category as ScanQuery["category"],
-        ...coordinates,
-        radiusKm: entry.radiusKm,
-        limit: SCAN_LIMIT,
-      });
-      return;
-    }
-
-    if (!entry.placeId || !entry.placeAddress) {
-      setStarted(false);
-      return;
-    }
-    try {
-      const primaryQuery = (entry.placeName ?? entry.placeAddress).slice(0, 100);
-      let places = await searchPlaces({ data: { query: primaryQuery, locale } });
-      let place = places.find((candidate) => candidate.id === entry.placeId);
-      if (!place && entry.placeAddress && primaryQuery !== entry.placeAddress) {
-        places = await searchPlaces({
-          data: { query: entry.placeAddress.slice(0, 100), locale },
-        });
-        place = places.find((candidate) => candidate.id === entry.placeId);
-      }
-      if (!place) {
-        setStarted(false);
-        return;
-      }
+      if (stage !== "final" || !needText.trim() || busy || locating) return;
       resetLocation();
-      await execute({
-        text: entry.queryText,
-        category: entry.category as ScanQuery["category"],
-        latitude: place.latitude,
-        longitude: place.longitude,
-        radiusKm: entry.radiusKm,
-        limit: SCAN_LIMIT,
-      }, {\n        location: "manual_place",\n        place: { id: place.id, name: place.name, address: place.address },\n      });
-    } catch {
-      setStarted(false);
-    }
-  }, [\n    busy,\n    locating,\n    clearResults,\n    setNeedText,\n    setRadiusKm,\n    locate,\n    execute,\n    searchPlaces,\n    locale,\n    resetLocation,\n  ]);
+      setStarted(true);
+      void execute(
+        {
+          text: needText.trim(),
+          category: null,
+          latitude: place.latitude,
+          longitude: place.longitude,
+          radiusKm,
+          limit: SCAN_LIMIT,
+        },
+        {
+          location: "manual_place",
+          place: { id: place.id, name: place.name, address: place.address },
+        },
+      );
+    },
+    [stage, needText, busy, locating, execute, radiusKm, resetLocation],
+  );
+
+  const replayHistoryEntry = useCallback(
+    async (entry: ScanHistoryEntry) => {
+      if (busy || locating) return;
+      clearResults();
+      setNeedText(entry.queryText);
+      setRadiusKm(entry.radiusKm);
+      setStage("final");
+      setStarted(true);
+
+      if (entry.locationMode === "gps") {
+        const coordinates = await locate();
+        if (!coordinates) {
+          setStarted(false);
+          return;
+        }
+        await execute({
+          text: entry.queryText,
+          category: entry.category as ScanQuery["category"],
+          ...coordinates,
+          radiusKm: entry.radiusKm,
+          limit: SCAN_LIMIT,
+        });
+        return;
+      }
+
+      if (!entry.placeId || !entry.placeAddress) {
+        setStarted(false);
+        return;
+      }
+
+      try {
+        const primaryQuery = (entry.placeName ?? entry.placeAddress).slice(0, 100);
+        let places = await searchPlaces({ data: { query: primaryQuery, locale } });
+        let place = places.find((candidate) => candidate.id === entry.placeId);
+
+        if (!place && primaryQuery !== entry.placeAddress) {
+          places = await searchPlaces({
+            data: { query: entry.placeAddress.slice(0, 100), locale },
+          });
+          place = places.find((candidate) => candidate.id === entry.placeId);
+        }
+
+        if (!place) {
+          setStarted(false);
+          return;
+        }
+
+        resetLocation();
+        await execute(
+          {
+            text: entry.queryText,
+            category: entry.category as ScanQuery["category"],
+            latitude: place.latitude,
+            longitude: place.longitude,
+            radiusKm: entry.radiusKm,
+            limit: SCAN_LIMIT,
+          },
+          {
+            location: "manual_place",
+            place: { id: place.id, name: place.name, address: place.address },
+          },
+        );
+      } catch {
+        setStarted(false);
+      }
+    },
+    [
+      busy,
+      locating,
+      clearResults,
+      setRadiusKm,
+      locate,
+      execute,
+      searchPlaces,
+      locale,
+      resetLocation,
+    ],
+  );
 
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
