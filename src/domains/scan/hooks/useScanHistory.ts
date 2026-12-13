@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import {
   addScanHistory,
   clearLegacyScanHistory,
@@ -12,16 +11,10 @@ import {
 
 export function useScanHistory() {
   const [history, setHistory] = useState<ScanHistoryEntry[]>([]);
-  const [isMember, setIsMember] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
-      const [entries, auth] = await Promise.all([
-        readScanHistory(),
-        supabase.auth.getUser(),
-      ]);
-      setIsMember(Boolean(auth.data.user));
-      setHistory(entries);
+      setHistory(await readScanHistory());
     } catch {
       // History availability must never block the public Scan flow.
     }
@@ -30,10 +23,6 @@ export function useScanHistory() {
   useEffect(() => {
     clearLegacyScanHistory();
     void refresh();
-    const { data } = supabase.auth.onAuthStateChange(() => {
-      void Promise.resolve().then(refresh);
-    });
-    return () => data.subscription.unsubscribe();
   }, [refresh]);
 
   const addEntry = useCallback(async (input: ScanHistoryInput) => {
@@ -53,7 +42,7 @@ export function useScanHistory() {
       await deleteScanHistoryEntry(id);
       setHistory((current) => current.filter((entry) => entry.id !== id));
     } catch {
-      // Keep UI and local data consistent on failure.
+      // Preserve UI state if local storage fails.
     }
   }, []);
 
@@ -62,9 +51,9 @@ export function useScanHistory() {
       await clearScanHistory();
       setHistory([]);
     } catch {
-      // Keep UI and local data consistent on failure.
+      // Preserve UI state if local storage fails.
     }
   }, []);
 
-  return { history, isMember, addEntry, deleteEntry, clearHistory };
+  return { history, isMember: false, addEntry, deleteEntry, clearHistory };
 }
