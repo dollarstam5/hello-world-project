@@ -12,6 +12,9 @@ Le résultat expose une distance et un libellé de zone, jamais la latitude ou l
 
 Lorsque le GPS est refusé ou indisponible, l'interface propose une recherche volontaire de lieux nommés via Geoapify. La recherche est effectuée par une Server Function ; la clé reste côté serveur. Le serveur limite la saisie à 3–100 caractères, demande au fournisseur au plus cinq résultats de type POI/amenity et ne retourne que l'identifiant fournisseur, le nom, l'adresse et les coordonnées nécessaires au calcul du Scan. L'utilisateur doit sélectionner explicitement un résultat ; les coordonnées sélectionnées deviennent le point de référence de la requête Scan, avec le même plafond de 2 km. Le message de l'interface précise que la position GPS n'est pas utilisée dans ce mode.
 
+
+**Garde-fou avant mise en production :** la Server Function de recherche est publique pour rester compatible avec le mode invité. La validation de longueur et le cache réduisent les appels répétitifs, mais aucun rate limiting durable par visiteur/IP ni budget Geoapify par environnement n'est encore raccordé. Ne pas déployer ce parcours avant d'ajouter et de tester cette protection, et de confirmer la configuration de la clé Geoapify.
+
 **Limite d'interprétation :** le type POI/amenity du fournisseur ne prouve pas l'accès public réel au lieu. L'interface avertit l'utilisateur de vérifier l'accès avant de s'y rendre. La présence de la clé Geoapify dans les environnements hébergés n'a pas été vérifiée dans cette session. Les tests ajoutés n'ont pas encore été exécutés.
 
 ## Limites actuellement vérifiées
