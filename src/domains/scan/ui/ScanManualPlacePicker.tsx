@@ -91,6 +91,7 @@ export function ScanManualPlacePicker({ disabled = false, onSelect }: ScanManual
         </ul>
       ) : null}
       <p className="text-xs leading-relaxed text-muted-foreground">{t("scan.place.accessNote")}</p>
+      <p className="text-[11px] text-muted-foreground">{t("scan.place.provider")}</p>
     </section>
   );
 }
