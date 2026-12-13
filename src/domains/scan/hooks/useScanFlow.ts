@@ -13,7 +13,7 @@ export function useScanFlow() {
   const location = useScanLocation();
   const preferences = useScanPreferences();
   const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory } = scan;
-  const { locate, locating, locationError, unsupported } = location;
+  const { locate, locating, locationError, unsupported, reset: resetLocation } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
   const [started, setStarted] = useState(false);
   const [needText, setNeedText] = useState("");
@@ -60,6 +60,7 @@ export function useScanFlow() {
 
   const startFromManualPlace = useCallback((place: ScanPublicPlaceSuggestion) => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
+    resetLocation();
     setStarted(true);
     void execute({
       text: needText.trim(),
@@ -69,7 +70,7 @@ export function useScanFlow() {
       radiusKm,
       limit: SCAN_LIMIT,
     });
-  }, [stage, needText, busy, locating, execute, radiusKm]);
+  }, [stage, needText, busy, locating, execute, radiusKm, resetLocation]);
 
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
