@@ -24,6 +24,7 @@ export {
   notificationsRepository,
   auditRepository,
   countPending,
+  waitForAcceptedMutation,
 } from "@eco/core-db";
 
 export { SyncIndicator } from "./SyncIndicator";
