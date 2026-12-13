@@ -245,12 +245,11 @@ describe("En direct architecture boundaries", () => {
   });
 });
 
-
 describe("En direct navigation", () => {
   it("provides an accessible route back to Home from the dedicated header", () => {
     expect(headerSource).toContain('import { Link } from "@tanstack/react-router"');
     expect(headerSource).toContain('to="/"');
     expect(headerSource).toContain('aria-label={t("nav.home")}');
-    expect(headerSource).toContain("<ArrowLeft aria-hidden=\"true\" />");
+    expect(headerSource).toContain('<ArrowLeft aria-hidden="true" />');
   });
 });
