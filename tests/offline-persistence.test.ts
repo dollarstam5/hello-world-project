@@ -16,6 +16,7 @@ import {
   readCursors,
   readPending,
   writeCursor,
+  waitForAcceptedMutation,
 } from "@eco/core-db";
 import { asId, SYNCED_TABLES } from "@eco/core-contracts";
 import type { PullResult, PushResult } from "@eco/core-contracts";
@@ -122,6 +123,8 @@ describe("offline persistence and reconnect", () => {
 
     expect(pushed).toEqual([[queuedBeforeRestart[0].id]]);
     expect(await countPending()).toBe(0);
+    await expect(waitForAcceptedMutation({ table: "flashes", recordId: flashId, kind: "create" }))
+      .resolves.toMatchObject({ table: "flashes", recordId: flashId, kind: "create" });
     expect(await getDb().flashes.get(flashId)).toMatchObject({
       id: flashId,
       title: "Besoin de fournitures scolaires",
