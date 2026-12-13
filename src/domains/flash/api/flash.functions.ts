@@ -4,6 +4,15 @@ import type { ScanResult } from "@eco/core-contracts";
 import { FLASH_CATEGORIES } from "@eco/core-contracts";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+const publishFlashSchema = z
+  .object({
+    id: z.string().uuid(),
+    latitude: z.number().finite().min(-90).max(90),
+    longitude: z.number().finite().min(-180).max(180),
+    accuracyMeters: z.number().finite().min(0).max(5000),
+  })
+  .strict();
+
 const nearbyFeedSchema = z
   .object({
     text: z.string().trim().min(0).max(120),
@@ -35,4 +44,13 @@ export const commandFlash = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) =>
     (await import("./flash.server")).transitionFlash(context.supabase, data.id, data.status),
+  );
+
+
+/** Publishes only a server-accepted draft; SQL commits visibility and private GPS atomically. */
+export const publishFlash = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(publishFlashSchema)
+  .handler(async ({ data, context }) =>
+    (await import("./flash.server")).publishFlashRecord(context.supabase, data),
   );
