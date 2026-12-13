@@ -3,16 +3,15 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   addGuestScanHistory,
   clearGuestScanHistory,
-  deleteGuestScanHistoryEntry,
-  readGuestScanHistory,
   clearMemberScanHistory,
+  deleteGuestScanHistoryEntry,
   deleteMemberScanHistoryEntry,
+  readGuestScanHistory,
   readMemberScanHistory,
   recordMemberScanHistory,
   type ScanHistoryEntry,
   type ScanHistoryInput,
 } from "../services/scan-history.service";
-
 
 export function useScanHistory() {
   const [history, setHistory] = useState<ScanHistoryEntry[]>([]);
@@ -44,16 +43,20 @@ export function useScanHistory() {
 
   const addEntry = useCallback(async (input: ScanHistoryInput) => {
     if (!Number.isInteger(input.resultCount) || input.resultCount < 0) return;
+
     try {
       const saved = await recordMemberScanHistory(input);
       if (saved) {
         setIsMember(true);
-        setHistory((current) =>\n          [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50),\n        );
+        setHistory((current) =>
+          [saved, ...current.filter((entry) => entry.id !== saved.id)].slice(0, 50),
+        );
         return;
       }
     } catch {
       // A history write failure must not turn a successful Scan into a failure.
     }
+
     setIsMember(false);
     const entry: ScanHistoryEntry = {
       id: globalThis.crypto?.randomUUID?.() ?? `session-${Date.now()}`,
@@ -77,9 +80,11 @@ export function useScanHistory() {
       } catch {
         return;
       }
+      setHistory((current) => current.filter((entry) => entry.id !== id));
+      return;
     }
-    if (isMember) setHistory((current) => current.filter((entry) => entry.id !== id));
-    else setHistory(deleteGuestScanHistoryEntry(id));
+
+    setHistory(deleteGuestScanHistoryEntry(id));
   }, [isMember]);
 
   const clearHistory = useCallback(async () => {
@@ -89,8 +94,8 @@ export function useScanHistory() {
       } catch {
         return;
       }
+      clearGuestScanHistory();
     }
-    if (isMember) clearGuestScanHistory();
     setHistory([]);
   }, [isMember]);
 
