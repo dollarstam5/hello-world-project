@@ -59,7 +59,7 @@ CREATE POLICY "Members delete own Scan history"
 REVOKE ALL ON public.scan_search_history FROM PUBLIC, anon;
 GRANT SELECT, INSERT, DELETE ON public.scan_search_history TO authenticated;
 
--- Schedule physical deletion when pg_cron is installed; RLS also hides expired rows immediately.
+-- Schedule hourly physical deletion; RLS hides expired rows immediately.
 DO $$
 BEGIN
   PERFORM cron.unschedule('purge-expired-scan-search-history')
