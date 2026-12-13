@@ -137,7 +137,8 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
 
         <fieldset className="grid gap-2 sm:col-span-2">
           <legend className="text-sm font-semibold">
-            {t("flash.composer.scope")}
+            {t("flash.composer.scope")}{" "}
+            <span className="font-normal text-muted-foreground">({t("flash.composer.required")})</span>
           </legend>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {t("flash.composer.scopeHint")}
@@ -159,7 +160,9 @@ export function FlashComposerReviewStep({ state, user, authLoading }: Props) {
         </fieldset>
 
         <fieldset className="grid gap-2 sm:col-span-2">
-          <legend className="text-sm font-semibold">{t("flash.composer.urgency")}</legend>
+          <legend className="text-sm font-semibold">{t("flash.composer.urgency")}{" "}
+            <span className="font-normal text-muted-foreground">({t("flash.composer.required")})</span>
+          </legend>
           <div className="flex flex-wrap gap-2">
             {FLASH_URGENCIES.map((value) => (
               <button
