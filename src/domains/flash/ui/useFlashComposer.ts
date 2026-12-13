@@ -9,7 +9,7 @@ import type {
 } from "@eco/core-contracts";
 import { parseFlashIntent } from "@eco/core-logic";
 import { reverseGeocodeFlashLocation } from "../api/flash-geocoding.functions";
-import { createFlash } from "../data";
+import { createFlash, publishFlash } from "../data";
 import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
 import { publishFlashCommunicationEvent } from "../communication-events";
 import type { SpeechRecognitionLike, ComposerOptions } from "./flash-composer-helpers";
@@ -29,6 +29,7 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
   const [voiceMessage, setVoiceMessage] = useState("");
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState(false);
+  const [draftId, setDraftId] = useState<string | null>(null);
   const [location, setLocation] = useState<{
     latitude: number;
     longitude: number;
@@ -63,6 +64,7 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     setStep("write");
     setVoiceMessage("");
     setPublishError(false);
+    setDraftId(null);
     setLocation(null);
     setAreaLabel("");
     setLocationError("");
@@ -176,27 +178,49 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
   }
 
   async function saveFlashDraft() {
-    if (!user || !text.trim()) return;
+    if (
+      !user ||
+      !text.trim() ||
+      !location ||
+      !scope ||
+      !urgency ||
+      !areaLabel.trim() ||
+      publishing
+    ) return;
     setPublishing(true);
     setPublishError(false);
     try {
-      const body = text.trim();
-      const savedFlash = await createFlash({
-        authorId: user.id as UserId,
-        title: body.length > 80 ? `${body.slice(0, 77)}…` : body,
-        body,
-        kind,
-        category,
-        timeSlot,
-        scope: scope ?? undefined,
-        urgency: urgency ?? undefined,
-        areaLabel: areaLabel.trim() || undefined,
-        expiresAt: expiryFor(timeSlot),
+      let id = draftId;
+      if (!id) {
+        const body = text.trim();
+        const savedFlash = await createFlash({
+          authorId: user.id as UserId,
+          title: body.length > 80 ? `${body.slice(0, 77)}…` : body,
+          body,
+          kind,
+          category,
+          timeSlot,
+          scope,
+          urgency,
+          areaLabel: areaLabel.trim(),
+          expiresAt: expiryFor(timeSlot),
+        });
+        id = savedFlash.id;
+        setDraftId(id);
+        publishFlashCommunicationEvent(communication, savedFlash, "draft-saved");
+      }
+
+      const publishedFlash = await publishFlash(id, {
+        latitude: location.latitude,
+        longitude: location.longitude,
+        accuracyMeters: location.accuracy,
       });
-      publishFlashCommunicationEvent(communication, savedFlash, "draft-saved");
+      publishFlashCommunicationEvent(communication, publishedFlash, "published");
       closeComposer();
       onSaved();
     } catch {
+      // Keep the local draft and its id so a transient network failure can be retried
+      // without creating a second Flash.
       setPublishError(true);
     } finally {
       setPublishing(false);
@@ -226,6 +250,7 @@ export function useFlashComposer({ user, locale, t, onSaved }: ComposerOptions) 
     setVoiceMessage,
     publishing,
     publishError,
+    draftId,
     setPublishError,
     location,
     setLocation,
