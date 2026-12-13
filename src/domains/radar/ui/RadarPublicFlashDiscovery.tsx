@@ -34,7 +34,7 @@ export function RadarPublicFlashDiscovery({ radar }: { radar: RadarRecord }) {
       );
       const rows = await discover({
         data: {
-          text: radar.query.slice(0, 160),
+          text: radar.query.slice(0, 120),
           category: radar.category,
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
