@@ -708,10 +708,15 @@ export const messages = {
     "flash.mine.status.expired": "Expiré",
     "flash.mine.status.archived": "Archivé",
     "scan.history.title": "Recherches récentes",
-    "scan.history.privacy":
-      "Cet historique reste sur cet appareil. Il conserve seulement la date et le nombre de résultats, jamais votre position ni le détail des résultats.",
+    "scan.history.memberPrivacy":
+      "Votre historique est lié à votre compte et conservé au maximum 3 jours. Votre position GPS précise n’est jamais enregistrée.",
+    "scan.history.guestPrivacy":
+      "Cet historique reste uniquement en mémoire pendant cette session et disparaît lorsque vous la quittez.",
     "scan.history.empty": "Vos recherches réussies apparaîtront ici.",
-    "scan.history.clear": "Effacer",
+    "scan.history.clear": "Tout effacer",
+    "scan.history.replay": "Relancer",
+    "scan.history.delete": "Supprimer",
+    "scan.history.gps": "GPS à redemander",
     "scan.history.results": "{count} résultat(s)",
 
     "reel.ui.screenLabel": "Présence à proximité",
@@ -1930,10 +1935,15 @@ export const messages = {
     "flash.mine.status.expired": "Expired",
     "flash.mine.status.archived": "Archived",
     "scan.history.title": "Recent searches",
-    "scan.history.privacy":
-      "This history stays on this device. It keeps only the date and number of results, never your location or result details.",
+    "scan.history.memberPrivacy":
+      "Your history is linked to your account and kept for up to 3 days. Your precise GPS position is never stored.",
+    "scan.history.guestPrivacy":
+      "This history stays in memory for this session only and disappears when you leave it.",
     "scan.history.empty": "Your successful searches will appear here.",
-    "scan.history.clear": "Clear",
+    "scan.history.clear": "Clear all",
+    "scan.history.replay": "Run again",
+    "scan.history.delete": "Delete",
+    "scan.history.gps": "GPS required again",
     "scan.history.results": "{count} result(s)",
 
     "reel.ui.screenLabel": "Nearby presence",
