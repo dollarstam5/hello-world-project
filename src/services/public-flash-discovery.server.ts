@@ -24,13 +24,18 @@ interface ScanRow {
 }
 
 /** Neutral shared service for public Flash discovery; owned by neither engine. */
-export async function discoverPublicFlashes(query: ScanQuery): Promise<ScanResult[]> {
+type PublicFlashDiscoveryRpc = "scan_public_flashes" | "scan_nearby_flashes";
+
+export async function discoverPublicFlashes(
+  query: ScanQuery,
+  rpcName: PublicFlashDiscoveryRpc = "scan_public_flashes",
+): Promise<ScanResult[]> {
   const { supabaseUrl, supabasePublishableKey } = getPublicServerEnvironment();
   const client = createClient<Database>(supabaseUrl, supabasePublishableKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const rows = await callAppRpc<ScanRow[]>(client, "scan_public_flashes", {
+  const rows = await callAppRpc<ScanRow[]>(client, rpcName, {
     p_text: query.text,
     p_category: query.category,
     p_latitude: query.latitude,
