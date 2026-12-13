@@ -18,7 +18,7 @@ export function useScanFlow() {
   const { locale } = useI18n();
   const location = useScanLocation();
   const preferences = useScanPreferences();
-  const { clearResults, execute, busy, failed, rows, assessments, history, clearHistory, deleteHistoryEntry } = scan;
+  const { clearResults, execute, busy, failed, rows, assessments, history, isHistoryMember, clearHistory, deleteHistoryEntry } = scan;
   const { locate, locating, locationError, unsupported, reset: resetLocation } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
   const [started, setStarted] = useState(false);
@@ -148,6 +148,7 @@ export function useScanFlow() {
     assessments,
     busy,
     history,
+    isHistoryMember,
     clearHistory,
     deleteHistoryEntry,
     replayHistoryEntry,
