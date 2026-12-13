@@ -1,10 +1,9 @@
 import { supabase } from "@/integrations/supabase/client";
 
 export type MediaKind = "image" | "video" | "document" | "audio";
-export type MediaBucket = "media" | "avatars";
+type MediaBucket = "media";
 
 const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
-const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 const SIGNED_URL_SECONDS = 15 * 60;
 
 const MIME_BY_KIND: Record<MediaKind, readonly string[]> = {
@@ -57,15 +56,12 @@ async function requireUserId(): Promise<string> {
 }
 
 function validateFile(file: File, kind: MediaKind, bucket: MediaBucket): void {
-  const maxBytes = bucket === "avatars" ? MAX_AVATAR_BYTES : MAX_MEDIA_BYTES;
+  const maxBytes = MAX_MEDIA_BYTES;
   if (!file.size || file.size > maxBytes) {
     throw new Error(`Fichier vide ou trop volumineux (maximum ${Math.floor(maxBytes / 1024 / 1024)} Mio).`);
   }
   if (!MIME_BY_KIND[kind].includes(file.type)) {
     throw new Error("Format de fichier non autorisé.");
-  }
-  if (bucket === "avatars" && kind !== "image") {
-    throw new Error("Un avatar doit être une image.");
   }
 }
 
@@ -75,10 +71,6 @@ function validateFile(file: File, kind: MediaKind, bucket: MediaBucket): void {
  */
 export async function uploadMedia(file: File, kind: MediaKind): Promise<UploadedMedia> {
   return uploadToBucket(file, kind, "media");
-}
-
-export async function uploadAvatar(file: File): Promise<UploadedMedia> {
-  return uploadToBucket(file, "image", "avatars");
 }
 
 async function uploadToBucket(
@@ -133,9 +125,7 @@ export async function getMediaSignedUrl(mediaId: string): Promise<string> {
 
   if (error || !media?.remote_path) throw new Error("Média introuvable ou inaccessible.");
 
-  const bucket: MediaBucket = media.kind === "image" && media.remote_path.startsWith(`${ownerId}/`)
-    ? "media"
-    : "media";
+  const bucket: MediaBucket = "media";
   assertSafePath(media.remote_path, ownerId);
   const { data, error: signedError } = await supabase.storage
     .from(bucket)
@@ -176,34 +166,3 @@ export async function deleteMedia(mediaId: string): Promise<void> {
   }
 }
 
-/** Attaches an uploaded image to the authenticated member's profile. */
-export async function setMyAvatar(mediaId: string): Promise<void> {
-  if (!mediaId) throw new Error("Identifiant média requis.");
-  const ownerId = await requireUserId();
-  const { data: media, error: mediaError } = await supabase
-    .from("media")
-    .select("id,owner_id,kind,state,remote_path,deleted_at")
-    .eq("id", mediaId)
-    .eq("owner_id", ownerId)
-    .eq("kind", "image")
-    .eq("state", "remote")
-    .is("deleted_at", null)
-    .maybeSingle();
-
-  if (mediaError || !media?.remote_path) throw new Error("Image introuvable ou inaccessible.");
-  assertSafePath(media.remote_path, ownerId);
-
-  // Avatars are stored in their dedicated bucket; do not silently attach an image
-  // uploaded to the general media bucket.
-  const { data: avatarObject } = await supabase.storage.from("avatars").list(ownerId, {
-    search: media.remote_path.slice(ownerId.length + 1),
-    limit: 1,
-  });
-  if (!avatarObject?.length) throw new Error("Cette image n'est pas stockée dans le bucket avatars.");
-
-  const { error } = await supabase
-    .from("profiles")
-    .update({ avatar_media_id: mediaId })
-    .eq("id", ownerId);
-  if (error) throw new Error(error.message);
-}
