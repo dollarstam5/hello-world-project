@@ -81,6 +81,7 @@ export function useScanFlow() {
 
   const replayHistoryEntry = useCallback(async (entry: ScanHistoryEntry) => {
     if (busy || locating) return;
+    clearResults();
     setNeedText(entry.queryText);
     setRadiusKm(entry.radiusKm);
     setStage("final");
@@ -107,10 +108,15 @@ export function useScanFlow() {
       return;
     }
     try {
-      const places = await searchPlaces({
-        data: { query: (entry.placeName ?? entry.placeAddress).slice(0, 100), locale },
-      });
-      const place = places.find((candidate) => candidate.id === entry.placeId);
+      const primaryQuery = (entry.placeName ?? entry.placeAddress).slice(0, 100);
+      let places = await searchPlaces({ data: { query: primaryQuery, locale } });
+      let place = places.find((candidate) => candidate.id === entry.placeId);
+      if (!place && entry.placeAddress && primaryQuery !== entry.placeAddress) {
+        places = await searchPlaces({
+          data: { query: entry.placeAddress.slice(0, 100), locale },
+        });
+        place = places.find((candidate) => candidate.id === entry.placeId);
+      }
       if (!place) {
         setStarted(false);
         return;
@@ -127,7 +133,7 @@ export function useScanFlow() {
     } catch {
       setStarted(false);
     }
-  }, [busy, locating, setNeedText, setRadiusKm, locate, execute, searchPlaces, locale, resetLocation]);
+  }, [busy, locating, clearResults, setNeedText, setRadiusKm, locate, execute, searchPlaces, locale, resetLocation]);
 
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
