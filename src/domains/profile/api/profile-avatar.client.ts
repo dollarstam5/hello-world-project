@@ -24,10 +24,11 @@ export async function getMyProfileAvatarUrl(memberId: string): Promise<string | 
 
     const { data: media, error: mediaError } = await supabase
       .from("media")
-      .select("remote_path,owner_id,kind,state,deleted_at")
+      .select("remote_path,owner_id,kind,storage_bucket,state,deleted_at")
       .eq("id", profile.avatar_media_id)
       .eq("owner_id", memberId)
       .eq("kind", "image")
+      .eq("storage_bucket", "avatars")
       .eq("state", "remote")
       .is("deleted_at", null)
       .maybeSingle();
