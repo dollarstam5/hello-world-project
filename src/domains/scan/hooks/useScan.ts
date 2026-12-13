@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import type { ScanCandidateAssessment, ScanQuery, ScanResult } from "@eco/core-contracts";
+import { shouldExpandScanRadius } from "../model/scan-radius";
 import { buildScanSourceEvidence, interpretScanRequest, selectScanResults } from "@eco/core-logic";
 import { scanNearby } from "../api/scan.functions";
 import { subscribeToFlashChanges } from "../services/scan-realtime.service";
@@ -47,7 +48,13 @@ export function useScan() {
         setAssessments([]);
       }
       try {
-        const sourceRows = await runRef.current({ data: query });
+        let effectiveQuery = query;
+        let sourceRows = await runRef.current({ data: effectiveQuery });
+        // Sparse first-radius results trigger one bounded expansion (1 km -> 2 km).
+        if (shouldExpandScanRadius(query.radiusKm, sourceRows.length)) {
+          effectiveQuery = { ...query, radiusKm: 2 };
+          sourceRows = await runRef.current({ data: effectiveQuery });
+        }
         const interpretation = interpretScanRequest(query.text);
         const evidencedRows = sourceRows.map((row) => ({
           ...row,
@@ -62,7 +69,7 @@ export function useScan() {
             resultCount: nextRows.length,
             queryText: query.text,
             category: query.category,
-            radiusKm: query.radiusKm,
+            radiusKm: effectiveQuery.radiusKm,
             locationMode: options.location ?? "gps",
             ...(options.place ? { place: options.place } : {}),
           });
