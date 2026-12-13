@@ -17,7 +17,9 @@ let listening = false;
 
 function stateWithMarker(marker?: string): OverlayHistoryState {
   const current =
-    typeof window !== "undefined" && window.history.state && typeof window.history.state === "object"
+    typeof window !== "undefined" &&
+    window.history.state &&
+    typeof window.history.state === "object"
       ? (window.history.state as OverlayHistoryState)
       : {};
   const next = { ...current };
