@@ -26,7 +26,7 @@ export function addGuestScanHistory(entry: ScanHistoryEntry): ScanHistoryEntry[]
 
 export function deleteGuestScanHistoryEntry(id: string): ScanHistoryEntry[] {
   guestSessionHistory = guestSessionHistory.filter((entry) => entry.id !== id);
-  return readGuestScanHistory();
+  return readGuestSessionHistory();
 }
 
 export function clearGuestScanHistory(): void {
@@ -72,20 +72,27 @@ function fromRow(row: {
 export async function readMemberScanHistory(): Promise<ScanHistoryEntry[] | null> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
+
   const { data, error } = await supabase
     .from("scan_search_history")
-    .select(\n      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",\n    )
+    .select(
+      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",
+    )
     .eq("user_id", auth.user.id)
     .gt("expires_at", new Date().toISOString())
     .order("searched_at", { ascending: false })
     .limit(50);
+
   if (error) throw error;
   return (data ?? []).map(fromRow);
 }
 
-export async function recordMemberScanHistory(\n  input: ScanHistoryInput,\n): Promise<ScanHistoryEntry | null> {
+export async function recordMemberScanHistory(
+  input: ScanHistoryInput,
+): Promise<ScanHistoryEntry | null> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
+
   const { data, error } = await supabase
     .from("scan_search_history")
     .insert({
@@ -99,8 +106,11 @@ export async function recordMemberScanHistory(\n  input: ScanHistoryInput,\n): P
       place_address: input.place?.address ?? null,
       result_count: input.resultCount,
     })
-    .select("id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address")
+    .select(
+      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",
+    )
     .single();
+
   if (error) throw error;
   return fromRow(data);
 }
@@ -113,9 +123,11 @@ export async function deleteMemberScanHistoryEntry(id: string): Promise<void> {
 export async function clearMemberScanHistory(): Promise<void> {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return;
+
   const { error } = await supabase
     .from("scan_search_history")
     .delete()
     .eq("user_id", auth.user.id);
+
   if (error) throw error;
 }
