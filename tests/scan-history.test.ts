@@ -16,7 +16,7 @@ const scope = {
 };
 
 beforeEach(() => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ toFake: ["Date"] });
   configureLocalDatabase(scope);
   localStorage.clear();
 });
