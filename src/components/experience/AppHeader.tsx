@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { Bell, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { useAuth } from "@/domains/auth/model/useAuth";
 import { useI18n } from "@/lib/i18n/useI18n";
 import { useCommunicationRuntime } from "@/features/communication/CommunicationRuntimeProvider";
 import { useReelActivityProjection } from "@/domains/presence/model/reel-activity-projection";
+import { useHistoryAwareOverlay } from "@/components/app/useHistoryAwareOverlay";
 
 export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => void }) {
   const { t } = useI18n();
@@ -27,6 +29,12 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
   const attentionCount =
     unreadNonBipEvents + (bipsReady ? Math.max(pendingBips, unreadBipEvents) : unreadBipEvents);
   const [profileOpen, setProfileOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const profileOverlay = useHistoryAwareOverlay("profile-quick-preview", profileOpen, setProfileOpen);
+
+  useEffect(() => {
+    profileOverlay.closeForNavigation();
+  }, [pathname]);
   const { user } = useAuth();
   const displayName = useIdentity((state) => state.displayName);
   const displayNameOwnerId = useIdentity((state) => state.displayNameOwnerId);
@@ -95,7 +103,7 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => setProfileOpen(true)}
+              onClick={() => profileOverlay.onOpenChange(true)}
               aria-label={t("profile.quickPreview.open")}
               className="h-12 w-12 rounded-full"
             >
@@ -108,7 +116,11 @@ export function AppHeader({ onOpenCommunication }: { onOpenCommunication: () => 
       </header>
       {profileOpen && (
         <Suspense fallback={null}>
-          <ProfileQuickPreview open={profileOpen} onOpenChange={setProfileOpen} />
+          <ProfileQuickPreview
+            open={profileOpen}
+            onOpenChange={profileOverlay.onOpenChange}
+            onNavigate={profileOverlay.closeForNavigation}
+          />
         </Suspense>
       )}
     </>
