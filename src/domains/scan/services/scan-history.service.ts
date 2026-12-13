@@ -13,6 +13,26 @@ export interface ScanHistoryEntry {
   placeAddress: string | null;
 }
 
+let guestSessionHistory: ScanHistoryEntry[] = [];
+
+export function readGuestScanHistory(): ScanHistoryEntry[] {
+  return [...guestSessionHistory];
+}
+
+export function addGuestScanHistory(entry: ScanHistoryEntry): ScanHistoryEntry[] {
+  guestSessionHistory = [entry, ...guestSessionHistory].slice(0, 10);
+  return readGuestScanHistory();
+}
+
+export function deleteGuestScanHistoryEntry(id: string): ScanHistoryEntry[] {
+  guestSessionHistory = guestSessionHistory.filter((entry) => entry.id !== id);
+  return readGuestScanHistory();
+}
+
+export function clearGuestScanHistory(): void {
+  guestSessionHistory = [];
+}
+
 export interface ScanHistoryInput {
   resultCount: number;
   queryText: string;
