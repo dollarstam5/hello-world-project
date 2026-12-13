@@ -108,7 +108,7 @@ export function useScanFlow() {
     }
     try {
       const places = await searchPlaces({
-        data: { query: entry.placeAddress.slice(0, 100), locale },
+        data: { query: (entry.placeName ?? entry.placeAddress).slice(0, 100), locale },
       });
       const place = places.find((candidate) => candidate.id === entry.placeId);
       if (!place) {
@@ -118,7 +118,7 @@ export function useScanFlow() {
       resetLocation();
       await execute({
         text: entry.queryText,
-        category: entry.category as null,
+        category: entry.category as ScanQuery["category"],
         latitude: place.latitude,
         longitude: place.longitude,
         radiusKm: entry.radiusKm,
