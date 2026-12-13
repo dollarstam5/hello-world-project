@@ -338,7 +338,7 @@ export const messages = {
     "flash.location.description":
       "Votre position sert à calculer la zone de diffusion. Elle ne sera pas visible publiquement.",
     "flash.location.optionalDraft":
-      "Vous pouvez enregistrer le brouillon sans localisation. Elle sera nécessaire avant toute publication.",
+      "Une position GPS ponctuelle est requise pour publier. Vos coordonnées exactes restent privées.",
     "flash.location.detect": "Détecter ma position",
     "flash.location.detecting": "Recherche du lieu…",
     "flash.location.refresh": "Actualiser ma position",
@@ -1579,7 +1579,7 @@ export const messages = {
     "flash.location.description":
       "Your position is used to calculate the reach. It will never be shown publicly.",
     "flash.location.optionalDraft":
-      "You can save the draft without location. Location will be needed before any public publishing.",
+      "A one-time GPS position is required to publish. Your exact coordinates remain private.",
     "flash.location.detect": "Detect my location",
     "flash.location.detecting": "Finding your area…",
     "flash.location.refresh": "Refresh my location",
