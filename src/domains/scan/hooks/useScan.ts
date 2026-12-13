@@ -16,7 +16,7 @@ export function useScan() {
   const [assessments, setAssessments] = useState<ScanCandidateAssessment[]>([]);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { history, addEntry, deleteEntry: deleteHistoryEntry, clearHistory } = useScanHistory();
+  const { history, isMember: isHistoryMember, addEntry, deleteEntry: deleteHistoryEntry, clearHistory } = useScanHistory();
 
   useEffect(() => {
     runRef.current = run;
@@ -80,5 +80,5 @@ export function useScan() {
     setFailed(false);
   }, []);
 
-  return { rows, assessments, busy, failed, execute, clearResults, history, deleteHistoryEntry, clearHistory };
+  return { rows, assessments, busy, failed, execute, clearResults, history, isHistoryMember, deleteHistoryEntry, clearHistory };
 }
