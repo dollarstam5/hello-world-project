@@ -18,8 +18,10 @@ async function applyConfirmedArchive(id: string): Promise<FlashRecord> {
   const current = await db.flashes.get(id);
   if (!current || current.deletedAt !== null) throw new Error("Flash not found.");
   if (current.authorId !== actorId()) throw new Error("Only the owner can archive this Flash.");
-  if (current.status !== "live") throw new Error("Only live Flash can be archived.");
+  if (current.status === "archived") return current;
 
+  // The server command is authoritative. The local row may lag behind Sync,
+  // so do not require its status to already be live after server confirmation.
   const next = stampUpdate({ ...current, status: "archived" as const });
   // Supabase has already confirmed the domain transition. Update the local
   // projection without creating a generic Sync status mutation.
