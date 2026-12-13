@@ -224,6 +224,7 @@ export type Database = {
           revision?: number
           server_updated_at?: string
           state?: string
+          storage_bucket?: string
           updated_at?: number
           width?: number | null
         }
