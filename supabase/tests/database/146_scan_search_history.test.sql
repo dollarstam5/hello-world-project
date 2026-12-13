@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(8);
+SELECT plan(10);
 
 SELECT has_table(
   'public', 'scan_search_history',
@@ -41,6 +41,28 @@ SELECT ok(
       AND qual LIKE '%auth.uid%'
   ),
   'members can read only their own non-expired history'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'scan_search_history'
+      AND policyname = 'Members create own Scan history'
+      AND with_check LIKE '%auth.uid%'
+  ),
+  'members can insert history only for their own account'
+);
+
+SELECT ok(
+  EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'scan_search_history'
+      AND policyname = 'Members delete own Scan history'
+      AND qual LIKE '%auth.uid%'
+  ),
+  'members can delete only their own history'
 );
 
 SELECT ok(
