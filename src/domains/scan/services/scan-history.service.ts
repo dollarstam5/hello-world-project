@@ -1,45 +1,6 @@
-import { supabase } from "@/integrations/supabase/client";
+import { getDb, type ScanHistoryLocalRecord } from "@eco/core-db";
 
-export interface ScanHistoryEntry {
-  id: string;
-  searchedAt: number;
-  resultCount: number;
-  queryText: string;
-  category: string | null;
-  radiusKm: number;
-  locationMode: "gps" | "manual_place";
-  placeId: string | null;
-  placeName: string | null;
-  placeAddress: string | null;
-}
-
-let guestSessionHistory: ScanHistoryEntry[] = [];
-
-export function clearLegacyScanHistory(): void {
-  try {
-    localStorage.removeItem("vitalis.scan.history.v1");
-  } catch {
-    // Legacy browser storage may be unavailable; Scan remains usable.
-  }
-}
-
-export function readGuestScanHistory(): ScanHistoryEntry[] {
-  return [...guestSessionHistory];
-}
-
-export function addGuestScanHistory(entry: ScanHistoryEntry): ScanHistoryEntry[] {
-  guestSessionHistory = [entry, ...guestSessionHistory].slice(0, 10);
-  return readGuestScanHistory();
-}
-
-export function deleteGuestScanHistoryEntry(id: string): ScanHistoryEntry[] {
-  guestSessionHistory = guestSessionHistory.filter((entry) => entry.id !== id);
-  return readGuestScanHistory();
-}
-
-export function clearGuestScanHistory(): void {
-  guestSessionHistory = [];
-}
+export type ScanHistoryEntry = ScanHistoryLocalRecord;
 
 export interface ScanHistoryInput {
   resultCount: number;
@@ -50,92 +11,54 @@ export interface ScanHistoryInput {
   place?: { id: string; name: string; address: string };
 }
 
-function fromRow(row: {
-  id: string;
-  searched_at: string;
-  result_count: number;
-  query_text: string;
-  category: string | null;
-  radius_km: number;
-  location_mode: "gps" | "manual_place";
-  place_id: string | null;
-  place_name: string | null;
-  place_address: string | null;
-}): ScanHistoryEntry {
-  return {
-    id: row.id,
-    searchedAt: new Date(row.searched_at).getTime(),
-    resultCount: row.result_count,
-    queryText: row.query_text,
-    category: row.category,
-    radiusKm: Number(row.radius_km),
-    locationMode: row.location_mode,
-    placeId: row.place_id,
-    placeName: row.place_name,
-    placeAddress: row.place_address,
+const HISTORY_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+const MAX_HISTORY_ENTRIES = 50;
+
+function purgeExpired(now = Date.now()): Promise<number> {
+  return getDb().scanHistory.where("expiresAt").belowOrEqual(now).delete();
+}
+
+/** Legacy cleanup only; current history is persisted in the scoped Dexie database. */
+export function clearLegacyScanHistory(): void {
+  try {
+    localStorage.removeItem("vitalis.scan.history.v1");
+  } catch {
+    // Browser storage may be unavailable; local Dexie history remains independent.
+  }
+}
+
+export async function readScanHistory(): Promise<ScanHistoryEntry[]> {
+  const db = getDb();
+  await purgeExpired();
+  const rows = await db.scanHistory.orderBy("searchedAt").reverse().limit(MAX_HISTORY_ENTRIES).toArray();
+  return rows;
+}
+
+export async function addScanHistory(input: ScanHistoryInput): Promise<ScanHistoryEntry> {
+  const now = Date.now();
+  await purgeExpired(now);
+  const entry: ScanHistoryEntry = {
+    id: globalThis.crypto?.randomUUID?.() ?? `scan-history-${now}-${Math.random().toString(36).slice(2)}`,
+    searchedAt: now,
+    expiresAt: now + HISTORY_TTL_MS,
+    resultCount: input.resultCount,
+    queryText: input.queryText.trim().slice(0, 160),
+    category: input.category,
+    radiusKm: input.radiusKm,
+    locationMode: input.locationMode,
+    placeId: input.place?.id ?? null,
+    placeName: input.place?.name ?? null,
+    placeAddress: input.place?.address ?? null,
   };
+  await getDb().scanHistory.add(entry);
+  await getDb().scanHistory.orderBy("searchedAt").reverse().offset(MAX_HISTORY_ENTRIES).delete();
+  return entry;
 }
 
-/** Returns null for guests; member history is always read from the account-owned table. */
-export async function readMemberScanHistory(): Promise<ScanHistoryEntry[] | null> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-
-  const { data, error } = await supabase
-    .from("scan_search_history")
-    .select(
-      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",
-    )
-    .eq("user_id", auth.user.id)
-    .gt("expires_at", new Date().toISOString())
-    .order("searched_at", { ascending: false })
-    .limit(50);
-
-  if (error) throw error;
-  return (data ?? []).map(fromRow);
+export async function deleteScanHistoryEntry(id: string): Promise<void> {
+  await getDb().scanHistory.delete(id);
 }
 
-export async function recordMemberScanHistory(
-  input: ScanHistoryInput,
-): Promise<ScanHistoryEntry | null> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-
-  const { data, error } = await supabase
-    .from("scan_search_history")
-    .insert({
-      user_id: auth.user.id,
-      query_text: input.queryText.trim().slice(0, 160),
-      category: input.category,
-      radius_km: input.radiusKm,
-      location_mode: input.locationMode,
-      place_id: input.place?.id ?? null,
-      place_name: input.place?.name ?? null,
-      place_address: input.place?.address ?? null,
-      result_count: input.resultCount,
-    })
-    .select(
-      "id,searched_at,result_count,query_text,category,radius_km,location_mode,place_id,place_name,place_address",
-    )
-    .single();
-
-  if (error) throw error;
-  return fromRow(data);
-}
-
-export async function deleteMemberScanHistoryEntry(id: string): Promise<void> {
-  const { error } = await supabase.from("scan_search_history").delete().eq("id", id);
-  if (error) throw error;
-}
-
-export async function clearMemberScanHistory(): Promise<void> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return;
-
-  const { error } = await supabase
-    .from("scan_search_history")
-    .delete()
-    .eq("user_id", auth.user.id);
-
-  if (error) throw error;
+export async function clearScanHistory(): Promise<void> {
+  await getDb().scanHistory.clear();
 }
