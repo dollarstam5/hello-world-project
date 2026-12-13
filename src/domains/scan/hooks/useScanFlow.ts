@@ -19,7 +19,18 @@ export function useScanFlow() {
   const { locale } = useI18n();
   const location = useScanLocation();
   const preferences = useScanPreferences();
-  const { clearResults, execute, busy, failed, rows, assessments, history, isHistoryMember, clearHistory, deleteHistoryEntry } = scan;
+  const {
+    clearResults,
+    execute,
+    busy,
+    failed,
+    rows,
+    assessments,
+    history,
+    isHistoryMember,
+    clearHistory,
+    deleteHistoryEntry,
+  } = scan;
   const { locate, locating, locationError, unsupported, reset: resetLocation } = location;
   const { radiusKm, setRadiusKm, availableRadii } = preferences;
   const [started, setStarted] = useState(false);
@@ -65,7 +76,8 @@ export function useScanFlow() {
     resultCount: rows.length,
   });
 
-  const startFromManualPlace = useCallback((place: ScanPublicPlaceSuggestion) => {
+  const startFromManualPlace = useCallback(
+    (place: ScanPublicPlaceSuggestion) => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
     resetLocation();
     setStarted(true);
@@ -129,11 +141,11 @@ export function useScanFlow() {
         longitude: place.longitude,
         radiusKm: entry.radiusKm,
         limit: SCAN_LIMIT,
-      }, { location: "manual_place", place: { id: place.id, name: place.name, address: place.address } });
+      }, {\n        location: "manual_place",\n        place: { id: place.id, name: place.name, address: place.address },\n      });
     } catch {
       setStarted(false);
     }
-  }, [busy, locating, clearResults, setNeedText, setRadiusKm, locate, execute, searchPlaces, locale, resetLocation]);
+  }, [\n    busy,\n    locating,\n    clearResults,\n    setNeedText,\n    setRadiusKm,\n    locate,\n    execute,\n    searchPlaces,\n    locale,\n    resetLocation,\n  ]);
 
   const start = useCallback(() => {
     if (stage !== "final" || !needText.trim() || busy || locating) return;
