@@ -97,6 +97,8 @@ export function useScanHistory() {
         return;
       }
       clearGuestScanHistory();
+    } else {
+      clearGuestScanHistory();
     }
     setHistory([]);
   }, [isMember]);
