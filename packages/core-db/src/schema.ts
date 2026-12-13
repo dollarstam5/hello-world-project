@@ -90,11 +90,6 @@ export class EcosystemDatabase extends Dexie {
       mediaBlobs: "id, ownerId, flashId, createdAt",
     });
 
-    // Local-only ephemeral Scan history (not synced to Cloud).
-    this.version(7).stores({
-      scanHistory: "id, searchedAt, expiresAt",
-    });
-
     // Remove the experimental local blobs and stale Flash references from DB version 5.
     this.version(6)
       .stores({ mediaBlobs: null })
@@ -106,6 +101,11 @@ export class EcosystemDatabase extends Dexie {
             delete (flash as FlashRecord & { mediaIds?: string[] }).mediaIds;
           });
       });
+
+    // Local-only ephemeral Scan history (not synced to Cloud).
+    this.version(7).stores({
+      scanHistory: "id, searchedAt, expiresAt",
+    });
   }
 }
 
