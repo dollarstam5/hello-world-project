@@ -46,6 +46,7 @@
 - `BottomNav` porte les cinq contrôles dans l'ordre validé ; 2×2 est un bouton ouvrant `MenuSheet`, pas une route moteur.
 - Réel est central et utilise l'icône `RadioTower`.
 - Les liens moteur exposent `aria-current` lorsque la route correspond.
+- Les panneaux Menu 2×2, Communication et aperçu du profil utilisent `useHistoryAwareOverlay` : retour navigateur ferme le panneau actif, fermeture volontaire consomme son entrée, et navigation depuis un lien marque l'entrée comme périmée pour qu'elle soit ignorée au prochain retour. Les tests automatisés sont ajoutés mais restent à exécuter ; Android/iOS/PWA restent à vérifier sur appareils réels.
 - `AppHeader` fournit Home, Notifications et Profil ; la langue est détectée automatiquement et son choix manuel reste hors du header.
 - `useDevice` suit largeur, orientation, pointeur grossier et préférence de mouvement ; cela ne constitue pas encore une couche complète de détection des capacités PWA/natives.
 - Les classes de taille CSS ne prouvent pas à elles seules les dimensions dp/pt sur appareil.
