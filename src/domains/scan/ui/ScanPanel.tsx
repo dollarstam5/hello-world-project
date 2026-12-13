@@ -28,7 +28,10 @@ export function ScanPanel() {
     assessments,
     busy,
     history,
+    isHistoryMember,
     clearHistory,
+    deleteHistoryEntry,
+    replayHistoryEntry,
     locating,
     locationError,
     unsupported,
@@ -325,7 +328,13 @@ export function ScanPanel() {
         onChooseExample={(example) => setNeedText(example)}
       />
       <ScanCompleteGuide />
-      <ScanHistory entries={history} onClear={clearHistory} />
+      <ScanHistory
+        entries={history}
+        onClear={clearHistory}
+        onDelete={deleteHistoryEntry}
+        onReplay={replayHistoryEntry}
+        isMember={isHistoryMember}
+      />
     </div>
   );
 }
