@@ -14,6 +14,8 @@ import {
   flashesRepository,
   flashesLifecycleRepository,
   useLocalQuery,
+  waitForAcceptedMutation,
+  requestSyncNow,
 } from "@/platform/offline";
 
 /**
@@ -60,6 +62,12 @@ export function createFlash(input: NewFlashInput) {
     areaLabel: input.areaLabel,
     expiresAt: input.expiresAt,
   } as never);
+}
+
+/** Requests Sync and waits for the server to accept this Flash draft create. */
+export async function waitForFlashDraftSync(id: string) {
+  requestSyncNow();
+  return waitForAcceptedMutation({ table: "flashes", recordId: id, kind: "create" });
 }
 
 export function updateFlash(id: string, body: string) {
