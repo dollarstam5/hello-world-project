@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   addGuestScanHistory,
   clearGuestScanHistory,
+  clearLegacyScanHistory,
   clearMemberScanHistory,
   deleteGuestScanHistoryEntry,
   deleteMemberScanHistoryEntry,
@@ -34,6 +35,7 @@ export function useScanHistory() {
   }, []);
 
   useEffect(() => {
+    clearLegacyScanHistory();
     void refresh();
     const { data } = supabase.auth.onAuthStateChange(() => {
       void Promise.resolve().then(refresh);
