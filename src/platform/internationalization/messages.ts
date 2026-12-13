@@ -147,7 +147,7 @@ export const messages = {
       "Retrouvez ici votre identité en un coup d’œil. Vous gardez la main sur les informations que vous partagez.",
     "profile.quickPreview.cardHint": "Votre profil personnel",
     "profile.quickPreview.full": "Voir le profil complet",
-    "profile.avatarFallback": "Moi",
+    "profile.avatarFallback": "Moi",\n    "profile.avatarTitle": "Photo de profil",\n    "profile.avatarAlt": "Avatar du profil",\n    "profile.avatarHint": "Image privée, visible selon les règles du profil.",\n    "profile.avatarChoose": "Choisir une image",\n    "profile.avatarSaved": "Photo de profil mise à jour.",\n    "profile.avatarError": "Impossible de mettre à jour la photo. Vérifiez le format et réessayez.",
     "home.subtitle":
       "Découvrez ce qui vous entoure, partagez ce qui compte et créez des liens utiles, à votre rythme.",
     "home.engines.title": "Par où souhaitez-vous commencer ?",
@@ -1394,7 +1394,7 @@ export const messages = {
       "A quick look at your identity. You stay in control of the information you share.",
     "profile.quickPreview.cardHint": "Your personal profile",
     "profile.quickPreview.full": "View full profile",
-    "profile.avatarFallback": "Me",
+    "profile.avatarFallback": "Me",\n    "profile.avatarTitle": "Profile photo",\n    "profile.avatarAlt": "Profile avatar",\n    "profile.avatarHint": "Private image, shown according to profile rules.",\n    "profile.avatarChoose": "Choose an image",\n    "profile.avatarSaved": "Profile photo updated.",\n    "profile.avatarError": "Could not update the photo. Check the format and try again.",
     "home.subtitle":
       "Discover what is around you, share what matters and build useful connections at your own pace.",
     "home.engines.title": "Where would you like to start?",
