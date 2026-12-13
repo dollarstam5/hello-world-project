@@ -8,7 +8,7 @@ import type {
   UserId,
 } from "@eco/core-contracts";
 import { newId } from "@eco/core-contracts";
-import { commandFlash } from "./api/flash.functions";
+import { commandFlash, publishFlash as publishFlashCommand } from "./api/flash.functions";
 import { isFlashVisible } from "@eco/core-logic";
 import {
   flashesRepository,
@@ -68,6 +68,19 @@ export function createFlash(input: NewFlashInput) {
 export async function waitForFlashDraftSync(id: string) {
   requestSyncNow();
   return waitForAcceptedMutation({ table: "flashes", recordId: id, kind: "create" });
+}
+
+/** Publish only after the local draft create has a durable server-acceptance receipt. */
+export async function publishFlash(
+  id: string,
+  location: { latitude: number; longitude: number; accuracyMeters: number },
+) {
+  await waitForFlashDraftSync(id);
+  const confirmed = await publishFlashCommand({
+    data: { id, ...location },
+  });
+  if (!confirmed) throw new Error("Flash publication was not confirmed by the server.");
+  return flashesLifecycleRepository.applyConfirmedPublish(id);
 }
 
 export function updateFlash(id: string, body: string) {
