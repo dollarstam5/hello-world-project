@@ -22,11 +22,11 @@ const AssistantTab = lazy(() =>
 export function CommunicationSheet({
   open,
   onOpenChange,
-  onNavigate,
+  onNavigate = () => onOpenChange(false),
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onNavigate: () => void;
+  onNavigate?: () => void;
 }) {
   const { t, locale } = useI18n();
   const { online } = useNetworkStatus();
