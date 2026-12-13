@@ -20,7 +20,11 @@ interface MenuSheetProps {
  * Espace and Talents — Savoirs Vivants.
  * Pure navigation surface, no business content yet.
  */
-export function MenuSheet({ open, onOpenChange, onNavigate = () => onOpenChange(false) }: MenuSheetProps) {
+export function MenuSheet({
+  open,
+  onOpenChange,
+  onNavigate = () => onOpenChange(false),
+}: MenuSheetProps) {
   const { t } = useI18n();
 
   const cards = [
