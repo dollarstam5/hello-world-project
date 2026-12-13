@@ -17,8 +17,8 @@ import {
 } from "@/platform/offline";
 
 /**
- * Flash data access. The interface calls these functions; they only touch the
- * local database, so everything works with or without a network connection.
+ * Flash data access. Draft editing is local-first. Lifecycle transitions that
+ * affect community visibility are confirmed by the server before local state changes.
  */
 
 export function useLiveFlashes(now = Date.now()) {
