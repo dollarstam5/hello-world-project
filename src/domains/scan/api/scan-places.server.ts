@@ -1,12 +1,5 @@
 import { getGeoapifyApiKey } from "@/config/env.server";
-
-export interface ScanPublicPlaceSuggestion {
-  id: string;
-  name: string;
-  address: string;
-  latitude: number;
-  longitude: number;
-}
+import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
 
 type GeoapifySearchResponse = {
   features?: Array<{
