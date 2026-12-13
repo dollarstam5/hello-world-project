@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Bell, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptic } from "@/platform/device/haptics";
