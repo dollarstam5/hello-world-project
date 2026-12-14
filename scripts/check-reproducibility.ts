@@ -28,6 +28,9 @@ function normalizeAssetHashes(value: string): string {
 function canonicalManifest(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalManifest);
   if (value && typeof value === "object") {
+    // Normalize content-addressed filenames before canonical JSON sorts object
+    // keys. Sorting hashed keys first and stripping hashes afterwards made the
+    // manifest order depend on hash values between equivalent clean builds.
     return Object.fromEntries(
       Object.entries(value as Record<string, unknown>).map(([key, item]) => {
         const normalized = canonicalManifest(item);
@@ -35,13 +38,16 @@ function canonicalManifest(value: unknown): unknown {
           ["imports", "dynamicImports", "css", "assets"].includes(key) &&
           Array.isArray(normalized)
         ) {
-          return [key, [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
+          return [
+            normalizeAssetHashes(key),
+            [...normalized].sort((a, b) => String(a).localeCompare(String(b))),
+          ];
         }
-        return [key, normalized];
+        return [normalizeAssetHashes(key), normalized];
       }),
     );
   }
-  return value;
+  return typeof value === "string" ? normalizeAssetHashes(value) : value;
 }
 
 function canonicalJson(value: unknown): string {
@@ -189,6 +195,16 @@ function checkReproducibility(): void {
   const secondContents = publicBuildContents();
 
   if (first !== second) {
+    const normalizedArtifactPaths = [
+      ...new Set([...firstFiles.keys(), ...secondFiles.keys()]),
+    ].sort();
+    const normalizedArtifactDifferences = normalizedArtifactPaths
+      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
+      .map((path) => ({
+        path,
+        firstDigest: firstFiles.get(path) ?? null,
+        secondDigest: secondFiles.get(path) ?? null,
+      }));
     const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
     const exactPathDifferences = artifactPaths
       .filter(
@@ -250,7 +266,7 @@ function checkReproducibility(): void {
         note: "Grouped for inspection only; files are not paired by logical path.",
       }));
     throw new Error(
-      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Exact-path artifact differences: ${JSON.stringify(exactPathDifferences)}. Unmatched logical-path groups (not paired): ${JSON.stringify(unmatchedLogicalGroups)}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
+      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Exact-path artifact differences: ${JSON.stringify(exactPathDifferences)}. Unmatched logical-path groups (not paired): ${JSON.stringify(unmatchedLogicalGroups)}. Normalized artifact differences: ${JSON.stringify(normalizedArtifactDifferences.slice(0, 80))}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
     );
   }
 
