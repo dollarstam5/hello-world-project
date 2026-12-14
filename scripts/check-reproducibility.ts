@@ -195,6 +195,14 @@ function checkReproducibility(): void {
   const secondContents = publicBuildContents();
 
   if (first !== second) {
+    const normalizedArtifactPaths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
+    const normalizedArtifactDifferences = normalizedArtifactPaths
+      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
+      .map((path) => ({
+        path,
+        firstDigest: firstFiles.get(path) ?? null,
+        secondDigest: secondFiles.get(path) ?? null,
+      }));
     const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
     const exactPathDifferences = artifactPaths
       .filter(
@@ -256,7 +264,7 @@ function checkReproducibility(): void {
         note: "Grouped for inspection only; files are not paired by logical path.",
       }));
     throw new Error(
-      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Exact-path artifact differences: ${JSON.stringify(exactPathDifferences)}. Unmatched logical-path groups (not paired): ${JSON.stringify(unmatchedLogicalGroups)}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
+      `Reproducibility check failed: normalized public build digests differ (first=${first}, second=${second}). Exact-path artifact differences: ${JSON.stringify(exactPathDifferences)}. Unmatched logical-path groups (not paired): ${JSON.stringify(unmatchedLogicalGroups)}. Normalized artifact differences: ${JSON.stringify(normalizedArtifactDifferences.slice(0, 80))}. Manifest entry differences: ${JSON.stringify(manifestEntryDiff(firstContents, secondContents))}`,
     );
   }
 
