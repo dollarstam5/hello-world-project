@@ -22,7 +22,23 @@ import type {
  * Nothing in this file talks to the network: the sync worker is the sole
  * bridge between this database and the Cloud.
  */
+/** Local-only, short-lived Scan history. Never enters the sync outbox. */
+export interface ScanHistoryLocalRecord {
+  id: string;
+  searchedAt: number;
+  expiresAt: number;
+  resultCount: number;
+  queryText: string;
+  category: string | null;
+  radiusKm: number;
+  locationMode: "gps" | "manual_place";
+  placeId: string | null;
+  placeName: string | null;
+  placeAddress: string | null;
+}
+
 export class EcosystemDatabase extends Dexie {
+  scanHistory!: Table<ScanHistoryLocalRecord, string>;
   users!: Table<UserRecord, string>;
   udi!: Table<UdiRecord, string>;
   flashes!: Table<FlashRecord, string>;
@@ -85,6 +101,11 @@ export class EcosystemDatabase extends Dexie {
             delete (flash as FlashRecord & { mediaIds?: string[] }).mediaIds;
           });
       });
+
+    // Local-only ephemeral Scan history (not synced to Cloud).
+    this.version(7).stores({
+      scanHistory: "id, searchedAt, expiresAt",
+    });
   }
 }
 

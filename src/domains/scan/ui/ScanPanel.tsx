@@ -19,6 +19,7 @@ import { ScanHistory } from "./ScanHistory";
 import { useScanVoiceInput } from "../hooks/useScanVoiceInput";
 import { ScanDiscoveryGuide } from "./ScanDiscoveryGuide";
 import { ScanCompleteGuide } from "./ScanCompleteGuide";
+import { ScanManualPlacePicker } from "./ScanManualPlacePicker";
 
 export function ScanPanel() {
   const { t, locale } = useI18n();
@@ -27,7 +28,10 @@ export function ScanPanel() {
     assessments,
     busy,
     history,
+    isHistoryMember,
     clearHistory,
+    deleteHistoryEntry,
+    replayHistoryEntry,
     locating,
     locationError,
     unsupported,
@@ -44,10 +48,11 @@ export function ScanPanel() {
     backToCriteria,
     status,
     start,
+    startFromManualPlace,
   } = useScanFlow();
   const voice = useScanVoiceInput(locale, (transcript) => {
     setNeedText((current) =>
-      (current.trim() ? `${current.trim()} ${transcript}` : transcript).slice(0, 160),
+      (current.trim() ? `${current.trim()} ${transcript}` : transcript).slice(0, 120),
     );
   });
   const isWorking = busy || locating;
@@ -106,14 +111,14 @@ export function ScanPanel() {
                 <span className="flex items-center justify-between gap-3 text-sm font-medium">
                   <span>{t("scan.need.label")}</span>
                   <span className="shrink-0 text-xs font-normal tabular-nums text-muted-foreground">
-                    {needText.length}/160
+                    {needText.length}/120
                   </span>
                 </span>
                 <textarea
                   id="scan-need"
                   value={needText}
-                  onChange={(event) => setNeedText(event.target.value.slice(0, 160))}
-                  maxLength={160}
+                  onChange={(event) => setNeedText(event.target.value.slice(0, 120))}
+                  maxLength={120}
                   placeholder={t("scan.need.placeholder")}
                   disabled={isWorking}
                   rows={3}
@@ -277,6 +282,9 @@ export function ScanPanel() {
           </button>
         </div>
       )}
+      {status === "location-error" || status === "unsupported" ? (
+        <ScanManualPlacePicker disabled={isWorking} onSelect={startFromManualPlace} />
+      ) : null}
       {status === "scan-error" && (
         <div
           className="stack-2 rounded-2xl border border-destructive/20 bg-destructive/5 p-4"
@@ -320,7 +328,13 @@ export function ScanPanel() {
         onChooseExample={(example) => setNeedText(example)}
       />
       <ScanCompleteGuide />
-      <ScanHistory entries={history} onClear={clearHistory} />
+      <ScanHistory
+        entries={history}
+        onClear={clearHistory}
+        onDelete={deleteHistoryEntry}
+        onReplay={replayHistoryEntry}
+        isMember={isHistoryMember}
+      />
     </div>
   );
 }

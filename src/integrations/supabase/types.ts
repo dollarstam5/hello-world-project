@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      scan_search_history: {
+        Row: {
+          id: string
+          user_id: string
+          query_text: string
+          category: string | null
+          radius_km: number
+          location_mode: "gps" | "manual_place"
+          place_id: string | null
+          place_name: string | null
+          place_address: string | null
+          result_count: number
+          searched_at: string
+          expires_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          query_text: string
+          category?: string | null
+          radius_km: number
+          location_mode: string
+          place_id?: string | null
+          place_name?: string | null
+          place_address?: string | null
+          result_count: number
+          searched_at?: string
+          expires_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          query_text?: string
+          category?: string | null
+          radius_km?: number
+          location_mode?: string
+          place_id?: string | null
+          place_name?: string | null
+          place_address?: string | null
+          result_count?: number
+          searched_at?: string
+          expires_at?: string
+        }
+        Relationships: []
+      }
       audit: {
         Row: {
           action: string

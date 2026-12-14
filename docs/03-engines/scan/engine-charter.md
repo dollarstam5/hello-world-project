@@ -57,6 +57,11 @@ Le validateur serveur de `src/domains/scan/api/scan.functions.ts` accepte unique
 
 La RPC partagée `scan_public_flashes` conserve sa plage technique de 1 à 50 km pour les parcours Flash et Radar. Elle ne doit pas être appelée directement par le parcours Scan, afin de préserver la frontière produit V1. Les tests doivent vérifier le rejet au niveau serveur et au niveau de la RPC dédiée, ainsi que l'absence de régression pour Flash et Radar.
 
+
+## Point de référence manuel — implémentation en cours
+
+Si l'accès GPS est refusé ou indisponible, Scan peut proposer une recherche de points d'intérêt nommés via Geoapify. La sélection est explicite et les coordonnées du résultat choisi servent uniquement de point de référence à cette exploration. L'interface doit indiquer que le GPS n'est pas utilisé. La classification Geoapify comme POI ne garantit pas que le lieu soit réellement accessible au public ; cette limite est affichée.
+
 ## Sources et limites de recherche
 - La documentation technique historique de Radar identifie les Flash actifs comme une source de recherche de Scan. Cette source constitue le premier périmètre documentaire connu ; sa disponibilité effective dans le runtime doit être vérifiée.
 - D'autres sources (par exemple des disponibilités ou des opportunités issues d'autres domaines) ne peuvent être ajoutées qu'après définition de leur contrat, de leur fraîcheur, de leurs règles d'accès et de leur coût.

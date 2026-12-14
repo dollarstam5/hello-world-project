@@ -12,6 +12,11 @@ export function useScanLocation() {
   const [locationError, setLocationError] = useState<ScanLocationError | null>(null);
   const [unsupported, setUnsupported] = useState(false);
 
+  const reset = useCallback(() => {
+    setLocationError(null);
+    setUnsupported(false);
+  }, []);
+
   const locate = useCallback((): Promise<ScanCoordinates | null> => {
     setLocationError(null);
     setUnsupported(false);
@@ -55,5 +60,5 @@ export function useScanLocation() {
     });
   }, []);
 
-  return { locate, locating, locationError, unsupported };
+  return { locate, locating, locationError, unsupported, reset };
 }
