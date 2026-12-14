@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(13);
+SELECT plan(15);
 INSERT INTO auth.users (id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data) VALUES
 ('d0000000-0000-4000-8000-000000000001','authenticated','authenticated','mission-author@example.invalid','',now(),'{}','{}'),
 ('d0000000-0000-4000-8000-000000000002','authenticated','authenticated','mission-viewer@example.invalid','',now(),'{}','{}');
@@ -26,5 +26,10 @@ SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-00000000
 SELECT lives_ok($$SELECT public.revoke_mission_radar_publication('d0000000-0000-4000-8000-000000000010')$$,'author can revoke public discovery');
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
 SELECT is((SELECT count(*)::integer FROM public.search_radar_public_missions(NULL,30)),0,'revoked publication disappears from search immediately');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+SELECT lives_ok($$SELECT public.publish_mission_for_radar('d0000000-0000-4000-8000-000000000010')$$,'author may explicitly republish');
+SELECT lives_ok($$UPDATE public.missions SET status='assigned', assignee_id='d0000000-0000-4000-8000-000000000002' WHERE id='d0000000-0000-4000-8000-000000000010'$$,'author assignment transition succeeds through mission state machine');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
+SELECT is((SELECT count(*)::integer FROM public.search_radar_public_missions(NULL,30)),0,'assignment invalidates public discovery immediately');
 SELECT * FROM finish();
 ROLLBACK;
