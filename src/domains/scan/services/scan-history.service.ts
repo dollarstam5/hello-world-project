@@ -1,53 +1,70 @@
-export interface ScanHistoryEntry {
-  searchedAt: number;
+import { getDb, type ScanHistoryLocalRecord } from "@eco/core-db";
+
+export type ScanHistoryEntry = ScanHistoryLocalRecord;
+
+export interface ScanHistoryInput {
   resultCount: number;
+  queryText: string;
+  category: string | null;
+  radiusKm: number;
+  locationMode: "gps" | "manual_place";
+  place?: { id: string; name: string; address: string };
 }
 
-const STORAGE_KEY = "vitalis.scan.history.v1";
-const HISTORY_LIMIT = 10;
+const HISTORY_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+const MAX_HISTORY_ENTRIES = 50;
 
-/** Keeps a small, device-only record. Coordinates and result details are never stored. */
-export function readScanHistory(): ScanHistoryEntry[] {
+function purgeExpired(now = Date.now()): Promise<number> {
+  return getDb().scanHistory.where("expiresAt").belowOrEqual(now).delete();
+}
+
+/** Legacy cleanup only; current history is persisted in the scoped Dexie database. */
+export function clearLegacyScanHistory(): void {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter(
-        (entry): entry is ScanHistoryEntry =>
-          typeof entry === "object" &&
-          entry !== null &&
-          typeof entry.searchedAt === "number" &&
-          Number.isFinite(entry.searchedAt) &&
-          typeof entry.resultCount === "number" &&
-          Number.isInteger(entry.resultCount) &&
-          entry.resultCount >= 0,
-      )
-      .slice(0, HISTORY_LIMIT);
+    localStorage.removeItem("vitalis.scan.history.v1");
   } catch {
-    return [];
+    // Browser storage may be unavailable; local Dexie history remains independent.
   }
 }
 
-export function recordScanHistory(resultCount: number): ScanHistoryEntry[] {
-  if (!Number.isInteger(resultCount) || resultCount < 0) return readScanHistory();
-  const next = [{ searchedAt: Date.now(), resultCount }, ...readScanHistory()].slice(
-    0,
-    HISTORY_LIMIT,
-  );
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // A full or unavailable device store must not prevent Scan from working.
-  }
-  return next;
+export async function readScanHistory(): Promise<ScanHistoryEntry[]> {
+  const db = getDb();
+  await purgeExpired();
+  const rows = await db.scanHistory
+    .orderBy("searchedAt")
+    .reverse()
+    .limit(MAX_HISTORY_ENTRIES)
+    .toArray();
+  return rows;
 }
 
-export function clearScanHistory(): void {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Clearing local history is best-effort when device storage is unavailable.
-  }
+export async function addScanHistory(input: ScanHistoryInput): Promise<ScanHistoryEntry> {
+  const now = Date.now();
+  await purgeExpired(now);
+  const entry: ScanHistoryEntry = {
+    id:
+      globalThis.crypto?.randomUUID?.() ??
+      `scan-history-${now}-${Math.random().toString(36).slice(2)}`,
+    searchedAt: now,
+    expiresAt: now + HISTORY_TTL_MS,
+    resultCount: input.resultCount,
+    queryText: input.queryText.trim().slice(0, 120),
+    category: input.category,
+    radiusKm: input.radiusKm,
+    locationMode: input.locationMode,
+    placeId: input.place?.id ?? null,
+    placeName: input.place?.name ?? null,
+    placeAddress: input.place?.address ?? null,
+  };
+  await getDb().scanHistory.add(entry);
+  await getDb().scanHistory.orderBy("searchedAt").reverse().offset(MAX_HISTORY_ENTRIES).delete();
+  return entry;
+}
+
+export async function deleteScanHistoryEntry(id: string): Promise<void> {
+  await getDb().scanHistory.delete(id);
+}
+
+export async function clearScanHistory(): Promise<void> {
+  await getDb().scanHistory.clear();
 }

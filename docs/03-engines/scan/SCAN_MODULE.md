@@ -7,6 +7,26 @@
 
 Le résultat expose une distance et un libellé de zone, jamais la latitude ou la longitude précises. Le serveur limite actuellement la réponse à 50 résultats ; l'écran examiné présente au maximum 20 résultats. Le parcours Scan passe par une RPC dédiée qui impose un rayon maximal de 2 km ; la RPC partagée sous-jacente conserve sa plage technique de 1 à 50 km pour les parcours Flash et Radar. Les recherches sont exclues du cache PWA. Le hook utilise un abonnement Supabase nettoyé au démontage, conserve la dernière requête dans une référence stable et bloque les exécutions concurrentes afin qu'un événement Realtime ne crée ni abonnement en boucle ni rafale de scans. Dans l'écran examiné lors de l'audit, le refus GPS affiche une erreur ; aucun parcours de sélection manuelle de lieu ou de zone de repli n'a été vérifié. La sélection manuelle d'un lieu public fait partie de la cible produit, mais ne doit pas être considérée comme déjà raccordée.
 
+
+## Choix manuel d'un lieu de référence — raccordement en cours
+
+Lorsque le GPS est refusé ou indisponible, l'interface propose une recherche volontaire de lieux nommés via Geoapify. La recherche est effectuée par une Server Function ; la clé reste côté serveur. Le serveur limite la saisie à 3–100 caractères, demande au fournisseur au plus cinq résultats de type POI/amenity et ne retourne que l'identifiant fournisseur, le nom, l'adresse et les coordonnées nécessaires au calcul du Scan. L'utilisateur doit sélectionner explicitement un résultat ; les coordonnées sélectionnées deviennent le point de référence de la requête Scan, avec le même plafond de 2 km. Le message de l'interface précise que la position GPS n'est pas utilisée dans ce mode.
+
+
+**Garde-fou avant mise en production :** la Server Function de recherche est publique pour rester compatible avec le mode invité. La validation de longueur et le cache réduisent les appels répétitifs, mais aucun rate limiting durable par visiteur/IP ni budget Geoapify par environnement n'est encore raccordé. Ne pas déployer ce parcours avant d'ajouter et de tester cette protection, et de confirmer la configuration de la clé Geoapify.
+
+**Limite d'interprétation :** le type POI/amenity du fournisseur ne prouve pas l'accès public réel au lieu. L'interface avertit l'utilisateur de vérifier l'accès avant de s'y rendre. La présence de la clé Geoapify dans les environnements hébergés n'a pas été vérifiée dans cette session. Les tests ajoutés n'ont pas encore été exécutés.
+
+## Historique des recherches — raccordement préparé
+
+- Membres connectés : les recherches sont enregistrées dans `public.scan_search_history`, rattachées à `auth.users`, avec une durée maximale de 3 jours. RLS limite lecture et suppression au propriétaire ; les rôles publics n'ont aucun accès à la table.
+- Invités : historique conservé uniquement dans la mémoire du module pendant la session de l'application. Il n'est pas écrit dans `localStorage` ou `sessionStorage` et disparaît au rechargement complet ou à la fermeture de l'application.
+- Chaque entrée conserve le texte du besoin, la catégorie lorsqu'elle existe, le rayon, le mode de localisation, l'identifiant et le libellé du lieu manuel le cas échéant, la date et le nombre de résultats. Aucune latitude/longitude GPS n'est enregistrée.
+- La relance GPS redemande une position. La relance par lieu manuel recherche de nouveau le lieu enregistré par identifiant Geoapify avant de relancer.
+- Suppression individuelle et globale disponibles. Les lignes expirées sont immédiatement invisibles via RLS ; la migration active `pg_cron` et programme une purge physique horaire.
+- **Limite du runtime actuel :** Scan n'expose pas encore de période ni de filtres structurés dans son contrat de requête ; ces champs ne sont donc pas artificiellement enregistrés. Ils devront être ajoutés au contrat et à l'historique lorsqu'ils existeront.
+- **État de validation :** code et migration préparés sur la branche de travail. La migration n'a pas été appliquée, les tests SQL/Vitest n'ont pas été exécutés et la présence effective de `pg_cron` sur le projet hébergé n'a pas été vérifiée.
+
 ## Limites actuellement vérifiées
 
 - Le validateur serveur `scanQuerySchema` accepte uniquement les rayons de **1 à 2 km**.

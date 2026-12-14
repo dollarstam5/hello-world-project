@@ -553,6 +553,19 @@ export const messages = {
     "scan.error": "Le scan a échoué. Réessayez.",
     "scan.unsupported":
       "Ce navigateur ne permet pas d’obtenir votre position. Essayez un navigateur compatible.",
+    "scan.place.title": "Choisir un lieu public",
+    "scan.place.description":
+      "Vous pouvez rechercher un établissement ou un point d’intérêt et choisir le point de départ du Scan. La recherche utilise ce lieu, pas votre position GPS.",
+    "scan.place.searchLabel": "Nom du lieu",
+    "scan.place.placeholder": "Ex. : bibliothèque, mairie, gare…",
+    "scan.place.search": "Rechercher",
+    "scan.place.searching": "Recherche…",
+    "scan.place.results": "Lieux trouvés",
+    "scan.place.empty": "Aucun lieu correspondant trouvé. Essayez un autre nom.",
+    "scan.place.error": "La recherche de lieux est indisponible. Réessayez plus tard.",
+    "scan.place.accessNote":
+      "La présence dans les résultats ne garantit pas que le lieu est accessible au public. Vérifiez avant de vous y rendre.",
+    "scan.place.provider": "Recherche de lieux fournie par Geoapify.",
     "page.scan.eyebrow": "Proximité",
     "page.scan.title": "Scan",
     "page.scan.desc":
@@ -697,10 +710,15 @@ export const messages = {
     "flash.mine.status.expired": "Expiré",
     "flash.mine.status.archived": "Archivé",
     "scan.history.title": "Recherches récentes",
-    "scan.history.privacy":
-      "Cet historique reste sur cet appareil. Il conserve seulement la date et le nombre de résultats, jamais votre position ni le détail des résultats.",
+    "scan.history.memberPrivacy":
+      "Votre historique est conservé localement sur cet appareil pendant 3 jours. Votre position GPS précise n’est jamais enregistrée.",
+    "scan.history.guestPrivacy":
+      "Cet historique est conservé localement sur cet appareil pendant 3 jours, même après fermeture de l’application.",
     "scan.history.empty": "Vos recherches réussies apparaîtront ici.",
-    "scan.history.clear": "Effacer",
+    "scan.history.clear": "Tout effacer",
+    "scan.history.replay": "Relancer",
+    "scan.history.delete": "Supprimer",
+    "scan.history.gps": "GPS à redemander",
     "scan.history.results": "{count} résultat(s)",
 
     "reel.ui.screenLabel": "Présence à proximité",
@@ -1769,6 +1787,19 @@ export const messages = {
       "Your location could not be obtained. Check your location settings and try again.",
     "scan.error": "The scan failed. Please try again.",
     "scan.unsupported": "This browser cannot provide your location. Try a compatible browser.",
+    "scan.place.title": "Choose a public place",
+    "scan.place.description":
+      "Search for a venue or point of interest and choose the Scan starting point. The search uses this place, not your GPS location.",
+    "scan.place.searchLabel": "Place name",
+    "scan.place.placeholder": "e.g. library, town hall, station…",
+    "scan.place.search": "Search",
+    "scan.place.searching": "Searching…",
+    "scan.place.results": "Places found",
+    "scan.place.empty": "No matching place found. Try another name.",
+    "scan.place.error": "Place search is unavailable. Please try again later.",
+    "scan.place.accessNote":
+      "A place appearing in the results does not guarantee public access. Please check before visiting.",
+    "scan.place.provider": "Place search provided by Geoapify.",
     "page.scan.eyebrow": "Nearby",
     "page.scan.title": "Scan",
     "page.scan.desc":
@@ -1908,10 +1939,15 @@ export const messages = {
     "flash.mine.status.expired": "Expired",
     "flash.mine.status.archived": "Archived",
     "scan.history.title": "Recent searches",
-    "scan.history.privacy":
-      "This history stays on this device. It keeps only the date and number of results, never your location or result details.",
+    "scan.history.memberPrivacy":
+      "Your history is stored locally on this device for 3 days. Your precise GPS position is never stored.",
+    "scan.history.guestPrivacy":
+      "This history is stored locally on this device for 3 days, including after closing the app.",
     "scan.history.empty": "Your successful searches will appear here.",
-    "scan.history.clear": "Clear",
+    "scan.history.clear": "Clear all",
+    "scan.history.replay": "Run again",
+    "scan.history.delete": "Delete",
+    "scan.history.gps": "GPS required again",
     "scan.history.results": "{count} result(s)",
 
     "reel.ui.screenLabel": "Nearby presence",
