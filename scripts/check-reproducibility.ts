@@ -28,20 +28,17 @@ function normalizeAssetHashes(value: string): string {
 function canonicalManifest(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonicalManifest);
   if (value && typeof value === "object") {
+    // Normalize content-addressed filenames before canonical JSON sorts object
+    // keys. Sorting hashed keys first and stripping hashes afterwards made the
+    // manifest order depend on the hash values between otherwise identical builds.
     return Object.fromEntries(
-      Object.entries(value as Record<string, unknown>).map(([key, item]) => {
-        const normalized = canonicalManifest(item);
-        if (
-          ["imports", "dynamicImports", "css", "assets"].includes(key) &&
-          Array.isArray(normalized)
-        ) {
-          return [key, [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
-        }
-        return [key, normalized];
-      }),
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => [
+        normalizeAssetHashes(key),
+        canonicalManifest(item),
+      ]),
     );
   }
-  return value;
+  return typeof value === "string" ? normalizeAssetHashes(value) : value;
 }
 
 function canonicalJson(value: unknown): string {
