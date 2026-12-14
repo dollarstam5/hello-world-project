@@ -275,3 +275,20 @@ Une réintégration éventuelle exige cumulativement : (1) une politique de déc
 Cette revue ne valide pas encore un lancement de développement fonctionnel. Restent notamment à spécifier ou prouver : mapping legacy et rollback; schémas versionnés Intent/Run/Watch/Alert/Interest/Evidence; matrice API handler/auth/ownership/schemas/errors/idempotence/tests; contrat détaillé Alert (déduplication, transitions, rétention); cadence et scheduler réels; couverture exacte de Scan et projections; benchmark annoté; tests RLS négatifs et revalidation d'accès; effets opérationnels de révocation; quotas, observabilité et plan de déploiement.
 
 **Portée de la revue :** documentation uniquement. Aucun fichier applicatif/runtime modifié; aucun statut de fonctionnalité livré n'est déduit de ces décisions; PR #161 non fusionnée.
+
+
+## C10 — amendement de décision produit : Mission publique autorisée dans V1 (activation sous gate)
+
+**Décision de scope proposée et portée par la PR documentaire :** remplacer l'exclusion totale de Mission par l'inclusion des **Missions explicitement publiques et ouvertes** dans les sources Radar V1. L'inclusion est conditionnelle à un adaptateur réellement autorisé et vérifié; elle n'affirme pas que le connecteur existe déjà.
+
+### Politique de découvrabilité
+- Public + open + non assignée + non expirée/non supprimée/non rétractée : candidate autorisée.
+- Private, restricted/shared/org/role, assigned, closed, expired, deleted/retracted ou visibility unknown : exclue.
+- Source de vérité et filtre appliqués côté serveur avant que la candidate, son existence, un compteur, snippet, score, reason ou alert ne soit exposé.
+- Projection minimale et publique uniquement; pas de brief complet, identité/assignee ni champs privés par défaut.
+- Revalidation avant détail/action; suppression/révocation invalidant les caches et traitements futurs.
+
+### Preuves obligatoires avant statut « livré »
+Adaptateur handler/RPC documenté, contrat/pagination/errors/coverage, politique serveur vérifiée, projection fixture, tests RLS négatifs cross-user et leakage par counts/snippets/alerts/logs, tests assigned/closed/expired/deleted/revoked, retries/dedup, monitoring et rollback/feature flag.
+
+**Conséquence pour Phase 0 :** pas de redémarrage global. Actualiser la source matrix, les contrats et les tests d'acceptation pour ajouter Mission public-only comme adaptateur à livrer; maintenir explicitement « matcher générique existe, intégration Radar Mission non démontrée ». Aucun changement runtime dans cette PR documentaire.

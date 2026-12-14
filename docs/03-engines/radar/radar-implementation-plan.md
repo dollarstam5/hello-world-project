@@ -222,3 +222,12 @@ Le démarrage de chaque phase nécessite une autorisation explicite. L'approbati
 - [Matching et évaluation](./radar-matching-ranking-evaluation.md)
 - [Roadmap et critères d'acceptation](./radar-acceptance-roadmap.md)
 - [Revue finale de cohérence](./radar-documentation-coherence-review.md)
+
+
+## Décision produit amendée — Mission publique acceptée dans V1, activation conditionnelle
+
+La portée produit réouvre C10 : Radar V1 pourra découvrir les Missions **explicitement publiques et ouvertes**. Les Missions privées, partagées à portée restreinte, assignées, fermées, supprimées, rétractées, expirées ou à visibilité inconnue demeurent exclues.
+
+Cette évolution de scope ne remet pas en cause le séquencement de Phase 0 et ne justifie pas de recommencer toute la phase. Ajouter à la matrice de traçabilité un adaptateur Mission dédié, sa source de vérité serveur, projection minimale, contrôle d'accès avant matching, revalidation avant détail, couverture, pagination et tests RLS négatifs. Le matcher générique MissionRecord ne prouve pas l'intégration et ne doit pas recevoir de records privés synchronisés.
+
+**Gate de livraison :** ne considérer Mission activée qu'après preuve d'un handler/RPC réel, filtrage public côté serveur, isolation cross-user (résultats, compteurs, extraits, alertes, logs), gestion statut/expiration/retrait, tests et observabilité. Pas de contact/conversation automatique. Cette PR documentaire ne change aucun runtime.

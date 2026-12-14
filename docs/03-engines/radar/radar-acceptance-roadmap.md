@@ -140,3 +140,20 @@ La capacité du matcher générique à comparer `MissionRecord` ne satisfait auc
 ## Plan d'implantation
 
 Le séquencement proposé, les dépendances, gates, tests transversaux, critères pilote et stratégie de rollback sont détaillés dans le [plan d'implantation Radar](./radar-implementation-plan.md). Ce plan est préparatoire et ne constitue pas une autorisation de modifier le runtime.
+
+
+## Amendement de décision produit C10 — Mission publique incluse au périmètre Radar V1
+
+**Décision proposée dans la PR documentaire :** réouvrir C10 et inclure les Missions explicitement publiques et ouvertes comme source candidate Radar V1, sous réserve d'un adaptateur sécurisé. Cela ne signifie pas que l'intégration runtime existe déjà.
+
+Critères d'acceptation cumulatifs avant activation :
+- [ ] Politique serveur canonique identifie sans ambiguïté les Missions réellement publiques et découvrables; les Missions privées, partagées à portée restreinte, assignées, supprimées, rétractées ou expirées restent exclues.
+- [ ] Adaptateur Radar Mission dédié utilise une fonction serveur/RPC autorisée; aucune lecture directe du cache IndexedDB ou de la table synchronisée privée comme catalogue de candidats.
+- [ ] Authentification/autorisation et filtrage de visibilité sont appliqués côté serveur avant matching, compte, snippet, raison, ranking ou alert.
+- [ ] Projection candidate minimale approuvée (au minimum ID stable, titre public, statut public, dates et champs explicitement découvrables; brief complet, identifiants de compte et données assignee exclus par défaut).
+- [ ] Tests RLS négatifs démontrent qu'un autre utilisateur ne peut pas découvrir Mission privée/restreinte via résultat, total, extrait, score, explication, notification, cache ou logs.
+- [ ] Revalidation d'accès/visibilité avant détail et interaction; suppression/retrait invalide les caches et les alertes futures.
+- [ ] Tests fixtures public/private/assigned/expired/deleted, pagination, doublons, partial/errors, permission revoked et isolation cross-user.
+- [ ] Inventaire runtime et matrice de couverture actualisés avec preuve du handler/RPC, schéma, politiques et tests.
+
+Le matcher générique MissionRecord déjà présent peut être réutilisé seulement après validation de l'adaptateur et de la projection; il ne constitue pas à lui seul la source. Le scope Mission V1 est donc **public-only, gated, non activé tant que les critères ne sont pas verts**. Aucune mise en relation automatique ni ouverture de conversation n'est ajoutée.
