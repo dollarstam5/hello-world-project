@@ -100,3 +100,18 @@ L'inventaire ne doit pas assimiler le matcher générique de snapshots `MissionR
 
 Une évolution exige une politique de découvrabilité explicite, un adaptateur/endpoint raccordé et contrôlé côté serveur, des tests RLS négatifs prouvant l'isolation des Missions privées, une projection minimale et une revalidation avant toute consultation ou interaction. Aucun changement runtime n'est effectué par cette décision.
 
+
+
+## Amendement de périmètre — Mission publique dans Radar V1 (décision documentaire)
+
+Le produit réouvre C10 : **Mission publique et ouverte est une source cible acceptée dans Radar V1**, avec intégration gated. Cette décision de scope ne certifie pas un connecteur déjà présent. À la date de l'inventaire, le matcher générique reçoit des MissionRecord, mais aucun adaptateur Radar Mission autorisé ni endpoint de découverte n'a été identifié; l'intégration est donc à construire/valider.
+
+### Règles V1
+- Découvrables : uniquement Missions explicitement publiques, ouvertes, non assignées, non supprimées/rétractées et non expirées selon source de vérité serveur.
+- Non découvrables : privées, restreintes (partage/organisation/rôle), assignées, fermées, expirées, supprimées ou dont visibilité est inconnue.
+- Le client ne déclare jamais lui-même la visibilité. Décision côté serveur avant émission d'une projection minimale.
+- Aucun recours au cache IndexedDB/SYNCED_TABLES privé comme source publique; pas de full MissionRecord/brief privé dans le matcher.
+- Revalidation avant détail/interaction; invalidation cache/match/alert lorsque visibilité ou statut change.
+
+### Contrat d'adaptateur à établir
+Handler/RPC réelle, auth, politique visibility, projection strictement autorisée, pagination/cursor, couverture, timestamps, erreurs/partial, idempotence, provenance, tests RLS négatifs cross-user. Jusqu'à preuve de ces éléments, Mission est « scope approuvé, adaptateur non livré », et non une source runtime active.
