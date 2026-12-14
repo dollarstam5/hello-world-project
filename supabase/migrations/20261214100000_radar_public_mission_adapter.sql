@@ -3,6 +3,7 @@ BEGIN;
 -- Dedicated non-exposed schema: do not change privileges on any shared schema.
 CREATE SCHEMA IF NOT EXISTS radar_private;
 REVOKE ALL ON SCHEMA radar_private FROM PUBLIC, anon, authenticated;
+GRANT USAGE ON SCHEMA radar_private TO authenticated;
 
 CREATE TABLE radar_private.radar_mission_publications (
   mission_id UUID PRIMARY KEY REFERENCES public.missions(id) ON DELETE CASCADE,
@@ -17,7 +18,7 @@ REVOKE ALL ON TABLE radar_private.radar_mission_publications FROM PUBLIC, anon, 
 COMMENT ON TABLE radar_private.radar_mission_publications IS
   'Explicit author opt-in for public Radar discovery. Never exposed directly; accessed only through guarded RPCs.';
 
-CREATE OR REPLACE FUNCTION public.publish_mission_for_radar(p_mission_id UUID)
+CREATE OR REPLACE FUNCTION radar_private.publish_mission_for_radar(p_mission_id UUID)
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -53,7 +54,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.revoke_mission_radar_publication(p_mission_id UUID)
+CREATE OR REPLACE FUNCTION radar_private.revoke_mission_radar_publication(p_mission_id UUID)
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -77,7 +78,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.search_radar_public_missions(
+CREATE OR REPLACE FUNCTION radar_private.search_radar_public_missions(
   p_query TEXT DEFAULT NULL,
   p_limit INTEGER DEFAULT 30
 )
@@ -132,7 +133,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.get_radar_public_mission(p_mission_id UUID)
+CREATE OR REPLACE FUNCTION radar_private.get_radar_public_mission(p_mission_id UUID)
 RETURNS TABLE (
   id UUID,
   title TEXT,
@@ -170,19 +171,56 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.publish_mission_for_radar(UUID) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.revoke_mission_radar_publication(UUID) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.search_radar_public_missions(TEXT, INTEGER) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.get_radar_public_mission(UUID) FROM PUBLIC, anon, authenticated;
+-- The privileged implementation lives outside exposed API schemas.
+-- Public RPCs are SECURITY INVOKER wrappers only.
+REVOKE ALL ON FUNCTION radar_private.publish_mission_for_radar(UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION radar_private.revoke_mission_radar_publication(UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION radar_private.search_radar_public_missions(TEXT, INTEGER) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION radar_private.get_radar_public_mission(UUID) FROM PUBLIC, anon;
 
+GRANT EXECUTE ON FUNCTION radar_private.publish_mission_for_radar(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION radar_private.revoke_mission_radar_publication(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION radar_private.search_radar_public_missions(TEXT, INTEGER) TO authenticated;
+GRANT EXECUTE ON FUNCTION radar_private.get_radar_public_mission(UUID) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.publish_mission_for_radar(p_mission_id UUID)
+RETURNS VOID LANGUAGE sql SECURITY INVOKER SET search_path = pg_catalog
+AS $ SELECT radar_private.publish_mission_for_radar(p_mission_id) $;
+
+CREATE OR REPLACE FUNCTION public.revoke_mission_radar_publication(p_mission_id UUID)
+RETURNS VOID LANGUAGE sql SECURITY INVOKER SET search_path = pg_catalog
+AS $ SELECT radar_private.revoke_mission_radar_publication(p_mission_id) $;
+
+CREATE OR REPLACE FUNCTION public.search_radar_public_missions(
+  p_query TEXT DEFAULT NULL, p_limit INTEGER DEFAULT 30
+)
+RETURNS TABLE (
+  id UUID, title TEXT, reward_amount NUMERIC, reward_currency TEXT,
+  created_at BIGINT, due_at BIGINT
+)
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path = pg_catalog
+AS $ SELECT * FROM radar_private.search_radar_public_missions(p_query, p_limit) $;
+
+CREATE OR REPLACE FUNCTION public.get_radar_public_mission(p_mission_id UUID)
+RETURNS TABLE (
+  id UUID, title TEXT, reward_amount NUMERIC, reward_currency TEXT,
+  created_at BIGINT, due_at BIGINT
+)
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path = pg_catalog
+AS $ SELECT * FROM radar_private.get_radar_public_mission(p_mission_id) $;
+
+REVOKE ALL ON FUNCTION public.publish_mission_for_radar(UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.revoke_mission_radar_publication(UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.search_radar_public_missions(TEXT, INTEGER) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.get_radar_public_mission(UUID) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.publish_mission_for_radar(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.revoke_mission_radar_publication(UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.search_radar_public_missions(TEXT, INTEGER) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_radar_public_mission(UUID) TO authenticated;
 
 COMMENT ON FUNCTION public.search_radar_public_missions(TEXT, INTEGER) IS
-  'Radar public Mission adapter v1: filters explicit publication and current Mission eligibility before title matching; returns a minimal projection only.';
+  'Invoker wrapper for the private Radar Mission adapter; filters eligibility before matching.';
 COMMENT ON FUNCTION public.get_radar_public_mission(UUID) IS
-  'Revalidates explicit publication and current Mission eligibility before returning the minimal public projection.';
+  'Invoker wrapper; revalidates explicit publication and eligibility in the private adapter.';
 
 COMMIT;
