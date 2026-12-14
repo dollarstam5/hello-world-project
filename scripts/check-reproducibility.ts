@@ -38,7 +38,10 @@ function canonicalManifest(value: unknown): unknown {
           ["imports", "dynamicImports", "css", "assets"].includes(key) &&
           Array.isArray(normalized)
         ) {
-          return [normalizeAssetHashes(key), [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
+          return [
+            normalizeAssetHashes(key),
+            [...normalized].sort((a, b) => String(a).localeCompare(String(b))),
+          ];
         }
         return [normalizeAssetHashes(key), normalized];
       }),
