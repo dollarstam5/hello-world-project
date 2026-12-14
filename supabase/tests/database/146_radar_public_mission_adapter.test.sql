@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(15);
+SELECT plan(16);
 INSERT INTO auth.users (id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data) VALUES
 ('d0000000-0000-4000-8000-000000000001','authenticated','authenticated','mission-author@example.invalid','',now(),'{}','{}'),
 ('d0000000-0000-4000-8000-000000000002','authenticated','authenticated','mission-viewer@example.invalid','',now(),'{}','{}');
