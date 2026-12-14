@@ -195,7 +195,9 @@ function checkReproducibility(): void {
   const secondContents = publicBuildContents();
 
   if (first !== second) {
-    const normalizedArtifactPaths = [...new Set([...firstFiles.keys(), ...secondFiles.keys()])].sort();
+    const normalizedArtifactPaths = [
+      ...new Set([...firstFiles.keys(), ...secondFiles.keys()]),
+    ].sort();
     const normalizedArtifactDifferences = normalizedArtifactPaths
       .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
       .map((path) => ({
