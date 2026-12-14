@@ -32,10 +32,16 @@ function canonicalManifest(value: unknown): unknown {
     // keys. Sorting hashed keys first and stripping hashes afterwards made the
     // manifest order depend on hash values between equivalent clean builds.
     return Object.fromEntries(
-      Object.entries(value as Record<string, unknown>).map(([key, item]) => [
-        normalizeAssetHashes(key),
-        canonicalManifest(item),
-      ]),
+      Object.entries(value as Record<string, unknown>).map(([key, item]) => {
+        const normalized = canonicalManifest(item);
+        if (
+          ["imports", "dynamicImports", "css", "assets"].includes(key) &&
+          Array.isArray(normalized)
+        ) {
+          return [normalizeAssetHashes(key), [...normalized].sort((a, b) => String(a).localeCompare(String(b)))];
+        }
+        return [normalizeAssetHashes(key), normalized];
+      }),
     );
   }
   return typeof value === "string" ? normalizeAssetHashes(value) : value;
