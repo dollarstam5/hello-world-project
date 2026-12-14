@@ -185,11 +185,11 @@ GRANT EXECUTE ON FUNCTION radar_private.get_radar_public_mission(UUID) TO authen
 
 CREATE OR REPLACE FUNCTION public.publish_mission_for_radar(p_mission_id UUID)
 RETURNS VOID LANGUAGE sql SECURITY INVOKER SET search_path = pg_catalog
-AS $ SELECT radar_private.publish_mission_for_radar(p_mission_id) $;
+AS $$ SELECT radar_private.publish_mission_for_radar(p_mission_id) $$;
 
 CREATE OR REPLACE FUNCTION public.revoke_mission_radar_publication(p_mission_id UUID)
 RETURNS VOID LANGUAGE sql SECURITY INVOKER SET search_path = pg_catalog
-AS $ SELECT radar_private.revoke_mission_radar_publication(p_mission_id) $;
+AS $$ SELECT radar_private.revoke_mission_radar_publication(p_mission_id) $$;
 
 CREATE OR REPLACE FUNCTION public.search_radar_public_missions(
   p_query TEXT DEFAULT NULL, p_limit INTEGER DEFAULT 30
@@ -199,7 +199,7 @@ RETURNS TABLE (
   created_at BIGINT, due_at BIGINT
 )
 LANGUAGE sql STABLE SECURITY INVOKER SET search_path = pg_catalog
-AS $ SELECT * FROM radar_private.search_radar_public_missions(p_query, p_limit) $;
+AS $$ SELECT * FROM radar_private.search_radar_public_missions(p_query, p_limit) $$;
 
 CREATE OR REPLACE FUNCTION public.get_radar_public_mission(p_mission_id UUID)
 RETURNS TABLE (
@@ -207,7 +207,7 @@ RETURNS TABLE (
   created_at BIGINT, due_at BIGINT
 )
 LANGUAGE sql STABLE SECURITY INVOKER SET search_path = pg_catalog
-AS $ SELECT * FROM radar_private.get_radar_public_mission(p_mission_id) $;
+AS $$ SELECT * FROM radar_private.get_radar_public_mission(p_mission_id) $$;
 
 REVOKE ALL ON FUNCTION public.publish_mission_for_radar(UUID) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.revoke_mission_radar_publication(UUID) FROM PUBLIC, anon;
