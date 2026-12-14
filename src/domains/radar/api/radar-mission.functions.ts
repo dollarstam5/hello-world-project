@@ -16,7 +16,9 @@ export const discoverRadarPublicMissions = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(discoverSchema)
   .handler(async ({ data, context }) => {
-    const { discoverPublicMissions } = await import("@/services/public-mission-discovery.server");
+    const { discoverPublicMissions } = await import(
+      "@/services/public-mission-discovery.server"
+    );
     return discoverPublicMissions(context.supabase as never, data);
   });
 
@@ -25,7 +27,9 @@ export const getRadarPublicMission = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(missionIdSchema)
   .handler(async ({ data, context }) => {
-    const { getPublicMission } = await import("@/services/public-mission-discovery.server");
+    const { getPublicMission } = await import(
+      "@/services/public-mission-discovery.server"
+    );
     return getPublicMission(context.supabase as never, data);
   });
 
@@ -34,7 +38,9 @@ export const publishMissionToRadar = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(missionIdSchema)
   .handler(async ({ data, context }) => {
-    const { publishMissionForRadar } = await import("@/services/public-mission-discovery.server");
+    const { publishMissionForRadar } = await import(
+      "@/services/public-mission-discovery.server"
+    );
     await publishMissionForRadar(context.supabase as never, data);
     return { published: true };
   });
@@ -43,7 +49,9 @@ export const revokeMissionFromRadar = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(missionIdSchema)
   .handler(async ({ data, context }) => {
-    const { revokeMissionRadarPublication } = await import("@/services/public-mission-discovery.server");
+    const { revokeMissionRadarPublication } = await import(
+      "@/services/public-mission-discovery.server"
+    );
     await revokeMissionRadarPublication(context.supabase as never, data);
     return { published: false };
   });
