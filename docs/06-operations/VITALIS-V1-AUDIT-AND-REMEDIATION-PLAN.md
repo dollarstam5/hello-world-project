@@ -616,3 +616,8 @@ Ré-indexation récursive de la branche main : **249 fichiers Markdown sous docs
 - TECH-011 : `../04-database/tech-011-drizzle-chain-status.md`
 - Supabase securing API / default privileges : https://supabase.com/docs/guides/api/securing-your-api
 - PostgreSQL RLS (TRUNCATE non couvert) : https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+
+
+### Backfill documentaire P0-01 — provenance sans falsification
+
+Le dossier `docs/04-database/p0-01-hosted-migration-provenance-2026-12-15.md` formalise les effets catalogués et les preuves manquantes pour les deux entrées hosted orphelines. **Aucun SQL historique n'a été reconstitué ni ajouté à `supabase/migrations/`**, car les catalogues établissent l'état courant, pas l'intégralité du script initial (grants temporaires, ordre, opérations secondaires et provenance). Cela évite d'attribuer à tort une migration rétroactive à un fichier spéculatif. Le statut P0-01 demeure ouvert : récupération des sources originales ou décision documentée d'une nouvelle migration de convergence après replay local, revue et mandat distinct. Aucun changement hosted.
