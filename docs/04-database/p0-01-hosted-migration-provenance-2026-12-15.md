@@ -58,3 +58,20 @@ Ne pas supposer que l'entrée d'historique `media_storage_bucket` signifie que l
 ## Conclusion
 
 P0-01 est **documenté plus précisément mais toujours ouvert**. Les deux entrées orphelines sont reliées à des effets hébergés observés, sans falsifier leur provenance. La prochaine étape technique sûre est l'obtention de sources originales ou, à défaut, une conception explicite de convergence nouvelle, suivie d'un replay local et d'une revue — pas la restauration fictive de migrations historiques.
+
+
+## Tentative de replay local — blocage d'environnement (2026-12-15)
+
+Le replay n'a pas pu démarrer dans l'exécution de travail disponible :
+
+- `git clone` de la branche a échoué, le runtime ne résolvant pas `github.com` (pas d'accès réseau DNS depuis le shell);
+- binaires `docker`, `supabase` CLI et `psql` absents du PATH;
+- le runtime fournit Node.js/npm, mais sans dépôt cloné ni moteur PostgreSQL/Docker il ne peut pas exécuter la chaîne Supabase CLI/pgTAP.
+
+**Aucun replay n'a été simulé ni déclaré réussi.** Aucun fichier SQL n'a été exécuté et aucune base distante n'a été contactée par le shell. Les tests Vitest/CI ne remplacent pas le replay de migrations.
+
+### Conditions pour reprendre
+
+Disposer d'un runner/repository workspace avec checkout exact de la branche, Docker disponible, version Supabase CLI vérifiée via `supabase --version` et `supabase --help`, puis démarrer uniquement la stack locale Supabase (jamais l'instance hébergée). Vérifier d'abord les instructions et scripts CI du dépôt; exécuter `supabase start`, `supabase db reset`/tests DB seulement dans la stack locale jetable, collecter les versions, logs, résultat pgTAP et arrêter la stack. Avant tout reset, confirmer explicitement que le contexte CLI pointe sur le local et ne possède aucune liaison vers l'environnement distant.
+
+**Statut : bloqué par les prérequis du runner, non par un échec SQL.**
