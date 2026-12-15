@@ -108,3 +108,39 @@ Aucune migration n'a été exécutée et aucun déploiement n'a été tenté.
 **Suppression physique du doublon Drizzle — bloquée par manque de preuve :** `drizzle/migrations/meta/_journal.json` référence toujours `0001_create_radars_table`, et `drizzle.config.ts` expose `LOVABLE_DB_MIGRATION_URL`. Aucun runner Drizzle n'a été trouvé dans les scripts npm ou workflows versionnés, mais une exécution manuelle ou un pipeline externe n'est pas exclu. Sans historique de migration et catalogue de la base cible, retirer le fichier ou son entrée de journal pourrait effacer une trace encore nécessaire ou désynchroniser un environnement.
 
 **TECH-001 reste ouvert** pour la réconciliation complète des environnements distants et des autres artefacts. Aucun fichier SQL historique n'a été déplacé, supprimé, converti ou exécuté. Aucun changement de schéma distant n'a été effectué.
+
+
+---
+
+## Addendum — état hébergé read-only au 15 décembre 2026
+
+Projet Supabase **Vitalis** (eu-west-1, PostgreSQL 17.11, ACTIVE_HEALTHY). La consultation de la liste des migrations distante et des catalogues PostgreSQL a été réalisée par SELECT et outils de lecture; aucune migration ni mutation SQL n'a été exécutée.
+
+### Historique distant comparé à Git
+
+- `supabase/migrations/` sur `main` : 37 fichiers SQL.
+- Historique du projet hébergé : 39 entrées.
+- Les 37 timestamps/version canoniques Git sont présents dans l'historique Supabase.
+- Deux versions distantes n'ont pas de fichier SQL correspondant dans le dépôt :
+  - `20261120001000 — 20261120001000_enable_flash_publication`
+  - `20261213090000 — media_storage_bucket`
+- Aucune recherche GitHub exacte de `enable_flash_publication` n'a retrouvé de commit ou fichier source. L'entrée de migration ne permet pas de récupérer son SQL.
+- La première migration porte le même timestamp `20260826014443`, mais le nom distant `initial_application_schema_20260826014443` ne correspond pas au suffixe UUID du fichier Git; écart de métadonnée à consigner.
+
+### État Flash observé
+
+- `public.flashes` RLS activé, sans colonnes legacy `latitude`, `longitude`, `accuracy_meters`.
+- `public.flash_private_locations` présent, RLS activé, SELECT authenticated filtré par `author_id = auth.uid()`; anon n'a pas de privilège sur la table.
+- Comptages agrégés au moment du contrôle : 0 Flash et 0 ligne de localisation privée.
+- `publish_flash` est SECURITY DEFINER, exécutable par authenticated uniquement, avec contrôle `auth.uid()`, propriétaire, statut draft, validation du contenu/coordonnées, insertion de la localisation privée et transition live transactionnelle. L'effet runtime est constaté, mais le fichier source correspondant à l'entrée distante non versionnée reste à récupérer/backfiller.
+- `list_public_flashes` est non exécutable par anon/authenticated, conforme à la migration canonique `20261113009000` et au test pgTAP `142` qui retirent le feed global sans position visiteur.
+- `scan_public_flashes` est le RPC public de proximité; `scan_nearby_flashes` impose la limite Scan 2 km.
+- Le statut actuel ne prouve pas qu'aucune coordonnée précise n'a été exposée historiquement; il établit seulement que les colonnes legacy sont absentes du schéma actuel et qu'aucune ligne Flash n'est présente à l'instant du contrôle.
+
+### Storage observé
+
+Les buckets `avatars` et `media` sont présents, privés, avec limites MIME/tailles; les policies en place correspondent au fichier Supabase canonique (avatar lisible aux membres, écriture propriétaire; media propriétaire). L'entrée distante `media_storage_bucket` ne possède pas de source SQL versionnée dans le dépôt.
+
+### Résultat et actions restantes
+
+**TECH-001 demeure ouvert, avec l'état hébergé désormais partiellement établi.** Les deux migrations distantes sans fichier source, la divergence de nom initiale et l'absence d'autres environnements connectés doivent être résolus/documentés avant toute opération de migration. Aucune suppression/rejeu ni migration distante ne doit être proposée sur la seule base de ce relevé.
