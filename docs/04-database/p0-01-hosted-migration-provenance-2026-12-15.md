@@ -75,3 +75,27 @@ Le replay n'a pas pu démarrer dans l'exécution de travail disponible :
 Disposer d'un runner/repository workspace avec checkout exact de la branche, Docker disponible, version Supabase CLI vérifiée via `supabase --version` et `supabase --help`, puis démarrer uniquement la stack locale Supabase (jamais l'instance hébergée). Vérifier d'abord les instructions et scripts CI du dépôt; exécuter `supabase start`, `supabase db reset`/tests DB seulement dans la stack locale jetable, collecter les versions, logs, résultat pgTAP et arrêter la stack. Avant tout reset, confirmer explicitement que le contexte CLI pointe sur le local et ne possède aucune liaison vers l'environnement distant.
 
 **Statut : bloqué par les prérequis du runner, non par un échec SQL.**
+
+
+## Revue statique ciblée — migration Flash lifecycle / Scan (2026-12-15)
+
+**Méthode :** lecture du SQL versionné via GitHub à la révision de base consultée; aucun PostgreSQL local disponible, donc conclusions statiques seulement. Fichiers revus :
+- `supabase/migrations/20261113008000_flash_lifecycle_hardening.sql`
+- `supabase/migrations/20261113003000_flash_public_rpcs.sql`
+- `supabase/migrations/20261113009000_flash_scan_author_scope.sql`
+- `supabase/migrations/20261213000000_scan_radius_cap_2km.sql`
+- `drizzle/migrations/0000_flash_scan_public_functions.sql`
+
+### Finding statique — validation NULL de scope/urgency dans publish_flash
+
+**Sévérité proposée : P1 (publication métier / intégrité de validation; à confirmer par test DB).** Les colonnes `scope` et `urgency` sont intentionnellement nullable, et les CHECK constraints n'interdisent pas NULL (un CHECK SQL accepte UNKNOWN). Dans `publish_flash`, les gardes utilisent `flash_row.scope NOT IN (...)` et `flash_row.urgency NOT IN (...)` sans `IS NULL`. Si les autres prédicats sont faux et l'une de ces valeurs est NULL, l'expression composée peut devenir UNKNOWN; PL/pgSQL `IF` n'entre pas dans le bloc lorsque sa condition est UNKNOWN. Le draft pourrait alors être promu sans scope/urgency valides, tandis que la RPC de scan exclut le scope NULL. Cela compromet le contrat de publication complète, même si le résultat ne devient pas publiquement découvrable par cette RPC.
+
+**Correction candidate (à tester localement avant PR de code)** : expliciter `flash_row.scope IS NULL OR flash_row.scope NOT IN (...)` et `flash_row.urgency IS NULL OR flash_row.urgency NOT IN (...)`, ou utiliser des validations positives enveloppées dans `IS NOT TRUE`. Ajouter des cas pgTAP couvrant scope NULL, urgency NULL, valeurs invalides et valeurs valides; s'assurer que chaque cas invalide lève `flash_content_incomplete` et que l'atomicité (aucune location/transition live) est conservée.
+
+### Finding statique — robustesse numérique du calcul Haversine
+
+**Sévérité proposée : P2 (robustesse / cas limite).** Dans la version scope-aware de `scan_public_flashes`, l'expression `asin(sqrt(...))` ne borne pas explicitement l'argument Haversine entre 0 et 1, contrairement à une version antérieure du calcul qui utilisait `least(1.0, greatest(0.0, ...))`. Les erreurs d'arrondi près des antipodes peuvent théoriquement produire une valeur légèrement hors domaine et faire échouer l'appel. Recommander de restaurer le clamp autour de la somme Haversine, puis test SQL des coordonnées extrêmes et antipodales; ne pas classer comme incident observé.
+
+### Verdict statique
+
+Aucun replay, pgTAP, benchmark ou test de comportement n'a été exécuté. Le finding NULL est une anomalie logique plausible et directement déductible des semantics SQL; le clamp Haversine est une recommandation de robustesse. Ils doivent être confirmés/corrigés dans un changement applicatif distinct, avec test local, et ne justifient aucune mutation de l'environnement hébergé.
