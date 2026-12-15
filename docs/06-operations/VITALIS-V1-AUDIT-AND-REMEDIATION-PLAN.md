@@ -105,7 +105,7 @@ Les scores ci-dessous reprennent l’estimation initiale et doivent être revus 
 | Scan — privacy / localisation | 70 % | Consentement, précision, minimisation, rétention |
 | Scan — découverte | 55 % | Intégration sources, filtres, états vides et erreurs |
 | Radar — cycle composer/lifecycle | 70 % | États cohérents, édition, expiration et clôture |
-| Radar — matching | 60 % | Règles explicites, tests de pertinence et absence de doublons |
+| Radar — matching | Non certifié (score précédent à retirer) | Aucun moteur automatique runtime attesté; tests/contrat du matcher et branchement à vérifier |
 | Radar — découverte des sources | 35 % | Connecteurs, disponibilité, provenance et limites |
 | Radar — recherche Mission intégrée | 35 % | Parcours utilisateur et contrats d’intégration |
 | Radar — publication publique opt-in | 20 % | Adaptateur public proposé dans PR #167; non fusionné au moment du relevé |
@@ -320,7 +320,7 @@ Les documents de vérification rapportent déjà tests transport intégrés (PR 
 
 ## 6. Ordre de travail recommandé
 
-1. **P0-01** inventaire migrations (aucune migration distante exécutée pendant l’analyse).
+1. **P0-01** confirmer en lecture seule l'historique hosted et la présence éventuelle de coordonnées anciennes; chaîne canonique Supabase déjà déterminée.
 2. **P0-02** RLS/grants et tests d’isolation.
 3. **P0-03** synchronisation idempotente et scénarios hosted.
 4. **P0-04** pipeline reproductible sur commit immuable.
@@ -357,9 +357,9 @@ Un chantier n’est pas « terminé » parce que le code compile. Il doit, selon
 
 | ID | Statut | Responsable | PR / commit | Preuve / environnement | Risque résiduel | Dernière mise à jour |
 |---|---|---|---|---|---|---|
-| P0-01 | À planifier | — | — | — | Migrations divergentes possibles | 2026-12-15 |
+| P0-01 | À planifier | — | — | — | Historique hosted / colonnes coordonnées non vérifiés | 2026-12-15 |
 | P0-02 | À planifier | — | — | — | Isolation RLS non certifiée | 2026-12-15 |
-| P0-03 | À planifier | — | — | — | Replay/doublons hosted | 2026-12-15 |
+| P0-03 | À valider | — | PR #61/#68/#69 intégrées; hosted restant | CI locale prouvée, RLS hosted à établir | Validation PostgreSQL réelle manquante | 2026-12-15 |
 | P0-04 | À planifier | — | — | — | Reproductibilité non consolidée | 2026-12-15 |
 | P0-05 | À planifier | — | — | — | Rollback non exercé | 2026-12-15 |
 | P0-06 | À planifier | — | — | — | Restore non démontré | 2026-12-15 |
