@@ -145,17 +145,17 @@ Les IDs sont stables et doivent être utilisés dans les demandes de travail. Le
 
 ### P0 — Sécurité, intégrité et capacité de livrer
 
-#### P0-01 — Réconcilier les migrations SQL et leur historique
+#### P0-01 — Confirmer l'historique des migrations et l'état hosted (TECH-001 / TECH-011)
 **Statut : À planifier · Criticité : critique**
 
-- Inventorier toutes les sources de migrations, notamment `supabase/migrations`, `src/supabase/migrations` et `drizzle/migrations`.
-- Déterminer quelles migrations sont canoniques, appliquées, dupliquées, divergentes ou historiques.
-- Vérifier l’ordre, les dépendances, les noms, les effets non réversibles et les écarts entre environnements.
-- Examiner les évolutions de schéma de données sensibles, notamment exposition publique vs modèle privé et coordonnées exactes.
-- Documenter le chemin de migration autorisé avant toute exécution.
-- **Ne pas déplacer, supprimer, renommer ou exécuter des migrations distantes sans plan approuvé.**
-- Livrables : inventaire, matrice d’état par environnement, plan de réconciliation, validation CI.
-- Acceptation : installation depuis base vierge et upgrade d’un snapshot représentatif réussissent sans divergence; état cible et rollback documentés.
+La documentation technique établit déjà Supabase CLI + supabase/migrations comme chaîne canonique; Drizzle est historique/non confirmé et gelé. Le chantier ne doit pas rouvrir le choix du runner.
+
+- Confirmer en lecture seule, si l'accès autorisé devient disponible, l'historique réellement appliqué sur chaque environnement.
+- Vérifier si migrations Drizzle ou src/supabase/migrations ont été exécutées hors pipeline, notamment l'exposition historique des coordonnées dans public.flashes.
+- Vérifier les colonnes de coordonnées et la migration réelle vers flash_private_locations.
+- Comparer schéma distant et chaîne Supabase canonique; établir les écarts sans SQL mutatif.
+- Conserver les artefacts historiques; aucun déplacement, suppression, replay ou migration distante sans plan et autorisation.
+- Acceptation : matrice environnement × migration prouvée, constat sur colonnes sensibles, écarts et rollback documentés. Sans accès, déclarer UNKNOWN/BLOCKED, jamais conforme par inférence.
 
 #### P0-02 — Certifier RLS, grants et isolation des données
 **Statut : À planifier · Criticité : critique**
@@ -167,14 +167,16 @@ Les IDs sont stables et doivent être utilisés dans les demandes de travail. Le
 - Ajouter tests négatifs d’accès croisé et d’élévation de privilèges.
 - Acceptation : tests d’isolation automatisés passent sur environnement staging réel; aucune lecture/écriture inter-utilisateur non autorisée; preuve attachée.
 
-#### P0-03 — Idempotence et robustesse de synchronisation hosted
-**Statut : À planifier · Criticité : critique**
+#### P0-03 — Compléter la preuve d'idempotence Sync sur base réelle
+**Statut : À valider · Criticité : critique**
 
-- Vérifier receipts/identifiants de mutation, déduplication et traitement des retries.
-- Tester timeout après commit, réponse perdue, replay, double clic, ordre inversé et reconnexion.
-- Définir comportement en conflit, limites de retry, backoff et dead-letter/erreur permanente.
-- Vérifier que les opérations locales ne sont ni perdues ni appliquées plusieurs fois.
-- Acceptation : suite de tests déterministes démontre exactly-once effect (ou sémantique équivalente documentée) pour les mutations critiques et convergence sans duplication.
+Les documents de vérification rapportent déjà tests transport intégrés (PR #68/#69), test DB local et correction receipts Radar (PR #61). Ne pas présenter ces travaux comme inexistants.
+
+- Reprendre les preuves fusionnées : replay, panne entre écriture et reçu, isolation simulée et concurrence simulée.
+- Combler la limite documentée : les doubles IsolationDatabase/IsolationQuery ne remplacent pas l'isolation Postgres/RLS.
+- Valider sur PostgreSQL/staging les retries concurrents, propriétaire, receipts, rollback transactionnel, migrations et perte de réponse.
+- Tester convergence Dexie/outbox, conflit et recovery/reconnect; expliciter la sémantique sans promettre exactly-once réseau.
+- Acceptation : preuves CI sur SHA exact + test staging ou statut partiel explicite si l'accès hosted manque.
 
 #### P0-04 — Pipeline de validation reproductible sur SHA immuable
 **Statut : À planifier · Criticité : critique**
@@ -396,3 +398,167 @@ Les liens ci-dessous sont les références de départ identifiées pendant l’a
 ## 11. Consigne permanente
 
 Avant chaque chantier, relire la section et les références pertinentes, vérifier l’état actuel du code et des PR, et confirmer le périmètre. Après le chantier, actualiser ce registre avec des preuves concrètes. **Ce document organise le travail; il n’autorise pas implicitement les merges, migrations distantes, déploiements ou modifications hors périmètre.**
+
+
+## 12. Revue de couverture documentaire — seconde passe (2026-12-15)
+
+### Portée et limite
+
+Ré-indexation récursive de la branche main : **249 fichiers Markdown sous docs/** recensés. Inspection des index canoniques, audits globaux, registres techniques et documents structurants de produit, architecture, moteurs, DB et opérations; croisement avec les statuts Radar, Scan, En direct, TECH-001/TECH-011, Sync, navigation, migration documentaire et PROJECT_BIBLE.
+
+**Ce n'est pas une lecture ligne par ligne certifiée des 249 documents ni une revue complète du code.** Les maturités chiffrées précédentes doivent être considérées comme hypothèses qualitatives, non comme scores objectivement mesurés. Aucune suppression/renommage documentaire n'est proposée.
+
+### Corrections de cadrage
+
+1. **Migrations :** Supabase CLI + supabase/migrations est déjà désigné comme canonique; Drizzle historique gelé/non confirmé. Le reste est vérification read-only des environnements et éventuelle exposition passée des coordonnées, pas choix de runner.
+2. **Sync :** tests applicatifs et DB locale déjà intégrés. Reste la preuve PostgreSQL/RLS réelle, isolation hosted et convergence; le backlog ne doit pas prétendre que tous les tests sont absents.
+3. **Radar :** statut indique que matching automatique, scheduler, veille opérationnelle et alertes ne sont pas actifs. Le chiffre précédent « matching 60 % » est trompeur et doit être interprété comme non certifié, non comme capacité fonctionnelle.
+4. **Scan/Flash/Radar local-first :** cross-audit constate que découverte publique dépend de RPC Supabase et Scan utilise Supabase Realtime. Le cache local ne prouve pas la découverte communautaire offline.
+5. **PR #167 :** état à vérifier à chaque reprise; ce document n'affirme pas qu'elle est toujours ouverte ni fusionnée.
+
+### Domaines oubliés ou insuffisamment détaillés
+
+| Domaine documentaire | Lacune initiale | Action à inscrire |
+|---|---|---|
+| Veille engine et charter/API | Absent de l'audit initial; ne pas confondre Veille et Radar | Lifecycle, sources, scheduler, consentement, agrégation collective anti-réidentification et statut runtime |
+| Recommendation Engine/API | API spécifiée mais runtime/maturité non évalués | Production des recommandations, explication, feedback, expiry, privacy, biais et tests |
+| Communication V1–V3, centre, catalogue, gouvernance | Réduit à notifications/push | Vérifier triggers confirmés, préférences, anti-répétition, i18n, accessibilité, local-first, opt-in |
+| Access Mode Manager | Invité traité surtout dans En direct, pas transversal | Visiteur/invité/membre, autorisations serveur, session éphémère, TTL/nettoyage et transition sans rattachement implicite |
+| Mission et UJ-01…UJ-07 | Publication/réponse/sélection/action/trust non tracés intégralement | Matrice parcours persona→états→API→domain→UI→événements→tests; retrouver sources UJ-08/09/10 signalées non confirmées |
+| 2×2, settings et gestion personnelle | Hub et contrôle autonome des moteurs peu couverts | Parcours d'accès, paramètres, permissions, états, gestion et tests |
+| API Auth, UDI, Search, Media, Notifications, Sync, Settings, erreurs/versioning | Surface API trop peu inventoriée | Matrice endpoint→handler→service→policy→test, compatibilité, authZ, validation, pagination, rate limit |
+| Data lifecycle / privacy | Retention, export, deletion, logs et caches peu reliés | Inventaire finalité, consentement, accès, TTL, export/suppression/anonymisation, Dexie/outbox/media/backups |
+| Fixtures et demo content | Frontière production non traitée | Source/provenance, isolation et guard production; aucun mock qui simule une capacité live |
+| Documentation historique et canonique | Migration et incohérences non suivies | Couverture source→canonique, liens, doublons, encoding, UJ absents; préserver les archives et ne rien supprimer sans validation |
+| Navigation/back natif | Audit mobile trop générique | Exécuter matrice NAV et test Android/iOS navigateur + PWA, overlay/history/focus/safe areas |
+| Performance PostgreSQL | Performance front dominante | EXPLAIN/index/RLS/RPC/pagination/locks/pooling et baseline staging |
+| CI/supply chain | Gates et secrets mentionnés sans inventaire complet | permissions workflows, dependency review, provenance artifacts, secret scanning, retention/log access |
+| Incident response | Restore seul insuffisant | sévérité, escalade, communication, rollback, postmortem et exercice RPO/RTO |
+
+### Nouveaux chantiers
+
+#### P1-08 — Veille : runtime, lifecycle et confidentialité
+**Statut : À planifier · Criticité : élevée**
+- Inventorier capacités réellement codées : créer/configurer, démarrer, suspendre, reprendre, modifier, arrêter, prolonger, expirer et archiver.
+- Prouver sources consultées, fraîcheur et couverture; aucun résultat/trigger fictif.
+- Définir scheduler/jobs, idempotence, quotas, retry, consentement, opt-out et notifications.
+- Séparer veille privée et collective; fixer seuils d'agrégation anti-réidentification.
+- Ne jamais publier, contacter ou agir au nom de la personne sans confirmation.
+- DoD : lifecycle testable, provenance/partial coverage visibles, privacy review et E2E.
+
+#### P1-09 — Arbitrage architecture local-first pour la découverte communautaire
+**Statut : Bloqué · Criticité : élevée**
+- Résoudre l'écart entre mission offline de PROJECT_BIBLE et discovery publique actuellement RPC/Realtime Supabase.
+- Choisir mode dégradé honnête ou distribution locale de projections publiques autorisées.
+- Si distribution : scopes, pagination, TTL, tombstones/retrait, consentement, minimisation et convergence.
+- DoD : ADR approuvé et matrice online/offline/reconnect fidèle au runtime.
+
+#### P1-10 — Access Mode et sessions invitées
+**Statut : À valider · Criticité : élevée**
+- Comparer décision client et autorisations server/RLS.
+- Tester visiteur, invité éphémère, membre actif, profil incomplet/suspendu/fermé/invérifiable.
+- Vérifier cookie HttpOnly, secret opaque, empreinte, expiration, révocation, nettoyage, abuse/rate-limit.
+- DoD : tests négatifs serveur; aucune mutation membre via session guest; purge TTL prouvée.
+
+#### P1-11 — Mission et journeys bout-en-bout
+**Statut : À planifier · Criticité : élevée**
+- Trace UJ-01…UJ-07 : persona, préconditions, transitions, API/domain, UI, events, tests et erreurs.
+- Localiser les sources UJ-08/09/10 indiquées non confirmées.
+- Couvrir publication, réponse, sélection, validation action, confiance, annulation/litige si défini, notifications et consentement.
+- DoD : parcours prioritaires traçables, E2E et gaps explicitement listés.
+
+#### P2-10 — Recommendation Engine : runtime et gouvernance
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Vérifier endpoints implémentés versus spécifiés.
+- Définir sources, score, justification, expiration, feedback et retrait.
+- Prévenir inférences sensibles, biais, manipulation, feedback loops et cross-user leakage.
+- DoD : moteur reproductible sur fixtures, authZ, explicabilité et tests qualité/privacy.
+
+#### P2-11 — Communication unifiée
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Vérifier onboarding, notices, suggestions, confirmations, erreurs, notifications et centre.
+- Relier triggers à événements métier confirmés; préférences et anti-spam.
+- Harmoniser FR/EN, accessibility, opt-in assistant et local-first.
+- DoD : trigger catalog testé; aucune notification d'état fictif ni duplication.
+
+#### P2-12 — Lifecycle des données personnelles
+**Statut : À planifier · Criticité : élevée**
+- Inventorier coordonnées, présence, Trust, analytics, logs, cache, outbox, backups et fournisseurs.
+- Pour chaque donnée : finalité, consentement, accès, retention, export, suppression et anonymisation.
+- Tester suppression compte et propagation (cloud, Dexie, sync, media, notifications, backups selon politique).
+- DoD : data lifecycle matrix et tests retention/deletion; risques approuvés.
+
+#### P2-13 — Contrats API et couverture des consommateurs
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Couvrir Auth, UDI, Search, Media, Notifications, Sync, Settings, Error Catalog, versioning et APIs domaines.
+- Vérifier contrat runtime, authN/authZ, validation, erreurs, pagination, rate limits et compatibilité.
+- DoD : endpoint→handler→service→policy→test; APIs seulement spécifiées marquées non livrées.
+
+#### P2-14 — Demo data et frontières production
+**Statut : À planifier · Criticité : moyenne**
+- Vérifier fixtures, seeds, provenance, isolation tenant et absence de seed involontaire en prod.
+- Guard contre mocks/stubs/placeholder qui présentent un parcours incomplet comme live.
+- DoD : CI/config guard et tests de séparation.
+
+#### P2-15 — Performance PostgreSQL
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Mesurer budgets, index, requêtes, RLS, fonctions, pagination, locks et pooling.
+- Scénarios staging réalistes, p95/p99 et volumes représentatifs.
+- DoD : baseline, plans EXPLAIN et budgets/gates.
+
+#### P2-16 — Navigation/back sur appareils
+**Statut : À planifier · Criticité : moyenne**
+- Exécuter matrices conformité et native back Android/iOS browser + PWA.
+- Tester overlays, 2×2, centre communication, preview profil, focus, safe areas, gestes, background/relaunch.
+- DoD : PASS/FAIL/BLOCKED par device/OS/build et preuves attachées.
+
+#### P2-17 — Canonicalisation documentaire et cohérence
+**Statut : À planifier · Criticité : moyenne**
+- Comparer sources historiques et références canoniques sans supposer consolidation intégrale.
+- Corriger liens, chemins, UJ manquants, encoding, doublons et contradictions.
+- Actualiser index et ownership; aucune suppression/renommage sans autorisation.
+- DoD : traçabilité source→canonique→sections→décision et liens vérifiés.
+
+#### P2-18 — CI et supply-chain
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Vérifier permissions minimales, secrets, dependency review, provenance artifacts, rétention et logs.
+- Distinguer CI locale de validation hosted/device.
+- DoD : matrice de gates et preuves; workflows least-privilege.
+
+#### P2-19 — Incident response et continuité
+**Statut : À planifier · Criticité : moyenne/élevée**
+- Définir severity, triage, escalation, communication, rollback et postmortem.
+- Exercice incident sync/RLS ou indisponibilité fournisseur.
+- DoD : runbook exercé, chronologie, RTO/RPO mesurés et actions correctives.
+
+### Matrice globale de couverture à maintenir
+- Vision/UX : vision, personas, onboarding, journeys, navigation, langage, design system, accessibility.
+- Architecture : frontières de domaines, front/back, access mode, offline/realtime, AI et communication.
+- Engines : Flash, Scan, Radar, En direct/Reel, Veille, Trust, Recommendation, Mission, Talents, 2×2, Profile.
+- API : Auth, UDI, Search, Media, Notifications, Sync, Settings, Error Catalog, versioning et domaines.
+- Data/security : schema, dictionary, grants, RLS, transaction patterns, migrations, receipts, location privacy, retention/deletion.
+- Operations : CI/reproducibility, release, deployment, observability, performance, restore, incident response, PWA lifecycle.
+- Governance : AI rules, architecture rules, demo data, docs canonicalization, archives et dependency/security review.
+
+## 13. Références complémentaires de la revue
+- Global audit P0.11.1 : ../02-architecture/GLOBAL_AUDIT.md
+- TECH-001 migrations : ../04-database/migration-chain-reconciliation.md
+- TECH-011 Drizzle : ../04-database/tech-011-drizzle-chain-status.md
+- Sync idempotency : ../04-database/sync-idempotency-verification.md
+- Documentation coverage : ../07-annexes/documentation-content-coverage.md
+- Documentation migration map : ../07-annexes/documentation-migration-map.md
+- Project Bible : ../07-annexes/PROJECT_BIBLE.md
+- Scan/Flash/Radar cross-audit : ../03-engines/scan/scan-flash-radar-cross-audit.md
+- Radar status : ../03-engines/radar/radar-v1-implementation-status.md
+- Veille charter : ../03-engines/veille/engine-charter.md
+- Recommendation API : ../03-engines/recommendation/11._Recommendation_API.md
+- Communication governance : ../01-product/communication-system-governance-v1-v3.md
+- Access Mode Manager : ../02-architecture/access-mode-manager.md
+- Navigation matrix : ../07-annexes/navigation-compliance-matrix.md
+- Native back test plan : ../07-annexes/native-back-navigation-device-test-plan.md
+
+## 14. Historique révisé
+| Date | Modification | Preuve |
+|---|---|---|
+| 2026-12-15 | Création initiale P0–P3 | PR #169 |
+| 2026-12-15 | Revue couverture 249 Markdown indexés; recalibrage migrations/Sync; ajout Veille, Recommendation, Communication, Access Mode, Mission, API, privacy, local-first, documentation et device navigation | PR #169 mise à jour |
