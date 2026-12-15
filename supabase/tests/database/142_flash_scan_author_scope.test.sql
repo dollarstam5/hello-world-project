@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(6);
+SELECT plan(7);
 
 SELECT ok(
   NOT has_function_privilege('anon', 'public.list_public_flashes(integer)', 'EXECUTE')
@@ -12,6 +12,15 @@ SELECT ok(
     'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
   )) > 0,
   'Scan filters on raw metric distance before presentation rounding'
+);
+SELECT ok(
+  position('LEAST(1.0' IN pg_get_functiondef(
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+  )) > 0
+  AND position('GREATEST(0.0' IN pg_get_functiondef(
+    'public.scan_public_flashes(text,text,double precision,double precision,double precision,integer)'::regprocedure
+  )) > 0,
+  'Haversine intermediate is clamped to [0, 1] before asin and sqrt'
 );
 SELECT ok(
   position('latitude' IN pg_get_function_result(
