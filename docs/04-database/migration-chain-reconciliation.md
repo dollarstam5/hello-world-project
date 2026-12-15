@@ -144,3 +144,14 @@ Les buckets `avatars` et `media` sont présents, privés, avec limites MIME/tail
 ### Résultat et actions restantes
 
 **TECH-001 demeure ouvert, avec l'état hébergé désormais partiellement établi.** Les deux migrations distantes sans fichier source, la divergence de nom initiale et l'absence d'autres environnements connectés doivent être résolus/documentés avant toute opération de migration. Aucune suppression/rejeu ni migration distante ne doit être proposée sur la seule base de ce relevé.
+
+
+---
+
+## Addendum — backfill de provenance P0-01 (2026-12-15)
+
+Le dossier `p0-01-hosted-migration-provenance-2026-12-15.md` sépare explicitement l'état observé de l'historique source. Les effets actuels du RPC `publish_flash` et des buckets/policies Storage sont documentés, mais le SQL original des deux versions hosted orphelines n'est pas récupéré.
+
+Aucune migration reconstruite spéculative n'a été ajoutée à `supabase/migrations/` : la création d'un fichier portant l'ancien timestamp pourrait faussement attester son contenu et être interprétée comme migration à exécuter. Les sources originales doivent être récupérées (opérateur, CI/CD, backup/export fiable); si elles sont perdues, une migration de convergence distincte et nouvellement datée ne pourra être envisagée qu'après preuve d'un drift, replay local, revue, rollback et autorisation séparée.
+
+**Statut : P0-01 reste ouvert.** Backfill documentaire effectué; provenance historique non résolue; aucune action remote.
