@@ -358,8 +358,8 @@ Un chantier n’est pas « terminé » parce que le code compile. Il doit, selon
 
 | ID | Statut | Responsable | PR / commit | Preuve / environnement | Risque résiduel | Dernière mise à jour |
 |---|---|---|---|---|---|---|
-| P0-01 | À planifier | — | — | — | Historique hosted / colonnes coordonnées non vérifiés | 2026-12-15 |
-| P0-02 | À planifier | — | — | — | Isolation RLS non certifiée | 2026-12-15 |
+| P0-01 | En cours — relevé read-only | — | PR #169 / TECH-001 addendum | 37/37 versions Git présentes; schéma Flash et ACL catalogués | 2 versions hosted sans source Git; aucune autre instance connectée certifiée | 2026-12-15 |
+| P0-02 | À investiguer — findings catalogués | — | PR #169 / P0-01 addendum | RLS enabled 28/28 tables; default ACL et privilèges vérifiés | TRUNCATE anon/auth sur 9 tables; tests d'isolation API/SQL staging requis | 2026-12-15 |
 | P0-03 | À valider | — | PR #61/#68/#69 intégrées; hosted restant | CI locale prouvée, RLS hosted à établir | Validation PostgreSQL réelle manquante | 2026-12-15 |
 | P0-04 | À planifier | — | — | — | Reproductibilité non consolidée | 2026-12-15 |
 | P0-05 | À planifier | — | — | — | Rollback non exercé | 2026-12-15 |
