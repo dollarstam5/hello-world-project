@@ -145,23 +145,24 @@ Les IDs sont stables et doivent être utilisés dans les demandes de travail. Le
 
 ### P0 — Sécurité, intégrité et capacité de livrer
 
-#### P0-01 — Confirmer l'historique des migrations et l'état hosted (TECH-001 / TECH-011)
-**Statut : À planifier · Criticité : critique**
+#### P0-01 — Réconcilier l'historique des migrations et les sources appliquées (TECH-001 / TECH-011)
+**Statut : En cours — audit hosted read-only effectué; écarts de provenance à traiter · Criticité : critique**
 
-La documentation technique établit déjà Supabase CLI + supabase/migrations comme chaîne canonique; Drizzle est historique/non confirmé et gelé. Le chantier ne doit pas rouvrir le choix du runner.
+Supabase CLI + `supabase/migrations/` reste la voie canonique pour les nouvelles migrations. L'accès Supabase connecté permet désormais de vérifier un environnement réel; deux entrées distantes restent sans source SQL versionnée dans `main`.
 
-- Confirmer en lecture seule, si l'accès autorisé devient disponible, l'historique réellement appliqué sur chaque environnement.
-- Vérifier si migrations Drizzle ou src/supabase/migrations ont été exécutées hors pipeline, notamment l'exposition historique des coordonnées dans public.flashes.
-- Vérifier les colonnes de coordonnées et la migration réelle vers flash_private_locations.
-- Comparer schéma distant et chaîne Supabase canonique; établir les écarts sans SQL mutatif.
-- Conserver les artefacts historiques; aucun déplacement, suppression, replay ou migration distante sans plan et autorisation.
-- Acceptation : matrice environnement × migration prouvée, constat sur colonnes sensibles, écarts et rollback documentés. Sans accès, déclarer UNKNOWN/BLOCKED, jamais conforme par inférence.
+- Comparer les versions distantes à l'inventaire canonique; distinguer migration enregistrée, fichier source versionné et état de schéma effectif.
+- Résoudre les sources absentes `20261120001000_enable_flash_publication` et `20261213090000_media_storage_bucket`; ne pas fabriquer leur contenu historique sans preuve.
+- Vérifier la divergence de nom de la migration initiale (version identique, nom distant différent).
+- Contrôler en lecture seule l'historique Drizzle, les 5 entrées du journal et les artefacts `src/supabase/migrations/`; aucune preuve d'exécution Drizzle ne doit être déduite de leur présence.
+- Confirmer la séparation des coordonnées précises, les grants/RLS et les fonctions Flash hébergées.
+- Ne déplacer, supprimer, rejouer ni appliquer aucune migration; toute correction SQL distante exige une autorisation distincte et un plan approuvé.
+- Acceptation : provenance et effets des 39 entrées, 37 fichiers canoniques et 2 entrées orphelines expliqués; écarts de grants/policies et source historique archivés; tests de migration locale + plan de rollback documentés.
 
 #### P0-02 — Certifier RLS, grants et isolation des données
-**Statut : À planifier · Criticité : critique**
+**Statut : À investiguer — lecture catalogue initiale effectuée · Criticité : critique**
 
-- Cartographier tables, rôles, grants, policies RLS et fonctions SQL.
-- Revoir `SECURITY INVOKER` / `SECURITY DEFINER`, search_path, privilèges et fonctions exposées.
+- Cartographier tables, rôles, grants, policies RLS et fonctions SQL. Premier relevé : RLS est activé sur toutes les tables ordinaires de `public`; toutefois les default ACL de `public` accordent `anon`/`authenticated`/`service_role` à large privilège sur tables, y compris TRUNCATE pour 9 tables applicatives. PostgreSQL précise que TRUNCATE n'est pas filtré par RLS; les rôles anon/authenticated n'ont pas de connexion SQL directe selon la documentation Supabase, donc ceci est un constat de privilèges excessifs à durcir, pas la preuve d'un exploit via REST.
+- Revoir `SECURITY INVOKER` / `SECURITY DEFINER`, search_path, privilèges et fonctions exposées; privilégier grants explicites minimaux et examiner l'option Data API auto-expose.
 - Tester anonymes, utilisateurs A/B, propriétaires, admins et accès non authentifiés.
 - Vérifier les données de localisation, profils, missions, présence et contenus publics.
 - Ajouter tests négatifs d’accès croisé et d’élévation de privilèges.
@@ -562,3 +563,56 @@ Ré-indexation récursive de la branche main : **249 fichiers Markdown sous docs
 |---|---|---|
 | 2026-12-15 | Création initiale P0–P3 | PR #169 |
 | 2026-12-15 | Revue couverture 249 Markdown indexés; recalibrage migrations/Sync; ajout Veille, Recommendation, Communication, Access Mode, Mission, API, privacy, local-first, documentation et device navigation | PR #169 mise à jour |
+
+
+## 15. Résultats d'exécution P0-01 — vérification hébergée en lecture seule (2026-12-15)
+
+### Environnement vérifié
+- Projet Supabase : **Vitalis**, région `eu-west-1`, PostgreSQL 17.11, état `ACTIVE_HEALTHY`.
+- Le compte connecté ne retourne qu'un projet correspondant à Vitalis; la vérification ne certifie pas l'existence d'environnements externes non connectés (autre organisation, projet, staging privé ou instance Lovable).
+- Méthodes : liste Supabase des migrations enregistrées; catalogue PostgreSQL (`information_schema`, `pg_class`, `pg_proc`, `pg_policies`, ACL/default ACL); table Storage et policies. Toutes les requêtes SQL exécutées ici étaient des SELECT/catalogue. **Aucun SQL mutatif, migration, seed, déploiement ou modification de configuration n'a été exécuté.**
+
+### Parité des versions
+- `main` contient **37 fichiers SQL** dans `supabase/migrations/`.
+- L'historique Supabase hébergé contient **39 versions**.
+- **Les 37 versions canoniques du dépôt sont toutes présentes dans l'historique distant** (parité de version/timestamp, pas preuve que le contenu SQL du fichier a été identique à celui exécuté).
+- Deux entrées distantes n'ont pas de fichier SQL correspondant dans l'arbre Git de `main` ni dans les chemins de migration inspectés :
+  - `20261120001000 — 20261120001000_enable_flash_publication`
+  - `20261213090000 — media_storage_bucket`
+- La migration initiale partage le timestamp `20260826014443`, mais son libellé distant `initial_application_schema_20260826014443` diffère du suffixe du fichier canonique Git (UUID). À documenter comme divergence de métadonnées, pas comme preuve d'un schéma différent.
+- Aucun commit Git trouvé par recherche exacte `enable_flash_publication`; la source historique de cette migration reste inconnue. Ne pas prétendre que son SQL exact est récupéré.
+
+### Flash — schéma et données hébergés
+- `public.flashes` a RLS activé et **ne contient pas** les colonnes legacy `latitude`, `longitude`, `accuracy_meters`.
+- `public.flash_private_locations` existe, RLS activé; ses colonnes de coordonnées sont dans la table privée. Sa politique SELECT authenticated impose `author_id = auth.uid()`; anon n'a aucun privilège de table sur cette table.
+- Les comptages agrégés retournent **0 ligne dans public.flashes et 0 dans flash_private_locations** au moment de la vérification. Cela limite la conclusion sur d'anciennes données : l'absence de colonnes legacy est vérifiée, mais il n'existe actuellement aucune ligne à examiner pour un éventuel historique d'exposition.
+- Les tests et le catalogue confirment les fonctions attendues : `scan_public_flashes` est SECURITY DEFINER, reçoit les coordonnées visiteur, valide latitude/longitude, rayon (jusqu'à 50 km dans le RPC partagé), catégorie/texte, respecte les limites de portée de l'auteur et ne retourne pas les coordonnées exactes; `scan_nearby_flashes` est un wrapper invoker avec plafond 2 km.
+- `publish_flash` est SECURITY DEFINER et EXECUTE est accordé à authenticated seulement; son corps vérifié exige auth.uid(), propriétaire du Flash, statut draft, valide le contenu et les coordonnées, écrit dans la table privée et publie dans la même transaction. La version SQL source correspondant à l'entrée distante `enable_flash_publication` reste toutefois absente du dépôt.
+- `set_flash_location` n'est pas exécutable par anon/authenticated; `transition_flash` est exécutable par authenticated.
+- `list_public_flashes` n'est pas exécutable par anon/authenticated. **Ce n'est pas un drift** : la migration canonique `20261113009000_flash_scan_author_scope.sql` et le test pgTAP `142_flash_scan_author_scope.test.sql` révoquent explicitement le feed global sans coordonnées visiteur, afin qu'il ne contourne pas la portée choisie par l'auteur.
+
+### Storage
+- Les buckets `avatars` et `media` existent et sont tous deux privés; limites MIME et tailles sont définies dans le catalogue.
+- Les policies hébergées correspondent à la migration canonique : avatars lisibles par les membres authentifiés, écritures/suppressions owner-folder; média strictement owner-folder.
+- Le journal distant `media_storage_bucket` n'a pas de migration SQL versionnée correspondante. Les effets visibles (buckets et paramètres) sont prouvés, leur procédure historique de création ne l'est pas.
+- Le fichier Drizzle `0003_migration.sql` qui remplace la policy avatar par une lecture owner-only **n'est pas reflété dans les policies hébergées** : la policy `avatars readable by members` est toujours présente, `avatars owner select` absente. Cela concorde avec le chemin Supabase canonique, mais ne démontre pas l'usage historique de Drizzle dans un autre environnement.
+
+### Drizzle et sources hors chemin canonique
+- `src/supabase/migrations/` compte toujours six artefacts; le fichier Mission est un Markdown contenant du SQL, non un fichier migration raw.
+- Le journal Drizzle de `main` contient désormais **5 entrées** (`0000` à `0004`), pas 3 comme le rapport TECH-011 antérieur. `0003` modifie la policy avatars; `0004` crée des tables/fonctions Reel qui chevauchent des migrations Supabase canoniques.
+- Aucun runner Drizzle n'a été trouvé dans scripts/workflows examinés. L'état hébergé actuel ne montre pas la policy avatars modifiée par 0003; néanmoins, aucun journal indépendant ne peut exclure un runner externe/manuel historique.
+- Les migrations Radar optional-area `20261118001000` et `20261206001000` reprennent toutes deux l'assouplissement de la zone; conserver l'historique, mais documenter la redondance et son intention.
+
+### Finding de privilèges transverses — à transférer/traiter dans P0-02
+- Les `pg_default_acl` du schéma `public` pour les créateurs `postgres` et `supabase_admin` accordent des privilèges étendus aux rôles API (`anon`, `authenticated`, `service_role`) sur tables, séquences et fonctions. Sur les tables existantes, les ACL effectives montrent TRUNCATE pour anon et authenticated sur 9 tables applicatives : `audit`, `flashes`, `media`, `missions`, `notifications`, `posts`, `profiles`, `udi`, `user_roles`.
+- Toutes les tables ordinaires `public` vérifiées ont RLS activé. RLS ne protège pas TRUNCATE; la documentation Supabase/PostgreSQL précise que TRUNCATE n'est pas filtré par RLS et qu'anon/authenticated ne disposent pas d'une connexion SQL directe. Le constat est donc un **sur-privilège de configuration et un risque de défense en profondeur**, pas une vulnérabilité REST exploitée démontrée.
+- Recommandation : examiner le réglage « Automatically expose new tables » et les default ACL du rôle postgres, puis passer aux grants explicites minimaux, avec tests de non-régression. Ne pas toucher aux default ACL du rôle géré supabase_admin sans procédure/documentation Supabase applicable.
+
+### Conclusion P0-01
+**Partiellement établi, non clos.** L'environnement connecté confirme les timestamps canoniques et le schéma Flash actuel sécurisé contre la présence des colonnes legacy, mais la provenance de deux migrations distantes reste non versionnée, la migration initiale a un libellé différent et aucun environnement tiers n'a été vérifié. Le prochain acte recommandé est un **backfill documentaire/source de deux migrations** à partir de l'intention prouvée et des artefacts d'environnement, suivi d'une validation locale; aucun SQL distant ne doit être exécuté pour « réparer » l'historique.
+
+### Références de validation
+- TECH-001 : `../04-database/migration-chain-reconciliation.md`
+- TECH-011 : `../04-database/tech-011-drizzle-chain-status.md`
+- Supabase securing API / default privileges : https://supabase.com/docs/guides/api/securing-your-api
+- PostgreSQL RLS (TRUNCATE non couvert) : https://www.postgresql.org/docs/current/ddl-rowsecurity.html
