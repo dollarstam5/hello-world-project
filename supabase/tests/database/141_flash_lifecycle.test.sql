@@ -95,18 +95,18 @@ RESET ROLE;
 -- Run as database owner: EXECUTE is intentionally withheld from API roles.
 -- auth.uid() still resolves from the transaction-local JWT claims above.
 SELECT throws_ok(
-  $SELECT public.publish_flash(
+  $$SELECT public.publish_flash(
     'f5300000-0000-4000-8000-000000000002',
     4.05, 9.70, 20
-  )$,
+  )$$,
   '22023', 'flash_content_incomplete',
   'publication rejects NULL scope explicitly'
 );
 SELECT throws_ok(
-  $SELECT public.publish_flash(
+  $$SELECT public.publish_flash(
     'f5300000-0000-4000-8000-000000000003',
     4.05, 9.70, 20
-  )$,
+  )$$,
   '22023', 'flash_content_incomplete',
   'publication rejects NULL urgency explicitly'
 );
