@@ -195,18 +195,6 @@ function checkReproducibility(): void {
   const secondContents = publicBuildContents();
 
   if (first !== second) {
-    const normalizedArtifactPaths = [
-      ...new Set([...firstFiles.keys(), ...secondFiles.keys()]),
-    ].sort();
-    const normalizedArtifactDifferences = normalizedArtifactPaths
-      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
-      .map((path) => ({
-        path,
-        firstDigest: firstFiles.get(path) ?? null,
-        secondDigest: secondFiles.get(path) ?? null,
-        firstCandidates: firstLogicalContents.get(path.replace(/#\\d+$/, "")) ?? [],
-        secondCandidates: secondLogicalContents.get(path.replace(/#\\d+$/, "")) ?? [],
-      }));
     const summarizeLogicalContents = (contents: Map<string, string>) => {
       const groups = new Map<string, Array<{ path: string; digest: string; length: number; preview: string }>>();
       for (const [path, content] of contents) {
@@ -219,6 +207,18 @@ function checkReproducibility(): void {
     };
     const firstLogicalContents = summarizeLogicalContents(firstContents);
     const secondLogicalContents = summarizeLogicalContents(secondContents);
+    const normalizedArtifactPaths = [
+      ...new Set([...firstFiles.keys(), ...secondFiles.keys()]),
+    ].sort();
+    const normalizedArtifactDifferences = normalizedArtifactPaths
+      .filter((path) => firstFiles.get(path) !== secondFiles.get(path))
+      .map((path) => ({
+        path,
+        firstDigest: firstFiles.get(path) ?? null,
+        secondDigest: secondFiles.get(path) ?? null,
+        firstCandidates: firstLogicalContents.get(path.replace(/#\\d+$/, "")) ?? [],
+        secondCandidates: secondLogicalContents.get(path.replace(/#\\d+$/, "")) ?? [],
+      }));
     const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
     const exactPathDifferences = artifactPaths
       .filter(
