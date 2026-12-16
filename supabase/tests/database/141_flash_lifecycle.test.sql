@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT plan(7);
+SELECT plan(9);
 
 SELECT has_function(
   'public', 'publish_flash',
@@ -43,6 +43,25 @@ INSERT INTO public.flashes (
   'need', 'personal', 'today', 'Akwa', 'current_area', 'today'
 );
 
+INSERT INTO public.flashes (
+  id, author_id, title, body, status, expires_at,
+  kind, category, time_slot, area_label, scope, urgency
+) VALUES
+(
+  'f5300000-0000-4000-8000-000000000002',
+  'f5200000-0000-4000-8000-000000000001',
+  'Scope NULL', 'Contenu de test', 'draft',
+  (extract(epoch FROM now()) * 1000)::bigint + 3600000,
+  'need', 'personal', 'today', 'Akwa', NULL, 'today'
+),
+(
+  'f5300000-0000-4000-8000-000000000003',
+  'f5200000-0000-4000-8000-000000000001',
+  'Urgency NULL', 'Contenu de test', 'draft',
+  (extract(epoch FROM now()) * 1000)::bigint + 3600000,
+  'need', 'personal', 'today', 'Akwa', 'current_area', NULL
+);
+
 SELECT set_config(
   'request.jwt.claims',
   '{"sub":"f5200000-0000-4000-8000-000000000001","role":"authenticated"}',
@@ -72,5 +91,24 @@ SELECT is(
 );
 
 RESET ROLE;
+
+-- Run as database owner: EXECUTE is intentionally withheld from API roles.
+-- auth.uid() still resolves from the transaction-local JWT claims above.
+SELECT throws_ok(
+  $$SELECT public.publish_flash(
+    'f5300000-0000-4000-8000-000000000002',
+    4.05, 9.70, 20
+  )$$,
+  '22023', 'flash_content_incomplete',
+  'publication rejects NULL scope explicitly'
+);
+SELECT throws_ok(
+  $$SELECT public.publish_flash(
+    'f5300000-0000-4000-8000-000000000003',
+    4.05, 9.70, 20
+  )$$,
+  '22023', 'flash_content_incomplete',
+  'publication rejects NULL urgency explicitly'
+);
 SELECT * FROM finish();
 ROLLBACK;

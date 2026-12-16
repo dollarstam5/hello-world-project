@@ -195,6 +195,26 @@ function checkReproducibility(): void {
   const secondContents = publicBuildContents();
 
   if (first !== second) {
+    const summarizeLogicalContents = (contents: Map<string, string>) => {
+      const groups = new Map<
+        string,
+        Array<{ path: string; digest: string; length: number; preview: string }>
+      >();
+      for (const [path, content] of contents) {
+        const logicalPath = canonicalPath(path);
+        const group = groups.get(logicalPath) ?? [];
+        group.push({
+          path,
+          digest: sha256(content),
+          length: content.length,
+          preview: content.slice(0, 700),
+        });
+        groups.set(logicalPath, group);
+      }
+      return groups;
+    };
+    const firstLogicalContents = summarizeLogicalContents(firstContents);
+    const secondLogicalContents = summarizeLogicalContents(secondContents);
     const normalizedArtifactPaths = [
       ...new Set([...firstFiles.keys(), ...secondFiles.keys()]),
     ].sort();
@@ -204,6 +224,8 @@ function checkReproducibility(): void {
         path,
         firstDigest: firstFiles.get(path) ?? null,
         secondDigest: secondFiles.get(path) ?? null,
+        firstCandidates: firstLogicalContents.get(path.replace(/#\d+$/, "")) ?? [],
+        secondCandidates: secondLogicalContents.get(path.replace(/#\d+$/, "")) ?? [],
       }));
     const artifactPaths = [...new Set([...firstContents.keys(), ...secondContents.keys()])].sort();
     const exactPathDifferences = artifactPaths
