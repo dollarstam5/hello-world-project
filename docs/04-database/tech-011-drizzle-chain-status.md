@@ -104,3 +104,18 @@ Cette revue confirme la présence de la configuration, du journal et des trois s
 - La chaîne Supabase CLI reste la référence pour les nouveaux changements.
 
 **Conclusion :** la règle de gouvernance du dépôt est claire pour les nouveaux travaux : Supabase CLI est la chaîne de référence et Drizzle reste gelé. L'usage réel passé de Drizzle et l'état des environnements restent non établis. La migration Flash/Scan Drizzle est incompatible avec la frontière de confidentialité de la chaîne Supabase actuelle et ne doit pas être rejouée. La suppression physique des artefacts et toute conclusion sur leur historique restent conditionnées à une vérification en lecture seule des environnements externes.
+
+
+---
+
+## Addendum — revue du journal et du runtime connecté (2026-12-15)
+
+Le document précédent indiquait trois entrées Drizzle, à la date de son snapshot. Le `main` courant contient maintenant **cinq entrées** dans `drizzle/migrations/meta/_journal.json` : `0000` à `0004`.
+
+- `0003_migration.sql` remplace la policy avatar « readable by members » par une lecture owner-folder.
+- `0004_reel_presence_and_bips.sql` introduit le schéma Reel et recoupe plusieurs migrations Supabase canoniques de présence/relations.
+- Le catalogue Storage hébergé montre toujours `avatars readable by members` et aucune policy `avatars owner select`; l'état observé n'applique donc pas le changement de policy Drizzle 0003.
+- Les migrations canoniques Supabase 37/37 sont consignées dans l'historique distant. Cela ne certifie pas que les SQL historiques Drizzle ont été exécutés via une voie manuelle/externe; aucun runner versionné n'a été identifié dans scripts/workflows.
+- La base actuelle n'a pas de colonnes coordonnées legacy sur `public.flashes`; `flash_private_locations` existe avec RLS et policy propriétaire, et ses effectifs sont nuls au relevé.
+
+La chaîne Drizzle demeure **historique/gelée/non confirmée**. Cette vérification ne l'autorise pas à être rejouée, supprimée ou consolidée. Voir l'addendum hébergé de TECH-001 pour la liste des deux versions distantes sans source SQL versionnée et les autres constats de privilèges.
