@@ -621,3 +621,70 @@ Ré-indexation récursive de la branche main : **249 fichiers Markdown sous docs
 ### Backfill documentaire P0-01 — provenance sans falsification
 
 Le dossier `docs/04-database/p0-01-hosted-migration-provenance-2026-12-15.md` formalise les effets catalogués et les preuves manquantes pour les deux entrées hosted orphelines. **Aucun SQL historique n'a été reconstitué ni ajouté à `supabase/migrations/`**, car les catalogues établissent l'état courant, pas l'intégralité du script initial (grants temporaires, ordre, opérations secondaires et provenance). Cela évite d'attribuer à tort une migration rétroactive à un fichier spéculatif. Le statut P0-01 demeure ouvert : récupération des sources originales ou décision documentée d'une nouvelle migration de convergence après replay local, revue et mandat distinct. Aucun changement hosted.
+
+
+---
+
+## 16. Réconciliation des PR #170 et #171 — 2026-12-16
+
+Cette section met à jour le registre à partir des changements réellement intégrés à `main` et du statut final des PR. Elle distingue les livraisons fusionnées, les tests présents et les propositions abandonnées. Une couverture partielle ne clôt pas un chantier.
+
+### PR #170 — validation NULL de la publication Flash
+
+**Statut de la PR : fusionnée** le 2026-12-16 à 01:09:43 UTC.  
+**Commit de merge :** `f881c9dda059839b83b94c07329fe860b334313a`.  
+**Branche source :** `fix/flash-publish-null-validation`.
+
+Travaux intégrés :
+- Migration additive `supabase/migrations/20261215220700_flash_publish_null_validation.sql` : la fonction `publish_flash` rejette explicitement `scope IS NULL` et `urgency IS NULL`, en plus des contrôles de validation déjà présents.
+- Test pgTAP `supabase/tests/database/141_flash_lifecycle.test.sql` : deux cas de régression vérifient le rejet de ces valeurs NULL; le plan passe de 7 à 9 assertions.
+- `scripts/check-reproducibility.ts` : le diagnostic de divergence entre artefacts fournit désormais des candidats de contenus logiques (chemins, empreintes, longueurs et aperçus).
+
+Preuves de validation consultées :
+- Le commit de fusion est associé à un workflow `Quality` terminé avec conclusion `success`.
+- Les fichiers de migration, test et script sont intégrés à `main`.
+
+Portée et limites :
+- Cette correction ferme le défaut ciblé de validation NULL dans `publish_flash`; elle ne certifie pas à elle seule le parcours Flash complet.
+- Le diagnostic de reproductibilité est amélioré, mais cela ne constitue pas la certification du pipeline P0-04 sur SHA immuable.
+- Le test lifecycle rappelle que le privilège EXECUTE de `publish_flash` reste volontairement retiré à `authenticated` tant que le déploiement du Scan tenant compte du scope n'est pas assuré. La publication utilisateur de bout en bout reste donc à valider.
+- Aucun déploiement ni changement de base hébergée n'est revendiqué par cette PR.
+
+Mise à jour du registre :
+- **P1-01 — Flash publication end-to-end : partiellement couvert.** La validation SQL de deux champs obligatoires est corrigée; feed, détail, erreurs, retry, droits et parcours E2E restent à prouver.
+- **P0-04 — Pipeline reproductible : contribution partielle seulement.** Le diagnostic du contrôle est plus exploitable; les gates et la reproduction complète sur SHA immuable restent à réaliser.
+- **P0-01 — Migrations : aucune clôture.** La migration additive est versionnée, mais elle ne résout pas les deux migrations hébergées sans source SQL documentées dans P0-01.
+
+### PR #171 — invariant Haversine
+
+**Statut de la PR : fermée sans fusion** le 2026-12-16 à 00:12:40 UTC.  
+**Branche source :** `test/scan-haversine-clamp-regression`.
+
+La PR ajoutait une assertion pgTAP sur le clamp Haversine de l'intermédiaire dans `scan_public_flashes`. Son motif de fermeture indique explicitement que l'implémentation effective a été remplacée par la migration PostGIS utilisant `ST_Distance` / `ST_DWithin`. Le clamp Haversine n'est donc plus un invariant de la fonction effective et le changement proposé n'a pas été fusionné.
+
+La couverture de régression à retenir est celle déjà présente dans `supabase/tests/database/144_flash_scan_postgis_prefilter.test.sql`, citée dans la fermeture de la PR #171. Elle cible le préfiltrage PostGIS, plutôt que l'ancien calcul Haversine.
+
+Mise à jour du registre :
+- **Ne pas reporter le clamp Haversine comme correction ouverte** pour l'implémentation Scan actuelle.
+- **P1-02 — Scan : découverte et confidentialité : partiellement couvert, non clos.** Les tests SQL existants couvrent des invariants de scope et de géospatial (notamment les tests 142 et 144); consentement, révocation, rétention, fallback UX, appareils et validation privacy de bout en bout restent à vérifier.
+- La PR #171 n'est pas une livraison intégrée et ne doit pas être comptée comme telle.
+
+### Synthèse de couverture après #170 / #171
+
+| Chantier du registre | État après réconciliation | Preuve / travail restant |
+|---|---|---|
+| P0-01 — Historique migrations | Toujours ouvert | #170 ajoute une migration versionnée; les deux entrées hosted sans source et la provenance restent à résoudre. |
+| P0-02 — RLS, grants et isolation | Toujours ouvert | Aucune certification supplémentaire apportée par #170 ou #171. |
+| P0-03 — Idempotence Sync | Toujours à valider | Aucune preuve nouvelle apportée par ces PR. |
+| P0-04 — Validation reproductible | Partiellement contribué, non clos | Diagnostic amélioré dans #170; pipeline complet sur SHA immuable à établir. |
+| P1-01 — Flash end-to-end | Partiellement couvert, non clos | Rejet NULL couvert par #170; parcours complet et activation contrôlée restent à valider. |
+| P1-02 — Scan et confidentialité | Couverture SQL renforcée, non clos | Tests scope/geospatial 142 et 144; validation privacy et parcours réel incomplets. |
+| Clamp Haversine | Non retenu pour la fonction actuelle | #171 fermée sans fusion, supersédée par l'implémentation PostGIS. |
+
+### Garde-fous de suivi
+
+- Ne pas refaire la correction NULL de #170 sans nouveau défaut reproductible.
+- Ne pas rouvrir le clamp Haversine comme tâche sur la fonction Scan actuelle; réévaluer seulement si l'implémentation effective réintroduit Haversine.
+- Ne pas assimiler les tests SQL à une certification E2E, staging, appareil ou production.
+- Aucun statut P0/P1 n'est marqué **Terminé** par cette réconciliation.
+- Aucun changement Supabase hébergé, déploiement ou modification de privilèges n'est autorisé par cette mise à jour documentaire.
