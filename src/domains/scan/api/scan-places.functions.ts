@@ -13,5 +13,8 @@ export const searchScanPlaces = createServerFn({ method: "POST" })
   .validator(searchPlacesInput)
   .handler(async ({ data }) => {
     const { searchScanPublicPlaces } = await import("./scan-places.server");
-    return searchScanPublicPlaces(data.query, data.locale);
+    const { getRequest } = await import("@tanstack/react-start/server");
+    // Set by Cloudflare itself. X-Forwarded-For is not used: a caller can forge it.
+    const address = getRequest().headers.get("cf-connecting-ip");
+    return searchScanPublicPlaces(data.query, data.locale, address);
   });
