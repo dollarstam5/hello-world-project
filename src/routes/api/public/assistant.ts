@@ -13,6 +13,9 @@ import {
 import type { AssistantRequest } from "@eco/core-contracts";
 import { buildAssistantSystemPrompt } from "@/lib/ai/assistant-personality";
 
+/** Room for 8 messages of 600 characters, even fully escaped in JSON. */
+const MAX_ASSISTANT_BODY_BYTES = 32 * 1024;
+
 /** Canonical assistant endpoint: one policy, one quota path, streamed delivery. */
 const bodySchema = z.object({
   requestId: z.string().uuid(),
@@ -125,10 +128,16 @@ export const Route = createFileRoute("/api/public/assistant")({
         const apiKey = process.env["LOVABLE_API_KEY"];
         if (!apiKey) return Response.json({ error: "unavailable" }, { status: 503 });
 
+        const { PayloadTooLargeError, readLimitedJson } =
+          await import("@/lib/api/read-limited-body.server");
+
         let body: z.infer<typeof bodySchema>;
         try {
-          body = bodySchema.parse(await request.json());
-        } catch {
+          body = bodySchema.parse(await readLimitedJson(request, MAX_ASSISTANT_BODY_BYTES));
+        } catch (error) {
+          if (error instanceof PayloadTooLargeError) {
+            return Response.json({ error: "payload_too_large" }, { status: 413 });
+          }
           return Response.json({ error: "invalid_request" }, { status: 400 });
         }
 
