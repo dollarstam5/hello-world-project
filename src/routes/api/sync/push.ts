@@ -10,6 +10,9 @@ export const Route = createFileRoute("/api/sync/push")({
         const { MAX_SYNC_BODY_BYTES, SyncValidationError, validatePush } =
           await import("@/lib/sync/validate");
 
+        const { PayloadTooLargeError, readLimitedJson } =
+          await import("@/lib/api/read-limited-body.server");
+
         const session = await readSyncSession(request);
         if (!session) return json({ error: "unauthorized" }, 401);
 
@@ -36,18 +39,8 @@ export const Route = createFileRoute("/api/sync/push")({
   },
 });
 
-class PayloadTooLargeError extends Error {}
-
 function isJson(request: Request): boolean {
   return request.headers.get("content-type")?.split(";", 1)[0]?.trim() === "application/json";
-}
-
-async function readLimitedJson(request: Request, maximum: number): Promise<unknown> {
-  const declared = Number(request.headers.get("content-length") ?? 0);
-  if (Number.isFinite(declared) && declared > maximum) throw new PayloadTooLargeError();
-  const text = await request.text();
-  if (new TextEncoder().encode(text).byteLength > maximum) throw new PayloadTooLargeError();
-  return JSON.parse(text);
 }
 
 function json(value: unknown, status: number): Response {

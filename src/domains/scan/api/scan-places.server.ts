@@ -1,4 +1,5 @@
 import { getGeoapifyApiKey } from "@/config/env.server";
+import { createRateLimiter } from "@/lib/api/rate-limit.server";
 import type { ScanPublicPlaceSuggestion } from "../model/scan-public-place";
 
 type GeoapifySearchResponse = {
@@ -22,6 +23,9 @@ type GeoapifySearchResponse = {
 const cache = new Map<string, { expiresAt: number; results: ScanPublicPlaceSuggestion[] }>();
 const CACHE_TTL_MS = 5 * 60 * 1_000;
 const CACHE_MAX_ENTRIES = 100;
+// Only calls that reach Geoapify count; cached answers are free.
+const allowRequester = createRateLimiter(10, 60_000);
+const allowProviderCall = createRateLimiter(60, 60_000);
 
 function clean(value: unknown): string | null {
   if (typeof value !== "string") return null;
@@ -63,6 +67,7 @@ function normalize(payload: GeoapifySearchResponse): ScanPublicPlaceSuggestion[]
 export async function searchScanPublicPlaces(
   query: string,
   locale: "fr" | "en",
+  requesterAddress?: string | null,
 ): Promise<ScanPublicPlaceSuggestion[]> {
   const normalizedQuery = query.trim().replace(/\s+/g, " ");
   if (normalizedQuery.length < 3 || normalizedQuery.length > 100) {
@@ -76,6 +81,14 @@ export async function searchScanPublicPlaces(
 
   const apiKey = getGeoapifyApiKey();
   if (!apiKey) throw new Error("La recherche de lieux est momentanément indisponible.");
+
+  // Without a trusted address, a per-requester bucket would block everyone at once.
+  if (
+    (requesterAddress && !allowRequester(requesterAddress)) ||
+    !allowProviderCall("geoapify")
+  ) {
+    throw new Error("Trop de recherches. Patientez une minute avant de réessayer.");
+  }
 
   const url = new URL("https://api.geoapify.com/v1/geocode/search");
   url.searchParams.set("text", normalizedQuery);
